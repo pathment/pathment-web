@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, type RefObject } from 'react';
+import { useEffect, useState, type RefObject } from 'react';
 import { toast } from 'sonner';
-import { talksApi } from '@/lib/services/talks-api';
+import { talksApi, type WatchedTask } from '@/lib/services/talks-api';
 import { extractSafestreamId, SAFESTREAM_URL } from '@/lib/utils/video';
 import { qk, useInvalidate } from '@/lib/query';
 
@@ -19,6 +19,8 @@ interface WatchMessage { source: 'safestream'; type: 'watched'; videoId: string;
  * The server puts it on the viewer's own tasks that have this talk, and hands a
  * task in once its talks are watched. When they have no such task it says so,
  * and nothing more is sent for this video.
+ *
+ * Returns how much is saved for the talk now playing, once something is.
  */
 export function useTalkWatch({ talkId, url, frame, playing }: {
   talkId?: string;
@@ -27,6 +29,7 @@ export function useTalkWatch({ talkId, url, frame, playing }: {
   playing: boolean;
 }) {
   const invalidate = useInvalidate();
+  const [progress, setProgress] = useState<(WatchedTask & { talkId: string }) | null>(null);
 
   useEffect(() => {
     const videoId = extractSafestreamId(url);
@@ -46,6 +49,7 @@ export function useTalkWatch({ talkId, url, frame, playing }: {
         .then(({ tasks }) => {
           counts = tasks.length > 0;
           saved ||= counts;
+          if (counts) setProgress({ ...tasks[0], talkId });
           if (tasks.some((t) => t.handedIn)) toast.success('Watched. This task is done on your side.');
         })
         // Kept for the next save: a lost connection should not cost them the minutes.
@@ -73,6 +77,9 @@ export function useTalkWatch({ talkId, url, frame, playing }: {
       });
     };
   }, [talkId, url, frame, playing, invalidate]);
+
+  // The next talk starts without the last one's numbers.
+  return progress?.talkId === talkId ? progress : null;
 }
 
 /** Runs after a talk was watched, for a screen that loads its own data. */

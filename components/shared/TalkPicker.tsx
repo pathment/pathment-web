@@ -2,13 +2,14 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Check, Clock, Loader2, Search, Star, Video, X, Play } from 'lucide-react';
+import { Loader2, Search, Video, X } from 'lucide-react';
 import { VideoPlayerModal } from '@/components/shared/VideoPlayerModal';
 import { talksApi, type TalkInput, type TalkItem, type TalkCategory, type ResolveUrlResult } from '@/lib/services/talks-api';
 import { talkPlaylistsApi, playlistSummary } from '@/lib/services/talk-playlists-api';
 import { useTalkPlaylists } from '@/lib/hooks/useTalkPlaylists';
 import { SelectMenu } from '@/components/shared/SelectMenu';
 import { SafestreamList } from '@/components/shared/talks/SafestreamList';
+import { TalkRow } from '@/components/shared/talks/TalkRow';
 import { matchingTopic, useSafestreamVideos } from '@/lib/hooks/useSafestream';
 import type { SafestreamVideo } from '@/lib/services/safestream-api';
 import { usePermissions } from '@/lib/hooks/usePermissions';
@@ -16,6 +17,10 @@ import { qk, useInvalidate } from '@/lib/query';
 import { useDebounce } from '@/lib/hooks/useDebounce';
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
 import { toast } from 'sonner';
+
+/** Library talks shown before "Show all", so SafeStream's are never far below them. */
+const FIRST_FEW = 4;
+const GROUP = 'px-2 pb-1 pt-2 text-xs font-semibold text-muted-foreground';
 
 export interface TalkPickerProps {
   value?: TalkItem | TalkItem[] | null;
@@ -37,6 +42,7 @@ export function TalkPicker({ value, onChange, multiple = false, hideSelected = f
   const [loading, setLoading] = useState(false);
   const [resolvingUrl, setResolvingUrl] = useState(false);
   const [urlResult, setUrlResult] = useState<ResolveUrlResult | null>(null);
+  const [showAll, setShowAll] = useState(false);
   const [previewVideo, setPreviewVideo] = useState<{ title: string; url: string; speaker?: string | null } | null>(null);
 
   // Quick inline add talk state
@@ -152,7 +158,8 @@ export function TalkPicker({ value, onChange, multiple = false, hideSelected = f
       setNewDuration('');
       setNewThumbnail('');
       setNewCategoryIds([]);
-      setSearch('');
+      // A pasted link is dealt with; words stay, to choose more from the same search.
+      if (searchIsUrl) setSearch('');
     } catch (err) {
       toast.error(extractApiErrorMessage(err, 'Failed to add talk'));
     } finally {
@@ -194,6 +201,15 @@ export function TalkPicker({ value, onChange, multiple = false, hideSelected = f
     setIsAddingNew(true);
   };
 
+  const searchesSafestream = canAdd && !searchIsUrl;
+  const isChosen = (id: string) => selectedList.some((t) => t.id === id);
+  const shownTalks = searchesSafestream && !showAll ? talks.slice(0, FIRST_FEW) : talks;
+  // Listed once: what the library group has is left out of SafeStream's.
+  const inLibrary = new Set(talks.map((t) => t.id));
+  const onSafestream = safestream.videos.filter((v) => !v.talk || !inLibrary.has(v.talk.id));
+  // "Nothing in the library" is not worth a box above the videos that do match.
+  const onlyOnSafestream = searchesSafestream && !loading && !talks.length && (safestream.loading || onSafestream.length > 0);
+
   return (
     <div className="space-y-3">
       {/* Selected talks pill display */}
@@ -202,7 +218,7 @@ export function TalkPicker({ value, onChange, multiple = false, hideSelected = f
           {selectedList.map((talk) => (
             <div
               key={talk.id}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-brand-200 dark:border-brand-500/30 bg-white dark:bg-slate-900 shadow-xs text-xs font-medium text-slate-800 dark:text-slate-100"
+              className="inline-flex max-w-full items-center gap-2 px-3 py-1.5 rounded-xl border border-brand-200 dark:border-brand-500/30 bg-white dark:bg-slate-900 shadow-xs text-xs font-medium text-slate-800 dark:text-slate-100"
             >
               {talk.thumbnailUrl ? (
                 <img
@@ -211,14 +227,14 @@ export function TalkPicker({ value, onChange, multiple = false, hideSelected = f
                   className="w-5 h-5 rounded-md object-cover shrink-0"
                 />
               ) : (
-                <Video className="w-3.5 h-3.5 text-brand-600 dark:text-brand-400" />
+                <Video className="w-3.5 h-3.5 shrink-0 text-brand-600 dark:text-brand-400" />
               )}
-              <span className="truncate max-w-[180px]">{talk.title}</span>
-              {talk.speaker && <span className="text-slate-400">({talk.speaker})</span>}
+              <span className="min-w-0 truncate" title={talk.title}>{talk.title}</span>
               <button
                 type="button"
                 onClick={() => handleRemove(talk.id)}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 ml-0.5"
+                aria-label={`Remove ${talk.title}`}
+                className="shrink-0 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 ml-0.5"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -250,6 +266,7 @@ export function TalkPicker({ value, onChange, multiple = false, hideSelected = f
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
+          aria-label="Search talks and SafeStream"
           placeholder="Search talks and SafeStream, or paste a link..."
           className="w-full pl-9 pr-8 py-2 text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
         />
@@ -439,109 +456,61 @@ export function TalkPicker({ value, onChange, multiple = false, hideSelected = f
         />
       )}
 
-      {/* Talks list */}
-      <div className="max-h-60 overflow-y-auto space-y-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 p-1.5">
-        {loading ? (
-          <div className="py-6 text-center text-xs text-slate-400 flex items-center justify-center gap-2">
-            <Loader2 className="w-4 h-4 animate-spin text-brand-600" /> Loading talks...
-          </div>
-        ) : talks.length === 0 ? (
-          <div className="py-6 text-center text-xs text-slate-400">
-            No talks in the library match.
-          </div>
-        ) : (
-          talks.map((talk) => {
-            const isSelected = selectedList.some((t) => t.id === talk.id);
-            return (
-              <button
-                key={talk.id}
-                type="button"
-                onClick={() => handleSelect(talk)}
-                className={`w-full text-left p-2.5 rounded-lg flex items-start gap-3 transition-colors ${
-                  isSelected
-                    ? 'bg-brand-50 dark:bg-brand-500/15 border border-brand-200 dark:border-brand-500/30'
-                    : 'hover:bg-white dark:hover:bg-slate-800 border border-transparent'
-                }`}
-              >
-                <div className="relative w-14 h-10 rounded-md overflow-hidden shrink-0 group/thumb">
-                  {talk.thumbnailUrl ? (
-                    <img
-                      src={talk.thumbnailUrl}
-                      alt=""
-                      className="w-full h-full object-cover border border-slate-200 dark:border-slate-700"
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-brand-100 dark:bg-brand-500/20 text-brand-600 dark:text-brand-400 flex items-center justify-center">
-                      <Video className="w-4 h-4" />
-                    </div>
-                  )}
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setPreviewVideo({ title: talk.title, url: talk.url, speaker: talk.speaker });
-                    }}
-                    className="absolute inset-0 bg-black/40 hover:bg-black/60 opacity-0 group-hover/thumb:opacity-100 transition-opacity flex items-center justify-center text-white"
-                    title="Preview video"
-                  >
-                    <Play className="w-3.5 h-3.5 fill-white" />
-                  </button>
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-start justify-between gap-2">
-                    <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
-                      {talk.title}
-                    </p>
-                    {isSelected && (
-                      <span className="w-4 h-4 rounded-full bg-brand-600 text-white flex items-center justify-center shrink-0">
-                        <Check className="w-2.5 h-2.5" />
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex items-center gap-3 mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-                    {talk.speaker && <span className="truncate max-w-[120px]">{talk.speaker}</span>}
-                    {talk.durationMins ? (
-                      <span className="inline-flex items-center gap-0.5">
-                        <Clock className="w-3 h-3" /> {talk.durationMins}m
-                      </span>
-                    ) : null}
-                    {talk.ratingsCount > 0 ? (
-                      <span className="inline-flex items-center gap-0.5 text-amber-600 dark:text-amber-400 font-medium">
-                        <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-                        {talk.rating.toFixed(1)} ({talk.ratingsCount})
-                      </span>
-                    ) : (
-                      <span className="text-slate-400">No ratings yet</span>
-                    )}
-                  </div>
-                </div>
+      {/* One list for both places a talk can come from. */}
+      <div className="max-h-[28rem] overflow-y-auto rounded-xl border border-border bg-card p-1.5">
+        {!onlyOnSafestream && (
+          <>
+            {searchesSafestream && <p className={GROUP}>In your library</p>}
+            {loading ? (
+              <div className="flex justify-center py-6" role="status"><Loader2 className="h-5 w-5 animate-spin text-brand-600" aria-label="Loading talks" /></div>
+            ) : talks.length === 0 ? (
+              <p className="py-6 text-center text-sm text-muted-foreground">No talks in the library match.</p>
+            ) : (
+              <ul className="space-y-1">
+                {shownTalks.map((talk) => (
+                  <TalkRow
+                    key={talk.id}
+                    title={talk.title}
+                    detail={[talk.speaker, talk.ratingsCount > 0 ? `Rated ${talk.rating.toFixed(1)}` : ''].filter(Boolean).join(' · ')}
+                    thumbnailUrl={talk.thumbnailUrl}
+                    mins={talk.durationMins}
+                    selected={isChosen(talk.id)}
+                    onPick={() => handleSelect(talk)}
+                    onPreview={() => setPreviewVideo({ title: talk.title, url: talk.url, speaker: talk.speaker })}
+                  />
+                ))}
+              </ul>
+            )}
+            {!loading && shownTalks.length < talks.length && (
+              <button type="button" onClick={() => setShowAll(true)} className="w-full rounded-lg py-2 text-sm font-medium text-brand-600 hover:bg-muted dark:text-brand-400">
+                Show {talks.length - shownTalks.length} more from the library
               </button>
-            );
-          })
+            )}
+          </>
         )}
-      </div>
 
-      {canAdd && !searchIsUrl && (
-        <div>
-          <p className="mb-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400">From SafeStream</p>
-          <div className="max-h-60 overflow-y-auto rounded-xl border border-slate-200 dark:border-slate-800 p-1.5">
+        {searchesSafestream && (
+          <>
+            <p className={GROUP}>On SafeStream</p>
             <SafestreamList
-              rows={safestream.videos.map((v) => ({
+              rows={onSafestream.map((v) => ({
                 url: v.url,
                 title: v.title,
-                detail: [v.channel, v.durationMins ? `${v.durationMins}m` : ''].filter(Boolean).join(' · '),
+                detail: [v.channel, v.topic].filter(Boolean).join(' · '),
                 thumbnailUrl: v.thumbnailUrl,
-                note: v.talk ? (selectedList.some((t) => t.id === v.talk!.id) ? 'Chosen' : 'In library') : undefined,
+                mins: v.durationMins,
+                selected: Boolean(v.talk && isChosen(v.talk.id)),
               }))}
               loading={safestream.loading}
               error={safestream.error}
-              empty="No videos on SafeStream match."
+              empty={safestream.videos.length ? 'Everything found is in the library already.' : 'No videos on SafeStream match.'}
               disabled={savingNew}
               onPick={(url) => pickFromSafestream(safestream.videos.find((v) => v.url === url)!)}
+              onPreview={(row) => setPreviewVideo({ title: row.title, url: row.url })}
             />
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </div>
     </div>
   );
 }

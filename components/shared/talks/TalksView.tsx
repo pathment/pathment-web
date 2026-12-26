@@ -33,7 +33,7 @@ import { useConfirm } from '@/lib/context/ConfirmContext';
 import { toExternalHref } from '@/lib/utils/url';
 import { useDebounce } from '@/lib/hooks/useDebounce';
 import { usePermissions } from '@/lib/hooks/usePermissions';
-import { VideoPlayerModal } from '@/components/shared/VideoPlayerModal';
+import { VideoPlayerModal, useVideoPlayer } from '@/components/shared/VideoPlayerModal';
 import { TalkReviewsDrawer } from '@/components/shared/talks/TalkReviewsDrawer';
 import { PlaylistsGrid } from '@/components/shared/talks/PlaylistsGrid';
 import { NewPlaylistDrawer, PlaylistDrawer } from '@/components/shared/talks/PlaylistDrawer';
@@ -437,7 +437,7 @@ function TalkCard({
           </p>
         )}
 
-        <div className="mt-auto pt-4 border-t border-border flex items-center justify-between text-xs text-slate-400">
+        <div className="mt-auto pt-4"><div className="flex border-t border-border pt-4 items-center justify-between text-xs text-slate-400">
           <button
             type="button"
             onClick={onPlay}
@@ -473,7 +473,7 @@ function TalkCard({
           >
             <ExternalLink className="w-3 h-3" />
           </a>
-        </div>
+        </div></div>
       </div>
     </div>
   );
@@ -838,6 +838,7 @@ function SafestreamFinder({ onPick }: { onPick: (video: SafestreamVideo) => void
   const [search, setSearch] = useState('');
   const [open, setOpen] = useState(true);
   const { videos, loading, error } = useSafestreamVideos(useDebounce(search.trim(), 300));
+  const { play, player } = useVideoPlayer();
 
   return (
     <div>
@@ -853,22 +854,27 @@ function SafestreamFinder({ onPick }: { onPick: (video: SafestreamVideo) => void
         className="w-full border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-card text-foreground"
       />
       {open && (
-        <div className="mt-2 max-h-72 overflow-y-auto rounded-xl border border-border p-1.5">
+        <div className="mt-2 max-h-80 overflow-y-auto rounded-xl border border-border p-1.5">
           <SafestreamList
             rows={videos.map((v) => ({
               url: v.url,
               title: v.title,
-              detail: [v.channel, v.durationMins ? `${v.durationMins}m` : '', v.topic].filter(Boolean).join(' · '),
+              detail: [v.channel, v.topic].filter(Boolean).join(' · '),
               thumbnailUrl: v.thumbnailUrl,
+              mins: v.durationMins,
               note: v.talk ? 'In library' : undefined,
+              // The library keeps one of each, so picking it again could not be saved.
+              disabled: Boolean(v.talk),
             }))}
             loading={loading}
             error={error}
             empty="No videos on SafeStream match."
             onPick={(url) => { onPick(videos.find((v) => v.url === url)!); setOpen(false); }}
+            onPreview={(row) => play({ title: row.title, url: row.url })}
           />
         </div>
       )}
+      {player}
     </div>
   );
 }

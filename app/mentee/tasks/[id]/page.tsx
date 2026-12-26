@@ -43,6 +43,7 @@ import Link from "next/link";
 import { InterviewReviewDrawer } from "@/components/mentor/InterviewReviewDrawer";
 import { isMissingDescription } from "@/lib/utils/html";
 import { TalkReviewSection } from "@/components/mentee/TalkReviewSection";
+import { finishesByWatching } from "@/lib/tasks/talk-work";
 import { CourseProgressCard } from "@/components/shared/CourseProgressCard";
 import { useClan, isHistoricalCohortClan } from "@/lib/context/ClanContext";
 import { PoolTaskDetail } from "@/components/mentee/pool/PoolTaskDetail";
@@ -378,6 +379,13 @@ function ClanTaskDetail({ id }: { id: string }) {
         )}
       </div>
 
+      {/* Watching is the work, so it comes before the button that hands work in. */}
+      {task.talks?.length > 0 && (
+        <div className="rounded-2xl border border-border bg-card p-6">
+          <TalkReviewSection task={task} readOnly={historical} />
+        </div>
+      )}
+
       {/* Action: interview tasks launch the runner; everything else uses the drawer */}
       {isInterview ? (
         task.status === "completed" ? (
@@ -489,7 +497,12 @@ function ClanTaskDetail({ id }: { id: string }) {
               onClick={() => setSubmitOpen(true)}
               disabled={historical}
               title={historical ? HISTORICAL_TITLE : undefined}
-              className="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl font-medium transition-colors disabled:opacity-50"
+              className={`px-6 py-2.5 rounded-xl font-medium transition-colors disabled:opacity-50 ${
+                // Watching hands it in, so this is only the other way to do it.
+                finishesByWatching(task, historical)
+                  ? "border border-border bg-card text-foreground hover:bg-muted"
+                  : "bg-brand-600 hover:bg-brand-700 text-white"
+              }`}
             >
               {task.status === "submitted"
                 ? "Update submission"
@@ -546,8 +559,8 @@ function ClanTaskDetail({ id }: { id: string }) {
               )}
             </div>
           )}
-          {/* Task Requirements */}
-          <div className="bg-card rounded-2xl border border-slate-200 p-6 space-y-5">
+          {/* Task Requirements. Nothing but the heading: not shown. */}
+          <div className="bg-card rounded-2xl border border-slate-200 p-6 space-y-5 has-[>h2:only-child]:hidden">
             <h2 className="text-lg font-semibold text-slate-900">
               Task Requirements
             </h2>
@@ -583,10 +596,6 @@ function ClanTaskDetail({ id }: { id: string }) {
                   </div>
                 </div>
               )}
-
-            {task?.talks && task.talks.length > 0 && (
-              <TalkReviewSection talks={task.talks} />
-            )}
 
             {task?.discussionGroup && (
               <div className="rounded-xl border border-brand-200 bg-brand-50/50 p-4 dark:border-brand-500/20 dark:bg-brand-500/5">

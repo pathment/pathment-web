@@ -276,7 +276,9 @@ export function TaskDrawer({
             </Callout>
           )}
 
-          {Array.isArray(task.talks) && task.talks.length > 0 && <TalkReviewSection talks={task.talks} />}
+          {Array.isArray(task.talks) && task.talks.length > 0 && (
+            <TalkReviewSection task={task} keepsProgress={source === 'clan'} readOnly={readOnly} />
+          )}
 
           <Section title="What you’ll work on" defaultOpen={!isDone && !needsRevision}>
             {isMissingDescription(description, title) ? (

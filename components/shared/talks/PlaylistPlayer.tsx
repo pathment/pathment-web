@@ -3,11 +3,17 @@
 import { useState } from 'react';
 import { Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { VideoPlayerModal } from '@/components/shared/VideoPlayerModal';
-import type { TalkPlaylistDetail } from '@/lib/services/talk-playlists-api';
+import type { PlaylistTalk } from '@/lib/services/talk-playlists-api';
+
+/** Several talks to watch in order: a playlist, or the talks of one task. */
+export interface PlayableList {
+  title: string;
+  talks: (Pick<PlaylistTalk, 'id' | 'title' | 'url' | 'watched'> & Partial<Pick<PlaylistTalk, 'speaker' | 'durationMins'>>)[];
+}
 
 /** A series playing, with its other talks beside it. Opens on the first unwatched one. */
 export function PlaylistPlayer({ playlist, startAt, onClose }: {
-  playlist: TalkPlaylistDetail;
+  playlist: PlayableList;
   startAt?: number;
   onClose: () => void;
 }) {

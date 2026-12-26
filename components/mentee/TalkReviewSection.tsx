@@ -1,255 +1,185 @@
-/* eslint-disable @typescript-eslint/no-explicit-any, @next/next/no-img-element */
 'use client';
 
 import { useState } from 'react';
-import { ExternalLink, Loader2, Play, Star, Video, MessageSquare } from 'lucide-react';
-import { talksApi } from '@/lib/services/talks-api';
-import { extractApiErrorMessage } from '@/lib/utils/api-error';
-import { toExternalHref } from '@/lib/utils/url';
+import { Check, ExternalLink, Info, Loader2, Play, Star } from 'lucide-react';
 import { toast } from 'sonner';
 import { VideoPlayerModal } from '@/components/shared/VideoPlayerModal';
+import { PlaylistPlayer } from '@/components/shared/talks/PlaylistPlayer';
+import { TalkThumb } from '@/components/shared/talks/TalkRow';
+import type { TalkWatchProgress } from '@/components/shared/talks/WatchProgress';
+import { menteeApi } from '@/lib/services/mentee-api';
+import { talksApi } from '@/lib/services/talks-api';
+import { qk, useApiQuery } from '@/lib/query';
+import { extractApiErrorMessage } from '@/lib/utils/api-error';
+import { toExternalHref } from '@/lib/utils/url';
+import { isMeasured, isOpen, watchNote, type TalkTask } from '@/lib/tasks/talk-work';
 
-export interface TalkReviewSectionProps {
-  talks: Array<{
-    id: string;
-    title: string;
-    speaker?: string | null;
-    description?: string | null;
-    url: string;
-    thumbnailUrl?: string | null;
-    durationMins?: number | null;
-    rating?: number;
-    ratingsCount?: number;
-  }>;
+export interface AssignedTalk {
+  id: string;
+  title: string;
+  speaker?: string | null;
+  description?: string | null;
+  url: string;
+  thumbnailUrl?: string | null;
+  durationMins?: number | null;
 }
 
-export function TalkReviewSection({ talks }: TalkReviewSectionProps) {
-  if (!talks || talks.length === 0) return null;
+/** The talks of a task: play them, and see how much of each is watched. */
+export function TalkReviewSection({ task, keepsProgress = true, readOnly = false }: {
+  task: Omit<TalkTask, 'talks'> & { id: string; talks?: AssignedTalk[] | null };
+  /** False for a selection round's work, which has no progress to read. */
+  keepsProgress?: boolean;
+  readOnly?: boolean;
+}) {
+  const talks = task.talks ?? [];
+  const { data: watch } = useApiQuery<TalkWatchProgress[]>({
+    queryKey: qk.mentee.taskWatch(task.id),
+    queryFn: async () => (await menteeApi.getTaskProgress(task.id)).data.watch ?? [],
+    enabled: keepsProgress && talks.some(isMeasured),
+  });
+  const [playing, setPlaying] = useState<number | null>(null);
+  if (!talks.length) return null;
+
+  const progressOf = (id: string) => watch?.find((w) => w.talkId === id);
+  const isWatched = (talk: AssignedTalk) => Boolean(progressOf(talk.id)?.done);
+  const watchedCount = talks.filter(isWatched).length;
+  const next = talks.findIndex((t) => !isWatched(t));
+  const open = isOpen(task, readOnly);
+  const note = watchNote(task, readOnly);
+  const name = talks.length > 1 ? 'Talks' : 'Talk';
+  const heading = open ? `${name} to watch` : name;
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center gap-2 text-sm font-semibold text-brand-900 dark:text-brand-200">
-        <Video className="w-4 h-4 text-brand-600 dark:text-brand-400" />
-        Assigned Talk{talks.length > 1 ? 's' : ''} &amp; Video{talks.length > 1 ? 's' : ''}
+    <section aria-label={heading} className="space-y-3">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="text-lg font-semibold text-foreground">{heading}</h2>
+        {talks.length > 1 && watchedCount > 0 && <span className="text-sm text-muted-foreground">{watchedCount} of {talks.length} watched</span>}
       </div>
-
-      <div className="grid gap-4">
-        {talks.map((talk) => (
-          <SingleTalkCard key={talk.id} talk={talk} />
+      {note && (
+        <p className="flex items-start gap-2 text-sm text-muted-foreground">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-brand-600 dark:text-brand-400" aria-hidden /> {note}
+        </p>
+      )}
+      <ul className="divide-y divide-border">
+        {talks.map((talk, i) => (
+          <AssignedTalkRow key={talk.id} talk={talk} progress={progressOf(talk.id)} isNext={open && i === next} onPlay={() => setPlaying(i)} />
         ))}
-      </div>
-    </div>
+      </ul>
+
+      {playing !== null && (talks.length > 1 ? (
+        <PlaylistPlayer
+          playlist={{ title: 'Talks in this task', talks: talks.map((t) => ({ ...t, watched: isWatched(t) })) }}
+          startAt={playing}
+          onClose={() => setPlaying(null)}
+        />
+      ) : (
+        <VideoPlayerModal open onClose={() => setPlaying(null)} title={talks[0].title} speaker={talks[0].speaker} url={talks[0].url} talkId={talks[0].id} />
+      ))}
+    </section>
   );
 }
 
-function SingleTalkCard({
-  talk,
-}: {
-  talk: {
-    id: string;
-    title: string;
-    speaker?: string | null;
-    description?: string | null;
-    url: string;
-    thumbnailUrl?: string | null;
-    durationMins?: number | null;
-    rating?: number;
-    ratingsCount?: number;
-  };
+function AssignedTalkRow({ talk, progress, isNext, onPlay }: {
+  talk: AssignedTalk;
+  progress?: TalkWatchProgress;
+  /** The one to watch now: its button is the filled one. */
+  isNext: boolean;
+  onPlay: () => void;
 }) {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [userRating, setUserRating] = useState<number>(0);
-  const [hoverRating, setHoverRating] = useState<number>(0);
-  const [feedback, setFeedback] = useState<string>('');
-  const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [currentRating, setCurrentRating] = useState<number>(Number(talk.rating) || 0);
-  const [currentCount, setCurrentCount] = useState<number>(Number(talk.ratingsCount) || 0);
-
-  const handleSubmitReview = async () => {
-    if (!userRating) {
-      toast.error('Please select a star rating between 1 and 5');
-      return;
-    }
-    setSubmitting(true);
-    try {
-      const res: any = await talksApi.addReview(talk.id, {
-        rating: userRating,
-        feedback: feedback.trim() || undefined,
-      });
-      toast.success('Thank you for rating this talk!');
-      setSubmitted(true);
-      if (res.data?.talk) {
-        setCurrentRating(Number(res.data.talk.rating) || userRating);
-        setCurrentCount(Number(res.data.talk.ratingsCount) || currentCount + 1);
-      }
-    } catch (err) {
-      toast.error(extractApiErrorMessage(err, 'Failed to submit rating'));
-    } finally {
-      setSubmitting(false);
-    }
-  };
+  const done = Boolean(progress?.done);
+  const measured = isMeasured(talk);
 
   return (
-    <>
-      {isPlaying && (
-        <VideoPlayerModal
-          open={isPlaying}
-          onClose={() => setIsPlaying(false)}
-          title={talk.title}
-          speaker={talk.speaker}
-          url={talk.url}
-          talkId={talk.id}
-        />
-      )}
-    <div className="rounded-2xl border border-brand-200 dark:border-brand-500/20 bg-card overflow-hidden shadow-xs">
-      <div className="grid md:grid-cols-5 gap-4 p-5">
-        {/* Cover / Thumbnail */}
-        <div className="md:col-span-2 relative aspect-video rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 shrink-0 border border-slate-200 dark:border-slate-700">
-          {talk.thumbnailUrl ? (
-            <img
-              src={talk.thumbnailUrl}
-              alt={talk.title}
-              className="w-full h-full object-cover"
-            />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center text-slate-300 dark:text-slate-600">
-              <Video className="w-12 h-12" />
+    <li className="flex flex-col gap-3 py-4 first:pt-1 last:pb-0 sm:flex-row sm:gap-4">
+      <TalkThumb src={talk.thumbnailUrl} mins={talk.durationMins} title={talk.title} onPlay={onPlay} className="w-full self-start sm:w-52" />
+      <div className="flex min-w-0 flex-1 flex-col gap-2">
+        <div>
+          <h3 className="font-semibold leading-snug text-foreground">{talk.title}</h3>
+          {talk.speaker && <p className="mt-0.5 text-sm text-muted-foreground">{talk.speaker}</p>}
+          {talk.description && <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{talk.description}</p>}
+        </div>
+
+        {progress && !done && (
+          <div className="flex items-center gap-3 text-xs tabular-nums text-muted-foreground">
+            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
+              <div className="h-full rounded-full bg-brand-600" style={{ width: `${progress.percent}%` }} />
             </div>
-          )}
+            {progress.watchedMins} of {progress.totalMins} min
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <button
             type="button"
-            onClick={() => setIsPlaying(true)}
-            className="absolute inset-0 bg-black/15 hover:bg-black/30 transition-colors flex items-center justify-center group cursor-pointer"
-            title="Watch talk in Pathment"
+            onClick={onPlay}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium transition-colors ${isNext
+              ? 'bg-brand-600 text-white hover:bg-brand-700'
+              : 'border border-border text-foreground hover:bg-muted'}`}
           >
-            <span className="w-11 h-11 rounded-full bg-white/90 text-slate-900 flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
-              <Play className="w-5 h-5 fill-slate-900 ml-0.5" />
-            </span>
+            <Play className="h-3.5 w-3.5 fill-current" aria-hidden /> {done ? 'Watch again' : progress?.watchedMins ? 'Continue' : 'Watch'}
           </button>
-          {talk.durationMins && (
-            <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/75 text-white text-[11px] font-semibold">
-              {talk.durationMins}m
-            </span>
+          {done && <span className="inline-flex items-center gap-1 text-sm font-medium text-emerald-600"><Check className="h-4 w-4" aria-hidden /> Watched</span>}
+          {/* Time spent on SafeStream's own site is not counted, so its talks are only played here. */}
+          {!measured && (
+            <a href={toExternalHref(talk.url)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+              Open original <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+            </a>
           )}
-        </div>
-
-        {/* Talk Details */}
-        <div className="md:col-span-3 flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between gap-2">
-              <button
-                type="button"
-                onClick={() => setIsPlaying(true)}
-                className="text-base font-semibold text-foreground hover:text-brand-600 transition-colors flex items-center gap-1.5 text-left cursor-pointer"
-              >
-                <span>{talk.title}</span>
-              </button>
-            </div>
-
-            {talk.speaker && (
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">
-                Speaker / Host: <span className="text-slate-700 dark:text-slate-300">{talk.speaker}</span>
-              </p>
-            )}
-
-            {talk.description && (
-              <p className="text-xs text-muted-foreground mt-2 line-clamp-3 leading-relaxed">
-                {talk.description}
-              </p>
-            )}
-          </div>
-
-          <div className="mt-3 pt-3 border-t border-border flex items-center justify-between">
-            <div className="flex items-center gap-1 text-xs">
-              <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
-              <span className="font-semibold text-foreground">
-                {currentCount > 0 ? currentRating.toFixed(1) : 'No ratings yet'}
-              </span>
-              {currentCount > 0 && (
-                <span className="text-slate-400">({currentCount} mentee review{currentCount > 1 ? 's' : ''})</span>
-              )}
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setIsPlaying(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-medium transition-colors shadow-xs cursor-pointer"
-              >
-                <Play className="w-3 h-3 fill-white" /> Watch in Pathment
-              </button>
-              <a
-                href={toExternalHref(talk.url)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
-                title="Open on host site"
-              >
-                <ExternalLink className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
+          {(done || !measured) && <RateTalk talkId={talk.id} />}
         </div>
       </div>
+    </li>
+  );
+}
 
-      {/* Mentee Rating & Feedback Box */}
-      <div className="bg-slate-50/70 dark:bg-slate-900/40 p-4 border-t border-brand-200/60 dark:border-brand-500/10 space-y-2.5">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-            <MessageSquare className="w-3.5 h-3.5 text-brand-600" />
-            {submitted ? 'Your Feedback is Saved!' : 'Rate this talk & share reflection for mentors/admin'}
-          </span>
-          {/* Star selector */}
-          <div className="flex items-center gap-1">
-            {[1, 2, 3, 4, 5].map((star) => {
-              const active = star <= (hoverRating || userRating);
-              return (
-                <button
-                  key={star}
-                  type="button"
-                  onMouseEnter={() => setHoverRating(star)}
-                  onMouseLeave={() => setHoverRating(0)}
-                  onClick={() => setUserRating(star)}
-                  className="p-0.5 text-slate-300 hover:scale-110 transition-transform"
-                >
-                  <Star
-                    className={`w-4 h-4 ${
-                      active ? 'fill-amber-400 text-amber-400' : 'text-slate-300 dark:text-slate-600'
-                    }`}
-                  />
-                </button>
-              );
-            })}
-          </div>
-        </div>
+/** Asked for once it is watched, and out of the way until then. */
+function RateTalk({ talkId }: { talkId: string }) {
+  const [asking, setAsking] = useState(false);
+  const [rating, setRating] = useState(0);
+  const [hover, setHover] = useState(0);
+  const [feedback, setFeedback] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
 
-        {!submitted ? (
-          <div className="flex gap-2">
-            <input
-              type="text"
-              value={feedback}
-              onChange={(e) => setFeedback(e.target.value)}
-              placeholder="What was your main takeaway from this talk? (optional)"
-              className="flex-1 px-3 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg focus:outline-none focus:ring-1 focus:ring-brand-500"
-            />
-            <button
-              type="button"
-              disabled={submitting || !userRating}
-              onClick={handleSubmitReview}
-              className="px-3 py-1.5 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-xs font-medium inline-flex items-center gap-1.5 disabled:opacity-50 transition-colors shrink-0"
-            >
-              {submitting && <Loader2 className="w-3 h-3 animate-spin" />}
-              Submit Rating
-            </button>
-          </div>
-        ) : (
-          <p className="text-xs text-emerald-600 dark:text-emerald-400 font-medium">
-            ✓ You rated this talk {userRating} star{userRating > 1 ? 's' : ''}. Mentors and administrators appreciate your feedback!
-          </p>
-        )}
+  const save = async () => {
+    setSaving(true);
+    try {
+      await talksApi.addReview(talkId, { rating, feedback: feedback.trim() || undefined });
+      setSaved(true);
+    } catch (err) {
+      toast.error(extractApiErrorMessage(err, 'Could not save your rating'));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (saved) return <span role="status" className="text-sm text-muted-foreground">Thanks. You gave it {rating} of 5.</span>;
+  if (!asking) {
+    return (
+      <button type="button" onClick={() => setAsking(true)} className="inline-flex items-center gap-1 text-sm font-medium text-brand-600 hover:underline dark:text-brand-400">
+        <Star className="h-4 w-4" aria-hidden /> Rate this talk
+      </button>
+    );
+  }
+  return (
+    <div className="flex w-full flex-wrap items-center gap-2 rounded-xl bg-muted p-2.5">
+      <div className="flex" role="group" aria-label="Your rating" onMouseLeave={() => setHover(0)}>
+        {[1, 2, 3, 4, 5].map((star) => (
+          <button key={star} type="button" aria-label={`${star} of 5`} aria-pressed={rating === star} onMouseEnter={() => setHover(star)} onClick={() => setRating(star)} className="p-1">
+            <Star className={`h-5 w-5 ${star <= (hover || rating) ? 'fill-amber-400 text-amber-400' : 'text-slate-300 dark:text-slate-600'}`} />
+          </button>
+        ))}
       </div>
+      <input
+        value={feedback}
+        onChange={(e) => setFeedback(e.target.value)}
+        aria-label="Your main takeaway"
+        placeholder="Your main takeaway (optional)"
+        className="min-w-40 flex-1 rounded-lg border border-border bg-card px-3 py-1.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-brand-500"
+      />
+      <button type="button" disabled={saving || !rating} onClick={save} className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-50">
+        {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />} Save
+      </button>
     </div>
-    </>
   );
 }

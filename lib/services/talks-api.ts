@@ -36,6 +36,15 @@ export interface TalkItem {
   createdAt: string;
 }
 
+/** What is saved for one of the viewer's tasks after some of its talk was played. */
+export interface WatchedTask {
+  taskId: string;
+  watchedMins: number;
+  totalMins: number;
+  done: boolean;
+  handedIn: boolean;
+}
+
 export interface TalkInput {
   title: string;
   speaker?: string;
@@ -95,7 +104,7 @@ export const talksApi = {
   /** The seconds of a talk the caller really played. Answers with their tasks it counted for. */
   watch: (talkId: string, spans: [number, number][]) =>
     apiClient
-      .post<{ data: { tasks: { taskId: string; done: boolean; handedIn: boolean }[] } }>(`/talks/${talkId}/watch`, { spans })
+      .post<{ data: { tasks: WatchedTask[] } }>(`/talks/${talkId}/watch`, { spans })
       .then((res) => res.data),
 
   getReviews: (talkId: string) => apiClient.get<{ reviews: TalkReview[] }>(`/talks/${talkId}/reviews`),

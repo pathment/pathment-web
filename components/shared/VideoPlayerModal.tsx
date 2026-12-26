@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { Download, ExternalLink, Maximize2, Minimize2, Play, X, Video } from 'lucide-react';
+import { Check, Download, ExternalLink, Loader2, Maximize2, Minimize2, Play, X, Video } from 'lucide-react';
 import { useTalkWatch } from '@/lib/hooks/useTalkWatch';
 import { downloadHref, toExternalHref } from '@/lib/utils/url';
 import { extractVimeoId, extractYoutubeId, isDirectVideoUrl, isPlayableVideoUrl, videoEmbed } from '@/lib/utils/video';
@@ -31,7 +31,7 @@ export interface VideoPlayerModalProps {
 
 export function VideoPlayerModal({ open, onClose, title, url, speaker, downloadUrl, direct = false, talkId, aside }: VideoPlayerModalProps) {
   const frameRef = useRef<HTMLIFrameElement | null>(null);
-  useTalkWatch({ talkId, url, frame: frameRef, playing: open });
+  const saved = useTalkWatch({ talkId, url, frame: frameRef, playing: open });
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [fullscreen, setFullscreen] = useState(false);
 
@@ -66,6 +66,8 @@ export function VideoPlayerModal({ open, onClose, title, url, speaker, downloadU
   const embed = direct ? null : videoEmbed(url);
   const isDirectVideo = direct || isDirectVideoUrl(url);
   const headerButton = MEDIA_HEADER_BUTTON;
+  // SafeStream's player has its own full screen button, and what is watched on its site is not counted.
+  const ownControls = Boolean(embed?.controlsBelow);
 
   // On the body and above drawers: one can be opened from inside the other.
   return createPortal(
@@ -87,23 +89,31 @@ export function VideoPlayerModal({ open, onClose, title, url, speaker, downloadU
             {speaker && <p className="text-xs text-slate-400 truncate">{speaker}</p>}
           </div>
           <div className="flex items-center gap-2 shrink-0">
+            {saved && (
+              <span role="status" className="inline-flex items-center gap-1 text-xs tabular-nums text-slate-300">
+                <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden />
+                {saved.done ? 'Watched' : `${saved.watchedMins} of ${saved.totalMins} min saved`}
+              </span>
+            )}
             {downloadUrl && (
               <a href={downloadHref(downloadUrl)} download className={headerButton} title="Download">
                 <Download className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Download</span>
               </a>
             )}
-            <button
-              type="button"
-              onClick={toggleFullscreen}
-              className={headerButton}
-              title={fullscreen ? 'Exit full screen' : 'Full screen'}
-            >
-              {fullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
-              <span className="hidden sm:inline">{fullscreen ? 'Exit full screen' : 'Full screen'}</span>
-            </button>
+            {!ownControls && (
+              <button
+                type="button"
+                onClick={toggleFullscreen}
+                className={headerButton}
+                title={fullscreen ? 'Exit full screen' : 'Full screen'}
+              >
+                {fullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+                <span className="hidden sm:inline">{fullscreen ? 'Exit full screen' : 'Full screen'}</span>
+              </button>
+            )}
             {/* A video site's page is worth opening; a file we hold is only its raw storage link. */}
-            {!downloadUrl && !direct && (
+            {!downloadUrl && !direct && !ownControls && (
               <a
                 href={toExternalHref(url)}
                 target="_blank"
@@ -131,6 +141,8 @@ export function VideoPlayerModal({ open, onClose, title, url, speaker, downloadU
         <div ref={stageRef} className={`relative w-full bg-black ${embed?.controlsBelow
           ? "max-h-[calc(100dvh-8rem)] overflow-hidden before:block before:pt-[calc(56.25%+8rem)] before:content-['']"
           : 'aspect-video flex items-center justify-center'} ${aside ? 'shrink-0 lg:w-auto lg:flex-1 lg:shrink lg:self-start' : ''}`}>
+          {/* Behind the player, so there is something to see until it has loaded. */}
+          {ownControls && <Loader2 className="absolute left-1/2 top-1/2 -ml-4 -mt-4 h-8 w-8 animate-spin text-brand-600" aria-hidden />}
           {embed ? (
             <iframe
               ref={frameRef}

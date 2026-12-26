@@ -116,6 +116,8 @@ export const qk = {
     schedule: (menteeId: string, clanId?: string | null) => ['mentee', 'schedule', menteeId, clanId ?? ''] as const,
     /** Today's blocks and their counts — the compact read for clan review. */
     planStrip: (menteeId: string, clanId?: string | null) => ['mentee', 'plan-strip', menteeId, clanId ?? ''] as const,
+    /** How much of each talk in a task they have watched. */
+    taskWatch: (taskId: string) => ['mentee', 'task-watch', taskId] as const,
     /** The signed-in mentee's own group discussions. */
     groupDiscussions: ['mentee', 'group-discussions'] as const,
     groupDiscussion: (id: string) => ['mentee', 'group-discussion', id] as const,
