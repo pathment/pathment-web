@@ -61,7 +61,7 @@ export default function MentorSettings() {
         subtitle="Manage your account preferences and mentor profile"
       />
 
-      <div className="grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)] items-start">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[220px_minmax(0,1fr)] items-start">
         <MentorSettingsNav activeTab={activeTab} onChange={setActiveTab} />
         <section aria-label={section?.label} className="min-w-0 rounded-3xl border border-border bg-card overflow-hidden">
           <header className="px-5 sm:px-8 py-5 border-b border-border bg-muted/30">

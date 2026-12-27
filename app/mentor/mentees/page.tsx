@@ -256,12 +256,14 @@ function MentorMentees() {
           )}
 
           <div className="overflow-x-auto rounded-2xl border border-border bg-card">
-            <table className="w-full min-w-[720px] text-left text-sm">
-              <caption className="px-5 py-3 text-left text-xs text-muted-foreground border-b border-border">
+            {/* Below md the row stacks into one block per mentee: a table this
+                wide hid the status and the action off the side of a phone. */}
+            <table className="block w-full text-left text-sm md:table md:min-w-[720px]">
+              <caption className="block px-4 py-3 text-left md:table-caption md:px-5 text-xs text-muted-foreground border-b border-border">
                 {filtered.length} of {cohort.length} mentees · Open a name to
                 see their full progress.
               </caption>
-              <thead className="bg-muted/60 text-xs text-muted-foreground">
+              <thead className="hidden bg-muted/60 text-xs md:table-header-group text-muted-foreground">
                 <tr>
                   {[
                     'Mentee',
@@ -280,27 +282,27 @@ function MentorMentees() {
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border">
+              <tbody className="block divide-y divide-border md:table-row-group">
                 {filtered.map((m) => (
                   <tr
                     key={m.id}
-                    className="hover:bg-muted/40 transition-colors"
+                    className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 p-4 hover:bg-muted/40 transition-colors md:table-row"
                   >
-                    <td className="px-5 py-4">
+                    <td className="col-span-2 md:table-cell md:px-5 md:py-4">
                       <div className="flex items-center gap-3">
                         <Avatar
                           name={m.name}
                           src={m.profilePictureUrl}
                           size="md"
                         />
-                        <div>
+                        <div className="min-w-0">
                           <Link
                             href={`/mentor/mentees/${m.id}`}
                             className="font-semibold text-foreground hover:text-brand-600"
                           >
                             {m.name}
                           </Link>
-                          <p className="text-xs text-muted-foreground mt-1">
+                          <p className="text-xs text-muted-foreground mt-1 break-words">
                             {m.email}
                           </p>
                           {m.clan && (
@@ -311,7 +313,7 @@ function MentorMentees() {
                         </div>
                       </div>
                     </td>
-                    <td className="px-5 py-4">
+                    <td className="col-span-2 md:table-cell md:px-5 md:py-4">
                       <p className="tabular-nums font-medium">
                         {Math.round(m.absoluteProgress)}%
                       </p>
@@ -321,7 +323,7 @@ function MentorMentees() {
                         aria-valuenow={Math.round(m.absoluteProgress)}
                         aria-valuemin={0}
                         aria-valuemax={100}
-                        className="h-1.5 w-24 rounded-full bg-muted mt-2 overflow-hidden"
+                        className="h-1.5 w-full rounded-full bg-muted mt-2 md:w-24 overflow-hidden"
                       >
                         <div
                           className="h-full rounded-full bg-brand-500"
@@ -334,7 +336,7 @@ function MentorMentees() {
                         {m.tasksCompleted}/{m.taskCount} assigned tasks done
                       </p>
                     </td>
-                    <td className="px-5 py-4 max-w-xs">
+                    <td className="col-span-2 md:table-cell md:max-w-xs md:px-5 md:py-4">
                       <span
                         className={`inline-flex rounded-full px-2 py-1 text-xs font-medium ${needsMentorAttention(m) ? 'bg-amber-50 text-amber-700' : 'bg-brand-50 text-brand-700'}`}
                       >
@@ -352,10 +354,11 @@ function MentorMentees() {
                             : 'No action needed'}
                       </p>
                     </td>
-                    <td className="px-5 py-4 text-xs text-muted-foreground">
+                    <td className="text-xs text-muted-foreground md:table-cell md:px-5 md:py-4">
+                      {m.lastActive && <span className="md:hidden">Last active: </span>}
                       {m.lastActive || 'No activity yet'}
                     </td>
-                    <td className="px-5 py-4">
+                    <td className="md:table-cell md:px-5 md:py-4">
                       <button
                         aria-label={`Assign work to ${m.name}`}
                         onClick={() =>

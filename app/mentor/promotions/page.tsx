@@ -253,7 +253,7 @@ export default function MentorPromotions() {
           <p className="text-slate-600">No candidates yet. Nominate a mentee who&apos;s ready to give back.</p>
         </div>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {candidates.map((c) => {
             const stageLabel = STAGES.find((s) => s.key === c.stage)?.label ?? c.stage;
             const next = NEXT_STAGE[c.stage];

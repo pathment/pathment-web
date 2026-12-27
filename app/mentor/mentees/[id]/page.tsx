@@ -787,7 +787,7 @@ export default function MenteeDetail() {
         <>
           {/* ── AI summary + measured fairly ─────────────────────────────── */}
           {insights && (
-            <div className="grid lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               <div className="lg:col-span-2">
                 <AISummaryPanel
                   summary={insights.aiSummary}
@@ -985,7 +985,7 @@ export default function MenteeDetail() {
         <>
           {/* ── Blockers + Delays ────────────────────────────────────────── */}
           {insights && (
-            <div className="grid lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Blockers */}
               <div className="bg-card rounded-2xl border border-slate-200">
                 <div className="px-6 py-5 border-b border-slate-200 flex items-center gap-2">
@@ -1138,7 +1138,7 @@ export default function MenteeDetail() {
         <>
           {/* ── Working style + Insights ─────────────────────────────────── */}
           {insights && (
-            <div className="grid lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <PersonalityBars
                 personality={insights.personality}
                 onSave={onSavePersonality}

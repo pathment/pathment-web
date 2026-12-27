@@ -245,7 +245,7 @@ export default function MenteeGamificationPage() {
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           icon={Trophy}
           label="XP"
@@ -325,7 +325,7 @@ export default function MenteeGamificationPage() {
         </section>
       )}
 
-      <div className="grid gap-6 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <section className="xl:col-span-2 rounded-2xl border border-slate-200 bg-card p-5">
           {/* No period tabs: the progress score is a current standing, not points
               banked over a window, so "this week's score" would be the same

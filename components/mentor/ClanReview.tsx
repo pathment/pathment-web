@@ -1372,7 +1372,7 @@ export function ClanReview({
           with the other things that are about the session rather than about
           the person in front of you. */}
 
-      <div className="grid lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Main */}
         <div className="min-w-0 lg:col-span-2 space-y-5">
           {/* Mentee card */}

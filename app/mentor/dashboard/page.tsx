@@ -213,7 +213,7 @@ export default function MentorCockpit() {
         </Link>
       )}
 
-      <div className="grid gap-5 xl:grid-cols-[1.4fr_1fr]">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1.4fr_1fr]">
         <section className="rounded-3xl border border-border bg-card p-6">
           <div className="flex items-start justify-between gap-3 mb-5">
             <div>

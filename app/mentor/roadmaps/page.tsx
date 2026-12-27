@@ -372,7 +372,7 @@ export default function MentorRoadmaps() {
 
   return (
     <div className="space-y-8">
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-col items-start gap-4 sm:flex-row sm:justify-between">
         <div>
           <h1 className="text-slate-900 mb-2">Roadmaps</h1>
           <p className="text-slate-600">Build a sequence of steps, then assign it. Approving a step advances the mentee automatically.</p>
@@ -404,7 +404,7 @@ export default function MentorRoadmaps() {
                 <p className="text-slate-600 text-sm">No roadmaps yet. Create one, or import from your organization below.</p>
               </div>
             ) : (
-              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {local.map((r) => (
                   <RoadmapCard key={r.id} r={r} action={
                     <div className="flex flex-wrap items-center gap-1.5">
@@ -437,7 +437,7 @@ export default function MentorRoadmaps() {
           {org.length > 0 && (
             <section>
               <h2 className="text-slate-900 mb-4">From your organization</h2>
-              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {org.map((r) => (
                   <RoadmapCard key={r.id} r={r} action={
                     <button onClick={() => onImport(r.id)} disabled={historical || importingId === r.id}

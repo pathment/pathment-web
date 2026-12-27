@@ -250,7 +250,7 @@ export default function MentorReports() {
           <h1 className="text-slate-900 mb-1">Cohort report</h1>
           <p className="text-slate-600">A ready-to-share read of how your mentees are doing. Drop it straight into your update.</p>
         </div>
-        <div className="no-print flex flex-wrap items-center gap-2 shrink-0">
+        <div className="no-print flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl">
             {(['week', 'month'] as const).map((p) => (
               <button key={p} aria-pressed={period === p} onClick={() => setPeriod(p)}
@@ -431,7 +431,7 @@ export default function MentorReports() {
           </div>
 
           {/* Momentum + Open work */}
-          <div className="grid md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="bg-card rounded-2xl border border-slate-200 p-6">
               <h2 className="text-slate-900 mb-4 flex items-center gap-2"><Activity className="w-4 h-4 text-brand-500" />Momentum</h2>
               <div className="space-y-3">

@@ -298,7 +298,7 @@ function ClanTeamCard({ clanId, myRole }: { clanId: string; myRole: string }) {
     items.length === 0 ? null : (
       <div>
         <p className="text-xs font-medium uppercase tracking-wide text-slate-400 mb-2 inline-flex items-center gap-1.5">{icon} {title}</p>
-        <div className="grid sm:grid-cols-2 gap-2">{items.map((m) => <Person key={m.user.id} m={m} removable={removable} managePerms={managePerms} />)}</div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">{items.map((m) => <Person key={m.user.id} m={m} removable={removable} managePerms={managePerms} />)}</div>
       </div>
     )
   );
@@ -518,7 +518,7 @@ function PublicJoinLeadPanel({ clanId, onChanged }: { clanId: string; onChanged?
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="flex-1 min-w-0 flex items-center gap-3 text-left rounded-xl px-1 py-0.5 hover:bg-slate-100/80"
+          className="flex-1 basis-full sm:basis-0 min-w-0 flex items-center gap-3 text-left rounded-xl px-1 py-0.5 hover:bg-slate-100/80"
         >
           <span className="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 inline-flex items-center justify-center shrink-0">
             <Link2 className="w-5 h-5" />
@@ -532,7 +532,7 @@ function PublicJoinLeadPanel({ clanId, onChanged }: { clanId: string; onChanged?
             </span>
           </span>
         </button>
-        <div className="flex items-center gap-2 shrink-0 ml-auto">
+        <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -588,7 +588,7 @@ function PublicJoinLeadPanel({ clanId, onChanged }: { clanId: string; onChanged?
                 {busy ? 'Saving…' : 'Save window'}
               </button>
             </div>
-            <div className="grid sm:grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
                 <label className="block text-xs font-medium text-slate-500 mb-1">Starts</label>
                 <input
@@ -918,7 +918,7 @@ function CrossClanSection({ clanId, clanName }: { clanId: string; clanName: stri
       ) : rows.length === 0 ? (
         <p className="text-sm text-slate-400">No cover or cross-clan helpers right now.</p>
       ) : (
-        <div className="grid sm:grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {rows.map((c) => {
             const incoming = c.toClanId ? c.toClanId === clanId : c.toClan === clanName;
             // An active cover INTO this clan grants co_mentor here → its
