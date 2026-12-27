@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
-import { Award, Loader2, Sparkles, Trophy } from 'lucide-react';
+import { Award, Loader2, Sparkles } from 'lucide-react';
 import { Avatar } from '@/components/shared/Avatar';
 import { Drawer } from '@/components/shared/Drawer';
 import { AgreementBadge, SignalStrip } from '@/components/top-performers/AgreementBadge';
@@ -113,10 +113,8 @@ export default function MentorTopPerformersPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-slate-900 mb-2 inline-flex items-center gap-2">
-            <Trophy className="w-6 h-6 text-brand-600" /> Top performers
-          </h1>
-          <p className="text-slate-600">
+          <h1 className="page-title text-slate-900 mb-1">Top performers</h1>
+          <p className="text-sm text-slate-500">
             Put someone forward for your clan. The admin reads your reasoning next to the record.
           </p>
         </div>

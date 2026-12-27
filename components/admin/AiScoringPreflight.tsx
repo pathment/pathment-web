@@ -2,10 +2,11 @@
 
 import { QuestionText } from '@/components/shared/QuestionText';
 import { useEffect, useState } from 'react';
-import { AlertTriangle, Loader2, Sparkles, X, Check } from 'lucide-react';
+import { AlertTriangle, Loader2, Check } from 'lucide-react';
 import { toast } from 'sonner';
 import { applicationApi } from '@/lib/services/intake-api';
 import { assessmentApi } from '@/lib/services/assessment-api';
+import { Modal, cancelButton, primaryButton } from '@/components/shared/Modal';
 import { RubricField } from '@/components/admin/RubricField';
 
 interface PlanQuestion { id: string; prompt: string; type: string; points: number; rubric: string | null }
@@ -102,31 +103,31 @@ export function AiScoringPreflight({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => !saving && onClose()}>
-      <div className="w-full max-w-2xl max-h-[88vh] overflow-hidden rounded-2xl bg-card shadow-2xl flex flex-col" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200">
-          <div className="flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-violet-600" />
-            <h3 className="font-semibold text-slate-900">What the AI will score on</h3>
-          </div>
-          <button onClick={onClose} disabled={saving} className="p-1.5 text-slate-400 hover:bg-slate-100 rounded-lg"><X className="w-5 h-5" /></button>
-        </div>
-
+    <Modal
+      title="What the AI will score on"
+      subtitle={plan ? `${plan.applicants.withSubmission} will be scored${plan.applicants.withoutSubmission > 0 ? `, ${plan.applicants.withoutSubmission} skipped (no submission yet)` : ''}` : undefined}
+      onClose={onClose}
+      busy={saving}
+      size="lg"
+      footer={plan && (
+        <>
+          <p className="min-w-48 flex-1 text-xs text-slate-500">Rubric edits are saved to the assessment, so every applicant is scored to the same standard.</p>
+          <button type="button" onClick={onClose} disabled={saving} className={cancelButton}>Cancel</button>
+          <button type="button" onClick={saveThenRun} disabled={saving || plan.applicants.withSubmission === 0} className={primaryButton}>
+            {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
+            {dirty ? 'Save rubrics and run' : `Score ${plan.applicants.withSubmission}`}
+          </button>
+        </>
+      )}
+    >
         {loading ? (
           <div className="py-16 flex justify-center"><Loader2 className="w-6 h-6 animate-spin text-brand-600" /></div>
         ) : !plan ? (
-          <p className="p-6 text-sm text-slate-500">Could not load the plan.</p>
+          <p className="text-sm text-slate-500">Could not load the plan.</p>
         ) : (
-          <>
-            <div className="px-5 py-3 border-b border-slate-100 flex flex-wrap gap-4 text-sm">
-              <span className="text-slate-900 font-medium">{plan.applicants.withSubmission} will be scored</span>
-              {plan.applicants.withoutSubmission > 0 && (
-                <span className="text-slate-500">{plan.applicants.withoutSubmission} skipped (no submission yet)</span>
-              )}
-            </div>
-
+          <div className="space-y-5">
             {missingRubrics > 0 && (
-              <div className="mx-5 mt-3 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
+              <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>
                   {missingRubrics} question{missingRubrics === 1 ? ' has' : 's have'} no rubric, so {missingRubrics === 1 ? 'it' : 'they'} will be judged
@@ -135,7 +136,7 @@ export function AiScoringPreflight({
               </div>
             )}
 
-            <div className="flex-1 overflow-y-auto p-5 space-y-5">
+            <div className="space-y-5">
               {plan.assessments.map((a) => (
                 <div key={a.id} className="rounded-xl border border-slate-200 p-4">
                   <div className="flex items-center justify-between gap-2">
@@ -189,7 +190,7 @@ export function AiScoringPreflight({
               ))}
             </div>
 
-            <div className="px-5 pb-1 pt-2 space-y-2 border-t border-slate-100">
+            <div className="space-y-2 border-t border-slate-100 pt-4">
               <label className="flex items-start gap-2 text-xs text-slate-700 cursor-pointer">
                 <input type="checkbox" checked={applyScores} onChange={(e) => setApplyScores(e.target.checked)} className="mt-0.5" />
                 <span><strong>Set the score</strong> from the AI&apos;s marks. You can still change any score afterwards. Untick to only save suggestions.</span>
@@ -202,26 +203,8 @@ export function AiScoringPreflight({
                 </span>
               </label>
             </div>
-
-            <div className="px-5 py-4 border-t border-slate-200 flex items-center justify-between gap-2">
-              <p className="text-[11px] text-slate-400">
-                Rubric edits are saved to the assessment, so every applicant is scored to the same standard.
-              </p>
-              <div className="flex gap-2 shrink-0">
-                <button onClick={onClose} disabled={saving} className="px-4 py-2 rounded-lg border border-slate-200 text-sm text-slate-700">Cancel</button>
-                <button
-                  onClick={saveThenRun}
-                  disabled={saving || plan.applicants.withSubmission === 0}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-violet-600 text-white text-sm font-medium hover:bg-violet-700 disabled:opacity-50"
-                >
-                  {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
-                  {dirty ? 'Save rubrics & run' : `Review ${plan.applicants.withSubmission}`}
-                </button>
-              </div>
-            </div>
-          </>
+          </div>
         )}
-      </div>
-    </div>
+    </Modal>
   );
 }

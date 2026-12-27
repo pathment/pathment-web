@@ -107,14 +107,14 @@ export function OneOnOneDrawer({
       <div className="space-y-4">
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Session type</label>
-            <select value={kind} onChange={(e) => setKind(e.target.value)} className={`${field} capitalize`}>
+            <label htmlFor="one-on-one-drawer-session-type" className="block text-sm font-medium text-slate-700 mb-1">Session type</label>
+            <select id="one-on-one-drawer-session-type" value={kind} onChange={(e) => setKind(e.target.value)} className={`${field} capitalize`}>
               {KINDS.map((k) => <option key={k} value={k}>{k}</option>)}
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Logged by</label>
-            <select value={loggedBy} onChange={(e) => setLoggedBy(e.target.value)} className={field}>
+            <label htmlFor="one-on-one-drawer-logged-by" className="block text-sm font-medium text-slate-700 mb-1">Logged by</label>
+            <select id="one-on-one-drawer-logged-by" value={loggedBy} onChange={(e) => setLoggedBy(e.target.value)} className={field}>
               <option value="self">{selfName} (you)</option>
               {specialists.map((s) => <option key={s.id} value={s.id}>{s.name} - {s.role}</option>)}
             </select>
@@ -136,13 +136,13 @@ export function OneOnOneDrawer({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Summary</label>
-          <textarea value={summary} onChange={(e) => setSummary(e.target.value)} rows={3} placeholder="What did you talk about?" className={`${field} resize-none`} />
+          <label htmlFor="one-on-one-drawer-summary" className="block text-sm font-medium text-slate-700 mb-1">Summary</label>
+          <textarea id="one-on-one-drawer-summary" value={summary} onChange={(e) => setSummary(e.target.value)} rows={3} placeholder="What did you talk about?" className={`${field} resize-none`} />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Personality read</label>
-          <textarea value={personalityRead} onChange={(e) => setPersonalityRead(e.target.value)} rows={2}
+          <label htmlFor="one-on-one-drawer-personality-read" className="block text-sm font-medium text-slate-700 mb-1">Personality read</label>
+          <textarea id="one-on-one-drawer-personality-read" value={personalityRead} onChange={(e) => setPersonalityRead(e.target.value)} rows={2}
             placeholder="e.g. Responds best to async written feedback; gets discouraged by vague asks." className={`${field} resize-none`} />
           <p className="mt-1 text-xs text-slate-400">What did you learn about how they think, communicate, stay motivated? Flows to their profile.</p>
         </div>
@@ -165,18 +165,18 @@ export function OneOnOneDrawer({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Issues raised <span className="text-slate-400 font-normal">(one per line)</span></label>
-          <textarea value={issues} onChange={(e) => setIssues(e.target.value)} rows={2} className={`${field} resize-none`} />
+          <label htmlFor="one-on-one-drawer-issues-raised-one-per" className="block text-sm font-medium text-slate-700 mb-1">Issues raised <span className="text-slate-400 font-normal">(one per line)</span></label>
+          <textarea id="one-on-one-drawer-issues-raised-one-per" value={issues} onChange={(e) => setIssues(e.target.value)} rows={2} className={`${field} resize-none`} />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Roadblocks to track <span className="text-slate-400 font-normal">(one per line)</span></label>
-          <textarea value={blockers} onChange={(e) => setBlockers(e.target.value)} rows={2} placeholder="Anything in their way to follow up on" className={`${field} resize-none`} />
+          <label htmlFor="one-on-one-drawer-roadblocks-to-track-one" className="block text-sm font-medium text-slate-700 mb-1">Roadblocks to track <span className="text-slate-400 font-normal">(one per line)</span></label>
+          <textarea id="one-on-one-drawer-roadblocks-to-track-one" value={blockers} onChange={(e) => setBlockers(e.target.value)} rows={2} placeholder="Anything in their way to follow up on" className={`${field} resize-none`} />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Next steps <span className="text-slate-400 font-normal">(one per line)</span></label>
-          <textarea value={nextSteps} onChange={(e) => setNextSteps(e.target.value)} rows={2} className={`${field} resize-none`} />
+          <label htmlFor="one-on-one-drawer-next-steps-one-per" className="block text-sm font-medium text-slate-700 mb-1">Next steps <span className="text-slate-400 font-normal">(one per line)</span></label>
+          <textarea id="one-on-one-drawer-next-steps-one-per" value={nextSteps} onChange={(e) => setNextSteps(e.target.value)} rows={2} className={`${field} resize-none`} />
         </div>
       </div>
     </Drawer>

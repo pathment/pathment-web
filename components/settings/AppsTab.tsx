@@ -211,8 +211,9 @@ function ConnectAppModal({
       <div className="space-y-4">
         {app.credentialFields.map((f, i) => (
           <div key={f.key}>
-            <label className="block text-sm font-medium text-slate-700 mb-1">{f.label}</label>
+            <label htmlFor={`app-${f.key}`} className="block text-sm font-medium text-slate-700 mb-1">{f.label}</label>
             <input
+              id={`app-${f.key}`}
               type={f.secret ? 'password' : 'text'}
               value={values[f.key] || ''}
               onChange={(e) => { setValues((prev) => ({ ...prev, [f.key]: e.target.value })); setFailure(null); }}

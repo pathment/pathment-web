@@ -14,6 +14,7 @@ import { extractApiErrorMessage } from '@/lib/utils/api-error';
 import { shareableUrl } from '@/lib/services/workspace-scope';
 import { lifecycleRank } from '@/lib/utils/lifecycleOrder';
 import { ProgramPicture } from '@/components/shared/ProgramPicture';
+import { PageHeader } from '@/components/admin/ui';
 
 const STATUS_META: Record<CohortStatus, { label: string; cls: string }> = {
   planning:  { label: 'Planning',  cls: 'bg-slate-100 text-slate-600 border-slate-200' },
@@ -64,7 +65,7 @@ function CreateCohortDrawer({ onClose, onCreated }: { onClose: () => void; onCre
   const field = 'w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500';
 
   const submit = async () => {
-    if (!form.programId || !form.name.trim()) { toast.error('Pick a program and name the cohort'); return; }
+    if (!form.programId || !form.name.trim()) { toast.error('Pick a program and name the intake'); return; }
     try {
       setSaving(true);
       const res = await cohortApi.create({
@@ -85,14 +86,14 @@ function CreateCohortDrawer({ onClose, onCreated }: { onClose: () => void; onCre
             roundNote = `. Accepted applicants go to ${round?.name || 'the selection round'}`;
           }
         } catch (err) {
-          toast.error(extractApiErrorMessage(err, 'Cohort created, but it could not be linked to a selection round'));
+          toast.error(extractApiErrorMessage(err, 'Intake created, but it could not be linked to a selection round'));
         }
       }
-      toast.success(`Cohort created${roundNote}`);
+      toast.success(`Intake created${roundNote}`);
       onCreated();
       onClose();
     } catch (err) {
-      toast.error(extractApiErrorMessage(err, 'Could not create cohort'));
+      toast.error(extractApiErrorMessage(err, 'Could not create the intake'));
     } finally {
       setSaving(false);
     }
@@ -103,12 +104,12 @@ function CreateCohortDrawer({ onClose, onCreated }: { onClose: () => void; onCre
       open
       onClose={onClose}
       width="sm"
-      title="New cohort"
+      title="New intake"
       footer={(dismiss) => (
         <>
           <button onClick={dismiss} className="px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 rounded-lg">Cancel</button>
           <button onClick={submit} disabled={saving} className="inline-flex items-center gap-2 px-4 py-2 text-sm bg-brand-600 hover:bg-brand-700 disabled:bg-brand-400 text-white rounded-lg">
-            {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />} Create cohort
+            {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />} Create intake
           </button>
         </>
       )}
@@ -127,12 +128,12 @@ function CreateCohortDrawer({ onClose, onCreated }: { onClose: () => void; onCre
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Name <span className="text-red-500">*</span></label>
-          <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="e.g. 2026 Spring intake" className={field} />
+          <label htmlFor="admin-cohorts-name" className="block text-sm font-medium text-slate-700 mb-1">Name <span className="text-red-500">*</span></label>
+          <input id="admin-cohorts-name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="e.g. 2026 Spring intake" className={field} />
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Status</label>
-          <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })} className={field}>
+          <label htmlFor="admin-cohorts-status" className="block text-sm font-medium text-slate-700 mb-1">Status</label>
+          <select id="admin-cohorts-status" value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })} className={field}>
             <option value="planning">Planning - not yet accepting</option>
             <option value="open">Open - accepting applications</option>
             <option value="closed">Closed - intake done</option>
@@ -142,8 +143,8 @@ function CreateCohortDrawer({ onClose, onCreated }: { onClose: () => void; onCre
         </div>
         {form.programId && (
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Accepted applicants go to</label>
-            <select value={roundTarget} onChange={(e) => setRoundChoice(e.target.value)} className={field}>
+            <label htmlFor="admin-cohorts-accepted-applicants-go-to" className="block text-sm font-medium text-slate-700 mb-1">Accepted applicants go to</label>
+            <select id="admin-cohorts-accepted-applicants-go-to" value={roundTarget} onChange={(e) => setRoundChoice(e.target.value)} className={field}>
               <option value={NEW_ROUND}>A new selection round for this intake</option>
               {rounds.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
               <option value={NO_ROUND}>Nowhere, I&apos;ll decide later</option>
@@ -242,15 +243,15 @@ export default function AdminCohortsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="admin-page-heading flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-slate-900 mb-2">Intake</h1>
-          <p className="text-slate-600">Run registration in cohorts. Import applicants, review them, and accept them into a program.</p>
-        </div>
-        <button onClick={() => setCreating(true)} className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-700 shrink-0">
-          <Plus className="w-4 h-4" /> New cohort
+      <PageHeader
+        title="Intake"
+        subtitle="Take applications, review them, and accept people into a program."
+        actions={
+          <button onClick={() => setCreating(true)} className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-700 shrink-0">
+          <Plus className="w-4 h-4" /> New intake
         </button>
-      </div>
+        }
+      />
 
       {!loading && !error && cohorts.length > 0 && (
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border border-slate-200 bg-card px-5 py-4">
@@ -301,7 +302,7 @@ export default function AdminCohortsPage() {
       ) : cohorts.length === 0 ? (
         <div className="bg-card rounded-2xl border border-slate-200 py-16 text-center">
           <CalendarRange className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-          <p className="text-slate-600">No cohorts yet. Create one to open an intake for a program.</p>
+          <p className="text-slate-600">No intakes yet. Create one to take applications for a program.</p>
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

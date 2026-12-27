@@ -19,6 +19,7 @@ import { ResourceError } from '@/components/shared/ResourceError';
 import { useMentorTaskFeedback } from '@/lib/hooks/mentor';
 import { PageHeader } from '@/components/admin/ui';
 import { Spinner } from '@/components/shared/LoadingSpinner';
+import { formatDate } from '@/lib/utils/datetime';
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -136,7 +137,7 @@ export default function FeedbackProvision({ params }: PageProps) {
             <div className="flex items-center gap-4 text-sm text-slate-600">
               <span className="flex items-center gap-1">
                 <Calendar className="w-4 h-4" />
-                Submitted {new Date(submission.submittedAt).toLocaleDateString()}
+                Submitted {formatDate(submission.submittedAt)}
               </span>
               {submission.version > 1 && (
                 <span className="px-2 py-0.5 bg-blue-100 text-blue-700 rounded text-xs">
@@ -257,7 +258,7 @@ export default function FeedbackProvision({ params }: PageProps) {
                     </p>
                   )}
                   <p className="text-[11px] text-slate-400 mt-1">
-                    Requested on {new Date(ext.submittedAt).toLocaleDateString()}
+                    Requested on {formatDate(ext.submittedAt)}
                   </p>
                 </div>
                 <div className="self-start sm:self-center">
@@ -449,9 +450,9 @@ export default function FeedbackProvision({ params }: PageProps) {
         {/* XP & Coins — mentor confirms or overrides up to the task value. */}
         {decision === 'approve' && (
           <div>
-            <label className="block text-sm text-slate-700 mb-2">XP &amp; Coins awarded</label>
+            <label htmlFor="mentor-tasks-feedback-xp-coins-awarded" className="block text-sm text-slate-700 mb-2">XP &amp; Coins awarded</label>
             <div className="flex items-center gap-3">
-              <input
+              <input id="mentor-tasks-feedback-xp-coins-awarded"
                 type="number"
                 min={0}
                 max={maxPoints}
@@ -490,10 +491,10 @@ export default function FeedbackProvision({ params }: PageProps) {
         {/* Revision Notes (if revision requested) */}
         {decision === 'revision' && (
           <div>
-            <label className="block text-sm text-slate-700 mb-2">
+            <label htmlFor="mentor-tasks-feedback-revision-notes" className="block text-sm text-slate-700 mb-2">
               Revision Notes <span className="text-red-500">*</span>
             </label>
-            <textarea
+            <textarea id="mentor-tasks-feedback-revision-notes"
               value={revisionNotes}
               onChange={(e) => { setRevisionNotes(e.target.value); if (e.target.value.trim()) setRevisionError(''); }}
               placeholder="Specify what needs to be improved or corrected..."

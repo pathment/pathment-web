@@ -39,8 +39,8 @@ function RedeemModal({ gift, onClose, onDone }: { gift: Gift; onClose: () => voi
         </>
       }
     >
-      <label className="block text-sm font-medium text-slate-700 mb-1">For which mentee?</label>
-      <select value={menteeId} onChange={(e) => setMenteeId(e.target.value)}
+      <label htmlFor="mentor-rewards-for-which-mentee" className="block text-sm font-medium text-slate-700 mb-1">For which mentee?</label>
+      <select id="mentor-rewards-for-which-mentee" value={menteeId} onChange={(e) => setMenteeId(e.target.value)}
         className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500">
         <option value="">Select a mentee</option>
         {cohort.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
@@ -56,8 +56,8 @@ export default function MentorRewards() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-slate-900 mb-2">Rewards</h1>
-        <p className="text-slate-600">Redeem gifts with Coins from approved tasks. Your admin manages the catalog.</p>
+        <h1 className="page-title text-slate-900 mb-1">Rewards</h1>
+        <p className="text-sm text-slate-500">Redeem gifts with Coins from approved tasks. Your admin manages the catalog.</p>
       </div>
 
       {loading ? (

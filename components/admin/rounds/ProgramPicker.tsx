@@ -24,10 +24,10 @@ export function ProgramPicker({ destinations, value, onChange, leading = [], dis
     return [
       ...leading,
       ...programs.filter((p) => p.id === own).map((p) => ({
-        value: p.id, label: p.name, meta: clansText(p.clanCount), group: "This round's programme",
+        value: p.id, label: p.name, meta: clansText(p.clanCount), group: "This round's program",
       })),
       ...programs.filter((p) => p.id !== own).map((p) => ({
-        value: p.id, label: p.name, meta: clansText(p.clanCount), group: 'Other programmes', disabled: !p.clanCount,
+        value: p.id, label: p.name, meta: clansText(p.clanCount), group: 'Other programs', disabled: !p.clanCount,
       })),
     ];
   }, [destinations, leading]);
@@ -37,8 +37,8 @@ export function ProgramPicker({ destinations, value, onChange, leading = [], dis
       value={value}
       onChange={onChange}
       options={options}
-      placeholder="Loading programmes…"
-      ariaLabel="Programme"
+      placeholder="Loading programs…"
+      ariaLabel="Program"
       disabled={disabled || !destinations}
     />
   );

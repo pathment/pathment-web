@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import { createPortal } from 'react-dom';
-import { useDrawerMotion, drawerPanelClass, drawerBackdropClass } from '@/components/shared/drawerMotion';
+import { DRAWER_DURATION, useDrawerMotion, drawerPanelClass, drawerBackdropClass } from '@/components/shared/drawerMotion';
 import { toast } from 'sonner';
 import { X, Loader2, Check, Plus, Trash2, Search, Route, FileText, Eye } from 'lucide-react';
 import { Avatar } from '@/components/shared/Avatar';
@@ -38,6 +38,7 @@ import type { TalkItem } from '@/lib/services/talks-api';
 import { suggestTaskTitle, followSuggestedTitle } from '@/lib/tasks/suggested-title';
 import { useClan, ALL_CLANS, isHistoricalCohortClan } from '@/lib/context/ClanContext';
 import { useScrollLock } from '@/lib/hooks/useScrollLock';
+import { useDialog } from '@/components/shared/useDialog';
 
 type AssignSource = 'custom' | 'roadmap';
 
@@ -517,27 +518,17 @@ export function AssignTaskDrawer({
   // Focus first field on open.
   useEffect(() => { titleRef.current?.focus(); }, []);
 
-  // Escape to close (draft is flushed first) + Ctrl/Cmd+Enter to submit + Tab trap.
+  // Ctrl/Cmd+Enter submits. Escape closes, with the draft kept.
   const onKeyDown = useCallback((e: React.KeyboardEvent) => {
-    if (e.key === 'Escape') { e.stopPropagation(); closeKeepingDraft(); return; }
+    // A pop-up opened from here answers its own keys.
+    if (!drawerRef.current?.contains(e.target as Node)) return;
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
       e.preventDefault();
       e.stopPropagation();
       void submitRef.current();
-      return;
     }
-    if (e.key !== 'Tab') return;
-    const root = drawerRef.current;
-    if (!root) return;
-    const focusable = root.querySelectorAll<HTMLElement>(
-      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-    );
-    if (!focusable.length) return;
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  }, [closeKeepingDraft]);
+  }, []);
+  useDialog(drawerRef, true, closeKeepingDraft, DRAWER_DURATION);
 
   const toggleMentee = (id: string) => setSelected((prev) => {
     const next = new Set(prev);
@@ -606,7 +597,7 @@ export function AssignTaskDrawer({
    */
   const submit = async (opts: { force?: boolean; only?: string[]; decided?: boolean } = {}) => {
     if (historical) {
-      toast.error('This cohort is historical. An admin must reopen the program before assigning tasks.');
+      toast.error('This clan is read-only. An admin must reopen the program before assigning tasks.');
       return;
     }
     // Multi-clan mentors must pick Standee vs cohort so work never lands on the wrong side.
@@ -812,11 +803,12 @@ export function AssignTaskDrawer({
         <div className={drawerBackdropClass(shown)} onClick={closeKeepingDraft} aria-hidden="true" />
         <div
           ref={drawerRef}
+          tabIndex={-1}
           data-drawer-motion
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
-          className={`relative w-full max-w-lg h-full bg-card border-l border-slate-200 dark:border-slate-700 shadow-2xl dark:shadow-[-8px_0_30px_rgba(0,0,0,0.6)] flex flex-col ${drawerPanelClass(shown)}`}
+          className={`relative w-full max-w-lg h-full outline-none bg-card border-l border-slate-200 dark:border-slate-700 shadow-2xl dark:shadow-[-8px_0_30px_rgba(0,0,0,0.6)] flex flex-col ${drawerPanelClass(shown)}`}
         >
           <div className="px-6 py-5 border-b border-slate-200 flex items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
@@ -1077,7 +1069,7 @@ export function AssignTaskDrawer({
                         />
                         {mode === 'bulk' && selectedCourse && selectedCourse.availableSeats !== null && selected.size > selectedCourse.availableSeats && (
                           <p className="text-xs text-amber-700 dark:text-amber-400">
-                            Only {selectedCourse.availableSeats} seat{selectedCourse.availableSeats === 1 ? '' : 's'} left for {selected.size} mentees. The rest won&apos;t be assigned.
+                            Only {selectedCourse.availableSeats} seat{selectedCourse.availableSeats === 1 ? '' : 's'} left for {selected.size}{' '}mentees. The rest won&apos;t be assigned.
                           </p>
                         )}
                         {mode !== 'bulk' && mentee && courseId && (() => {
@@ -1149,7 +1141,7 @@ export function AssignTaskDrawer({
                           </div>
                         )}
                         <p className="text-xs text-slate-500">
-                          Assigning enrolls {mode === 'single' ? firstName : 'each mentee'} on Edorax with their Pathment email, then
+                          Assigning enrolls {mode === 'single' ? firstName : 'each mentee'}{' '}on Edorax with their Pathment email, then
                           creates the task. If Edorax refuses or can&apos;t be reached, nothing is assigned and you&apos;ll see why.
                           {moduleKeys.length > 0
                             ? ' A mentee who already has another part of this course keeps their one seat. The task completes on its own when its modules are finished.'

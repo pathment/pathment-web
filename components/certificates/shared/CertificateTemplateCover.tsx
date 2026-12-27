@@ -25,17 +25,17 @@ export function CertificateTemplateCover({ template }: { template: CertificateTe
   return (
     <div className="relative aspect-[1.414] overflow-hidden border-b border-border bg-slate-100 p-3 dark:bg-slate-950">
       <div className="mb-2 flex h-5 items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
           <Layers3 className="h-3 w-3 text-brand-600" /> Certificate collection
         </span>
-        <span className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[9px] font-bold text-slate-600 shadow-xs dark:border-white/10 dark:bg-slate-900 dark:text-slate-300">
+        <span className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-bold text-slate-600 shadow-xs dark:border-white/10 dark:bg-slate-900 dark:text-slate-300">
           {designs.length} design{designs.length === 1 ? '' : 's'}
         </span>
       </div>
       <div className={`grid h-[calc(100%-1.75rem)] gap-2 ${layout}`}>
         {visible.map((design, index) => <DesignThumbnail key={design.id} design={design} featured={visible.length === 3 && index === 0} />)}
       </div>
-      {remaining > 0 ? <span className="absolute bottom-5 right-5 rounded-full bg-slate-950 px-2 py-1 text-[9px] font-bold text-white shadow-lg">+{remaining} more</span> : null}
+      {remaining > 0 ? <span className="absolute bottom-5 right-5 rounded-full bg-slate-950 px-2 py-1 text-[11px] font-bold text-white shadow-lg">+{remaining} more</span> : null}
     </div>
   );
 }
@@ -47,10 +47,10 @@ export function CertificateTemplateGallery({ template }: { template: Certificate
     <div>
       <div className="mb-3 flex items-start justify-between gap-3">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Certificate designs</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Certificate designs</p>
           <h3 className="mt-0.5 text-sm font-bold text-foreground">What your mentees can receive</h3>
         </div>
-        <span className="rounded-full bg-brand-500/10 px-2.5 py-1 text-[10px] font-bold text-brand-600 dark:text-brand-400">{designs.length} active</span>
+        <span className="rounded-full bg-brand-500/10 px-2.5 py-1 text-[11px] font-bold text-brand-600 dark:text-brand-400">{designs.length} active</span>
       </div>
       <div className={`grid gap-3 ${designs.length === 1 ? 'grid-cols-1' : designs.length === 2 ? 'grid-cols-2' : 'grid-cols-2 lg:grid-cols-3'}`}>
         {designs.map(design => (
@@ -62,7 +62,7 @@ export function CertificateTemplateGallery({ template }: { template: Certificate
                 <img src={design.artworkUrl} className="h-full w-full rounded-md bg-white object-contain" alt={`${design.name} certificate design`} />
               ) : <EmptyDesign />}
             </div>
-            <figcaption className="truncate border-t border-border bg-card px-2.5 py-2 text-[10px] font-bold text-foreground">{design.name}</figcaption>
+            <figcaption className="truncate border-t border-border bg-card px-2.5 py-2 text-[11px] font-bold text-foreground">{design.name}</figcaption>
           </figure>
         ))}
       </div>
@@ -79,7 +79,7 @@ function DesignThumbnail({ design, featured }: { design: Design; featured: boole
           <img src={design.artworkUrl} className="h-full w-full rounded-sm bg-white object-contain transition-transform duration-300 group-hover:scale-[1.015]" alt={`${design.name} certificate design`} />
         ) : <EmptyDesign />}
       </div>
-      <figcaption className="absolute inset-x-0 bottom-0 h-5 truncate border-t border-slate-100 bg-white px-2 py-1 text-[8px] font-bold text-slate-700 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200">{design.name}</figcaption>
+      <figcaption className="absolute inset-x-0 bottom-0 h-5 truncate border-t border-slate-100 bg-white px-2 py-1 text-[11px] font-bold text-slate-700 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200">{design.name}</figcaption>
     </figure>
   );
 }

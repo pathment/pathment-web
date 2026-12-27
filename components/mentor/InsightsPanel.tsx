@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { Loader2, Plus, Lightbulb } from 'lucide-react';
 import type { ProfileInsight } from '@/lib/hooks/mentor';
+import { formatDate } from '@/lib/utils/datetime';
 
 const KINDS = ['general', 'personality', 'analytical', 'issue', 'strength'];
 const SOURCES = ['1:1', 'text', 'observation'];
@@ -85,7 +86,7 @@ export function InsightsPanel({
                 </div>
                 <p className="text-sm text-slate-700">{i.note}</p>
                 <p className="text-xs text-slate-400 mt-1">
-                  {i.by ? `${i.by} · ` : ''}{i.at ? new Date(i.at).toLocaleDateString() : ''}
+                  {i.by ? `${i.by} · ` : ''}{i.at ? formatDate(i.at) : ''}
                 </p>
               </div>
             ))}

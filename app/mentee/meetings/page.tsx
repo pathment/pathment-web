@@ -84,8 +84,8 @@ export default function MenteeMeetings() {
   return (
     <div className="space-y-6 max-w-5xl">
       <div className="mentee-page-heading">
-        <h1 className="text-slate-900 mb-1">My mentor</h1>
-        <p className="text-slate-600">
+        <h1 className="page-title text-slate-900 mb-1">My mentor</h1>
+        <p className="text-sm text-slate-500">
           Your guide, upcoming 1:1s, and the times they&apos;re free.
         </p>
       </div>
@@ -177,7 +177,7 @@ export default function MenteeMeetings() {
 
                           {b.slots.length === 0 ? (
                             <p className="mt-3 text-sm text-slate-400 rounded-xl bg-slate-50 border border-slate-100 px-3.5 py-2.5">
-                              {b.mentor.name.split(" ")[0]} hasn&apos;t opened
+                              {b.mentor.name.split(" ")[0]}{' '}hasn&apos;t opened
                               any 1:1 times yet - message them to set some up.
                             </p>
                           ) : (
@@ -369,11 +369,11 @@ export default function MenteeMeetings() {
           </>
         }
       >
-        <label className="block text-sm font-medium text-slate-700 mb-1.5">
+        <label htmlFor="mentee-meetings-what-would-you-like" className="block text-sm font-medium text-slate-700 mb-1.5">
           What would you like to cover?{" "}
           <span className="text-slate-400 font-normal">(optional)</span>
         </label>
-        <textarea
+        <textarea id="mentee-meetings-what-would-you-like"
           value={agenda}
           onChange={(e) => setAgenda(e.target.value)}
           rows={4}

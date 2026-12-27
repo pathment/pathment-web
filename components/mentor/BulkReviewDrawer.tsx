@@ -189,7 +189,7 @@ export function BulkReviewDrawer({
                     <span className="w-12 text-sm text-right tabular-nums text-slate-700">{pointsPct}%</span>
                   </div>
                   <p className="mt-1 text-xs text-slate-400">
-                    {pointsPct}% of each task&apos;s full points → {Math.round(Math.min(...maxima) * pointsPct / 100)}–{Math.round(Math.max(...maxima) * pointsPct / 100)} pts (clamped to each task&apos;s max).
+                    {pointsPct}% of each task&apos;s full points → {Math.round(Math.min(...maxima) * pointsPct / 100)}–{Math.round(Math.max(...maxima) * pointsPct / 100)}{' '}pts (clamped to each task&apos;s max).
                   </p>
                 </>
               )}

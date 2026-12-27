@@ -452,7 +452,7 @@ export default function AdminDashboardPage() {
           </div>
         </div>
         {visible.length ? (
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="admin-table">
               <thead>
                 <tr>

@@ -262,7 +262,7 @@ export default function TaskSubmission({ params }: PageProps) {
         <div className="flex items-start justify-between mb-4">
           <div>
             <div className="flex items-center gap-3 mb-2">
-              <h1 className="text-2xl text-slate-900">{taskTitle}</h1>
+              <h1 className="page-title text-slate-900">{taskTitle}</h1>
               {task.isCustomTask && (
                 <span className="px-2 py-1 bg-purple-100 text-purple-700 text-xs rounded">Custom</span>
               )}
@@ -550,10 +550,10 @@ export default function TaskSubmission({ params }: PageProps) {
             <h2 className="text-xl text-slate-900">Request Extension</h2>
             
             <div>
-              <label className="block text-sm text-slate-700 mb-2">
+              <label htmlFor="mentee-tasks-submit-extension-duration" className="block text-sm text-slate-700 mb-2">
                 Extension Duration
               </label>
-              <select
+              <select id="mentee-tasks-submit-extension-duration"
                 value={extensionDays}
                 onChange={(e) => setExtensionDays(Number(e.target.value))}
                 className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500"
@@ -567,10 +567,10 @@ export default function TaskSubmission({ params }: PageProps) {
             </div>
 
             <div>
-              <label className="block text-sm text-slate-700 mb-2">
+              <label htmlFor="mentee-tasks-submit-reason" className="block text-sm text-slate-700 mb-2">
                 Reason <span className="text-red-500">*</span>
               </label>
-              <textarea
+              <textarea id="mentee-tasks-submit-reason"
                 value={extensionReason}
                 onChange={(e) => setExtensionReason(e.target.value)}
                 placeholder="Explain why you need more time..."

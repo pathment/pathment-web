@@ -44,7 +44,7 @@ export function ClanBoard<T extends ClanCardData>({
   initialFilters = NO_FILTERS,
   facets,
   scroll = false,
-  emptyText = 'This programme has no clans yet. Create one first.',
+  emptyText = 'This program has no clans yet. Create one first.',
 }: {
   clans: readonly T[];
   /** People about to land in each clan in this run. */

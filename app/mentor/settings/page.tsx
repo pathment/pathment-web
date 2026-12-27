@@ -77,8 +77,8 @@ export default function MentorSettings() {
 
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-slate-700 mb-2 text-sm font-medium">First Name</label>
-                  <input aria-label="First Name"
+                  <label htmlFor="mentor-settings-first-name" className="block text-slate-700 mb-2 text-sm font-medium">First Name</label>
+                  <input id="mentor-settings-first-name" aria-label="First Name"
                     type="text"
                     value={profileData.firstName}
                     onChange={(e) => setProfileData({ ...profileData, firstName: e.target.value })}
@@ -87,8 +87,8 @@ export default function MentorSettings() {
                 </div>
 
                 <div>
-                  <label className="block text-slate-700 mb-2 text-sm font-medium">Last Name</label>
-                  <input aria-label="Last Name"
+                  <label htmlFor="mentor-settings-last-name" className="block text-slate-700 mb-2 text-sm font-medium">Last Name</label>
+                  <input id="mentor-settings-last-name" aria-label="Last Name"
                     type="text"
                     value={profileData.lastName}
                     onChange={(e) => setProfileData({ ...profileData, lastName: e.target.value })}
@@ -97,8 +97,8 @@ export default function MentorSettings() {
                 </div>
 
                 <div>
-                  <label className="block text-slate-700 mb-2 text-sm font-medium">Email</label>
-                  <input aria-label="Email"
+                  <label htmlFor="mentor-settings-email" className="block text-slate-700 mb-2 text-sm font-medium">Email</label>
+                  <input id="mentor-settings-email" aria-label="Email"
                     type="email"
                     value={profileData.email}
                     disabled
@@ -113,8 +113,8 @@ export default function MentorSettings() {
               </div>
 
               <div>
-                <label className="block text-slate-700 mb-2 text-sm font-medium">Bio</label>
-                <textarea aria-label="Bio"
+                <label htmlFor="mentor-settings-bio" className="block text-slate-700 mb-2 text-sm font-medium">Bio</label>
+                <textarea id="mentor-settings-bio" aria-label="Bio"
                   value={profileData.bio}
                   onChange={(e) => setProfileData({ ...profileData, bio: e.target.value })}
                   rows={4}
@@ -159,8 +159,8 @@ export default function MentorSettings() {
 
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-slate-700 mb-2 text-sm font-medium">Title</label>
-                  <input aria-label="Title"
+                  <label htmlFor="mentor-settings-title" className="block text-slate-700 mb-2 text-sm font-medium">Title</label>
+                  <input id="mentor-settings-title" aria-label="Title"
                     type="text"
                     value={mentorProfile.title}
                     onChange={(e) => setMentorProfile({ ...mentorProfile, title: e.target.value })}
@@ -170,8 +170,8 @@ export default function MentorSettings() {
                 </div>
 
                 <div>
-                  <label className="block text-slate-700 mb-2 text-sm font-medium">Organization</label>
-                  <input aria-label="Organization"
+                  <label htmlFor="mentor-settings-organization" className="block text-slate-700 mb-2 text-sm font-medium">Organization</label>
+                  <input id="mentor-settings-organization" aria-label="Organization"
                     type="text"
                     value={mentorProfile.organization}
                     onChange={(e) => setMentorProfile({ ...mentorProfile, organization: e.target.value })}
@@ -181,8 +181,8 @@ export default function MentorSettings() {
                 </div>
 
                 <div>
-                  <label className="block text-slate-700 mb-2 text-sm font-medium">Years of Experience</label>
-                  <input aria-label="Years of Experience"
+                  <label htmlFor="mentor-settings-years-of-experience" className="block text-slate-700 mb-2 text-sm font-medium">Years of Experience</label>
+                  <input id="mentor-settings-years-of-experience" aria-label="Years of Experience"
                     type="number"
                     value={mentorProfile.yearsOfExperience}
                     onChange={(e) => setMentorProfile({ ...mentorProfile, yearsOfExperience: parseInt(e.target.value) || 0 })}
@@ -192,8 +192,8 @@ export default function MentorSettings() {
                 </div>
 
                 <div>
-                  <label className="block text-slate-700 mb-2 text-sm font-medium">LinkedIn URL</label>
-                  <input aria-label="LinkedIn URL"
+                  <label htmlFor="mentor-settings-linkedin-url" className="block text-slate-700 mb-2 text-sm font-medium">LinkedIn URL</label>
+                  <input id="mentor-settings-linkedin-url" aria-label="LinkedIn URL"
                     type="url"
                     value={mentorProfile.linkedinUrl}
                     onChange={(e) => setMentorProfile({ ...mentorProfile, linkedinUrl: e.target.value })}
@@ -203,8 +203,8 @@ export default function MentorSettings() {
                 </div>
 
                 <div>
-                  <label className="block text-slate-700 mb-2 text-sm font-medium">GitHub URL</label>
-                  <input aria-label="GitHub URL"
+                  <label htmlFor="mentor-settings-github-url" className="block text-slate-700 mb-2 text-sm font-medium">GitHub URL</label>
+                  <input id="mentor-settings-github-url" aria-label="GitHub URL"
                     type="url"
                     value={mentorProfile.githubUrl}
                     onChange={(e) => setMentorProfile({ ...mentorProfile, githubUrl: e.target.value })}
@@ -214,8 +214,8 @@ export default function MentorSettings() {
                 </div>
 
                 <div>
-                  <label className="block text-slate-700 mb-2 text-sm font-medium">Portfolio URL</label>
-                  <input aria-label="Portfolio URL"
+                  <label htmlFor="mentor-settings-portfolio-url" className="block text-slate-700 mb-2 text-sm font-medium">Portfolio URL</label>
+                  <input id="mentor-settings-portfolio-url" aria-label="Portfolio URL"
                     type="url"
                     value={mentorProfile.portfolioUrl}
                     onChange={(e) => setMentorProfile({ ...mentorProfile, portfolioUrl: e.target.value })}

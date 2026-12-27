@@ -258,24 +258,24 @@ function AddKeyModal({
     >
       <div className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Provider</label>
-          <select value={provider} onChange={(e) => { setProvider(e.target.value as AIProvider); setModel(''); }} className={field}>
+          <label htmlFor="ai-connections-tab-provider" className="block text-sm font-medium text-slate-700 mb-1">Provider</label>
+          <select id="ai-connections-tab-provider" value={provider} onChange={(e) => { setProvider(e.target.value as AIProvider); setModel(''); }} className={field}>
             {(Object.keys(PROVIDER_META) as AIProvider[]).map((p) => <option key={p} value={p}>{PROVIDER_META[p].label}</option>)}
           </select>
           <p className="text-xs text-slate-400 mt-1">{meta.hint}</p>
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Label</label>
-          <input value={label} onChange={(e) => setLabel(e.target.value)} placeholder="e.g. Primary Groq key" className={field} autoFocus />
+          <label htmlFor="ai-connections-tab-label" className="block text-sm font-medium text-slate-700 mb-1">Label</label>
+          <input id="ai-connections-tab-label" value={label} onChange={(e) => setLabel(e.target.value)} placeholder="e.g. Primary Groq key" className={field} autoFocus />
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">API key</label>
-          <input type="password" value={key} onChange={(e) => setKey(e.target.value)} placeholder={meta.keyPrefix ? `${meta.keyPrefix}…` : 'your key'} className={`${field} font-mono`} />
+          <label htmlFor="ai-connections-tab-api-key" className="block text-sm font-medium text-slate-700 mb-1">API key</label>
+          <input id="ai-connections-tab-api-key" type="password" value={key} onChange={(e) => setKey(e.target.value)} placeholder={meta.keyPrefix ? `${meta.keyPrefix}…` : 'your key'} className={`${field} font-mono`} />
         </div>
         {provider === 'custom' && (
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Base URL</label>
-            <input value={baseUrl} onChange={(e) => setBaseUrl(e.target.value)} placeholder="https://…/v1" className={field} />
+            <label htmlFor="ai-connections-tab-base-url" className="block text-sm font-medium text-slate-700 mb-1">Base URL</label>
+            <input id="ai-connections-tab-base-url" value={baseUrl} onChange={(e) => setBaseUrl(e.target.value)} placeholder="https://…/v1" className={field} />
           </div>
         )}
         <div>

@@ -5,6 +5,7 @@ import { ClipboardCheck, Loader2, Plus } from 'lucide-react';
 
 import { assessmentApi, type Assessment } from '@/lib/services/assessment-api';
 import { AssessmentDrawer } from '@/components/admin/AssessmentDrawer';
+import { PageHeader } from '@/components/admin/ui';
 
 const STATUS_CLS: Record<string, string> = {
   draft: 'bg-slate-100 text-slate-600 border-slate-200',
@@ -34,15 +35,15 @@ export default function AdminAssessmentsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="admin-page-heading flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-slate-900 mb-2">Assessments</h1>
-          <p className="text-slate-600">Build mixed-type assessments (quiz, text, file, link) and attach them to a cohort&apos;s intake.</p>
-        </div>
-        <button onClick={openNew} className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-700 shrink-0">
+      <PageHeader
+        title="Assessments"
+        subtitle="Mix quiz, text, file and link questions, then attach the assessment to an intake."
+        actions={
+          <button onClick={openNew} className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-700 shrink-0">
           <Plus className="w-4 h-4" /> New assessment
         </button>
-      </div>
+        }
+      />
 
       {loading ? (
         <div className="flex items-center justify-center py-20"><Loader2 className="w-8 h-8 animate-spin text-brand-600" /></div>

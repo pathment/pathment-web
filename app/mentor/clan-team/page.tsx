@@ -12,6 +12,7 @@ import { clanRequestsApi } from '@/lib/services/clan-requests-api';
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
 import { formatRelativeTime } from '@/lib/utils/date';
 import Link from 'next/link';
+import { Modal, cancelButton, dangerButton } from '@/components/shared/Modal';
 import { Drawer } from '@/components/shared/Drawer';
 import { Avatar } from '@/components/shared/Avatar';
 import { ClanAvatar } from '@/components/shared/ClanAvatar';
@@ -85,8 +86,8 @@ export default function ClanTeamPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-slate-900 mb-2 inline-flex items-center gap-2"><Users2 className="w-6 h-6 text-brand-600" /> Clan Team</h1>
-        <p className="text-slate-600">Add or remove mentees, co-mentors, and core-team members.</p>
+        <h1 className="page-title text-slate-900 mb-1">Clan team</h1>
+        <p className="text-sm text-slate-500">Add or remove mentees, co-mentors, and core-team members.</p>
       </div>
 
       {/* Requests waiting on YOU come before the clans themselves — an incoming
@@ -371,9 +372,9 @@ function ClanTeamCard({ clanId, myRole }: { clanId: string; myRole: string }) {
       {/* WhatsApp Group Link Section */}
       {isEditingLink ? (
         <div className="mt-4 p-4 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 flex flex-col gap-3">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">WhatsApp Invite Link</label>
+          <label htmlFor="mentor-clan-team-whatsapp-invite-link" className="text-xs font-semibold text-slate-700 dark:text-slate-300">WhatsApp Invite Link</label>
           <div className="flex flex-col sm:flex-row gap-2">
-            <input
+            <input id="mentor-clan-team-whatsapp-invite-link"
               type="text"
               value={tempLink}
               onChange={(e) => setTempLink(e.target.value)}
@@ -590,8 +591,8 @@ function PublicJoinLeadPanel({ clanId, onChanged }: { clanId: string; onChanged?
             </div>
             <div className="grid sm:grid-cols-2 gap-2.5">
               <div>
-                <label className="block text-xs font-medium text-slate-500 mb-1">Starts</label>
-                <input
+                <label htmlFor="mentor-clan-team-starts" className="block text-xs font-medium text-slate-500 mb-1">Starts</label>
+                <input id="mentor-clan-team-starts"
                   type="date"
                   min={todayStr}
                   value={windowDraft.startsDate}
@@ -601,8 +602,8 @@ function PublicJoinLeadPanel({ clanId, onChanged }: { clanId: string; onChanged?
                 <input type="time" value={windowDraft.startsTime} onChange={(e) => setWindowDraft({ startsTime: e.target.value })} className={`${field} mt-1.5`} />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-500 mb-1">Ends</label>
-                <input
+                <label htmlFor="mentor-clan-team-ends" className="block text-xs font-medium text-slate-500 mb-1">Ends</label>
+                <input id="mentor-clan-team-ends"
                   type="date"
                   min={endsMin}
                   value={windowDraft.endsDate}
@@ -747,48 +748,36 @@ function PublicJoinLeadPanel({ clanId, onChanged }: { clanId: string; onChanged?
         )}
       </Drawer>
 
-      {rejectTarget ? (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
-          <div className="bg-card rounded-2xl p-6 w-full max-w-md shadow-xl">
-            <h3 className="text-slate-900 text-lg font-semibold mb-1">Reject join request?</h3>
-            <p className="text-slate-600 text-sm mb-4">
-              {rejectTarget.name} can request again later unless you leave the link disabled.
-              Add an optional note they will see in their notification.
-            </p>
-            <label htmlFor="join-reject-note" className="block text-xs font-medium text-slate-500 mb-1.5">
-              Decision note <span className="font-normal text-slate-400">(optional)</span>
-            </label>
-            <textarea
-              id="join-reject-note"
-              value={rejectNote}
-              onChange={(e) => setRejectNote(e.target.value.slice(0, 2000))}
-              placeholder="e.g. Clan is focusing on a different skill track this cohort…"
-              rows={3}
-              maxLength={2000}
-              className="w-full border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none mb-4"
-            />
-            <div className="flex gap-3 justify-end">
-              <button
-                type="button"
-                onClick={closeRejectModal}
-                disabled={actingId === rejectTarget.id}
-                className="px-4 py-2 border border-slate-200 text-slate-700 rounded-xl text-sm hover:bg-slate-50 disabled:opacity-50"
-              >
-                Cancel
+      {rejectTarget && (
+        <Modal
+          title="Reject join request?"
+          subtitle={`${rejectTarget.name} can request again later unless you leave the link disabled.`}
+          onClose={closeRejectModal}
+          busy={actingId === rejectTarget.id}
+          footer={
+            <>
+              <button type="button" onClick={closeRejectModal} disabled={actingId === rejectTarget.id} className={cancelButton}>Cancel</button>
+              <button type="button" onClick={confirmReject} disabled={actingId === rejectTarget.id} className={dangerButton}>
+                {actingId === rejectTarget.id && <Loader2 className="h-4 w-4 animate-spin" />}Reject request
               </button>
-              <button
-                type="button"
-                onClick={confirmReject}
-                disabled={actingId === rejectTarget.id}
-                className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm inline-flex items-center gap-2 disabled:opacity-50"
-              >
-                {actingId === rejectTarget.id ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
-                Confirm rejection
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : null}
+            </>
+          }
+        >
+          <label htmlFor="join-reject-note" className="mb-1 block text-sm font-medium text-slate-700">
+            Note to them <span className="font-normal text-slate-400">(optional)</span>
+          </label>
+          <textarea
+            id="join-reject-note"
+            autoFocus
+            value={rejectNote}
+            onChange={(e) => setRejectNote(e.target.value.slice(0, 2000))}
+            placeholder="e.g. The clan is focusing on a different skill track right now"
+            rows={3}
+            maxLength={2000}
+            className="w-full resize-none rounded-lg border border-slate-300 bg-card p-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+          />
+        </Modal>
+      )}
     </div>
   );
 }
@@ -1050,8 +1039,8 @@ function AddCoverDrawer({ clanId, clanName, onClose, onAdded }: { clanId: string
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Note <span className="text-slate-400 font-normal">(optional)</span></label>
-          <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} placeholder="e.g. covering while I'm on leave next week" className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          <label htmlFor="mentor-clan-team-note-optional" className="block text-sm font-medium text-slate-700 mb-1">Note <span className="text-slate-400 font-normal">(optional)</span></label>
+          <textarea id="mentor-clan-team-note-optional" value={note} onChange={(e) => setNote(e.target.value)} rows={2} placeholder="e.g. covering while I'm on leave next week" className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" />
         </div>
       </div>
     </Drawer>
@@ -1257,9 +1246,9 @@ function AddMenteesDrawer({ clanId, clanName, standing = false, onClose, onChang
       }>
       <div className="space-y-5">
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Invite someone new</label>
+          <label htmlFor="mentor-clan-team-invite-someone-new" className="block text-sm font-medium text-slate-700 mb-1">Invite someone new</label>
           <div className="flex gap-2">
-            <input value={inviteEmail} onChange={(e) => setInviteEmail(e.target.value)} type="email" placeholder="email@example.com"
+            <input id="mentor-clan-team-invite-someone-new" value={inviteEmail} onChange={(e) => setInviteEmail(e.target.value)} type="email" placeholder="email@example.com"
               onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); invite(); } }}
               className="flex-1 px-3 py-2 border border-slate-200 rounded-lg text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" />
             <button onClick={invite} disabled={inviting} className="px-3 py-2 rounded-lg bg-brand-600 text-white text-sm font-medium disabled:opacity-50 inline-flex items-center gap-1.5">

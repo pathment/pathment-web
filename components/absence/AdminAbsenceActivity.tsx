@@ -7,6 +7,7 @@ import { qk, STALE } from '@/lib/query';
 import { absenceCreditsApi } from '@/lib/services/absence-credits-api';
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
 import { quietButton, RowsSkeleton } from './AbsenceParts';
+import { formatDateTime } from '@/lib/utils/datetime';
 
 /** Every change, newest first. Nothing here can be edited or removed. */
 export function AdminAbsenceActivity() {
@@ -30,7 +31,7 @@ export function AdminAbsenceActivity() {
               <p className="break-words text-foreground">{e.menteeName && <span className="font-medium">{e.menteeName}: </span>}{e.text}</p>
               <p className="text-xs text-muted-foreground">{[e.clanName, e.actorName].filter(Boolean).join(' · ')}</p>
             </div>
-            <time dateTime={e.createdAt} className="shrink-0 text-xs text-muted-foreground">{new Date(e.createdAt).toLocaleString()}</time>
+            <time dateTime={e.createdAt} className="shrink-0 text-xs text-muted-foreground">{formatDateTime(e.createdAt)}</time>
           </li>
         ))}
       </ul>

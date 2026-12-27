@@ -95,7 +95,7 @@ function FollowUps() {
     <div className="space-y-5">
       <PageHeader
         title="Mentee follow-ups"
-        subtitle="A focused queue for coordinating support with clan mentors. High priority first, then lowest completion. Snapshots are cached for 30 seconds; refresh to check for updates."
+        subtitle="Mentees who need a word, most urgent first. Work through them with their clan mentors."
       />
       {canNudge && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brand-200 bg-brand-50/50 px-4 py-3 dark:border-brand-500/20 dark:bg-brand-500/5">
@@ -179,7 +179,7 @@ function FollowUps() {
         </div>
       ) : (
         <div className="overflow-hidden rounded-3xl border bg-card">
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="admin-table">
               <caption>
                 {data?.total.toLocaleString() ?? 0} {data?.total === 1 ? "mentee matches" : "mentees match"} · 20 per page

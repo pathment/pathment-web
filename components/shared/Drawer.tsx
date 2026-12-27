@@ -10,6 +10,7 @@ import {
 import { createPortal } from "react-dom";
 import { DRAWER_DURATION, drawerPanelClass, drawerBackdropClass } from "./drawerMotion";
 import { useScrollLock } from "@/lib/hooks/useScrollLock";
+import { useDialog } from "./useDialog";
 import { X } from "lucide-react";
 
 interface DrawerProps {
@@ -110,60 +111,7 @@ export function Drawer({
 
   useScrollLock(mounted);
 
-  // Escape + focus while mounted.
-  useEffect(() => {
-    if (!mounted) return;
-    const previousFocus =
-      document.activeElement instanceof HTMLElement
-        ? document.activeElement
-        : null;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.defaultPrevented) return;
-      const dialogs = document.querySelectorAll(
-        '[role="dialog"][aria-modal="true"]',
-      );
-      if (dialogs[dialogs.length - 1] !== panelRef.current) return;
-      if (e.key === "Escape") {
-        e.preventDefault();
-        dismiss();
-      }
-      if (e.key !== "Tab") return;
-      const targets = Array.from(
-        panelRef.current?.querySelectorAll<HTMLElement>(
-          'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]',
-        ) || [],
-      ).filter((el) => el.getClientRects().length > 0);
-      if (!targets.length) {
-        e.preventDefault();
-        panelRef.current?.focus();
-        return;
-      }
-      const first = targets[0],
-        last = targets[targets.length - 1];
-      if (
-        e.shiftKey &&
-        (document.activeElement === first ||
-          document.activeElement === panelRef.current)
-      ) {
-        e.preventDefault();
-        last.focus();
-      } else if (
-        !e.shiftKey &&
-        (document.activeElement === last ||
-          document.activeElement === panelRef.current)
-      ) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    const focusTimer = setTimeout(() => panelRef.current?.focus(), DURATION);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      clearTimeout(focusTimer);
-      if (previousFocus?.isConnected) previousFocus.focus();
-    };
-  }, [mounted, dismiss]);
+  useDialog(panelRef, mounted, dismiss, DURATION);
 
   if (!mounted) return null;
 

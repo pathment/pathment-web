@@ -1,6 +1,5 @@
 "use client";
 
-import { Megaphone } from "lucide-react";
 import { useAnnouncements } from "@/lib/hooks/shared/useAnnouncements";
 import { AnnouncementFeed } from "@/components/shared/AnnouncementFeed";
 
@@ -9,10 +8,8 @@ export default function MenteeAnnouncements() {
   return (
     <div className="max-w-5xl space-y-6">
       <div className="mentee-page-heading">
-        <h1 className="mb-2 flex items-center gap-2 text-slate-900">
-          <Megaphone className="h-5 w-5 text-brand-600" /> Announcements
-        </h1>
-        <p className="text-slate-600">
+        <h1 className="page-title text-slate-900 mb-1">Announcements</h1>
+        <p className="text-sm text-slate-500">
           Updates from your mentor, your program, and the team.
         </p>
       </div>

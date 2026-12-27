@@ -14,6 +14,7 @@ import { Drawer } from '@/components/shared/Drawer';
 import { SelectMenu } from '@/components/shared/SelectMenu';
 import { StandingClanRequests } from '@/components/shared/StandingClanRequests';
 import { AdminMenteeDrawer } from '@/components/admin/AdminMenteeDrawer';
+import { PageHeader } from '@/components/admin/ui';
 
 type Tab = 'requests' | 'cross' | 'standing';
 const CROSS_KINDS = [
@@ -227,11 +228,8 @@ function AdminClanRequestsInner() {
   ];
 
   return (
-    <div className="space-y-6 max-w-3xl">
-      <div>
-        <h1 className="text-slate-900 mb-2">Clan requests</h1>
-        <p className="text-slate-600">Mentee move requests, temporary cross-clan support, and standing clan requests (also actionable from the notification bell).</p>
-      </div>
+    <div className="space-y-6">
+      <PageHeader title="Clan requests" subtitle="Mentees asking to move, help between clans, and requests for a standing clan." />
 
       {/* The programme this queue is about. Shared with the other People
           screens, so it is chosen once. */}
@@ -453,8 +451,8 @@ function AdminClanRequestsInner() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-slate-500 mb-1">Note <span className="text-slate-400">(optional)</span></label>
-                    <input value={ccNote} onChange={(e) => setCcNote(e.target.value)} placeholder="e.g. covering while the lead is on leave" className={`${field} w-full`} />
+                    <label htmlFor="admin-requests-note-optional" className="block text-xs font-medium text-slate-500 mb-1">Note <span className="text-slate-400">(optional)</span></label>
+                    <input id="admin-requests-note-optional" value={ccNote} onChange={(e) => setCcNote(e.target.value)} placeholder="e.g. covering while the lead is on leave" className={`${field} w-full`} />
                   </div>
 
                   <p className="text-xs text-slate-400">They get co-mentor access to that clan (review tasks, see mentees) until you remove it.</p>
@@ -551,12 +549,12 @@ function AdminClanRequestsInner() {
             ) : null}
 
             <div>
-              <label className="block text-xs font-medium text-slate-500 mb-1">
+              <label htmlFor="admin-requests-note-to-the-mentee" className="block text-xs font-medium text-slate-500 mb-1">
                 Note to the mentee {deciding.approve
                   ? <span className="text-slate-400">(optional)</span>
                   : <span className="text-rose-500">*</span>}
               </label>
-              <textarea
+              <textarea id="admin-requests-note-to-the-mentee"
                 value={decisionNote}
                 onChange={(e) => setDecisionNote(e.target.value)}
                 rows={3}

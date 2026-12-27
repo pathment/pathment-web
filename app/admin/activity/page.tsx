@@ -9,6 +9,7 @@ import { useAdminActivity } from '@/lib/hooks/admin';
 import { usePagination } from '@/lib/hooks/shared/usePagination';
 import { TablePagination } from '@/components/shared/TablePagination';
 import { formatDistanceToNow } from 'date-fns';
+import { PageHeader } from '@/components/admin/ui';
 
 function fmt(minutes: number): string {
   if (!minutes) return '0m';
@@ -78,12 +79,11 @@ export default function AdminActivityPage() {
   return (
     <div className="space-y-6">
       {/* Page header */}
-      <div className="admin-page-heading flex items-start justify-between flex-wrap gap-4">
-        <div>
-          <h1 className="text-slate-900 font-semibold mb-1">Activity</h1>
-          <p className="text-slate-500 text-sm">Track daily hours, sessions, and engagement across all mentees</p>
-        </div>
-        <div className="flex gap-1">
+      <PageHeader
+        title="Activity"
+        subtitle="Daily hours, sessions and engagement across all mentees."
+        actions={
+          <div className="flex gap-1">
           {[7, 14, 30].map((d) => (
             <button
               key={d}
@@ -98,7 +98,8 @@ export default function AdminActivityPage() {
             </button>
           ))}
         </div>
-      </div>
+        }
+      />
 
       {loading && !overview ? (
         <div className="flex items-center justify-center py-16">
@@ -176,7 +177,7 @@ export default function AdminActivityPage() {
             {filtered.length === 0 ? (
               <div className="py-12 text-center text-slate-400 text-sm">No activity recorded for this period.</div>
             ) : (
-              <div className="overflow-x-auto">
+              <div className="relative overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-slate-100 bg-slate-50">

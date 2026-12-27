@@ -13,6 +13,7 @@ import {
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
 import { Avatar } from '@/components/shared/Avatar';
 import { SendReportsDrawer } from './SendReportsDrawer';
+import { formatDate } from '@/lib/utils/datetime';
 
 /**
  * Mentee progress reports for a period, for whoever is allowed to see them.
@@ -64,7 +65,7 @@ const STEP: Record<RoadmapStepState, { Icon: typeof Circle; cls: string; label: 
 };
 
 const readableDate = (value: string) =>
-  new Date(value).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  formatDate(value);
 const shortDate = (value: string) =>
   new Date(value).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
 
@@ -250,7 +251,7 @@ function ReportCard({ report, selected, onToggle, note, onNote }: {
           <div className="min-w-0">
             <h3 className="truncate font-semibold text-foreground">{report.mentee.name}</h3>
             <p className="truncate text-xs text-muted-foreground">
-              {report.context.program?.name || 'No programme'}
+              {report.context.program?.name || 'No program'}
               {report.context.clan ? ` · ${report.context.clan.name}` : ''}
               {report.context.week ? ` · week ${report.context.week}${report.context.totalWeeks ? ` of ${report.context.totalWeeks}` : ''}` : ''}
             </p>
@@ -293,7 +294,7 @@ function ReportCard({ report, selected, onToggle, note, onNote }: {
         {report.activity.averageRating != null && (
           <span>{report.activity.averageRating}/5 average on reviewed work</span>
         )}
-        {inProgram?.rank && <span>{inProgram.rank} of {inProgram.of} across the programme</span>}
+        {inProgram?.rank && <span>{inProgram.rank} of {inProgram.of} across the program</span>}
       </p>
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -547,13 +548,13 @@ export function MenteeReportPanel({
       {!clanId && !programId ? (
         <div className="rounded-2xl border border-border bg-card py-12 text-center">
           <FileText className="mx-auto mb-3 h-10 w-10 text-muted-foreground/40" aria-hidden />
-          <p className="text-sm text-muted-foreground">Choose a programme or a clan to report on.</p>
+          <p className="text-sm text-muted-foreground">Choose a program or a clan to report on.</p>
         </div>
       ) : loading ? (
         <div className="flex flex-col items-center justify-center gap-3 py-16">
           <Loader2 className="h-7 w-7 animate-spin text-brand-600" />
           <p className="text-sm text-muted-foreground">
-            Building each report and working out where everybody places. A whole programme takes a moment.
+            Building each report and working out where everybody places. A whole program takes a moment.
           </p>
         </div>
       ) : !loaded ? (

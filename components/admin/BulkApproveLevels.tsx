@@ -1,10 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { BadgeCheck, Loader2, X } from 'lucide-react';
+import { BadgeCheck, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { applicationApi, type BulkLevelResult } from '@/lib/services/intake-api';
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
+import { Modal, cancelButton, primaryButton } from '@/components/shared/Modal';
 import { SelectMenu } from '@/components/shared/SelectMenu';
 
 type Use = 'recommended' | 'self' | 'level';
@@ -83,17 +84,22 @@ export function BulkApproveLevels({
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={progress ? undefined : onClose}>
-      <div role="dialog" aria-modal="true" aria-labelledby="bulk-level-title" className="w-full max-w-lg rounded-2xl bg-card shadow-2xl" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-          <div className="flex items-center gap-2 text-brand-700">
-            <BadgeCheck className="h-5 w-5" />
-            <h3 id="bulk-level-title" className="font-semibold text-slate-900">Approve levels for {selectedIds.length} applicant{selectedIds.length === 1 ? '' : 's'}</h3>
-          </div>
-          <button onClick={onClose} disabled={!!progress} aria-label="Close" className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100"><X className="h-5 w-5" /></button>
-        </div>
-
-        <div className="space-y-4 px-5 py-4">
+    <Modal
+      title={`Approve levels for ${selectedIds.length} applicant${selectedIds.length === 1 ? '' : 's'}`}
+      onClose={onClose}
+      busy={!!progress}
+      size="md"
+      footer={
+        <>
+          <button type="button" onClick={onClose} disabled={!!progress} className={cancelButton}>Cancel</button>
+          <button type="button" onClick={approve} disabled={!!progress || checking || !preview?.toApprove} className={primaryButton}>
+            {progress ? <Loader2 className="h-4 w-4 animate-spin" /> : <BadgeCheck className="h-4 w-4" />}
+            {progress ? `Approving ${progress.done}/${progress.total}…` : `Approve ${preview?.toApprove ?? ''}`}
+          </button>
+        </>
+      }
+    >
+        <div className="space-y-4">
           <fieldset className="space-y-2">
             <legend className="mb-1 text-xs font-medium text-slate-600">Approve which level?</legend>
             {choices.map((c) => (
@@ -136,19 +142,6 @@ export function BulkApproveLevels({
             )}
           </div>
         </div>
-
-        <div className="flex justify-end gap-2 border-t border-slate-100 px-5 py-4">
-          <button onClick={onClose} disabled={!!progress} className="rounded-lg border border-slate-200 px-4 py-2 text-sm text-slate-700">Cancel</button>
-          <button
-            onClick={approve}
-            disabled={!!progress || checking || !preview?.toApprove}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-50"
-          >
-            {progress ? <Loader2 className="h-4 w-4 animate-spin" /> : <BadgeCheck className="h-4 w-4" />}
-            {progress ? `Approving ${progress.done}/${progress.total}…` : `Approve ${preview?.toApprove ?? ''}`}
-          </button>
-        </div>
-      </div>
-    </div>
+    </Modal>
   );
 }

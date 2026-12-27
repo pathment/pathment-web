@@ -75,7 +75,7 @@ export function PausedBanner() {
       {open && (
         <div className="space-y-3 border-t border-amber-200/70 px-4 py-3.5 dark:border-amber-500/20">
           <p className="text-sm leading-6 text-amber-900/90 dark:text-amber-100/90">
-            Your tasks and roadmap in {many ? 'these clans' : 'this clan'} are on hold. Everything
+            Your tasks and roadmap in {many ? 'these clans' : 'this clan'}{' '}are on hold. Everything
             else is still yours &mdash; your certificates, your progress so far, your messages and
             your community. Nothing has been taken away, and nothing is lost by coming back.
           </p>

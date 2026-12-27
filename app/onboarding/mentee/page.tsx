@@ -103,11 +103,11 @@ export default function MenteeOnboardingPage() {
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Current Education */}
             <div>
-              <label className="block text-slate-700 font-medium mb-2">
+              <label htmlFor="onboarding-mentee-current-education" className="block text-slate-700 font-medium mb-2">
                 <GraduationCap className="inline w-5 h-5 mr-2" />
                 Current Education
               </label>
-              <input
+              <input id="onboarding-mentee-current-education"
                 type="text"
                 value={formData.currentEducation}
                 onChange={(e) => setFormData({ ...formData, currentEducation: e.target.value })}
@@ -118,11 +118,11 @@ export default function MenteeOnboardingPage() {
 
             {/* Current Occupation */}
             <div>
-              <label className="block text-slate-700 font-medium mb-2">
+              <label htmlFor="onboarding-mentee-current-occupation" className="block text-slate-700 font-medium mb-2">
                 <Briefcase className="inline w-5 h-5 mr-2" />
                 Current Occupation
               </label>
-              <input
+              <input id="onboarding-mentee-current-occupation"
                 type="text"
                 value={formData.currentOccupation}
                 onChange={(e) => setFormData({ ...formData, currentOccupation: e.target.value })}
@@ -133,12 +133,12 @@ export default function MenteeOnboardingPage() {
 
             {/* Learning Goals */}
             <div>
-              <label className="block text-slate-700 font-medium mb-2">
+              <label htmlFor="onboarding-mentee-learning-goals" className="block text-slate-700 font-medium mb-2">
                 <Target className="inline w-5 h-5 mr-2" />
                 Learning Goals *
               </label>
               <div className="flex gap-2 mb-3">
-                <input
+                <input id="onboarding-mentee-learning-goals"
                   type="text"
                   value={goalInput}
                   onChange={(e) => setGoalInput(e.target.value)}
@@ -175,12 +175,12 @@ export default function MenteeOnboardingPage() {
 
             {/* Interests */}
             <div>
-              <label className="block text-slate-700 font-medium mb-2">
+              <label htmlFor="onboarding-mentee-interests" className="block text-slate-700 font-medium mb-2">
                 <Lightbulb className="inline w-5 h-5 mr-2" />
                 Interests
               </label>
               <div className="flex gap-2 mb-3">
-                <input
+                <input id="onboarding-mentee-interests"
                   type="text"
                   value={interestInput}
                   onChange={(e) => setInterestInput(e.target.value)}
@@ -217,10 +217,10 @@ export default function MenteeOnboardingPage() {
 
             {/* Prior Experience */}
             <div>
-              <label className="block text-slate-700 font-medium mb-2">
+              <label htmlFor="onboarding-mentee-prior-experience" className="block text-slate-700 font-medium mb-2">
                 Prior Experience
               </label>
-              <textarea
+              <textarea id="onboarding-mentee-prior-experience"
                 value={formData.priorExperience}
                 onChange={(e) => setFormData({ ...formData, priorExperience: e.target.value })}
                 rows={4}

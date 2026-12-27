@@ -297,20 +297,20 @@ export function AssessmentDrawer({
             <textarea rows={2} value={meta.instructions} onChange={(e) => setMeta({ ...meta, instructions: e.target.value })} placeholder="Instructions (e.g. how it's graded, time expectations)" className="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-card" />
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-medium text-slate-500 mb-1">Status</label>
-                <select value={meta.status} onChange={(e) => setMeta({ ...meta, status: e.target.value })} className="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <label htmlFor="assessment-drawer-status" className="block text-xs font-medium text-slate-500 mb-1">Status</label>
+                <select id="assessment-drawer-status" value={meta.status} onChange={(e) => setMeta({ ...meta, status: e.target.value })} className="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500">
                   <option value="draft">Draft</option>
                   <option value="published">Published</option>
                   <option value="archived">Archived</option>
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-500 mb-1">Pass score</label>
-                <input type="number" min={0} value={meta.passingScore} onChange={(e) => setMeta({ ...meta, passingScore: e.target.value.replace(/^0+(?=\d)/, '') })} placeholder="-" className="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                <label htmlFor="assessment-drawer-pass-score" className="block text-xs font-medium text-slate-500 mb-1">Pass score</label>
+                <input id="assessment-drawer-pass-score" type="number" min={0} value={meta.passingScore} onChange={(e) => setMeta({ ...meta, passingScore: e.target.value.replace(/^0+(?=\d)/, '') })} placeholder="-" className="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-500 mb-1">Time (min)</label>
-                <input type="number" min={1} value={meta.timeLimitMins} onChange={(e) => setMeta({ ...meta, timeLimitMins: e.target.value.replace(/^0+(?=\d)/, '') })} placeholder="-" className="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                <label htmlFor="assessment-drawer-time-min" className="block text-xs font-medium text-slate-500 mb-1">Time (min)</label>
+                <input id="assessment-drawer-time-min" type="number" min={1} value={meta.timeLimitMins} onChange={(e) => setMeta({ ...meta, timeLimitMins: e.target.value.replace(/^0+(?=\d)/, '') })} placeholder="-" className="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" />
               </div>
             </div>
             <div className="space-y-2 rounded-xl border border-slate-200 dark:border-slate-700 p-3">

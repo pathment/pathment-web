@@ -153,8 +153,8 @@ export default function MenteeDailyLog() {
   return (
     <div className="space-y-6 max-w-5xl">
       <div className="mentee-page-heading">
-        <h1 className="text-slate-900 mb-2">Daily log</h1>
-        <p className="text-slate-600">
+        <h1 className="page-title text-slate-900 mb-1">Daily log</h1>
+        <p className="text-sm text-slate-500">
           A quick end-of-day check-in. Earlier days are here to read. A day
           closes when the day does, so the gaps mean something.
         </p>
@@ -303,11 +303,11 @@ export default function MenteeDailyLog() {
           )}
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label htmlFor="mentee-daily-log-reflection-optional" className="block text-sm font-medium text-slate-700 mb-1">
               Reflection{" "}
               <span className="text-slate-400 font-normal">(optional)</span>
             </label>
-            <textarea
+            <textarea id="mentee-daily-log-reflection-optional"
               aria-label="Daily reflection"
               value={note}
               onChange={(e) => setNote(e.target.value)}

@@ -126,8 +126,8 @@ export default function NotificationsPage({ role }: NotificationsPageProps) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-slate-900">Notifications</h1>
-          <p className="text-slate-600 text-sm">
+          <h1 className="page-title text-slate-900 mb-1">Notifications</h1>
+          <p className="text-sm text-slate-500">
             <span className="capitalize">{showAllRoles ? 'All roles' : role}</span> · {unreadCount} unread
           </p>
         </div>

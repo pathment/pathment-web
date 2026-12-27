@@ -145,14 +145,14 @@ function InterviewModal({ candidate, onClose, onSaved }: { candidate: PromotionC
         </button>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Motivation</label>
-          <textarea value={motivation} onChange={(e) => setMotivation(e.target.value)} rows={3}
+          <label htmlFor="mentor-promotions-motivation" className="block text-sm font-medium text-slate-700 mb-1">Motivation</label>
+          <textarea id="mentor-promotions-motivation" value={motivation} onChange={(e) => setMotivation(e.target.value)} rows={3}
             placeholder="Why is this mentee ready to help lead? What have they shown?" className={`${field} resize-none`} autoFocus />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Strengths</label>
-          <textarea value={strengths} onChange={(e) => setStrengths(e.target.value)} rows={3}
+          <label htmlFor="mentor-promotions-strengths" className="block text-sm font-medium text-slate-700 mb-1">Strengths</label>
+          <textarea id="mentor-promotions-strengths" value={strengths} onChange={(e) => setStrengths(e.target.value)} rows={3}
             placeholder="Concrete strengths: reliability, communication, ownership…" className={`${field} resize-none`} />
           {remaining.length > 0 && (
             <div className="flex flex-wrap gap-1.5 mt-2">
@@ -167,8 +167,8 @@ function InterviewModal({ candidate, onClose, onSaved }: { candidate: PromotionC
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Availability</label>
-          <select value={AVAILABILITY_OPTIONS.includes(availability) ? availability : ''} onChange={(e) => setAvailability(e.target.value)} className={field}>
+          <label htmlFor="mentor-promotions-availability" className="block text-sm font-medium text-slate-700 mb-1">Availability</label>
+          <select id="mentor-promotions-availability" value={AVAILABILITY_OPTIONS.includes(availability) ? availability : ''} onChange={(e) => setAvailability(e.target.value)} className={field}>
             <option value="">Select expected availability…</option>
             {AVAILABILITY_OPTIONS.map((o) => <option key={o} value={o}>{o}</option>)}
           </select>
@@ -232,8 +232,8 @@ export default function MentorPromotions() {
     <div className="space-y-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-slate-900 mb-2">Promotions</h1>
-          <p className="text-slate-600">Nominate strong mentees to become co-mentors. Final promotion is approved by an admin.</p>
+          <h1 className="page-title text-slate-900 mb-1">Promotions</h1>
+          <p className="text-sm text-slate-500">Nominate strong mentees to become co-mentors. Final promotion is approved by an admin.</p>
         </div>
         <button onClick={() => setNominating(true)} className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-700 shrink-0">
           <Plus className="w-4 h-4" />Nominate
@@ -312,11 +312,11 @@ export default function MentorPromotions() {
         }
       >
         {eligible.length === 0 ? (
-          <p className="text-sm text-slate-500">Everyone in your cohort is already nominated.</p>
+          <p className="text-sm text-slate-500">Everyone in your clan is already nominated.</p>
         ) : (
           <>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Mentee</label>
-            <select value={pickMentee} onChange={(e) => setPickMentee(e.target.value)}
+            <label htmlFor="mentor-promotions-mentee" className="block text-sm font-medium text-slate-700 mb-1">Mentee</label>
+            <select id="mentor-promotions-mentee" value={pickMentee} onChange={(e) => setPickMentee(e.target.value)}
               className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500">
               <option value="">Select a mentee</option>
               {eligible.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}

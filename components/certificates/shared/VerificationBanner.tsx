@@ -147,7 +147,7 @@ export function VerificationBanner({
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="text-sm font-bold text-foreground">Clan review & approval</h3>
-                {summary.overdue && <span className="rounded-full bg-red-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-red-600">Overdue</span>}
+                {summary.overdue && <span className="rounded-full bg-red-500/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-red-600">Overdue</span>}
               </div>
               <p className="mt-0.5 text-xs text-muted-foreground">
                 {settled
@@ -216,7 +216,7 @@ export function VerificationBanner({
         )}
 
         <div className="mt-3 overflow-hidden rounded-xl border border-border">
-          <div className="hidden grid-cols-[minmax(0,1fr)_110px_110px_150px] items-center gap-3 border-b bg-muted/40 px-4 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground md:grid">
+          <div className="hidden grid-cols-[minmax(0,1fr)_110px_110px_150px] items-center gap-3 border-b bg-muted/40 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground md:grid">
             <span>Clan</span><span>Progress</span><span>Changes</span><span className="text-right">Next action</span>
           </div>
           <ul className="divide-y divide-border">
@@ -228,9 +228,9 @@ export function VerificationBanner({
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <p className="truncate text-xs font-bold text-foreground">{clan.clanName}</p>
-                      {state === 'blocked' && <span className="shrink-0 rounded-full bg-amber-500/10 px-2 py-0.5 text-[9px] font-bold text-amber-700 dark:text-amber-400">Waiting</span>}
-                      {state === 'ready' && <span className="shrink-0 rounded-full bg-brand-500/10 px-2 py-0.5 text-[9px] font-bold text-brand-700 dark:text-brand-400">Ready</span>}
-                      {state === 'approved' && <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[9px] font-bold text-emerald-700 dark:text-emerald-400"><CheckCircle2 className="h-2.5 w-2.5" />Approved</span>}
+                      {state === 'blocked' && <span className="shrink-0 rounded-full bg-amber-500/10 px-2 py-0.5 text-[11px] font-bold text-amber-700 dark:text-amber-400">Waiting</span>}
+                      {state === 'ready' && <span className="shrink-0 rounded-full bg-brand-500/10 px-2 py-0.5 text-[11px] font-bold text-brand-700 dark:text-brand-400">Ready</span>}
+                      {state === 'approved' && <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-400"><CheckCircle2 className="h-2.5 w-2.5" />Approved</span>}
                     </div>
                     <div className="mt-2 h-1 overflow-hidden rounded-full bg-muted"><div className={`h-full rounded-full ${state === 'approved' ? 'bg-emerald-500' : state === 'ready' ? 'bg-brand-500' : 'bg-amber-500'}`} style={{ width: `${percent}%` }} /></div>
                   </div>
@@ -240,12 +240,12 @@ export function VerificationBanner({
                         {clan.verified}/{clan.total} reviewed <ChevronRight className="inline h-3 w-3 transition-transform group-hover:translate-x-0.5" />
                       </button>
                     ) : <span className="text-[11px] font-bold">{clan.verified}/{clan.total} reviewed</span>}
-                    <p className="text-[10px] text-muted-foreground">{percent}% complete</p>
+                    <p className="text-[11px] text-muted-foreground">{percent}% complete</p>
                   </div>
                   <div>
                     {(clan.overridden + (clan.changeRequests ?? 0)) > 0 && onViewClan ? <button type="button" onClick={() => onViewClan(clan.clanId, clan.clanName, 'changed')} className="text-[11px] font-bold text-violet-600 hover:underline">{clan.overridden + (clan.changeRequests ?? 0)} change{clan.overridden + (clan.changeRequests ?? 0) === 1 ? '' : 's'}</button> : <span className="text-[11px] text-muted-foreground">No changes</span>}
-                    {!!clan.changeRequests && <p className="text-[10px] font-medium text-amber-600">{clan.changeRequests} awaiting admin</p>}
-                    {!!clan.noCertificate && <p className="text-[10px] text-muted-foreground">{clan.noCertificate} no certificate</p>}
+                    {!!clan.changeRequests && <p className="text-[11px] font-medium text-amber-600">{clan.changeRequests} awaiting admin</p>}
+                    {!!clan.noCertificate && <p className="text-[11px] text-muted-foreground">{clan.noCertificate} no certificate</p>}
                   </div>
                   <div className="flex justify-start md:justify-end">
                     {clan.clanId && !clan.approved ? (
@@ -256,7 +256,7 @@ export function VerificationBanner({
                       ) : (
                         <div className="flex w-full items-center gap-1 md:w-auto">
                           <button type="button" onClick={() => onViewClan?.(clan.clanId, clan.clanName, 'pending')} className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-border px-3 py-2 text-[11px] font-bold text-foreground hover:border-brand-500/40">Review {clan.pending}<ChevronRight className="h-3 w-3" /></button>
-                          <button type="button" onClick={() => approve(clan.clanId!, false)} disabled={approvingClanId === clan.clanId} className="rounded-lg px-2 py-2 text-[10px] font-semibold text-muted-foreground hover:bg-muted hover:text-foreground" title="Approve before mentor review is complete">Approve early</button>
+                          <button type="button" onClick={() => approve(clan.clanId!, false)} disabled={approvingClanId === clan.clanId} className="rounded-lg px-2 py-2 text-[11px] font-semibold text-muted-foreground hover:bg-muted hover:text-foreground" title="Approve before mentor review is complete">Approve early</button>
                         </div>
                       )
                     ) : onViewClan && (
@@ -292,5 +292,5 @@ function SummaryMetric({ label, value, tone }: { label: string; value: number | 
     emerald: 'border-emerald-500/20 bg-emerald-500/5 text-emerald-700 dark:text-emerald-400',
     neutral: 'border-border bg-card text-foreground',
   };
-  return <div className={`rounded-xl border px-3 py-2 ${tones[tone]}`}><p className="text-lg font-bold leading-none">{value}</p><p className="mt-1 text-[10px] font-semibold text-muted-foreground">{label}</p></div>;
+  return <div className={`rounded-xl border px-3 py-2 ${tones[tone]}`}><p className="text-lg font-bold leading-none">{value}</p><p className="mt-1 text-[11px] font-semibold text-muted-foreground">{label}</p></div>;
 }

@@ -268,7 +268,7 @@ export default function ApplicationStatusPage() {
             {removedByTeam ? (
               <>
                 <p className="font-medium text-slate-700">This application is closed.</p>
-                <p className="mt-1 text-slate-500">The programme team has closed it. If you think this is a mistake, reply to the email you received from them.</p>
+                <p className="mt-1 text-slate-500">The program team has closed it. If you think this is a mistake, reply to the email you received from them.</p>
               </>
             ) : (
               <>
@@ -389,10 +389,10 @@ export default function ApplicationStatusPage() {
           ) : (
             <div className="mt-4 space-y-4 px-6 pb-6">
               <div className="grid grid-cols-2 gap-3">
-                <div><label className="block text-sm font-medium text-slate-700 mb-1">First name <span className="text-rose-500">*</span></label>
-                  <input value={form.firstName || ''} onChange={(e) => setField('firstName', e.target.value)} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" /></div>
-                <div><label className="block text-sm font-medium text-slate-700 mb-1">Last name <span className="text-rose-500">*</span></label>
-                  <input value={form.lastName || ''} onChange={(e) => setField('lastName', e.target.value)} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" /></div>
+                <div><label htmlFor="apply-status-first-name" className="block text-sm font-medium text-slate-700 mb-1">First name <span className="text-rose-500">*</span></label>
+                  <input id="apply-status-first-name" value={form.firstName || ''} onChange={(e) => setField('firstName', e.target.value)} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" /></div>
+                <div><label htmlFor="apply-status-last-name" className="block text-sm font-medium text-slate-700 mb-1">Last name <span className="text-rose-500">*</span></label>
+                  <input id="apply-status-last-name" value={form.lastName || ''} onChange={(e) => setField('lastName', e.target.value)} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" /></div>
               </div>
 
               {(data.levels?.length ?? 0) > 0 && (

@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
-import { Award, Loader2, Image as ImageIcon } from 'lucide-react';
+import { Loader2, Image as ImageIcon } from 'lucide-react';
+import { Modal, cancelButton, primaryButton } from '@/components/shared/Modal';
 import { FileDragDrop } from '@/components/shared/FileDragDrop';
 import { certificatesApi } from '@/lib/services/certificates-api';
 import { TierCriteria } from './certificate-constants';
@@ -137,28 +138,26 @@ export function TierCriteriaModal({ isOpen, editingTier, onClose, onSave }: Tier
 
     onSave(savedFields, editingTier?.id);
     onClose();
-    toast.success('Certificate type saved! Click "Save Template" to persist changes.');
+    toast.success('Certificate type saved! Click "Save template" to persist changes.');
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-      <div className="bg-card border border-border w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[85vh]">
-        {}
-        <div className="px-6 py-5 border-b border-border flex items-center justify-between">
-          <h3 className="text-sm font-bold text-foreground flex items-center gap-1.5">
-            <Award className="w-4.5 h-4.5 text-brand-500" />
-            {editingTier ? `Edit Certificate Type: ${editingTier.name}` : 'Add Certificate Type'}
-          </h3>
-          <button onClick={onClose} className="p-1 text-muted-foreground hover:text-foreground rounded-lg">
-            &times;
-          </button>
-        </div>
-
-        {}
-        <div className="p-6 space-y-4 overflow-y-auto flex-1 min-h-0">
+    <Modal
+      title={editingTier ? `Edit certificate type: ${editingTier.name}` : 'Add certificate type'}
+      onClose={onClose}
+      busy={uploadingBadge}
+      size="md"
+      footer={
+        <>
+          <button type="button" onClick={onClose} disabled={uploadingBadge} className={cancelButton}>Cancel</button>
+          <button type="button" onClick={handleSave} disabled={uploadingBadge} className={primaryButton}>Save certificate type</button>
+        </>
+      }
+    >
+        <div className="space-y-4">
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-muted-foreground">Certificate Type Name</label>
-            <input
+            <label htmlFor="tier-criteria-modal-certificate-type-name" className="text-xs font-semibold text-muted-foreground">Certificate Type Name</label>
+            <input id="tier-criteria-modal-certificate-type-name"
               type="text"
               placeholder="e.g. Gold Certificate, Best Performance"
               value={tierModalName}
@@ -180,14 +179,14 @@ export function TierCriteriaModal({ isOpen, editingTier, onClose, onSave }: Tier
                   ) : tierModalBadgeUrl ? (
                     <div className="flex flex-col items-center gap-1 text-center">
                       <img src={tierModalBadgeUrl} className="w-10 h-10 object-contain rounded" alt="Badge" />
-                      <span className="text-[10px] text-brand-600 font-bold">Badge uploaded ✓</span>
-                      <span className="text-[10px] text-muted-foreground">Click to replace</span>
+                      <span className="text-[11px] text-brand-600 font-bold">Badge uploaded ✓</span>
+                      <span className="text-[11px] text-muted-foreground">Click to replace</span>
                     </div>
                   ) : (
                     <div className="flex flex-col items-center gap-1 text-center text-muted-foreground">
                       <ImageIcon className="w-5 h-5" />
                       <span>Click to upload badge image</span>
-                      <span className="text-[10px] text-muted-foreground/60">Fitted square icon</span>
+                      <span className="text-[11px] text-muted-foreground/60">Fitted square icon</span>
                     </div>
                   )}
                 </div>
@@ -199,7 +198,7 @@ export function TierCriteriaModal({ isOpen, editingTier, onClose, onSave }: Tier
           <div className="space-y-2 border-t border-border/60 pt-3">
             <div className="flex items-center justify-between">
               <label className="text-xs font-semibold text-muted-foreground flex items-center gap-1.5 cursor-pointer">
-                Keywords / Tech Stack <span className="text-[10px] text-muted-foreground/60 font-normal">(AI matches loosely)</span>
+                Keywords / Tech Stack <span className="text-[11px] text-muted-foreground/60 font-normal">(AI matches loosely)</span>
               </label>
               <label className="relative inline-flex items-center cursor-pointer">
                 <input
@@ -215,7 +214,7 @@ export function TierCriteriaModal({ isOpen, editingTier, onClose, onSave }: Tier
             <div className={`space-y-2 transition-opacity ${enableKeywords ? 'opacity-100' : 'opacity-40 pointer-events-none'}`}>
               <div className="flex flex-wrap gap-1.5 min-h-[28px]">
                 {tierModalKeywords.map(kw => (
-                  <span key={kw} className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-600 text-[10px] font-bold border border-brand-500/20">
+                  <span key={kw} className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-600 text-[11px] font-bold border border-brand-500/20">
                     {kw}
                     <button type="button" onClick={() => setTierModalKeywords(prev => prev.filter(k => k !== kw))} className="hover:text-red-500 leading-none">×</button>
                   </span>
@@ -260,14 +259,14 @@ export function TierCriteriaModal({ isOpen, editingTier, onClose, onSave }: Tier
 
           {}
           <div className="space-y-3 border-t border-border/60 pt-3">
-            <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
+            <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
               Hard Constraints <span className="normal-case font-normal text-muted-foreground/60">(AI cannot bypass these)</span>
             </p>
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5 bg-muted/20 p-2.5 rounded-xl border border-border/50">
                 <div className="flex items-center justify-between">
-                  <label className="text-[10px] font-semibold text-muted-foreground">Min Score %</label>
+                  <label className="text-[11px] font-semibold text-muted-foreground">Min Score %</label>
                   <label className="relative inline-flex items-center cursor-pointer">
                     <input
                       type="checkbox"
@@ -289,7 +288,7 @@ export function TierCriteriaModal({ isOpen, editingTier, onClose, onSave }: Tier
 
               <div className="space-y-1.5 bg-muted/20 p-2.5 rounded-xl border border-border/50">
                 <div className="flex items-center justify-between">
-                  <label className="text-[10px] font-semibold text-muted-foreground">Max Open Blockers</label>
+                  <label className="text-[11px] font-semibold text-muted-foreground">Max Open Blockers</label>
                   <label className="relative inline-flex items-center cursor-pointer">
                     <input
                       type="checkbox"
@@ -311,7 +310,7 @@ export function TierCriteriaModal({ isOpen, editingTier, onClose, onSave }: Tier
 
               <div className="space-y-1.5 bg-muted/20 p-2.5 rounded-xl border border-border/50">
                 <div className="flex items-center justify-between">
-                  <label className="text-[10px] font-semibold text-muted-foreground">Min Completion %</label>
+                  <label className="text-[11px] font-semibold text-muted-foreground">Min Completion %</label>
                   <label className="relative inline-flex items-center cursor-pointer">
                     <input
                       type="checkbox"
@@ -333,7 +332,7 @@ export function TierCriteriaModal({ isOpen, editingTier, onClose, onSave }: Tier
 
               <div className="space-y-1.5 bg-muted/20 p-2.5 rounded-xl border border-border/50">
                 <div className="flex items-center justify-between">
-                  <label className="text-[10px] font-semibold text-muted-foreground">Min On-Time %</label>
+                  <label className="text-[11px] font-semibold text-muted-foreground">Min On-Time %</label>
                   <label className="relative inline-flex items-center cursor-pointer">
                     <input
                       type="checkbox"
@@ -355,7 +354,7 @@ export function TierCriteriaModal({ isOpen, editingTier, onClose, onSave }: Tier
 
               <div className="space-y-1.5 bg-muted/20 p-2.5 rounded-xl border border-border/50 col-span-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-[10px] font-semibold text-muted-foreground">Min Avg Mentor Rating (1-5)</label>
+                  <label className="text-[11px] font-semibold text-muted-foreground">Min Avg Mentor Rating (1-5)</label>
                   <label className="relative inline-flex items-center cursor-pointer">
                     <input
                       type="checkbox"
@@ -377,9 +376,9 @@ export function TierCriteriaModal({ isOpen, editingTier, onClose, onSave }: Tier
 
               <div className="space-y-1.5 bg-muted/20 p-2.5 rounded-xl border border-border/50 col-span-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-[10px] font-semibold text-muted-foreground">
+                  <label className="text-[11px] font-semibold text-muted-foreground">
                     Min Attendance %
-                    <span className="ml-1 text-[10px] font-normal text-muted-foreground/60">(cohort reviews)</span>
+                    <span className="ml-1 text-[11px] font-normal text-muted-foreground/60">(cohort reviews)</span>
                   </label>
                   <label className="relative inline-flex items-center cursor-pointer">
                     <input
@@ -405,7 +404,7 @@ export function TierCriteriaModal({ isOpen, editingTier, onClose, onSave }: Tier
           {}
           <div className="space-y-2 border-t border-border/60 pt-3">
             <div className="flex items-center justify-between">
-              <label className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider block">
+              <label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider block">
                 Custom AI Rule <span className="normal-case font-normal text-muted-foreground/60">(qualitative)</span>
               </label>
               <label className="relative inline-flex items-center cursor-pointer">
@@ -430,10 +429,10 @@ export function TierCriteriaModal({ isOpen, editingTier, onClose, onSave }: Tier
 
           <div className="space-y-2 border-t border-border/60 pt-3">
             <div>
-              <label className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider block">
+              <label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider block">
                 Mentor &amp; AI checklist <span className="normal-case font-normal text-muted-foreground/60">(optional)</span>
               </label>
-              <p className="mt-1 text-[10px] leading-relaxed text-muted-foreground">
+              <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
                 When added, every item must be confirmed by the reviewer and independently supported by AI evidence before this certificate can be awarded.
               </p>
             </div>
@@ -468,25 +467,6 @@ export function TierCriteriaModal({ isOpen, editingTier, onClose, onSave }: Tier
             </div>
           </div>
         </div>
-
-        {}
-        <div className="px-6 py-4 bg-muted/20 border-t border-border flex justify-end gap-3">
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-4 py-2 border border-border rounded-xl text-xs font-bold text-foreground hover:bg-muted"
-          >
-            Cancel
-          </button>
-          <button
-            type="button"
-            onClick={handleSave}
-            className="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl font-medium text-sm shadow-sm"
-          >
-            Save Certificate Type
-          </button>
-        </div>
-      </div>
-    </div>
+    </Modal>
   );
 }

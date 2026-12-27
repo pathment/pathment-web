@@ -49,6 +49,8 @@ export function TabBar({
           return (
             <button
               key={tab.id}
+              type="button"
+              aria-pressed={active}
               onClick={() => onChange(tab.id)}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
                 active
@@ -75,15 +77,18 @@ export function TabBar({
     );
   }
 
-  // underline variant
+  // underline variant. pb-px: a scrolling row clips the pixel the active line
+  // hangs over the edge.
   return (
-    <div className={`flex gap-1 border-b border-slate-200 ${scroll} ${className}`}>
+    <div className={`flex gap-1 border-b border-slate-200 ${scroll} ${scrollable ? 'pb-px' : ''} ${className}`}>
       {tabs.map((tab) => {
         const Icon = tab.icon;
         const active = activeTab === tab.id;
         return (
           <button
             key={tab.id}
+            type="button"
+            aria-pressed={active}
             onClick={() => onChange(tab.id)}
             className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 transition-colors -mb-px ${
               active

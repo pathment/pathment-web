@@ -26,6 +26,7 @@ import { mentorApi } from '@/lib/services/mentor-api';
 import { menteeApi } from '@/lib/services/mentee-api';
 import { formatDateTime } from '@/lib/utils/datetime';
 import { ProgramPicture } from '@/components/shared/ProgramPicture';
+import { PageHeader } from '@/components/admin/ui';
 
 interface Person {
   id: string; firstName: string; lastName: string; email?: string; role?: string;
@@ -97,8 +98,8 @@ function CreateClanDrawer({ programs, mentors, onClose, onCreated }: {
     >
       <div className="space-y-3">
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Name <span className="text-red-500">*</span></label>
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Clan name (e.g. Phoenix)" className={field} />
+          <label htmlFor="admin-clans-name" className="block text-sm font-medium text-slate-700 mb-1">Name <span className="text-red-500">*</span></label>
+          <input id="admin-clans-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Clan name (e.g. Phoenix)" className={field} />
         </div>
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-1">Program <span className="text-red-500">*</span></label>
@@ -113,15 +114,15 @@ function CreateClanDrawer({ programs, mentors, onClose, onCreated }: {
             value={kind}
             onChange={(value) => setKind(value as 'cohort' | 'standing')}
             options={[
-              { value: 'cohort', label: 'Cohort clan', description: 'Runs with the programme, capped at 25 by default' },
-              { value: 'standing', label: 'Standing clan', description: 'Open-ended mentoring space, no cap, no programme enrolment' },
+              { value: 'cohort', label: 'Cohort clan', description: 'Runs with the program, capped at 25 by default' },
+              { value: 'standing', label: 'Standing clan', description: 'Open-ended mentoring space, no cap, no program enrolment' },
             ]}
             ariaLabel="Clan kind"
           />
           <p className="mt-1 text-xs text-slate-500">
             {kind === 'standing'
-              ? 'A standing clan keeps running after its programme closes. Work done in it does not count toward the programme record.'
-              : 'A cohort clan belongs to the programme intake and closes with it.'}
+              ? 'A standing clan keeps running after its program closes. Work done in it does not count toward the program record.'
+              : 'A cohort clan belongs to the program intake and closes with it.'}
           </p>
         </div>
         <div>
@@ -129,8 +130,8 @@ function CreateClanDrawer({ programs, mentors, onClose, onCreated }: {
           <SelectMenu value={leadMentorId} onChange={setLeadMentorId} options={mentorOpts} placeholder="No lead mentor yet" ariaLabel="Lead mentor" />
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Level label <span className="text-slate-400 font-normal">(optional)</span></label>
-          <input value={levelLabel} onChange={(e) => setLevelLabel(e.target.value)} placeholder="e.g. Intermediate" className={field} />
+          <label htmlFor="admin-clans-level-label-optional" className="block text-sm font-medium text-slate-700 mb-1">Level label <span className="text-slate-400 font-normal">(optional)</span></label>
+          <input id="admin-clans-level-label-optional" value={levelLabel} onChange={(e) => setLevelLabel(e.target.value)} placeholder="e.g. Intermediate" className={field} />
         </div>
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-1">Levels served <span className="text-slate-400 font-normal">(for intake assignment)</span></label>
@@ -141,12 +142,12 @@ function CreateClanDrawer({ programs, mentors, onClose, onCreated }: {
           <ClanAudienceField id="new-clan-audience" value={audience} onChange={setAudience} />
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Countries served <span className="text-slate-400 font-normal">(comma-separated, optional)</span></label>
-          <input value={countries} onChange={(e) => setCountries(e.target.value)} placeholder="e.g. Pakistan, India" className={field} />
+          <label htmlFor="admin-clans-countries-served-comma-separated" className="block text-sm font-medium text-slate-700 mb-1">Countries served <span className="text-slate-400 font-normal">(comma-separated, optional)</span></label>
+          <input id="admin-clans-countries-served-comma-separated" value={countries} onChange={(e) => setCountries(e.target.value)} placeholder="e.g. Pakistan, India" className={field} />
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Tags <span className="text-slate-400 font-normal">(comma-separated)</span></label>
-          <input value={tags} onChange={(e) => setTags(e.target.value)} placeholder="e.g. frontend, react" className={field} />
+          <label htmlFor="admin-clans-tags-comma-separated" className="block text-sm font-medium text-slate-700 mb-1">Tags <span className="text-slate-400 font-normal">(comma-separated)</span></label>
+          <input id="admin-clans-tags-comma-separated" value={tags} onChange={(e) => setTags(e.target.value)} placeholder="e.g. frontend, react" className={field} />
         </div>
       </div>
     </Drawer>
@@ -325,16 +326,16 @@ function ClanDrawer({ clanId, mentors, mentees, onClose, onChanged }: {
                 <ClanAvatarEditor clanId={clanId} name={clan?.name || details.name} avatarUrl={clan?.avatarUrl} onChanged={(avatarUrl) => { setClan(previous => previous ? { ...previous, avatarUrl } : previous); onChanged(); }} />
                 <div className="grid grid-cols-2 gap-2.5">
                   <div className="col-span-2">
-                    <label className="block text-xs font-medium text-slate-500 mb-1">Name</label>
-                    <input value={details.name} onChange={(e) => setDetails((d) => ({ ...d, name: e.target.value }))} className={`w-full ${field}`} />
+                    <label htmlFor="admin-clans-name-2" className="block text-xs font-medium text-slate-500 mb-1">Name</label>
+                    <input id="admin-clans-name-2" value={details.name} onChange={(e) => setDetails((d) => ({ ...d, name: e.target.value }))} className={`w-full ${field}`} />
                   </div>
                   <div className="col-span-2">
-                    <label className="block text-xs font-medium text-slate-500 mb-1">Description</label>
-                    <input value={details.description} onChange={(e) => setDetails((d) => ({ ...d, description: e.target.value }))} placeholder="What this clan is about" className={`w-full ${field}`} />
+                    <label htmlFor="admin-clans-description" className="block text-xs font-medium text-slate-500 mb-1">Description</label>
+                    <input id="admin-clans-description" value={details.description} onChange={(e) => setDetails((d) => ({ ...d, description: e.target.value }))} placeholder="What this clan is about" className={`w-full ${field}`} />
                   </div>
                   <div className="col-span-2">
-                    <label className="block text-xs font-medium text-slate-500 mb-1">WhatsApp group link <span className="font-normal text-slate-400">(emailed to new mentees + shown in-app)</span></label>
-                    <input value={details.whatsappGroupLink} onChange={(e) => setDetails((d) => ({ ...d, whatsappGroupLink: e.target.value }))} placeholder="https://chat.whatsapp.com/…" className={`w-full ${field}`} />
+                    <label htmlFor="admin-clans-whatsapp-group-link-emailed" className="block text-xs font-medium text-slate-500 mb-1">WhatsApp group link <span className="font-normal text-slate-400">(emailed to new mentees + shown in-app)</span></label>
+                    <input id="admin-clans-whatsapp-group-link-emailed" value={details.whatsappGroupLink} onChange={(e) => setDetails((d) => ({ ...d, whatsappGroupLink: e.target.value }))} placeholder="https://chat.whatsapp.com/…" className={`w-full ${field}`} />
                   </div>
                   <div className="col-span-2">
                     <label className="block text-xs font-medium text-slate-500 mb-1">Lead mentor</label>
@@ -342,12 +343,12 @@ function ClanDrawer({ clanId, mentors, mentees, onClose, onChanged }: {
                       options={personOptions(mentors)} placeholder="No lead mentor" ariaLabel="Lead mentor" />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-slate-500 mb-1">Capacity</label>
-                    <input type="number" min={1} value={details.maxMentees} onChange={(e) => setDetails((d) => ({ ...d, maxMentees: e.target.value }))} className={`w-full ${field}`} />
+                    <label htmlFor="admin-clans-capacity" className="block text-xs font-medium text-slate-500 mb-1">Capacity</label>
+                    <input id="admin-clans-capacity" type="number" min={1} value={details.maxMentees} onChange={(e) => setDetails((d) => ({ ...d, maxMentees: e.target.value }))} className={`w-full ${field}`} />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-slate-500 mb-1">Status</label>
-                    <select value={details.status} onChange={(e) => setDetails((d) => ({ ...d, status: e.target.value }))} className={`w-full ${field}`}>
+                    <label htmlFor="admin-clans-status" className="block text-xs font-medium text-slate-500 mb-1">Status</label>
+                    <select id="admin-clans-status" value={details.status} onChange={(e) => setDetails((d) => ({ ...d, status: e.target.value }))} className={`w-full ${field}`}>
                       <option value="active">Active</option>
                       <option value="inactive">Inactive</option>
                       <option value="archived">Archived</option>
@@ -365,13 +366,13 @@ function ClanDrawer({ clanId, mentors, mentees, onClose, onChanged }: {
                   <ClanAudienceField value={details.audience} onChange={(audience) => setDetails((d) => ({ ...d, audience }))} />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-500 mb-1">Countries served <span className="text-slate-400 font-normal">(comma-separated)</span></label>
-                  <input value={details.countries} onChange={(e) => setDetails((d) => ({ ...d, countries: e.target.value }))} placeholder="e.g. Pakistan, India" className={`w-full ${field}`} />
+                  <label htmlFor="admin-clans-countries-served-comma-separated-2" className="block text-xs font-medium text-slate-500 mb-1">Countries served <span className="text-slate-400 font-normal">(comma-separated)</span></label>
+                  <input id="admin-clans-countries-served-comma-separated-2" value={details.countries} onChange={(e) => setDetails((d) => ({ ...d, countries: e.target.value }))} placeholder="e.g. Pakistan, India" className={`w-full ${field}`} />
                   <p className="text-xs text-slate-400 mt-1">Candidates from these countries are matched here. None = any country.</p>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-500 mb-1">Tags <span className="text-slate-400 font-normal">(comma-separated)</span></label>
-                  <input value={details.tags} onChange={(e) => setDetails((d) => ({ ...d, tags: e.target.value }))} placeholder="e.g. frontend, react" className={`w-full ${field}`} />
+                  <label htmlFor="admin-clans-tags-comma-separated-2" className="block text-xs font-medium text-slate-500 mb-1">Tags <span className="text-slate-400 font-normal">(comma-separated)</span></label>
+                  <input id="admin-clans-tags-comma-separated-2" value={details.tags} onChange={(e) => setDetails((d) => ({ ...d, tags: e.target.value }))} placeholder="e.g. frontend, react" className={`w-full ${field}`} />
                 </div>
               </div>
 
@@ -765,15 +766,15 @@ function AdminClansInner() {
 
   return (
     <div className="space-y-6">
-      <div className="admin-page-heading flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-slate-900 mb-2">Clans</h1>
-          <p className="text-slate-600">Mentor-led groups inside each program. Place a mentee in a clan to assign them.</p>
-        </div>
-        <button onClick={() => setCreating(true)} className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-700 shrink-0">
+      <PageHeader
+        title="Clans"
+        subtitle="Mentor-led groups inside each program. Place a mentee in a clan to assign them."
+        actions={
+          <button onClick={() => setCreating(true)} className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-700 shrink-0">
           <Plus className="w-4 h-4" />New clan
         </button>
-      </div>
+        }
+      />
 
       {loading && clans.length === 0 ? (
         <div className="flex items-center justify-center py-20"><Loader2 className="w-8 h-8 animate-spin text-brand-600" /></div>
@@ -898,7 +899,7 @@ function AdminClansInner() {
               )}
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-3xl border border-border bg-card">
+            <div className="relative overflow-x-auto rounded-3xl border border-border bg-card">
               <table className="admin-table"><caption>Clan directory</caption>
                 <thead><tr><th><span className="sr-only">Selection</span></th><th>Clan & program</th><th>Lead mentor</th><th>Mentees</th><th>Mentors</th><th>Public joining</th><th><span className="sr-only">Manage</span></th></tr></thead>
                 <tbody>{clans.map((c) => {

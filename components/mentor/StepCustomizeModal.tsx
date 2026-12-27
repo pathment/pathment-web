@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { X, Plus, CheckCircle2, Clock, Award, RotateCcw } from 'lucide-react';
+import { Modal, cancelButton, primaryButton } from '@/components/shared/Modal';
 import RichTextEditor from '@/components/shared/RichTextEditor';
 import { ResourceLink } from '@/components/shared/ResourceLink';
 import { cleanHtml } from '@/lib/utils/html';
@@ -50,12 +51,6 @@ export function StepCustomizeModal({
   const [resources, setResources] = useState<ResourceItem[]>(ovRes ? ovRes.map((r) => ({ title: r.title || '', url: r.url || '', resourceType: r.resourceType || 'reading' })) : baseResources);
   const [resourcesTouched, setResourcesTouched] = useState(false);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [onClose]);
-
   const setRes = (i: number, patch: Partial<ResourceItem>) => { setResourcesTouched(true); setResources((p) => p.map((r, idx) => (idx === i ? { ...r, ...patch } : r))); };
   const addRes = () => { setResourcesTouched(true); setResources((p) => [...p, { title: '', url: '', resourceType: 'reading' }]); };
   const removeRes = (i: number) => { setResourcesTouched(true); setResources((p) => p.filter((_, idx) => idx !== i)); };
@@ -88,19 +83,20 @@ export function StepCustomizeModal({
   const isHtml = description ? /<[a-z][\s\S]*>/i.test(description) : false;
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/50" onClick={onClose} />
-      <div className="relative w-full max-w-lg max-h-[88vh] bg-card rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col">
-        <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-slate-200 dark:border-slate-700 shrink-0">
-          <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Step {index + 1}</p>
-            <h2 className="font-semibold text-slate-900 truncate">{mode === 'edit' ? title || step.title : step.title}</h2>
-          </div>
-          <button onClick={onClose} className="p-1.5 text-slate-400 hover:bg-slate-100 rounded-lg shrink-0"><X className="w-5 h-5" /></button>
-        </div>
-
+    <Modal
+      title={mode === 'edit' ? title || step.title : step.title}
+      subtitle={`Step ${index + 1}`}
+      onClose={onClose}
+      size="md"
+      footer={
+        <>
+          <button type="button" onClick={onClose} className={cancelButton}>{editable ? 'Cancel' : 'Close'}</button>
+          {editable && mode === 'edit' && <button type="button" onClick={save} className={primaryButton}>Save changes</button>}
+        </>
+      }
+    >
         {editable && (
-          <div className="px-5 pt-3 shrink-0">
+          <div className="mb-4">
             <div className="inline-flex rounded-lg border border-slate-200 p-0.5 text-sm">
               <button onClick={() => setMode('view')} className={`px-3 py-1 rounded-md font-medium ${mode === 'view' ? 'bg-brand-600 text-white' : 'text-slate-600'}`}>View</button>
               <button onClick={() => setMode('edit')} className={`px-3 py-1 rounded-md font-medium ${mode === 'edit' ? 'bg-brand-600 text-white' : 'text-slate-600'}`}>Customize{menteeLabel ? ` for ${menteeLabel}` : ''}</button>
@@ -108,7 +104,7 @@ export function StepCustomizeModal({
           </div>
         )}
 
-        <div className="flex-1 overflow-y-auto px-5 py-4">
+        <div>
           {mode === 'view' ? (
             <div className="space-y-4">
               <div className="flex flex-wrap items-center gap-2">
@@ -148,10 +144,10 @@ export function StepCustomizeModal({
           ) : (
             <div className="space-y-4">
               <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">These changes apply to {menteeLabel || 'this mentee'} only. The roadmap step stays unchanged.</p>
-              <div><label className={label}>Title</label><input value={title} onChange={(e) => setTitle(e.target.value)} className={field} /></div>
+              <div><label htmlFor="step-customize-modal-title" className={label}>Title</label><input id="step-customize-modal-title" value={title} onChange={(e) => setTitle(e.target.value)} className={field} /></div>
               <div><label className={label}>Description</label><RichTextEditor content={description} onChange={setDescription} placeholder="Describe this step for the mentee…" minHeight="140px" /></div>
-              <div><label className={label}>Deliverable</label><textarea value={deliverable} onChange={(e) => setDeliverable(e.target.value)} rows={2} className={field} /></div>
-              <div><label className={label}>Acceptance criteria <span className="text-slate-400 font-normal">(one per line)</span></label><textarea value={criteria} onChange={(e) => setCriteria(e.target.value)} rows={3} className={field} /></div>
+              <div><label htmlFor="step-customize-modal-deliverable" className={label}>Deliverable</label><textarea id="step-customize-modal-deliverable" value={deliverable} onChange={(e) => setDeliverable(e.target.value)} rows={2} className={field} /></div>
+              <div><label htmlFor="step-customize-modal-acceptance-criteria-one-per" className={label}>Acceptance criteria <span className="text-slate-400 font-normal">(one per line)</span></label><textarea id="step-customize-modal-acceptance-criteria-one-per" value={criteria} onChange={(e) => setCriteria(e.target.value)} rows={3} className={field} /></div>
               <div>
                 <label className={label}>Resources</label>
                 <div className="space-y-2">
@@ -165,19 +161,11 @@ export function StepCustomizeModal({
                   <button onClick={addRes} className="inline-flex items-center gap-1 text-sm text-brand-600 hover:text-brand-700"><Plus className="w-4 h-4" />Add resource</button>
                 </div>
               </div>
-              <div><label className={label}>Mentor note <span className="text-slate-400 font-normal">(shown to the mentee)</span></label><textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} placeholder="e.g. Use this resource instead of the original." className={field} /></div>
+              <div><label htmlFor="step-customize-modal-mentor-note-shown-to" className={label}>Mentor note <span className="text-slate-400 font-normal">(shown to the mentee)</span></label><textarea id="step-customize-modal-mentor-note-shown-to" value={note} onChange={(e) => setNote(e.target.value)} rows={2} placeholder="e.g. Use this resource instead of the original." className={field} /></div>
               <button onClick={resetToDefault} className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-700"><RotateCcw className="w-3.5 h-3.5" />Reset to roadmap default</button>
             </div>
           )}
         </div>
-
-        <div className="flex justify-end gap-2 px-5 py-3.5 border-t border-slate-200 dark:border-slate-700 shrink-0">
-          <button onClick={onClose} className="px-4 py-2 rounded-lg border border-slate-200 text-slate-700 text-sm">{editable ? 'Cancel' : 'Close'}</button>
-          {editable && mode === 'edit' && (
-            <button onClick={save} className="px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium">Save customization</button>
-          )}
-        </div>
-      </div>
-    </div>
+    </Modal>
   );
 }

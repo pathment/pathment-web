@@ -21,6 +21,7 @@ import { useProgramDetail } from '@/lib/hooks/admin';
 import { MenuPanel } from '@/components/shared/MenuPanel';
 import { useConfirm } from '@/lib/context/ConfirmContext';
 import { EditProgramDrawer } from '@/components/admin/EditProgramDrawer';
+import { formatDate } from '@/lib/utils/datetime';
 import { ProgramCompletionPanel } from '@/components/admin/ProgramCompletionPanel';
 import { completionApi } from '@/lib/services/program-completion-api';
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
@@ -204,12 +205,6 @@ export default function ProgramDetails() {
 
   return (
     <>
-      <ProgramCompletionPanel
-        programId={id}
-        programName={program.name}
-        status={program.status}
-        onClosed={() => { void refetch(); }}
-      />
       {/* Header */}
       <div className="mb-8">
         <Link
@@ -217,7 +212,7 @@ export default function ProgramDetails() {
           className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 mb-4"
         >
           <ArrowLeft className="w-5 h-5" />
-          Back to Programs
+          Back to programs
         </Link>
         
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
@@ -351,7 +346,7 @@ export default function ProgramDetails() {
             <div className="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
               <Clock className="w-5 h-5 text-blue-600" />
             </div>
-            <span className="text-slate-600 text-sm">Duration (Weeks)</span>
+            <span className="text-slate-600 text-sm">Weeks</span>
           </div>
           <div className="text-slate-900 text-2xl">{program.totalDurationWeeks || 'N/A'}</div>
         </div>
@@ -390,7 +385,7 @@ export default function ProgramDetails() {
         <div className="grid lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
             <div className="bg-card rounded-2xl p-6 border border-slate-200">
-              <h2 className="text-slate-900 mb-4">Program Information</h2>
+              <h2 className="text-slate-900 mb-4">About this program</h2>
               <div className="space-y-4">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
@@ -398,16 +393,16 @@ export default function ProgramDetails() {
                     <div className="text-slate-900">{program.type}</div>
                   </div>
                   <div>
-                    <div className="text-slate-600 text-sm mb-1">Hours Per Week</div>
-                    <div className="text-slate-900">{program.estimatedHoursPerWeek}</div>
+                    <div className="text-slate-600 text-sm mb-1">Hours per week</div>
+                    <div className="text-slate-900">{program.estimatedHoursPerWeek || 'Not set'}</div>
                   </div>
                   <div>
-                    <div className="text-slate-600 text-sm mb-1">Start Date</div>
-                    <div className="text-slate-900">{program.startDate ? new Date(program.startDate).toLocaleDateString() : new Date(program.createdAt).toLocaleDateString()}</div>
+                    <div className="text-slate-600 text-sm mb-1">Starts</div>
+                    <div className="text-slate-900">{formatDate(program.startDate || program.createdAt)}</div>
                   </div>
                   <div>
-                    <div className="text-slate-600 text-sm mb-1">End Date</div>
-                    <div className="text-slate-900">{program.endDate ? new Date(program.endDate).toLocaleDateString() : 'Ongoing'}</div>
+                    <div className="text-slate-600 text-sm mb-1">Ends</div>
+                    <div className="text-slate-900">{program.endDate ? formatDate(program.endDate) : 'Ongoing'}</div>
                   </div>
                 </div>
               </div>
@@ -425,7 +420,7 @@ export default function ProgramDetails() {
                 </Link>
               </div>
               <p className="text-slate-600 text-sm">
-                Curriculum is authored as <span className="font-medium">linear roadmaps</span> in the Roadmaps area;
+                Curriculum is authored as <span className="font-medium">linear roadmaps</span>{' '}in the Roadmaps area;
                 mentors import &amp; assign them to mentees. Mentors are matched to mentees directly via clans.
               </p>
             </div>
@@ -435,12 +430,22 @@ export default function ProgramDetails() {
             <div className="bg-card rounded-2xl p-6 border border-slate-200">
               <h3 className="text-slate-900 mb-2">Enrollments</h3>
               <p className="text-slate-600 text-sm">
-                Review and approve mentee enrollment requests in the <span className="font-medium">Enrollments</span> tab.
+                Requests to join are reviewed and approved in <Link href={enrollmentsHref} className="font-medium text-brand-700 hover:underline">Enrollments</Link>.
               </p>
             </div>
           </div>
         </div>
       )}
+
+      {/* Closing it comes last: it is done once, and the program is what people open this for. */}
+      <div className="mt-8">
+        <ProgramCompletionPanel
+          programId={id}
+          programName={program.name}
+          status={program.status}
+          onClosed={() => { void refetch(); }}
+        />
+      </div>
 
       {editOpen && (
         <EditProgramDrawer

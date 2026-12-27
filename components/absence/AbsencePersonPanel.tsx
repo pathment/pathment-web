@@ -17,6 +17,7 @@ import {
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
 import { PaymentToConfirm, Screenshot } from './AbsencePayments';
 import { ChargeStatus, fieldClass, Pill, primaryButton, quietButton, RowsSkeleton } from './AbsenceParts';
+import { formatDateTime } from '@/lib/utils/datetime';
 
 const MARK = {
   present: { label: 'Present', className: 'bg-emerald-500' },
@@ -182,7 +183,7 @@ export function AbsencePersonPanel({ scope, clanId, menteeId, canManage = true, 
             {data.activity.map((e) => (
               <li key={e.id} className="text-sm">
                 <p className="text-foreground">{e.text}</p>
-                <p className="text-xs text-muted-foreground">{e.actorName} · {new Date(e.createdAt).toLocaleString()}</p>
+                <p className="text-xs text-muted-foreground">{e.actorName} · {formatDateTime(e.createdAt)}</p>
               </li>
             ))}
           </ul>

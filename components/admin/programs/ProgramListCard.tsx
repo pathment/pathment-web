@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { Users, Calendar } from 'lucide-react';
+import { formatDate } from '@/lib/utils/datetime';
 
 interface Program {
   id: string;
@@ -49,7 +50,7 @@ export function ProgramListCard({ programs = [] }: ProgramListCardProps) {
                       </span>
                       <span className="flex items-center gap-1">
                         <Calendar className="w-4 h-4" />
-                        {program.startDate ? new Date(program.startDate).toLocaleDateString() : 'No date'}
+                        {program.startDate ? formatDate(program.startDate) : 'No date'}
                       </span>
                     </div>
                   </div>

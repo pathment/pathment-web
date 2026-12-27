@@ -201,7 +201,7 @@ export function EditProgramDrawer({ program, onClose, onSaved }: EditProgramDraw
           <label htmlFor="ep-tag" className={labelCls}>Tags</label>
           <div className="flex gap-2">
             <input id="ep-tag" value={tagInput} onChange={(e) => setTagInput(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addItem(tagInput, tags, setTags, () => setTagInput('')); } }} placeholder="Add a tag…" className={field} />
-            <button type="button" onClick={() => addItem(tagInput, tags, setTags, () => setTagInput(''))} className="px-3 py-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm shrink-0"><Plus className="w-4 h-4" /></button>
+            <button type="button" aria-label="Add tag" onClick={() => addItem(tagInput, tags, setTags, () => setTagInput(''))} className="px-3 py-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm shrink-0"><Plus className="w-4 h-4" /></button>
           </div>
           <Chips items={tags} onRemove={(v) => removeItem(v, tags, setTags)} />
         </div>
@@ -211,7 +211,7 @@ export function EditProgramDrawer({ program, onClose, onSaved }: EditProgramDraw
           <label htmlFor="ep-out" className={labelCls}>Learning outcomes</label>
           <div className="flex gap-2">
             <input id="ep-out" value={outcomeInput} onChange={(e) => setOutcomeInput(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addItem(outcomeInput, learningOutcomes, setLearningOutcomes, () => setOutcomeInput('')); } }} placeholder="Add an outcome…" className={field} />
-            <button type="button" onClick={() => addItem(outcomeInput, learningOutcomes, setLearningOutcomes, () => setOutcomeInput(''))} className="px-3 py-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm shrink-0"><Plus className="w-4 h-4" /></button>
+            <button type="button" aria-label="Add outcome" onClick={() => addItem(outcomeInput, learningOutcomes, setLearningOutcomes, () => setOutcomeInput(''))} className="px-3 py-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm shrink-0"><Plus className="w-4 h-4" /></button>
           </div>
           <Chips items={learningOutcomes} onRemove={(v) => removeItem(v, learningOutcomes, setLearningOutcomes)} />
         </div>
@@ -221,7 +221,7 @@ export function EditProgramDrawer({ program, onClose, onSaved }: EditProgramDraw
           <label htmlFor="ep-pre" className={labelCls}>Prerequisites</label>
           <div className="flex gap-2">
             <input id="ep-pre" value={prerequisiteInput} onChange={(e) => setPrerequisiteInput(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addItem(prerequisiteInput, prerequisites, setPrerequisites, () => setPrerequisiteInput('')); } }} placeholder="Add a prerequisite…" className={field} />
-            <button type="button" onClick={() => addItem(prerequisiteInput, prerequisites, setPrerequisites, () => setPrerequisiteInput(''))} className="px-3 py-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm shrink-0"><Plus className="w-4 h-4" /></button>
+            <button type="button" aria-label="Add prerequisite" onClick={() => addItem(prerequisiteInput, prerequisites, setPrerequisites, () => setPrerequisiteInput(''))} className="px-3 py-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm shrink-0"><Plus className="w-4 h-4" /></button>
           </div>
           <Chips items={prerequisites} onRemove={(v) => removeItem(v, prerequisites, setPrerequisites)} />
         </div>

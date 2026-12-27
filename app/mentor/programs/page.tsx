@@ -13,8 +13,8 @@ export default function MentorProgramsPage() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-slate-900 mb-2">My programs</h1>
-        <p className="text-slate-600">Programs you are mentoring in</p>
+        <h1 className="page-title text-slate-900 mb-1">My programs</h1>
+        <p className="text-sm text-slate-500">Programs you are mentoring in</p>
       </div>
 
       {loading ? (

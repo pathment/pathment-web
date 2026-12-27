@@ -20,7 +20,7 @@ const LABELS: Record<FacetKey, { name: string; options: [string, string][] }> = 
   availability: { name: 'Availability', options: [['all', 'Any availability'], ['taking', 'Taking people'], ['not', 'Not taking people']] },
   kind: { name: 'Type', options: [['all', 'All types'], ['cohort', 'Cohort'], ['standing', 'Standing']] },
   audience: { name: 'For', options: [['all', 'Girls, boys or mixed'], ['female', 'Girls'], ['male', 'Boys'], ['mixed', 'Mixed']] },
-  state: { name: 'Status', options: [['all', 'Any status'], ['active', 'Active'], ['inactive', 'Paused or ended'], ['finished', 'Finished programme']] },
+  state: { name: 'Status', options: [['all', 'Any status'], ['active', 'Active'], ['inactive', 'Paused or ended'], ['finished', 'Finished program']] },
   level: { name: 'Level', options: [] },
 };
 

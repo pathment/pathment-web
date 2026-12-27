@@ -281,8 +281,8 @@ export default function PlatformUpdatesPage() {
       >
         <div className="space-y-5">
           <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-700 mb-1.5">Title</label>
-            <input
+            <label htmlFor="platform-updates-title" className="block text-sm font-medium text-slate-700 dark:text-slate-700 mb-1.5">Title</label>
+            <input id="platform-updates-title"
               value={form.title}
               onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
               placeholder="e.g. Customize a task for one mentee"
@@ -331,8 +331,8 @@ export default function PlatformUpdatesPage() {
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-slate-700 mb-1.5">Action link <span className="text-slate-400 font-normal">(optional)</span></label>
-              <input
+              <label htmlFor="platform-updates-action-link-optional" className="block text-sm font-medium text-slate-700 dark:text-slate-700 mb-1.5">Action link <span className="text-slate-400 font-normal">(optional)</span></label>
+              <input id="platform-updates-action-link-optional"
                 value={form.actionUrl || ''}
                 onChange={(e) => setForm((f) => ({ ...f, actionUrl: e.target.value }))}
                 placeholder="/mentor/roadmaps"
@@ -340,8 +340,8 @@ export default function PlatformUpdatesPage() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-slate-700 mb-1.5">Link label</label>
-              <input
+              <label htmlFor="platform-updates-link-label" className="block text-sm font-medium text-slate-700 dark:text-slate-700 mb-1.5">Link label</label>
+              <input id="platform-updates-link-label"
                 value={form.actionLabel || ''}
                 onChange={(e) => setForm((f) => ({ ...f, actionLabel: e.target.value }))}
                 placeholder="Try it"

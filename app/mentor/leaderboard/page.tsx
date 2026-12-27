@@ -9,7 +9,7 @@ import type { RankedMentee, UnrankedMentee } from '@/lib/services/performance-ap
 import { Avatar } from '@/components/shared/Avatar';
 
 /**
- * Cohort standings.
+ * Clan leaderboard.
  *
  * The score is NOT worked out here. It used to be: this page had a five factor
  * composite and /mentor/scores had a different three factor one, so the same
@@ -82,10 +82,10 @@ function LiveLeaderboard({
   }, [performance]);
 
   return (
-    <div className="space-y-6 max-w-3xl">
+    <div className="space-y-6 max-w-5xl">
       <div>
-        <h1 className="text-slate-900 mb-1">Cohort standings</h1>
-        <p className="text-slate-600">
+        <h1 className="page-title text-slate-900 mb-1">Clan leaderboard</h1>
+        <p className="text-sm text-slate-500">
           One score, worked out on the server, so it matches everywhere it is shown.
         </p>
         <div className="mt-3 flex items-start gap-2 rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 max-w-xl">

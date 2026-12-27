@@ -40,6 +40,7 @@ import { NewPlaylistDrawer, PlaylistDrawer } from '@/components/shared/talks/Pla
 import { SaveToPlaylistDrawer } from '@/components/shared/talks/SaveToPlaylistDrawer';
 import { SafestreamList } from '@/components/shared/talks/SafestreamList';
 import { matchingTopic, useSafestreamVideos } from '@/lib/hooks/useSafestream';
+import { TabBar } from '@/components/admin/ui';
 import { useTalkPlaylists } from '@/lib/hooks/useTalkPlaylists';
 
 export default function TalksView() {
@@ -111,8 +112,8 @@ export default function TalksView() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4 rounded-3xl border border-border bg-card p-6">
         <div>
-          <h1 className="text-2xl font-semibold text-foreground mb-2">Talks Library</h1>
-          <p className="text-slate-600 dark:text-slate-400">
+          <h1 className="page-title text-slate-900 mb-1">Talks library</h1>
+          <p className="text-sm text-slate-500">
             Talks shared by mentors and admins, on their own or as a playlist to follow in order.
           </p>
         </div>
@@ -136,21 +137,11 @@ export default function TalksView() {
         </div>
       </div>
 
-      <div className="flex gap-1 border-b border-border">
-        {(['talks', 'playlists'] as const).map((key) => (
-          <button
-            key={key}
-            type="button"
-            aria-pressed={view === key}
-            onClick={() => setView(key)}
-            className={`-mb-px border-b-2 px-4 py-2.5 text-sm font-medium capitalize ${
-              view === key ? 'border-brand-600 text-brand-700 dark:text-brand-400' : 'border-transparent text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            {key}
-          </button>
-        ))}
-      </div>
+      <TabBar
+        tabs={[{ id: 'talks', label: 'Talks' }, { id: 'playlists', label: 'Playlists' }]}
+        activeTab={view}
+        onChange={(id) => setView(id as 'talks' | 'playlists')}
+      />
 
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative flex-1 min-w-48">
@@ -672,10 +663,10 @@ function TalkEditorDrawer({
         )}
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+          <label htmlFor="talks-view-talk-title" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
             Talk Title <span className="text-rose-500">*</span>
           </label>
-          <input
+          <input id="talks-view-talk-title"
             value={title}
             onChange={(e) => { editedRef.current.title = true; setTitle(e.target.value); }}
             placeholder="e.g. How great leaders inspire action"
@@ -685,10 +676,10 @@ function TalkEditorDrawer({
 
         <div className="grid sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+            <label htmlFor="talks-view-speaker-presenter" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
               Speaker / Presenter
             </label>
-            <input
+            <input id="talks-view-speaker-presenter"
               value={speaker}
               onChange={(e) => { editedRef.current.speaker = true; setSpeaker(e.target.value); }}
               placeholder={resolvingUrl ? 'Reading the video…' : 'e.g. Simon Sinek'}
@@ -696,10 +687,10 @@ function TalkEditorDrawer({
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+            <label htmlFor="talks-view-duration-minutes" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
               Duration (minutes)
             </label>
-            <input
+            <input id="talks-view-duration-minutes"
               type="number"
               min={1}
               value={durationMins}
@@ -711,11 +702,11 @@ function TalkEditorDrawer({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+          <label htmlFor="talks-view-resource-url" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
             Resource URL <span className="text-rose-500">*</span>
           </label>
           <div className="relative">
-            <input
+            <input id="talks-view-resource-url"
               value={url}
               onChange={(e) => {
                 setUrl(e.target.value);
@@ -817,10 +808,10 @@ function TalkEditorDrawer({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+          <label htmlFor="talks-view-description-key-takeaways" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
             Description & Key Takeaways
           </label>
-          <textarea
+          <textarea id="talks-view-description-key-takeaways"
             rows={3}
             value={description}
             onChange={(e) => { editedRef.current.description = true; setDescription(e.target.value); }}
@@ -951,11 +942,11 @@ function CategoriesManagerDrawer({
     >
       <div className="space-y-6">
         <div>
-          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+          <label htmlFor="talks-view-create-new-category" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
             Create new category
           </label>
           <div className="flex gap-2">
-            <input
+            <input id="talks-view-create-new-category"
               value={newCatName}
               onChange={(e) => setNewCatName(e.target.value)}
               placeholder="e.g. System Design, Public Speaking"

@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { Compass, Plus, Trash2, Loader2, Save } from 'lucide-react';
 import { useMentorSpec } from '@/lib/hooks/shared/useMentorSpec';
 import type { MentorSpec } from '@/lib/services/mentor-spec-api';
+import { PageHeader } from '@/components/admin/ui';
 
 const field = 'w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500';
 
@@ -28,21 +29,21 @@ export default function AdminMentorSpecPage() {
 
   return (
     <div className="space-y-6 max-w-5xl">
-      <div className="admin-page-heading flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-slate-900 mb-1 flex items-center gap-2"><Compass className="w-5 h-5 text-brand-600" /> Mentor handbook</h1>
-          <p className="text-slate-600 text-sm">The shared guide for every mentor. Changes are published when you save.</p>
-        </div>
-        <button onClick={submit} disabled={saving} className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-50 shrink-0">
+      <PageHeader
+        title="Mentor handbook"
+        subtitle="The shared guide for every mentor. Changes are published when you save."
+        actions={
+          <button onClick={submit} disabled={saving} className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-50 shrink-0">
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />} Save
         </button>
-      </div>
+        }
+      />
 
       <nav aria-label="Handbook sections" className="flex flex-wrap gap-2">
         {['Intro','Principles','Time commitment','Responsibilities','Code of conduct','FAQs'].map(title => <a key={title} href={`#handbook-${title.toLowerCase().replaceAll(' ','-')}`} className="rounded-full border border-border bg-card px-4 py-2 text-sm hover:bg-muted">{title}</a>)}
       </nav>
       <Section title="Intro">
-        <textarea value={draft.intro} onChange={(e) => set({ intro: e.target.value })} rows={2} className={`${field} resize-none`} />
+        <textarea aria-label="Intro" value={draft.intro} onChange={(e) => set({ intro: e.target.value })} rows={2} className={`${field} resize-none`} />
       </Section>
 
       <Section title="Principles" onAdd={() => set({ principles: [...draft.principles, { title: '', body: '' }] })}>

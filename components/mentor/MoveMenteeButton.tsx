@@ -5,24 +5,82 @@ import { ArrowRightLeft, Sparkles } from 'lucide-react';
 
 import { MoveMenteeDrawer } from '@/components/mentor/MoveMenteeDrawer';
 import { ComingSoon } from '@/components/shared/ComingSoon';
+import { Modal, primaryButton } from '@/components/shared/Modal';
 import { mentorApi, type TransferConfig } from '@/lib/services/mentor-api';
 import { usePermissions } from '@/lib/hooks/usePermissions';
 import { PERMISSIONS } from '@/lib/config/permissions';
 
 /**
- * MoveMenteeButton — the single entry point to "move this mentee to another
- * clan", used from the mentee's profile and from the cohort-review panel.
+ * The release gate and the panel for moving a mentee to another clan, apart
+ * from the button. A menu closes when something in it is picked and takes its
+ * contents with it, so the caller renders `dialog` outside the menu.
  *
- * It owns the release gate so no caller has to think about it:
- *   - before the release date → a button that opens a "Coming soon" teaser
- *     (mentors get to anticipate the feature instead of never noticing it), and
- *     the server refuses the write anyway.
- *   - for a week after release → the same button with a "New" dot, so people
- *     spot a capability that wasn't there yesterday.
- *   - after that → just a button.
+ *   - before the release date → `start` opens a "Coming soon" teaser (mentors
+ *     get to anticipate the feature instead of never noticing it), and the
+ *     server refuses the write anyway.
+ *   - for a week after release → `isNew`, so people spot a capability that
+ *     wasn't there yesterday.
  *
- * Hidden entirely for anyone without `mentee.transfer` (a co-mentor whose lead
- * turned it off), so nobody is offered an action they'd be refused.
+ * `available` is false for anyone without `mentee.transfer` (a co-mentor whose
+ * lead turned it off), so nobody is offered an action they'd be refused.
+ */
+export function useMoveMentee({ menteeId, menteeName, onMoved }: {
+  menteeId: string;
+  menteeName?: string;
+  onMoved?: () => void;
+}) {
+  const { can, loading: permsLoading } = usePermissions();
+  const [config, setConfig] = useState<TransferConfig | null>(null);
+  const [open, setOpen] = useState(false);
+  const [teasing, setTeasing] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    mentorApi.transfers.config()
+      .then((r) => { if (alive) setConfig(r.data ?? null); })
+      .catch(() => { /* no config → offer nothing rather than a broken action */ });
+    return () => { alive = false; };
+  }, []);
+
+  // Wait for permissions before deciding — rendering then yanking the action is
+  // worse than a beat of nothing.
+  const available = !permsLoading && can(PERMISSIONS.MENTEE_TRANSFER) && !!config;
+  const start = () => (config?.enabled ? setOpen(true) : setTeasing(true));
+
+  const dialog = available && config ? (
+    <>
+      {open && config.enabled && (
+        <MoveMenteeDrawer
+          menteeId={menteeId}
+          menteeName={menteeName}
+          onClose={() => setOpen(false)}
+          onSent={onMoved}
+        />
+      )}
+
+      {teasing && !config.enabled && (
+        <Modal title="Coming soon" onClose={() => setTeasing(false)} footer={<button type="button" onClick={() => setTeasing(false)} className={primaryButton}>Got it</button>}>
+            <ComingSoon
+              title="Move a mentee to another clan"
+              description={`Hand a mentee to the mentor who fits them best. You pick the clan, their lead mentor accepts, and the move happens exactly as an admin move would. Available ${formatRelease(config.releaseAt)}.`}
+              icon={<ArrowRightLeft className="h-5 w-5" />}
+              features={[
+                { icon: <Sparkles className="h-3 w-3 text-brand-500" />, label: 'No admin needed' },
+                { icon: <Sparkles className="h-3 w-3 text-brand-500" />, label: 'They accept or decline' },
+                { icon: <Sparkles className="h-3 w-3 text-brand-500" />, label: 'Progress moves with them' },
+              ]}
+            />
+        </Modal>
+      )}
+    </>
+  ) : null;
+
+  return { available, isNew: !!config?.isNew, start, dialog };
+}
+
+/**
+ * MoveMenteeButton — a one-click entry point to "move this mentee to another
+ * clan", for tight rows like the clan review card. Same gate as useMoveMentee.
  */
 export function MoveMenteeButton({
   menteeId, menteeName, variant = 'button', className = '', onMoved, disabled = false,
@@ -37,29 +95,11 @@ export function MoveMenteeButton({
   onMoved?: () => void;
   disabled?: boolean;
 }) {
-  const { can, loading: permsLoading } = usePermissions();
-  const [config, setConfig] = useState<TransferConfig | null>(null);
-  const [open, setOpen] = useState(false);
-  const [teasing, setTeasing] = useState(false);
-
-  useEffect(() => {
-    let alive = true;
-    mentorApi.transfers.config()
-      .then((r) => { if (alive) setConfig(r.data ?? null); })
-      .catch(() => { /* no config → render nothing rather than a broken action */ });
-    return () => { alive = false; };
-  }, []);
-
-  // Wait for permissions before deciding — rendering then yanking the button is
-  // worse than a beat of nothing.
-  if (permsLoading || !can(PERMISSIONS.MENTEE_TRANSFER) || !config) return null;
+  const { available, isNew, start, dialog } = useMoveMentee({ menteeId, menteeName, onMoved });
+  if (!available) return null;
 
   const label = 'Move to another clan';
-  const onClick = () => {
-    if (disabled) return;
-    if (config.enabled) setOpen(true);
-    else setTeasing(true);
-  };
+  const onClick = () => { if (!disabled) start(); };
 
   return (
     <>
@@ -72,7 +112,7 @@ export function MoveMenteeButton({
           className={`relative p-1.5 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 disabled:opacity-50 ${className}`}
         >
           <ArrowRightLeft className="w-4 h-4" />
-          {config.isNew && <NewDot />}
+          {isNew && <NewDot />}
         </button>
       ) : variant === 'compact' ? (
         <button
@@ -81,7 +121,7 @@ export function MoveMenteeButton({
           className={`relative inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-brand-700 disabled:opacity-50 ${className}`}
         >
           <ArrowRightLeft className="w-3.5 h-3.5" /> {label}
-          {config.isNew && <NewDot />}
+          {isNew && <NewDot />}
         </button>
       ) : (
         <button
@@ -91,47 +131,17 @@ export function MoveMenteeButton({
           className={`relative inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-card px-3 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:border-brand-300 hover:bg-slate-50 hover:text-brand-700 disabled:opacity-50 ${className}`}
         >
           <ArrowRightLeft className="w-4 h-4" /> {label}
-          {config.isNew && <NewBadge />}
+          {isNew && <NewBadge />}
         </button>
       )}
 
-      {open && config.enabled && (
-        <MoveMenteeDrawer
-          menteeId={menteeId}
-          menteeName={menteeName}
-          onClose={() => setOpen(false)}
-          onSent={onMoved}
-        />
-      )}
-
-      {teasing && !config.enabled && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => setTeasing(false)}>
-          <div className="w-full max-w-md" onClick={(e) => e.stopPropagation()}>
-            <ComingSoon
-              title="Move a mentee to another clan"
-              description={`Hand a mentee to the mentor who fits them best. You pick the clan, their lead mentor accepts, and the move happens exactly as an admin move would. Available ${formatRelease(config.releaseAt)}.`}
-              icon={<ArrowRightLeft className="h-5 w-5" />}
-              features={[
-                { icon: <Sparkles className="h-3 w-3 text-brand-500" />, label: 'No admin needed' },
-                { icon: <Sparkles className="h-3 w-3 text-brand-500" />, label: 'They accept or decline' },
-                { icon: <Sparkles className="h-3 w-3 text-brand-500" />, label: 'Progress moves with them' },
-              ]}
-            />
-            <button
-              onClick={() => setTeasing(false)}
-              className="mt-3 w-full rounded-lg border border-slate-200 bg-card px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-            >
-              Got it
-            </button>
-          </div>
-        </div>
-      )}
+      {dialog}
     </>
   );
 }
 
 /** "New" for the week after release — enough to notice, not enough to nag. */
-function NewBadge() {
+export function NewBadge() {
   return (
     <span className="ml-0.5 inline-flex items-center rounded-full bg-brand-600 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
       New

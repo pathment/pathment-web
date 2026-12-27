@@ -2,7 +2,6 @@
 import { RichTextReader } from "@/components/shared/RichTextReader";
 
 import {
-  X,
   CheckCircle2,
   Clock,
   Award,
@@ -11,6 +10,7 @@ import {
   ExternalLink,
   ArrowRight,
 } from "lucide-react";
+import { Modal, cancelButton, primaryButton } from "@/components/shared/Modal";
 import type { MenteeRoadmapStep } from "@/lib/services/roadmap-api";
 import { useRouter } from "next/navigation";
 
@@ -40,54 +40,22 @@ export function RoadmapMilestoneDetailModal({
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="milestone-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200"
-    >
-      <div className="bg-card w-full max-w-2xl rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-        {/* Modal Header */}
-        <div className="px-6 py-5 border-b border-slate-100 flex items-start justify-between bg-slate-50/80">
-          <div>
-            <div className="flex items-center gap-2 mb-1.5">
-              <span
-                className={`px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wide ${
-                  isCompleted
-                    ? "bg-emerald-100 text-emerald-800"
-                    : isCurrent
-                      ? "bg-blue-100 text-blue-800"
-                      : "bg-slate-100 text-slate-700"
-                }`}
-              >
-                {isCompleted
-                  ? "Completed"
-                  : isCurrent
-                    ? "In Progress"
-                    : "Upcoming Stage"}
-              </span>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 capitalize">
-                {step.type || "Assignment"}
-              </span>
-            </div>
-            <h2
-              id="milestone-modal-title"
-              className="text-xl font-bold text-slate-900"
-            >
-              {step.title}
-            </h2>
-          </div>
-          <button
-            onClick={onClose}
-            aria-label="Close modal"
-            className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-200/60 transition-colors"
-          >
-            <X className="w-5 h-5" />
+    <Modal
+      title={step.title}
+      subtitle={<span className="capitalize">{isCompleted ? "Completed" : isCurrent ? "In progress" : "Upcoming"} · {step.type || "Assignment"}</span>}
+      onClose={onClose}
+      size="lg"
+      footer={
+        <>
+          <button type="button" onClick={onClose} className={cancelButton}>Close</button>
+          <button type="button" onClick={handleAction} className={primaryButton}>
+            {isCompleted ? "View task and feedback" : "Go to task"}
+            <ArrowRight className="h-4 w-4" />
           </button>
-        </div>
-
-        {/* Modal Body */}
-        <div className="p-6 space-y-6 overflow-y-auto">
+        </>
+      }
+    >
+        <div className="space-y-6">
           {/* Metadata Bar */}
           <div className="grid grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-center">
             <div>
@@ -215,24 +183,6 @@ export function RoadmapMilestoneDetailModal({
             </div>
           )}
         </div>
-
-        {/* Modal Footer */}
-        <div className="px-6 py-4 border-t border-slate-100 bg-slate-50/80 flex items-center justify-end gap-3">
-          <button
-            onClick={onClose}
-            className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-800 rounded-xl transition-colors"
-          >
-            Close
-          </button>
-          <button
-            onClick={handleAction}
-            className="px-5 py-2 text-xs font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-xl shadow-xs flex items-center gap-1.5 transition-colors"
-          >
-            {isCompleted ? "View Task & Feedback" : "Go to Task Workspace"}
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </div>
-      </div>
-    </div>
+    </Modal>
   );
 }

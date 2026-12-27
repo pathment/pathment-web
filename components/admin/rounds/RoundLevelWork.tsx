@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
+import { useConfirm } from '@/lib/context/ConfirmContext';
 import { Info, Plus, Trash2 } from 'lucide-react';
 import { useApiQuery } from '@/lib/query';
 import { poolApi, type RoadmapOption } from '@/lib/services/pool-api';
@@ -30,6 +31,7 @@ const DEFAULT_DAYS = 7;
 export function RoundLevelWork({ data, onChange, canAssign }: {
   data: RoundDetail; onChange: () => void; canAssign: boolean;
 }) {
+  const confirm = useConfirm();
   const { round } = data;
   const options = useApiQuery({
     queryKey: ['pools', 'options', round.programId],
@@ -102,7 +104,7 @@ export function RoundLevelWork({ data, onChange, canAssign }: {
   const reload = () => { void options.refetch(); onChange(); };
 
   const remove = async (level: string, stepId: string, title: string) => {
-    if (!window.confirm(`Take "${title}" off this level? It is taken back from anybody at the level still doing it. Work already handed in is kept.`)) return;
+    if (!(await confirm({ title: `Take "${title}" off this level?`, description: 'It is taken back from anybody at the level still doing it. Work already handed in is kept.', confirmLabel: 'Take it off', variant: 'danger' }))) return;
     try {
       const out = await roundApi.removeWork(round.id, stepId, level);
       toast.success(out.cancelled

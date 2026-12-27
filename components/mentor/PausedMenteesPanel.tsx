@@ -8,6 +8,7 @@ import { PauseCircle, PlayCircle, X, Loader2, MoonStar, BellRing, ChevronDown } 
 import { mentorApi } from '@/lib/services/mentor-api';
 import { useConfirm } from '@/lib/context/ConfirmContext';
 import { ALL_CLANS, useClan, isHistoricalCohortClan } from '@/lib/context/ClanContext';
+import { formatDate } from '@/lib/utils/datetime';
 
 interface Suggestion {
   menteeId: string; name: string; clanId: string; clanName: string;
@@ -190,7 +191,7 @@ export function PausedMenteesPanel({ menteeBasePath = '/mentor/mentees' }: { men
                   <p className="text-sm font-medium text-slate-900 truncate">{p.name}</p>
                   <p className="text-xs text-slate-500 truncate">
                     {p.clanName}
-                    {p.pausedAt ? ` · paused ${new Date(p.pausedAt).toLocaleDateString()}` : ''}
+                    {p.pausedAt ? ` · paused ${formatDate(p.pausedAt)}` : ''}
                     {p.reengageCount ? ` · ${p.reengageCount} reminder${p.reengageCount === 1 ? '' : 's'} sent` : ''}
                   </p>
                 </button>

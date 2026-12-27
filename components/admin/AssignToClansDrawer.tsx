@@ -258,7 +258,7 @@ export function AssignToClansDrawer({
           excluded={settings.excludeClanIds ?? []}
           onToggleExclude={toggleExclude}
           unplaced={unassigned}
-          title="The programme's clans"
+          title="The program's clans"
           description={`Grey is who is in each clan now; colour is who this run adds. ${audienceLabel('female')} and ${audienceLabel('male')} clans only get their own; mixed clans take anyone.`}
           collapsible
           // The people are what you work on here; the board's summary line

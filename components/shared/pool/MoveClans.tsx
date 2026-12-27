@@ -21,6 +21,7 @@ import { useConfirm } from '@/lib/context/ConfirmContext';
 import { audienceLabel, setAudienceTags, type Audience } from '@/lib/clans/suggest';
 import { overfilled, splitByGender, spreadEvenly } from '@/lib/clans/spreadMove';
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
+import { formatDate } from '@/lib/utils/datetime';
 
 /**
  * Move clans — a whole clan's mentees, with their work, into another clan.
@@ -293,7 +294,7 @@ export function MoveClans() {
       <Step
         n={1}
         title="Which clans are you moving?"
-        hint="Pick one or more clans of the same programme. Everyone in them moves unless you leave someone out in the next step."
+        hint="Pick one or more clans of the same program. Everyone in them moves unless you leave someone out in the next step."
         done={fromIds.length > 0}
       >
         {(options?.programs?.length ?? 0) > 1 && (
@@ -302,7 +303,7 @@ export function MoveClans() {
               value={programId}
               onChange={changeProgram}
               options={(options?.programs ?? []).map((p) => ({ value: p.id, label: p.name, meta: p.closed ? 'Closed' : undefined }))}
-              ariaLabel="Programme"
+              ariaLabel="Program"
               className="w-full sm:w-auto sm:min-w-[16rem]"
             />
           </div>
@@ -341,7 +342,7 @@ export function MoveClans() {
                   <ClanCard
                     clan={c}
                     selected={on}
-                    note={c.frozen ? 'Finished programme: copied from, left as it is' : null}
+                    note={c.frozen ? 'Finished program: copied from, left as it is' : null}
                     badges={on ? <span className="inline-flex items-center gap-1 rounded-full bg-brand-600 px-2 py-0.5 text-[11px] font-medium text-white"><Check className="h-3 w-3" aria-hidden />Moving</span> : null}
                   />
                 </button>
@@ -476,7 +477,7 @@ export function MoveClans() {
                 </div>
               )}
               {!receivable.length ? (
-                <p className="text-sm text-muted-foreground">No clan in this programme can take them.</p>
+                <p className="text-sm text-muted-foreground">No clan in this program can take them.</p>
               ) : !spreadShown.length ? (
                 <p className="rounded-2xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
                   No clan matches.{' '}
@@ -577,7 +578,7 @@ export function MoveClans() {
               onChange={(c) => setToClanId(c.id)}
               planned={toClanId ? { [toClanId]: moving.length } : {}}
               disabledReason={(c) => (c.canReceive ? null : c.receiveProblem)}
-              title={`${plural(preview.targets.length, 'clan')} in this programme`}
+              title={`${plural(preview.targets.length, 'clan')} in this program`}
               description={preview.suggestedClanId
                 ? <>Suggested: <span className="font-medium text-foreground">{preview.targets.find((t) => t.id === preview.suggestedClanId)?.name}</span> · {preview.suggestedReason}</>
                 : preview.suggestedReason || 'Nothing fits the whole group. Pick one by hand, or create a clan.'}
@@ -592,7 +593,7 @@ export function MoveClans() {
                   placeholder="e.g. Female's clan"
                   className="w-full rounded-xl border border-border bg-background px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                 />
-                <span className="mt-1 block text-xs text-muted-foreground">Made as a standing clan of this programme.</span>
+                <span className="mt-1 block text-xs text-muted-foreground">Made as a standing clan of this program.</span>
               </label>
               <div className="block text-sm">
                 <span className="mb-1 block font-medium text-foreground">Lead mentor</span>
@@ -914,7 +915,7 @@ function MoveHistory({ moves, onOpen }: { moves: ClanMove[]; onOpen: (id: string
               </span>
               <span className="text-xs tabular-nums text-muted-foreground">
                 {m.totals ? `${plural(m.totals.moved, 'mentee')}` : `${m.progress?.done ?? 0}/${m.progress?.total ?? 0}`}
-                {m.startedBy ? ` · ${m.startedBy.name}` : ''} · {new Date(m.createdAt).toLocaleDateString()}
+                {m.startedBy ? ` · ${m.startedBy.name}` : ''} · {formatDate(m.createdAt)}
               </span>
               <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium capitalize ${tone[m.status]}`}>{m.status}</span>
             </button>

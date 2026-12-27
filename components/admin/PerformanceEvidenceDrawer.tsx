@@ -12,6 +12,7 @@ import {
 import { Drawer } from "@/components/shared/Drawer";
 import { RichTextReader } from "@/components/shared/RichTextReader";
 import { apiClient } from "@/lib/services/api-client";
+import { formatDate } from '@/lib/utils/datetime';
 
 interface Evidence {
   total: number;
@@ -54,7 +55,7 @@ function EvidenceTask({ task }: { task: Evidence["tasks"][number] }) {
           <span className="block truncate text-sm font-semibold">{task.title}</span>
           <span className="mt-1 block text-xs text-muted-foreground">
             {task.type} · {task.completedAt
-              ? new Date(task.completedAt).toLocaleDateString()
+              ? formatDate(task.completedAt)
               : "Completion date unavailable"}
             {task.isLate ? " · Submitted late" : " · On time"}
           </span>

@@ -1,6 +1,7 @@
 'use client';
 
 import type { CSSProperties } from 'react';
+import { usePrompt } from '@/lib/context/ConfirmContext';
 import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Link from '@tiptap/extension-link';
@@ -31,6 +32,7 @@ export default function RichTextEditor({
   placeholder = 'Start typing...',
   minHeight = '200px'
 }: RichTextEditorProps) {
+  const prompt = usePrompt();
   const editor = useEditor({
     immediatelyRender: false,
     extensions: [
@@ -60,8 +62,8 @@ export default function RichTextEditor({
     return null;
   }
 
-  const setLink = () => {
-    const url = window.prompt('Enter URL:');
+  const setLink = async () => {
+    const url = await prompt({ title: 'Add a link', label: 'Address', placeholder: 'https://', required: true, confirmLabel: 'Add link' });
     if (url) {
       editor.chain().focus().setLink({ href: url }).run();
     }

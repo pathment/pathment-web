@@ -7,6 +7,7 @@ import { emailAdminApi, type FailedEmail, type SuppressedEntry } from '@/lib/ser
 import { formatDateTime } from '@/lib/utils/datetime';
 import { usePagination } from '@/lib/hooks/shared/usePagination';
 import { TablePagination } from '@/components/shared/TablePagination';
+import { PageHeader } from '@/components/admin/ui';
 
 const STATUS_TABS = ['dead', 'pending', 'sent', 'sending'] as const;
 type StatusTab = typeof STATUS_TABS[number];
@@ -89,18 +90,18 @@ export default function AdminEmailQueue() {
     { key: 'pending', label: 'Pending', cls: 'text-amber-600 bg-amber-50' },
     { key: 'sent', label: 'Sent', cls: 'text-emerald-600 bg-emerald-50' },
     { key: 'sending', label: 'Sending', cls: 'text-sky-600 bg-sky-50' },
-    { key: 'dead', label: 'Dead (DLQ)', cls: 'text-red-600 bg-red-50' },
+    { key: 'dead', label: 'Failed', cls: 'text-red-600 bg-red-50' },
   ];
 
   return (
     <div className="space-y-6">
-      <div className="admin-page-heading flex items-start justify-between gap-3">
-        <div>
-          <h1 className="text-slate-900 mb-1 flex items-center gap-2"><Mail className="w-5 h-5 text-brand-600" />Email queue</h1>
-          <p className="text-slate-600">Delivery health, the dead-letter queue, and the suppression list.</p>
-        </div>
-        <button onClick={load} className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-card px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"><RefreshCw className="w-4 h-4" />Refresh</button>
-      </div>
+      <PageHeader
+        title="Email queue"
+        subtitle="What is waiting to go out, what failed, and the addresses we no longer email."
+        actions={
+          <button onClick={load} className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-card px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"><RefreshCw className="w-4 h-4" />Refresh</button>
+        }
+      />
 
       {/* Status counts */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
@@ -112,7 +113,7 @@ export default function AdminEmailQueue() {
         ))}
         <div className="bg-card rounded-2xl border border-slate-200 p-4">
           <div className="inline-flex w-8 h-8 rounded-lg items-center justify-center text-xs font-bold text-slate-600 bg-slate-100"><Ban className="w-4 h-4" /></div>
-          <p className="mt-2 text-sm text-slate-500">{stats?.suppressed ?? 0} suppressed</p>
+          <p className="mt-2 text-sm text-slate-500">{stats?.suppressed ?? 0} blocked</p>
         </div>
       </div>
 
@@ -121,19 +122,19 @@ export default function AdminEmailQueue() {
         <div className="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl">
             {STATUS_TABS.map((s) => (
-              <button key={s} onClick={() => setTab(s)} className={`px-3 py-1.5 rounded-lg text-sm font-medium capitalize transition-colors ${tab === s ? 'bg-card text-brand-700 shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}>{s}</button>
+              <button key={s} onClick={() => setTab(s)} className={`px-3 py-1.5 rounded-lg text-sm font-medium capitalize transition-colors ${tab === s ? 'bg-card text-brand-700 shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}>{s === 'dead' ? 'Failed' : s}</button>
             ))}
           </div>
           {tab === 'dead' && emails.length > 0 && (
             <button onClick={retryAll} disabled={busy === 'all'} className="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-50">
-              {busy === 'all' ? <Loader2 className="w-4 h-4 animate-spin" /> : <RotateCcw className="w-4 h-4" />}Requeue all dead
+              {busy === 'all' ? <Loader2 className="w-4 h-4 animate-spin" /> : <RotateCcw className="w-4 h-4" />}Send all again
             </button>
           )}
         </div>
         {loading ? (
           <div className="flex justify-center py-16"><Loader2 className="w-7 h-7 animate-spin text-brand-600" /></div>
         ) : emails.length === 0 ? (
-          <div className="py-16 text-center text-slate-500 text-sm">Nothing in “{tab}”.</div>
+          <div className="py-16 text-center text-slate-500 text-sm">{tab === 'dead' ? 'Nothing has failed.' : `Nothing ${tab}.`}</div>
         ) : (
           <div className="divide-y divide-slate-100">
             {emails.map((e) => (
@@ -150,7 +151,7 @@ export default function AdminEmailQueue() {
                 </div>
                 {(tab === 'dead' || tab === 'pending') && (
                   <button onClick={() => retry(e.id)} disabled={busy === e.id} className="shrink-0 inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:border-brand-300 disabled:opacity-50">
-                    {busy === e.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RotateCcw className="w-3.5 h-3.5" />}Requeue
+                    {busy === e.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RotateCcw className="w-3.5 h-3.5" />}Send again
                   </button>
                 )}
               </div>
@@ -167,11 +168,11 @@ export default function AdminEmailQueue() {
       {/* Suppression list */}
       <div className="bg-card rounded-2xl border border-slate-200">
         <div className="px-5 py-4 border-b border-slate-200 flex items-center gap-2">
-          <Ban className="w-4 h-4 text-slate-500" /><h3 className="text-slate-900 font-medium">Suppressed addresses</h3>
-          <span className="text-xs text-slate-400">won’t be mailed (hard bounce / complaint)</span>
+          <Ban className="w-4 h-4 text-slate-500" /><h3 className="text-slate-900 font-medium">Blocked addresses</h3>
+          <span className="text-xs text-slate-400">We stopped emailing these: the address bounced, or they reported us as spam.</span>
         </div>
         {suppressed.length === 0 ? (
-          <div className="py-10 text-center text-slate-500 text-sm">No suppressed addresses.</div>
+          <div className="py-10 text-center text-slate-500 text-sm">No blocked addresses.</div>
         ) : (
           <div className="divide-y divide-slate-100">
             {suppressed.map((s) => (

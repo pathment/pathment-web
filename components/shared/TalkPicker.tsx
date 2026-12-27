@@ -352,8 +352,8 @@ export function TalkPicker({ value, onChange, multiple = false, hideSelected = f
           </div>
           <div className="space-y-2 text-xs">
             <div>
-              <label className="block text-slate-600 dark:text-slate-400 mb-0.5">Title *</label>
-              <input
+              <label htmlFor="talk-picker-title" className="block text-slate-600 dark:text-slate-400 mb-0.5">Title *</label>
+              <input id="talk-picker-title"
                 type="text"
                 value={newTitle}
                 onChange={(e) => setNewTitle(e.target.value)}
@@ -362,8 +362,8 @@ export function TalkPicker({ value, onChange, multiple = false, hideSelected = f
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-slate-600 dark:text-slate-400 mb-0.5">Speaker / Host</label>
-                <input
+                <label htmlFor="talk-picker-speaker-host" className="block text-slate-600 dark:text-slate-400 mb-0.5">Speaker / Host</label>
+                <input id="talk-picker-speaker-host"
                   type="text"
                   value={newSpeaker}
                   onChange={(e) => setNewSpeaker(e.target.value)}
@@ -371,8 +371,8 @@ export function TalkPicker({ value, onChange, multiple = false, hideSelected = f
                 />
               </div>
               <div>
-                <label className="block text-slate-600 dark:text-slate-400 mb-0.5">Duration (mins)</label>
-                <input
+                <label htmlFor="talk-picker-duration-mins" className="block text-slate-600 dark:text-slate-400 mb-0.5">Duration (mins)</label>
+                <input id="talk-picker-duration-mins"
                   type="number"
                   value={newDuration}
                   onChange={(e) => setNewDuration(e.target.value)}

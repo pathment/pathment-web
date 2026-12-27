@@ -162,13 +162,13 @@ export default function MentorReports() {
     const actions: string[] = [];
     if (pending > 0) actions.push(`Clear ${pending} pending review${pending > 1 ? 's' : ''} in your approvals queue.`);
     if (high.length) actions.push(`Prioritise ${high.map((m) => firstName(m.name)).join(', ')} - flagged at risk.`);
-    if (openBlockers > 0) actions.push(`Help unblock ${openBlockers} open roadblock${openBlockers > 1 ? 's' : ''} across the cohort.`);
+    if (openBlockers > 0) actions.push(`Help unblock ${openBlockers} open roadblock${openBlockers > 1 ? 's' : ''} across the clan.`);
     if (slipping > 0) actions.push(`Re-engage ${slipping} mentee${slipping > 1 ? 's' : ''} whose momentum is slipping.`);
-    if (!actions.length) actions.push('Cohort is healthy - keep the steady cadence and celebrate the wins.');
+    if (!actions.length) actions.push('The clan is healthy - keep the steady cadence and celebrate the wins.');
 
     const band = health === null ? null : bandFor(health);
     const overview =
-      `Your ${size}-mentee cohort ${band ? `scores ${band.label.toLowerCase()}` : 'has no score yet'} this ${period}: ` +
+      `Your ${size}-mentee clan ${band ? `scores ${band.label.toLowerCase()}` : 'has no score yet'} this ${period}: ` +
       `${avgProgress}% average progress, ${avgOnTime}% on-time delivery` +
       `${avgRating ? `, ${avgRating}★ average work quality` : ''}. ` +
       `${onTrack.length} on track, ${watch.length} to watch, ${high.length} at risk.`;
@@ -182,7 +182,7 @@ export default function MentorReports() {
   const copy = async () => {
     if (!report) return;
     const lines = [
-      `COHORT REPORT - this ${period}${user?.firstName ? ` · ${user.firstName}` : ''}`,
+      `CLAN REPORT - this ${period}${user?.firstName ? ` · ${user.firstName}` : ''}`,
       '='.repeat(48),
       '',
       report.overview,
@@ -243,12 +243,12 @@ export default function MentorReports() {
   const printReport = () => window.print();
 
   return (
-    <div className="space-y-6 max-w-6xl">
+    <div className="space-y-6">
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-4 rounded-3xl border border-border bg-card p-6">
         <div>
-          <h1 className="text-slate-900 mb-1">Cohort report</h1>
-          <p className="text-slate-600">A ready-to-share read of how your mentees are doing. Drop it straight into your update.</p>
+          <h1 className="page-title text-slate-900 mb-1">Clan report</h1>
+          <p className="text-sm text-slate-500">A ready-to-share read of how your mentees are doing. Drop it straight into your update.</p>
         </div>
         <div className="no-print flex flex-wrap items-center gap-2 shrink-0">
           <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl">
@@ -290,14 +290,14 @@ export default function MentorReports() {
       ) : !report ? (
         <div className="bg-card rounded-2xl border border-slate-200 py-16 text-center">
           <FileText className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-          <p className="text-slate-600 font-medium">No cohort data to report on yet</p>
+          <p className="text-slate-600 font-medium">No clan data to report on yet</p>
           <p className="text-slate-400 text-sm mt-1">Once you have active mentees, their summary shows up here.</p>
         </div>
       ) : (
         <div id="cohort-report" className="space-y-6">
           {/* Print-only header (the on-screen title/controls are hidden when printing) */}
           <div className="hidden print:block mb-2">
-            <h1 className="text-xl font-bold text-slate-900">Cohort report - this {period}</h1>
+            <h1 className="text-xl font-bold text-slate-900">Clan report - this {period}</h1>
             <p className="text-sm text-slate-500">{user?.firstName ? `${user.firstName} · ` : ''}{new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}</p>
           </div>
 

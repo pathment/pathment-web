@@ -30,6 +30,7 @@ import { extractApiErrorMessage } from "@/lib/utils/api-error";
 import { useConfirm } from "@/lib/context/ConfirmContext";
 import { pointsForDifficulty } from "@/lib/config/points";
 import { isMissingDescription, looksLikeHtml } from "@/lib/utils/html";
+import { formatDate } from "@/lib/utils/datetime";
 
 const STATUS_CLS: Record<string, string> = {
   assigned: "bg-slate-100 text-slate-600",
@@ -259,7 +260,7 @@ export function MenteeTaskDrawer({
               {due && (
                 <span className="inline-flex items-center gap-1">
                   <Clock className="w-3.5 h-3.5" />
-                  due {due.toLocaleDateString()}
+                  due {formatDate(due)}
                 </span>
               )}
               {rt.estimatedHours != null && (

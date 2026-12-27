@@ -39,6 +39,7 @@ import { useClan, isHistoricalCohortClan } from "@/lib/context/ClanContext";
 import { useMenteeScope } from "@/lib/hooks/mentee";
 import { PoolQualification } from "@/components/mentee/pool/PoolQualification";
 import { ProgramPicture } from "@/components/shared/ProgramPicture";
+import { formatDate } from "@/lib/utils/datetime";
 
 function WhatsAppGroupCard({
   enrollment,
@@ -109,8 +110,8 @@ function WhatsAppGroupCard({
           </h4>
           <p className="text-xs text-slate-500 truncate">
             {hasJoined
-              ? "Already joined the cohort group"
-              : "Join your mentor's cohort group"}
+              ? "Already joined the clan group"
+              : "Join your mentor's clan group"}
           </p>
         </div>
       </div>
@@ -251,7 +252,9 @@ function MenteeDashboardInner() {
     activeTasks.find((t: any) => t.status === "in_progress") ||
     activeTasks[0] ||
     null;
-  const weekTasks = [...activeTasks]
+  // The one shown as "Next up" is not listed again underneath it.
+  const weekTasks = activeTasks
+    .filter((t: any) => t !== heroTask)
     .sort((a: any, b: any) => {
       if (isLate(a) !== isLate(b)) return isLate(a) ? -1 : 1;
       return (
@@ -289,6 +292,66 @@ function MenteeDashboardInner() {
           </div>
         )}
       </div>
+
+      {/* Hero: the single most important next action */}
+      {heroTask && (
+        <Link
+          href={`/mentee/tasks/${heroTask.id}`}
+          onClick={openInDrawer(heroTask.id)}
+          className="mentee-next-task block transition-colors"
+        >
+          <div className="flex items-center gap-2 mb-2">
+            <span className="text-xs font-medium text-brand-600 uppercase tracking-wide">
+              Next up
+            </span>
+            {isLate(heroTask) && (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-xs">
+                <Clock className="w-3 h-3" />
+                overdue
+              </span>
+            )}
+          </div>
+          <h2 className="text-xl font-semibold text-slate-900">
+            {taskTitle(heroTask)}
+          </h2>
+          <div className="flex items-center gap-2 mt-1 text-sm text-slate-500">
+            {heroTask.roadmapTask?.type && (
+              <span className="capitalize">{heroTask.roadmapTask.type}</span>
+            )}
+            {heroTask.dueDate && (
+              <>
+                <span className="text-slate-300">·</span>
+                <span>
+                  Due {formatDate(heroTask.dueDate)}
+                </span>
+              </>
+            )}
+          </div>
+          <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-brand-700">
+            Open task <ArrowRight className="w-4 h-4" />
+          </span>
+        </Link>
+      )}
+
+      {!heroTask && (
+        <div className="mentee-next-task">
+          <CheckCircle2 className="h-8 w-8 text-brand-600 mb-4" />
+          <h2 className="text-xl font-semibold">
+            {tasksLoading ? "Finding your next step…" : "You’re caught up"}
+          </h2>
+          <p className="text-muted-foreground mt-2">
+            {tasksLoading
+              ? "Your tasks will appear here shortly."
+              : "Check your roadmap or revisit feedback while you wait for your next task."}
+          </p>
+          <Link
+            href="/mentee/roadmap"
+            className="inline-flex mt-4 text-brand-600 font-medium"
+          >
+            Explore your roadmap →
+          </Link>
+        </div>
+      )}
 
       <div
         className="grid grid-cols-2 lg:grid-cols-4 gap-4"
@@ -342,68 +405,6 @@ function MenteeDashboardInner() {
             hint="Put mentor feedback into practice →"
           />
         </Link>
-      </div>
-      <div className="grid xl:grid-cols-[minmax(0,1.6fr)_minmax(260px,1fr)] gap-5">
-        {/* Hero: the single most important next action */}
-        {heroTask && (
-          <Link
-            href={`/mentee/tasks/${heroTask.id}`}
-            onClick={openInDrawer(heroTask.id)}
-            className="mentee-next-task block transition-colors"
-          >
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-xs font-medium text-brand-600 uppercase tracking-wide">
-                Next up
-              </span>
-              {isLate(heroTask) && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-xs">
-                  <Clock className="w-3 h-3" />
-                  overdue
-                </span>
-              )}
-            </div>
-            <h2 className="text-xl font-semibold text-slate-900">
-              {taskTitle(heroTask)}
-            </h2>
-            <div className="flex items-center gap-2 mt-1 text-sm text-slate-500">
-              {heroTask.roadmapTask?.type && (
-                <span className="capitalize">{heroTask.roadmapTask.type}</span>
-              )}
-              {heroTask.dueDate && (
-                <>
-                  <span className="text-slate-300">·</span>
-                  <span>
-                    Due {new Date(heroTask.dueDate).toLocaleDateString()}
-                  </span>
-                </>
-              )}
-            </div>
-            <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-brand-700">
-              Open task <ArrowRight className="w-4 h-4" />
-            </span>
-          </Link>
-        )}
-
-        {!heroTask && (
-          <div className="mentee-next-task">
-            <CheckCircle2 className="h-8 w-8 text-brand-600 mb-4" />
-            <h2 className="text-xl font-semibold">
-              {tasksLoading ? "Finding your next step…" : "You’re caught up"}
-            </h2>
-            <p className="text-muted-foreground mt-2">
-              {tasksLoading
-                ? "Your tasks will appear here shortly."
-                : "Check your roadmap or revisit feedback while you wait for your next task."}
-            </p>
-            <Link
-              href="/mentee/roadmap"
-              className="inline-flex mt-4 text-brand-600 font-medium"
-            >
-              Explore your roadmap →
-            </Link>
-          </div>
-        )}
-
       </div>
 
       {/*
@@ -467,7 +468,7 @@ function MenteeDashboardInner() {
                   )}
                 </div>
                 <span className="text-xs text-slate-400 shrink-0">
-                  {t.dueDate ? new Date(t.dueDate).toLocaleDateString() : ""}
+                  {t.dueDate ? formatDate(t.dueDate) : ""}
                 </span>
               </Link>
             ))}
@@ -858,7 +859,7 @@ function MenteeDashboardInner() {
                         </div>
                         <div className="text-slate-600 text-sm">
                           Enrolled{" "}
-                          {new Date(enrollment.enrolledAt).toLocaleDateString()}
+                          {formatDate(enrollment.enrolledAt)}
                         </div>
                       </div>
                     </div>

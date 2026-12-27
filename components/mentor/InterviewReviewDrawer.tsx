@@ -13,6 +13,7 @@ import { extractApiErrorMessage } from '@/lib/utils/api-error';
 import { useConfirm } from '@/lib/context/ConfirmContext';
 import { fmtClock } from '@/lib/utils/interviewMedia';
 import { FLAG_LABEL, ProctorTimeline, SourceBadge } from '@/components/proctoring/ProctorSummary';
+import { formatDate, formatDateTime } from '@/lib/utils/datetime';
 
 /** The icon for a question's kind. */
 const kindIcon = (kind: string) => (kind === 'code' ? Code2 : kind === 'text' ? Type : kind === 'video' ? Video : Mic);
@@ -280,7 +281,7 @@ export function InterviewReviewDrawer({
             </div>
             <div className="text-sm text-slate-600">
               {review.totals.questionCount} question{review.totals.questionCount === 1 ? '' : 's'}
-              {review.session?.submittedAt && <span className="text-slate-400"> · submitted {new Date(review.session.submittedAt).toLocaleDateString()}</span>}
+              {review.session?.submittedAt && <span className="text-slate-400"> · submitted {formatDate(review.session.submittedAt)}</span>}
               {review.task.status === 'completed' && <span className="ml-2 text-emerald-600 font-medium">Graded</span>}
             </div>
           </div>
@@ -566,10 +567,10 @@ export function InterviewReviewDrawer({
           {/* Overall note */}
           {canReview && (
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1 inline-flex items-center gap-1.5">
+              <label htmlFor="interview-review-drawer-overall-feedback" className="block text-sm font-medium text-slate-700 mb-1 inline-flex items-center gap-1.5">
                 <Volume2 className="w-4 h-4 text-slate-400" /> Overall feedback
               </label>
-              <textarea value={overallNote} onChange={(e) => setOverallNote(e.target.value)} rows={3}
+              <textarea id="interview-review-drawer-overall-feedback" value={overallNote} onChange={(e) => setOverallNote(e.target.value)} rows={3}
                 placeholder="Summary the mentee will see when you finalize…"
                 className="w-full bg-transparent border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
             </div>
@@ -602,7 +603,7 @@ export function InterviewReviewDrawer({
                 </div>
                 <div className="mt-3 flex items-center gap-4 text-white/80 text-sm" onClick={(e) => e.stopPropagation()}>
                   {many && <span className="tabular-nums font-medium">{zoom + 1} / {snaps.length}</span>}
-                  <span>{new Date(cur.at).toLocaleString()}</span>
+                  <span>{formatDateTime(cur.at)}</span>
                 </div>
                 {many && (
                   <div className="mt-3 flex gap-1.5 overflow-x-auto max-w-full pb-1" onClick={(e) => e.stopPropagation()}>

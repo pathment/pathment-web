@@ -1,12 +1,12 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { ChevronRight, Clock, Image as ImageIcon, Loader2, MessageCircle, Mic, X } from 'lucide-react';
+import { ChevronRight, Clock, Image as ImageIcon, Loader2, MessageCircle, Mic } from 'lucide-react';
 import { Avatar } from '@/components/shared/Avatar';
 import { StarRating } from '@/components/shared/StarRating';
 import { fmtTalk } from '@/components/shared/discussions/meeting/meetingFormat';
 import { DiscussionFeedbackDrawer } from './DiscussionFeedbackDrawer';
-import { useScrollLock } from '@/lib/hooks/useScrollLock';
+import { Modal, primaryButton } from '@/components/shared/Modal';
 import { useMentorApprovals } from '@/lib/hooks/mentor';
 import { groupDiscussionsApi, type MeetingSummaryMember } from '@/lib/services/group-discussions-api';
 import { useApiQuery, useInvalidate, qk } from '@/lib/query';
@@ -81,7 +81,6 @@ function SummaryRow({ member, maxTalk, reviewable, onOpen }: {
  * rating the task review shows.
  */
 export function MeetingSummaryModal({ groupId, onClose }: { groupId: string; onClose: () => void }) {
-  useScrollLock();
   const invalidate = useInvalidate();
   const { data, loading, refetch } = useApiQuery({
     queryKey: qk.mentor.discussionMeetingSummary(groupId),
@@ -131,27 +130,13 @@ export function MeetingSummaryModal({ groupId, onClose }: { groupId: string; onC
   }
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 p-4" onClick={onClose}>
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="meeting-summary-title"
-        className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-card shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-start justify-between gap-3 border-b border-border px-5 py-4">
-          <div className="min-w-0">
-            <h2 id="meeting-summary-title" className="font-semibold text-slate-900">Meeting summary</h2>
-            <p className="mt-0.5 truncate text-sm text-muted-foreground">
-              {data ? `${data.group.name} · ${joined}/${members.length} joined · ${rated} rated by you` : 'Loading…'}
-            </p>
-          </div>
-          <button type="button" onClick={onClose} aria-label="Close" className="rounded-lg p-1.5 text-slate-400 hover:bg-muted">
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-
-        <div className="flex-1 overflow-y-auto px-5 py-4">
+    <Modal
+      title="Meeting summary"
+      subtitle={data ? `${data.group.name} · ${joined}/${members.length} joined · ${rated} rated by you` : 'Loading…'}
+      onClose={onClose}
+      size="lg"
+      footer={<button type="button" onClick={onClose} className={primaryButton}>Done</button>}
+    >
           {loading ? (
             <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin text-brand-600" /></div>
           ) : !members.length ? (
@@ -174,14 +159,6 @@ export function MeetingSummaryModal({ groupId, onClose }: { groupId: string; onC
               </ul>
             </>
           )}
-        </div>
-
-        <div className="flex justify-end border-t border-border px-5 py-3">
-          <button type="button" onClick={onClose} className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700">
-            Done
-          </button>
-        </div>
-      </div>
-    </div>
+    </Modal>
   );
 }

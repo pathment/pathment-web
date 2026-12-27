@@ -7,6 +7,7 @@ import { extractApiErrorMessage } from '@/lib/utils/api-error';
 import type { MenteeRecord, RecordClan, RecordTask } from '@/lib/types/mentee-record';
 import { useClan, resolveActiveMentorClan } from '@/lib/context/ClanContext';
 import { ContinueWorkLauncher } from '@/components/mentor/ContinueWorkLauncher';
+import { formatDate } from '@/lib/utils/datetime';
 
 /**
  * Everything this mentee has done in the organisation, clan by clan.
@@ -145,7 +146,7 @@ function ClanCard({ clan, expanded, onToggle }: { clan: RecordClan; expanded: bo
                 rather than letting it look like a clan they are still in. */}
             {!clan.current && !clan.unattributed && (
               <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
-                {clan.leftAt ? `left ${new Date(clan.leftAt).toLocaleDateString()}` : 'past'}
+                {clan.leftAt ? `left ${formatDate(clan.leftAt)}` : 'past'}
               </span>
             )}
             {clan.membershipStatus === 'paused' && (
@@ -162,7 +163,7 @@ function ClanCard({ clan, expanded, onToggle }: { clan: RecordClan; expanded: bo
           <p className="mt-1 text-xs text-muted-foreground">
             {clan.unattributed
               ? 'Assigned before this mentee had a clan, or to one that cannot be told apart'
-              : (clan.programName || 'No programme')}
+              : (clan.programName || 'No program')}
             {' · '}
             {clan.metrics.tasksCompleted}/{clan.metrics.tasksAssigned} done
             {clan.metrics.tasksUnfinished > 0 && ` · ${clan.metrics.tasksUnfinished} unfinished`}

@@ -87,7 +87,7 @@ export function MentorFeedbackCard() {
         <div className="flex items-start gap-3 rounded-xl bg-slate-50 border border-slate-200 px-4 py-3">
           <Lock className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
           <p className="text-sm text-slate-600">
-            Feedback stays hidden until at least {summary.minResponses ?? 3} mentees have responded, so
+            Feedback stays hidden until at least {summary.minResponses ?? 3}{' '}mentees have responded, so
             it&apos;s always anonymous. {summary.total > 0 ? `${need} more to go.` : 'None yet.'}
           </p>
         </div>

@@ -74,7 +74,7 @@ export default function MenteeRoadmapPage() {
         </div>
         <h2 className="text-xl font-bold text-slate-900 mb-2">No Active Roadmap Assigned Yet</h2>
         <p className="text-sm text-slate-500 max-w-md mx-auto mb-6 leading-relaxed">
-          Your mentor will assign your fellowship roadmap soon. Once assigned, your complete step-by-step learning path will appear here.
+          Your mentor will assign your roadmap soon. Once assigned, your complete step-by-step learning path will appear here.
         </p>
         <button
           onClick={refetchRoadmaps}
@@ -121,14 +121,12 @@ export default function MenteeRoadmapPage() {
   const canShowLess = visibleCount > initialVisibleCount;
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto pb-12">
+    <div className="space-y-6 pb-12">
       {/* Top Title & Multi-roadmap Switcher Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            My Fellowship Roadmap
-          </h1>
-          <p className="text-sm text-slate-500 mt-1">
+          <h1 className="page-title text-slate-900 mb-1">My roadmap</h1>
+          <p className="text-sm text-slate-500">
             Track your complete learning path, milestone progress, and upcoming topics.
           </p>
         </div>
@@ -244,10 +242,10 @@ export default function MenteeRoadmapPage() {
 
         {/* Right Column: Real Progress Stats & Recommendations (1/3 width) */}
         <div className="space-y-6">
-          {/* Real Fellowship Progress Summary Card */}
+          {/* Progress summary card */}
           <div className="bg-card rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
             <h3 className="text-sm font-semibold text-slate-900 border-b border-slate-100 pb-3">
-              Fellowship Snapshot
+              Progress snapshot
             </h3>
 
             <div className="grid grid-cols-2 gap-3 text-center">
@@ -268,7 +266,7 @@ export default function MenteeRoadmapPage() {
 
             {progress?.week && (
               <div className="flex items-center justify-between text-xs text-slate-600 pt-1">
-                <span>Fellowship Cadence</span>
+                <span>Program week</span>
                 <span className="font-bold text-slate-900">
                   Week {progress.week} of {progress.totalWeeks || '-'}
                 </span>

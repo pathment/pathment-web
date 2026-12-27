@@ -286,7 +286,8 @@ export default function AdminMentorProfilePage() {
                           <p className="text-[11px] text-slate-400 mt-1">{pct}% progress</p>
                         </div>
                         <Link
-                          href={`/admin/enrollment/overview`}
+                          href={match.mentee?.id ? `/admin/mentees/${match.mentee.id}` : '/admin/users/mentees'}
+                          aria-label={`Open ${match.mentee?.firstName ?? 'this mentee'}'s profile`}
                           className="p-1.5 hover:bg-slate-100 rounded-lg transition-colors"
                         >
                           <ChevronRight className="w-4 h-4 text-slate-400" />

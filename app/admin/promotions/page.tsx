@@ -11,6 +11,7 @@ import { clanApi } from '@/lib/services/clan-api';
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
 import { useConfirm } from '@/lib/context/ConfirmContext';
 import { Avatar } from '@/components/shared/Avatar';
+import { PageHeader } from '@/components/admin/ui';
 
 const STAGE_BADGE: Record<string, string> = {
   nominated: 'bg-slate-100 text-slate-600',
@@ -77,8 +78,8 @@ function PromoteDrawer({ candidate, onClose, onDone }: { candidate: AdminPromoti
           Promoting grants the <span className="font-medium">mentor</span> capability so they can switch into the mentor view.
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Add to clan <span className="text-slate-400 font-normal">(optional)</span></label>
-          <select value={clanId} onChange={(e) => setClanId(e.target.value)} className={field}>
+          <label htmlFor="admin-promotions-add-to-clan-optional" className="block text-sm font-medium text-slate-700 mb-1">Add to clan <span className="text-slate-400 font-normal">(optional)</span></label>
+          <select id="admin-promotions-add-to-clan-optional" value={clanId} onChange={(e) => setClanId(e.target.value)} className={field}>
             <option value="">Don&apos;t add to a clan now</option>
             {clans.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
@@ -187,10 +188,7 @@ export default function AdminPromotions() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-slate-900 mb-2 inline-flex items-center gap-2"><TrendingUp className="w-6 h-6 text-brand-600" />Co-mentor nominations</h1>
-        <p className="text-slate-600">Invite experienced mentees to help a clan as co-mentors. Review mentor recommendations, readiness and willingness before granting the role. This is a responsibility change, not a performance award.</p>
-      </div>
+      <PageHeader title="Co-mentor nominations" subtitle="Invite experienced mentees to help run a clan. Check the mentor's reasons and that they are willing before you give them the role." />
 
       {!loading && !error && candidates.length > 0 && (
         <div className="flex flex-wrap items-end justify-between gap-3 rounded-2xl border border-slate-200 bg-card p-4">

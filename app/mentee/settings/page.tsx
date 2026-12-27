@@ -129,10 +129,10 @@ export default function MenteeSettings() {
 
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-slate-700 mb-2 text-sm font-medium">
+                    <label htmlFor="mentee-settings-first-name" className="block text-slate-700 mb-2 text-sm font-medium">
                       First Name
                     </label>
-                    <input
+                    <input id="mentee-settings-first-name"
                       type="text"
                       value={profileData.firstName}
                       onChange={(e) =>
@@ -146,10 +146,10 @@ export default function MenteeSettings() {
                   </div>
 
                   <div>
-                    <label className="block text-slate-700 mb-2 text-sm font-medium">
+                    <label htmlFor="mentee-settings-last-name" className="block text-slate-700 mb-2 text-sm font-medium">
                       Last Name
                     </label>
-                    <input
+                    <input id="mentee-settings-last-name"
                       type="text"
                       value={profileData.lastName}
                       onChange={(e) =>
@@ -163,10 +163,10 @@ export default function MenteeSettings() {
                   </div>
 
                   <div>
-                    <label className="block text-slate-700 mb-2 text-sm font-medium">
+                    <label htmlFor="mentee-settings-email" className="block text-slate-700 mb-2 text-sm font-medium">
                       Email
                     </label>
-                    <input
+                    <input id="mentee-settings-email"
                       type="email"
                       value={profileData.email}
                       disabled
@@ -188,10 +188,10 @@ export default function MenteeSettings() {
                 </div>
 
                 <div>
-                  <label className="block text-slate-700 mb-2 text-sm font-medium">
+                  <label htmlFor="mentee-settings-bio" className="block text-slate-700 mb-2 text-sm font-medium">
                     Bio
                   </label>
-                  <textarea
+                  <textarea id="mentee-settings-bio"
                     value={profileData.bio}
                     onChange={(e) =>
                       setProfileData({ ...profileData, bio: e.target.value })
@@ -252,10 +252,10 @@ export default function MenteeSettings() {
                 </div>
 
                 <div>
-                  <label className="block text-slate-700 mb-2 text-sm font-medium">
+                  <label htmlFor="mentee-settings-learning-goals" className="block text-slate-700 mb-2 text-sm font-medium">
                     Learning Goals
                   </label>
-                  <textarea
+                  <textarea id="mentee-settings-learning-goals"
                     value={menteeProfile.learningGoals}
                     onChange={(e) =>
                       setMenteeProfile({
@@ -270,10 +270,10 @@ export default function MenteeSettings() {
                 </div>
 
                 <div>
-                  <label className="block text-slate-700 mb-2 text-sm font-medium">
+                  <label htmlFor="mentee-settings-prior-experience" className="block text-slate-700 mb-2 text-sm font-medium">
                     Prior Experience
                   </label>
-                  <textarea
+                  <textarea id="mentee-settings-prior-experience"
                     value={menteeProfile.priorExperience}
                     onChange={(e) =>
                       setMenteeProfile({
@@ -289,10 +289,10 @@ export default function MenteeSettings() {
 
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-slate-700 mb-2 text-sm font-medium">
+                    <label htmlFor="mentee-settings-current-education" className="block text-slate-700 mb-2 text-sm font-medium">
                       Current Education
                     </label>
-                    <input
+                    <input id="mentee-settings-current-education"
                       type="text"
                       value={menteeProfile.currentEducation}
                       onChange={(e) =>
@@ -307,10 +307,10 @@ export default function MenteeSettings() {
                   </div>
 
                   <div>
-                    <label className="block text-slate-700 mb-2 text-sm font-medium">
+                    <label htmlFor="mentee-settings-current-occupation" className="block text-slate-700 mb-2 text-sm font-medium">
                       Current Occupation
                     </label>
-                    <input
+                    <input id="mentee-settings-current-occupation"
                       type="text"
                       value={menteeProfile.currentOccupation}
                       onChange={(e) =>
@@ -325,10 +325,10 @@ export default function MenteeSettings() {
                   </div>
 
                   <div>
-                    <label className="block text-slate-700 mb-2 text-sm font-medium">
+                    <label htmlFor="mentee-settings-linkedin-url" className="block text-slate-700 mb-2 text-sm font-medium">
                       LinkedIn URL
                     </label>
-                    <input
+                    <input id="mentee-settings-linkedin-url"
                       type="url"
                       value={menteeProfile.linkedinUrl}
                       onChange={(e) =>
@@ -343,10 +343,10 @@ export default function MenteeSettings() {
                   </div>
 
                   <div>
-                    <label className="block text-slate-700 mb-2 text-sm font-medium">
+                    <label htmlFor="mentee-settings-github-url" className="block text-slate-700 mb-2 text-sm font-medium">
                       GitHub URL
                     </label>
-                    <input
+                    <input id="mentee-settings-github-url"
                       type="url"
                       value={menteeProfile.githubUrl}
                       onChange={(e) =>
@@ -361,10 +361,10 @@ export default function MenteeSettings() {
                   </div>
 
                   <div>
-                    <label className="block text-slate-700 mb-2 text-sm font-medium">
+                    <label htmlFor="mentee-settings-portfolio-url" className="block text-slate-700 mb-2 text-sm font-medium">
                       Portfolio URL
                     </label>
-                    <input
+                    <input id="mentee-settings-portfolio-url"
                       type="url"
                       value={menteeProfile.portfolioUrl}
                       onChange={(e) =>
@@ -405,10 +405,10 @@ export default function MenteeSettings() {
                 </div>
 
                 <div>
-                  <label className="block text-slate-700 mb-2 text-sm font-medium">
+                  <label htmlFor="mentee-settings-preferred-learning-style" className="block text-slate-700 mb-2 text-sm font-medium">
                     Preferred Learning Style
                   </label>
-                  <select
+                  <select id="mentee-settings-preferred-learning-style"
                     value={learningPreferences.preferredLearningStyle}
                     onChange={(e) =>
                       setLearningPreferences({
@@ -432,11 +432,11 @@ export default function MenteeSettings() {
                 </div>
 
                 <div>
-                  <label className="block text-slate-700 mb-3 text-sm font-medium">
+                  <label htmlFor="mentee-settings-weekly-time-commitment-hours" className="block text-slate-700 mb-3 text-sm font-medium">
                     Weekly Time Commitment: {learningPreferences.timeCommitment}{" "}
                     hours
                   </label>
-                  <input
+                  <input id="mentee-settings-weekly-time-commitment-hours"
                     type="range"
                     min="1"
                     max="40"
@@ -457,10 +457,10 @@ export default function MenteeSettings() {
                 </div>
 
                 <div>
-                  <label className="block text-slate-700 mb-2 text-sm font-medium">
+                  <label htmlFor="mentee-settings-preferred-schedule" className="block text-slate-700 mb-2 text-sm font-medium">
                     Preferred Schedule
                   </label>
-                  <select
+                  <select id="mentee-settings-preferred-schedule"
                     value={learningPreferences.preferredSchedule}
                     onChange={(e) =>
                       setLearningPreferences({

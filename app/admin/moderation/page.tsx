@@ -7,6 +7,8 @@ import { ShieldAlert, ShieldCheck, Loader2, Trash2, CheckCircle2, XCircle, Flag 
 import { Avatar } from '@/components/shared/Avatar';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { useModeration, type CommunityReportRow, type ReportedItem, type ReportStatus } from '@/lib/hooks/admin';
+import { PageHeader } from '@/components/admin/ui';
+import { formatDate } from '@/lib/utils/datetime';
 
 const STATUS_TABS: { key: ReportStatus; label: string }[] = [
   { key: 'open', label: 'Open' },
@@ -39,7 +41,7 @@ function timeAgo(iso: string) {
   if (s < 60) return 'just now';
   if (s < 3600) return `${Math.floor(s / 60)}m ago`;
   if (s < 86400) return `${Math.floor(s / 3600)}h ago`;
-  return new Date(iso).toLocaleDateString();
+  return formatDate(iso);
 }
 
 /** Who reported it, and why — the profile the admin needs to weigh the report. */
@@ -157,14 +159,11 @@ export default function AdminModerationPage() {
 
   return (
     <div className="space-y-6">
-      <div className="admin-page-heading flex items-start justify-between flex-wrap gap-4">
-        <div>
-          <h1 className="text-slate-900 mb-1 flex items-center gap-2">
-            <ShieldAlert className="w-5 h-5 text-brand-600" /> Moderation
-          </h1>
-          <p className="text-slate-600">Review content members flagged across community spaces.</p>
-        </div>
-        <div className="flex gap-1 bg-card border border-slate-200 rounded-xl p-1">
+      <PageHeader
+        title="Moderation"
+        subtitle="Posts and comments that members reported in the community."
+        actions={
+          <div className="flex gap-1 bg-card border border-slate-200 rounded-xl p-1">
           {STATUS_TABS.map((t) => (
             <button key={t.key} onClick={() => setStatus(t.key)} aria-pressed={status === t.key}
               className={`px-3 py-1.5 rounded-lg text-sm font-medium ${status === t.key ? 'bg-brand-50 text-brand-700' : 'text-slate-600 hover:bg-slate-50'}`}>
@@ -172,7 +171,8 @@ export default function AdminModerationPage() {
             </button>
           ))}
         </div>
-      </div>
+        }
+      />
 
       {!loading && items.length > 0 && programs.length > 1 && (
         <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-card p-4">

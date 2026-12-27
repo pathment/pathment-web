@@ -18,6 +18,7 @@ import { mentorApi } from '@/lib/services/mentor-api';
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
 import { EmptyState, ErrorNote, POOL_STATUS, Spinner, field, fmtDate, fromLocalInput, label, panel, primaryBtn, secondaryBtn } from '@/components/admin/pools/poolUi';
 import { byLifecycle } from '@/lib/utils/lifecycleOrder';
+import { PageHeader } from '@/components/admin/ui';
 
 /**
  * A selection round that is a clan.
@@ -52,7 +53,7 @@ function CreateRoundDrawer({ onClose }: { onClose: () => void }) {
 
   const submit = async () => {
     if (!form.programId || !form.name.trim()) {
-      toast.error('Choose a programme and give the round a name');
+      toast.error('Choose a program and give the round a name');
       return;
     }
     setSaving(true);
@@ -77,7 +78,7 @@ function CreateRoundDrawer({ onClose }: { onClose: () => void }) {
       open
       onClose={onClose}
       title="New selection round"
-      subtitle="A trial clan: candidates do work and are reviewed in it, and nobody is a mentee of the programme until they are selected."
+      subtitle="A trial clan: candidates do work and are reviewed in it, and nobody is a mentee of the program until they are selected."
       footer={(dismiss) => (
         <div className="flex justify-end gap-2">
           <button onClick={dismiss} className="rounded-lg px-4 py-2 text-sm text-slate-600 hover:bg-muted">Cancel</button>
@@ -89,9 +90,9 @@ function CreateRoundDrawer({ onClose }: { onClose: () => void }) {
     >
       <div className="space-y-4">
         <div>
-          <label className={label} htmlFor="round-program">Programme</label>
+          <label className={label} htmlFor="round-program">Program</label>
           <select id="round-program" value={form.programId} onChange={set('programId')} className={field}>
-            <option value="">Choose a programme</option>
+            <option value="">Choose a program</option>
             {(options?.programs || []).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>
         </div>
@@ -176,19 +177,17 @@ export default function PoolsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="admin-page-heading flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-slate-900 mb-2">Selection pools</h1>
-          <p className="text-slate-600">
-            Test candidates before they join a clan: give them work, review it, shortlist the strongest and place them.
-          </p>
-        </div>
-        {can('pool.manage') && (
+      <PageHeader
+        title="Selection pools"
+        subtitle="Test candidates before they join a clan: give them work, review it, shortlist the strongest and place them."
+        actions={
+          can('pool.manage') && (
           <button onClick={() => setCreating(true)} className={`${primaryBtn} shrink-0`}>
             <Plus className="w-4 h-4" /> New round
           </button>
-        )}
-      </div>
+        )
+        }
+      />
 
       {roundsLoading && <Spinner />}
       {error && <ErrorNote>{error}</ErrorNote>}
@@ -197,7 +196,7 @@ export default function PoolsPage() {
           <EmptyState
             icon={UsersRound}
             title="No selection rounds yet"
-            text="A round is a trial clan: candidates do its work and are reviewed in it, and nobody joins the programme until they are selected."
+            text="A round is a trial clan: candidates do its work and are reviewed in it, and nobody joins the program until they are selected."
             action={can('pool.manage') && (
               <button onClick={() => setCreating(true)} className={primaryBtn}><Plus className="w-4 h-4" /> New round</button>
             )}

@@ -7,6 +7,7 @@ import { AnnouncementFeed } from '@/components/shared/AnnouncementFeed';
 import { AnnouncementComposer, type AudienceTarget } from '@/components/shared/AnnouncementComposer';
 import { programsApi } from '@/lib/services/program-api';
 import { clanApi } from '@/lib/services/clan-api';
+import { PageHeader } from '@/components/admin/ui';
 
 export default function AdminAnnouncements() {
   const { announcements, loading, error, refetch } = useAnnouncements();
@@ -31,21 +32,19 @@ export default function AdminAnnouncements() {
 
   return (
     <div className="max-w-5xl space-y-6">
-      <div className="admin-page-heading flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="mb-2 flex items-center gap-2 text-slate-900">
-            <Megaphone className="h-5 w-5 text-brand-600" /> Announcements
-          </h1>
-          <p className="text-slate-600">Broadcast to everyone, a role, a program, or a clan.</p>
-        </div>
-        <button
+      <PageHeader
+        title="Announcements"
+        subtitle="Tell everyone, a role, a program or a clan."
+        actions={
+          <button
           onClick={() => setComposing(true)}
           className="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
         >
           <Plus className="h-4 w-4" />
           New announcement
         </button>
-      </div>
+        }
+      />
 
       <AnnouncementFeed
         announcements={announcements}

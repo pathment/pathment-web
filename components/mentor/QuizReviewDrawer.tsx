@@ -12,6 +12,7 @@ import { extractApiErrorMessage } from '@/lib/utils/api-error';
 import { Avatar } from '@/components/shared/Avatar';
 import { useConfirm } from '@/lib/context/ConfirmContext';
 import { ProctorSummary, SnapshotStrip } from '@/components/proctoring/ProctorSummary';
+import { formatDateTime } from '@/lib/utils/datetime';
 
 const KIND_ICON = {
   single: ListChecks,
@@ -180,7 +181,7 @@ export function QuizReviewDrawer({
                   <div className="font-medium text-slate-900">{session.mentee.name}</div>
                   <div className="text-[11px] text-slate-500">
                     Attempt {session.attemptNumber}
-                    {session.submittedAt && <span> · submitted {new Date(session.submittedAt).toLocaleString()}</span>}
+                    {session.submittedAt && <span> · submitted {formatDateTime(session.submittedAt)}</span>}
                   </div>
                 </div>
               </div>
@@ -401,10 +402,10 @@ export function QuizReviewDrawer({
           {/* Overall note + finalize hint */}
           {canReview ? (
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1 inline-flex items-center gap-1.5">
+              <label htmlFor="quiz-review-drawer-overall-feedback" className="block text-sm font-medium text-slate-700 mb-1 inline-flex items-center gap-1.5">
                 <MessageSquare className="w-4 h-4 text-slate-400" /> Overall feedback
               </label>
-              <textarea value={overallNote} onChange={(e) => setOverallNote(e.target.value)} rows={3}
+              <textarea id="quiz-review-drawer-overall-feedback" value={overallNote} onChange={(e) => setOverallNote(e.target.value)} rows={3}
                 placeholder="Summary the mentee will see when you finalize…"
                 className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
             </div>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, Lock, Clock, Users, CalendarX2, type LucideIcon } from 'lucide-react';
@@ -274,8 +274,8 @@ export default function ApplyPage() {
 
         {(info.levels?.length ?? 0) > 0 && (
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Your level <span className="text-rose-500">*</span></label>
-            <select value={level} onChange={(e) => setLevel(e.target.value)} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-card">
+            <label htmlFor="apply-your-level" className="block text-sm font-medium text-slate-700 mb-1">Your level <span className="text-rose-500">*</span></label>
+            <select id="apply-your-level" value={level} onChange={(e) => setLevel(e.target.value)} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-card">
               <option value="">Select your level…</option>
               {info.levels.map((l) => <option key={l.key} value={l.key}>{l.label}</option>)}
             </select>
@@ -301,12 +301,14 @@ export default function ApplyPage() {
 function Field({
   label, value, onChange, type = 'text', required = false,
 }: { label: string; value: string; onChange: (v: string) => void; type?: string; required?: boolean }) {
+  const id = useId();
   return (
     <div>
-      <label className="block text-sm font-medium text-slate-700 mb-1">
+      <label htmlFor={id} className="block text-sm font-medium text-slate-700 mb-1">
         {label}{required && <span className="text-rose-500"> *</span>}
       </label>
       <input
+        id={id}
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}

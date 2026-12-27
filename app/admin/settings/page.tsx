@@ -62,7 +62,7 @@ function AdminSettingsInner() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Admin Settings" subtitle="Manage your admin profile and preferences" />
+      <PageHeader title="Settings" subtitle="Your profile, and how this workspace is set up." />
 
       <div className="grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
         <nav aria-label="Settings sections" className="flex gap-1 overflow-x-auto lg:flex-col lg:items-stretch">
@@ -77,8 +77,8 @@ function AdminSettingsInner() {
 
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-slate-700 mb-2 text-sm font-medium">First Name</label>
-                  <input
+                  <label htmlFor="admin-settings-first-name" className="block text-slate-700 mb-2 text-sm font-medium">First Name</label>
+                  <input id="admin-settings-first-name"
                     type="text"
                     value={profileData.firstName}
                     onChange={(e) => setProfileData({ ...profileData, firstName: e.target.value })}
@@ -86,8 +86,8 @@ function AdminSettingsInner() {
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-700 mb-2 text-sm font-medium">Last Name</label>
-                  <input
+                  <label htmlFor="admin-settings-last-name" className="block text-slate-700 mb-2 text-sm font-medium">Last Name</label>
+                  <input id="admin-settings-last-name"
                     type="text"
                     value={profileData.lastName}
                     onChange={(e) => setProfileData({ ...profileData, lastName: e.target.value })}
@@ -95,8 +95,8 @@ function AdminSettingsInner() {
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-700 mb-2 text-sm font-medium">Email</label>
-                  <input
+                  <label htmlFor="admin-settings-email" className="block text-slate-700 mb-2 text-sm font-medium">Email</label>
+                  <input id="admin-settings-email"
                     type="email"
                     value={profileData.email}
                     disabled
@@ -110,8 +110,8 @@ function AdminSettingsInner() {
               </div>
 
               <div>
-                <label className="block text-slate-700 mb-2 text-sm font-medium">Bio</label>
-                <textarea
+                <label htmlFor="admin-settings-bio" className="block text-slate-700 mb-2 text-sm font-medium">Bio</label>
+                <textarea id="admin-settings-bio"
                   value={profileData.bio}
                   onChange={(e) => setProfileData({ ...profileData, bio: e.target.value })}
                   rows={4}

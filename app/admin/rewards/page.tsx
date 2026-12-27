@@ -15,6 +15,8 @@ import type { SearchableUser } from '@/lib/types/messaging';
 import { useConfirm } from '@/lib/context/ConfirmContext';
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
 import { Drawer } from '@/components/shared/Drawer';
+import { PageHeader } from '@/components/admin/ui';
+import { formatDate } from '@/lib/utils/datetime';
 
 /** Default path-journey badges admins can pick when they have no custom upload. */
 const BADGE_PRESETS = [
@@ -43,20 +45,18 @@ export default function AdminRewardsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="admin-page-heading flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-slate-900 mb-1 flex items-center gap-2"><GiftIcon className="w-5 h-5 text-brand-600" /> Rewards & badges</h1>
-          <p className="text-slate-600 text-sm">
-            Gifts cost Coins (from approved tasks). Badges recognize XP, lifetime coins, or task milestones. Redeeming never removes a badge.
-          </p>
-        </div>
-        {tab === 'gifts' ? (
+      <PageHeader
+        title="Rewards and badges"
+        subtitle="Gifts cost coins, earned from approved tasks. Badges mark XP, lifetime coins or task milestones, and redeeming never removes one."
+        actions={
+          tab === 'gifts' ? (
           <button onClick={() => setEditing('new')}
             className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-700 shrink-0">
             <Plus className="w-4 h-4" /> New gift
           </button>
-        ) : null}
-      </div>
+        ) : null
+        }
+      />
 
       <div className="flex gap-2 border-b border-slate-200">
         {([
@@ -126,7 +126,7 @@ export default function AdminRewardsPage() {
               {redemptions.map((r) => (
                 <div key={r.id} className="px-5 py-3">
                   <div className="text-sm text-slate-800">{r.gift}</div>
-                  <div className="text-xs text-slate-500">{r.mentee || 'Mentee'} · {r.costXp} coins · {new Date(r.at).toLocaleDateString()}</div>
+                  <div className="text-xs text-slate-500">{r.mentee || 'Mentee'} · {r.costXp} coins · {formatDate(r.at)}</div>
                 </div>
               ))}
             </div>
@@ -761,8 +761,8 @@ function GiftDrawer({ gift, onClose, onSaved }: { gift: Gift | null; onClose: ()
     >
       <div className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Name <span className="text-red-500">*</span></label>
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Swag pack" className={field} />
+          <label htmlFor="admin-rewards-name" className="block text-sm font-medium text-slate-700 mb-1">Name <span className="text-red-500">*</span></label>
+          <input id="admin-rewards-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Swag pack" className={field} />
         </div>
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-1">Image / GIF</label>
@@ -786,12 +786,12 @@ function GiftDrawer({ gift, onClose, onSaved }: { gift: Gift | null; onClose: ()
           </div>
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Description</label>
-          <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} className={`${field} resize-none`} />
+          <label htmlFor="admin-rewards-description" className="block text-sm font-medium text-slate-700 mb-1">Description</label>
+          <textarea id="admin-rewards-description" value={description} onChange={(e) => setDescription(e.target.value)} rows={2} className={`${field} resize-none`} />
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Cost (coins)</label>
-          <input type="number" min={0} value={costXp} onChange={(e) => setCostXp(Number(e.target.value) || 0)} className={field} />
+          <label htmlFor="admin-rewards-cost-coins" className="block text-sm font-medium text-slate-700 mb-1">Cost (coins)</label>
+          <input id="admin-rewards-cost-coins" type="number" min={0} value={costXp} onChange={(e) => setCostXp(Number(e.target.value) || 0)} className={field} />
           <p className="mt-1 text-xs text-slate-400">Spent from the mentee’s coin balance (task earnings − redemptions).</p>
         </div>
         <div>

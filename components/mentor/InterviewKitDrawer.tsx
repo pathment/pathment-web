@@ -433,12 +433,12 @@ export function InterviewKitDrawer({
           {/* Meta */}
           <div className="space-y-3">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Title <span className="text-red-500">*</span></label>
-              <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Frontend screen: React fundamentals" className={field} autoFocus />
+              <label htmlFor="interview-kit-drawer-title" className="block text-sm font-medium text-slate-700 mb-1">Title <span className="text-red-500">*</span></label>
+              <input id="interview-kit-drawer-title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Frontend screen: React fundamentals" className={field} autoFocus />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Description</label>
-              <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} placeholder="What this interview covers (optional)" className={field} />
+              <label htmlFor="interview-kit-drawer-description" className="block text-sm font-medium text-slate-700 mb-1">Description</label>
+              <textarea id="interview-kit-drawer-description" value={description} onChange={(e) => setDescription(e.target.value)} rows={2} placeholder="What this interview covers (optional)" className={field} />
             </div>
             <div>
               <span className="block text-sm font-medium text-slate-700 mb-1.5">Status</span>

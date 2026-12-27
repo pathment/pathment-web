@@ -27,7 +27,7 @@ import { ResourceLink } from "@/components/shared/ResourceLink";
 import { SubmissionFileList } from "@/components/shared/SubmissionFileList";
 import { useTaskDetail } from "@/lib/hooks/mentee";
 import { ResourceError } from "@/components/shared/ResourceError";
-import { PageHeader, StatusBadge } from "@/components/admin/ui";
+import { PageHeader, StatusBadge, TabBar } from "@/components/admin/ui";
 import { useActivityTracker } from "@/lib/hooks/shared/useActivityTracker";
 import { FrictionPanel } from "@/components/mentee/FrictionPanel";
 import { TaskProgressTimeline } from "@/components/shared/TaskProgressTimeline";
@@ -48,6 +48,7 @@ import { useClan, isHistoricalCohortClan } from "@/lib/context/ClanContext";
 import { PoolTaskDetail } from "@/components/mentee/pool/PoolTaskDetail";
 import { qk, useApiQuery } from "@/lib/query";
 import { candidateApi } from "@/lib/services/pool-api";
+import { formatDate, formatDateTime } from "@/lib/utils/datetime";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -240,7 +241,7 @@ function ClanTaskDetail({ id }: { id: string }) {
   const discussion = participateHref({ type: task.roadmapTask?.type || task.type, discussionGroupId: task.discussionGroupId });
 
   return (
-    <div className="space-y-6 max-w-4xl">
+    <div className="space-y-6 max-w-5xl">
       {/* Back button */}
       <PageHeader backHref="/mentee/tasks" backLabel="Back to Tasks" />
 
@@ -249,7 +250,7 @@ function ClanTaskDetail({ id }: { id: string }) {
         <div className="flex items-start justify-between gap-4 mb-4">
           <div className="flex-1">
             <div className="flex items-center gap-2 flex-wrap mb-2">
-              <h1 className="text-2xl text-slate-900">{taskTitle}</h1>
+              <h1 className="page-title text-slate-900">{taskTitle}</h1>
               {task.isCustomTask ? (
                 <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs font-medium flex items-center gap-1">
                   <Sparkles className="w-3 h-3" /> Custom
@@ -294,7 +295,7 @@ function ClanTaskDetail({ id }: { id: string }) {
               <p className="text-xs text-slate-500 mb-1">Due Date</p>
               <p className="text-sm text-slate-900 flex items-center gap-1">
                 <Calendar className="w-4 h-4 text-slate-400" />
-                {new Date(task.dueDate).toLocaleDateString()}
+                {formatDate(task.dueDate)}
               </p>
             </div>
           )}
@@ -303,7 +304,7 @@ function ClanTaskDetail({ id }: { id: string }) {
               <p className="text-xs text-slate-500 mb-1">Completed</p>
               <p className="text-sm text-slate-900 flex items-center gap-1">
                 <CheckCircle2 className="w-4 h-4 text-green-500" />
-                {new Date(task.completedAt).toLocaleDateString()}
+                {formatDate(task.completedAt)}
               </p>
             </div>
           )}
@@ -506,25 +507,17 @@ function ClanTaskDetail({ id }: { id: string }) {
         )
       )}
 
-      <nav
-        aria-label="Task sections"
-        className="flex gap-2 overflow-x-auto rounded-2xl border border-border bg-card p-2"
-      >
-        {[
-          { id: "brief", label: "Task brief" },
-          { id: "work", label: "Submission & feedback" },
-          { id: "progress", label: "Progress & support" },
-        ].map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            aria-pressed={activeSection === item.id}
-            onClick={() => setSection(item.id as "brief" | "work" | "progress")}
-            className={`whitespace-nowrap rounded-xl px-4 py-2.5 text-sm font-medium ${activeSection === item.id ? "bg-brand-600 text-white" : "text-muted-foreground hover:bg-muted"}`}
-          >
-            {item.label}
-          </button>
-        ))}
+      <nav aria-label="Task sections">
+        <TabBar
+          scrollable
+          tabs={[
+            { id: "brief", label: "Task brief" },
+            { id: "work", label: "Submission & feedback" },
+            { id: "progress", label: "Progress & support" },
+          ]}
+          activeTab={activeSection}
+          onChange={(id) => setSection(id as "brief" | "work" | "progress")}
+        />
       </nav>
       {activeSection === "brief" && (
         <section aria-label="Task brief" className="space-y-5">
@@ -760,12 +753,12 @@ function ClanTaskDetail({ id }: { id: string }) {
                   <p className="text-xs text-slate-400 flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5" />
                     Submitted on{" "}
-                    {new Date(latestSubmission.submittedAt).toLocaleString()}
+                    {formatDateTime(latestSubmission.submittedAt)}
                     {latestSubmission.reviewedAt && (
                       <>
                         {" "}
                         · Reviewed on{" "}
-                        {new Date(latestSubmission.reviewedAt).toLocaleString()}
+                        {formatDateTime(latestSubmission.reviewedAt)}
                       </>
                     )}
                   </p>
@@ -920,7 +913,7 @@ function ClanTaskDetail({ id }: { id: string }) {
 
                     {fb.createdAt && (
                       <p className="text-xs text-slate-400">
-                        {new Date(fb.createdAt).toLocaleString()}
+                        {formatDateTime(fb.createdAt)}
                       </p>
                     )}
                   </div>
@@ -956,7 +949,7 @@ function ClanTaskDetail({ id }: { id: string }) {
                       )}
                       <p className="text-[11px] text-slate-400 mt-1">
                         Requested on{" "}
-                        {new Date(ext.submittedAt).toLocaleDateString()}
+                        {formatDate(ext.submittedAt)}
                       </p>
                     </div>
                     <div className="self-start sm:self-center">

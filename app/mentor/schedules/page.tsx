@@ -22,6 +22,7 @@ import { MenteeTargetSelector } from '@/components/mentor/MenteeTargetSelector';
 import { MealTalksTab } from '@/components/mentor/MealTalksTab';
 import { useClan, isHistoricalMentorScope } from '@/lib/context/ClanContext';
 import { Avatar } from '@/components/shared/Avatar';
+import { TabBar, type Tab } from '@/components/admin/ui';
 
 const DURATIONS = [15, 30, 45, 60];
 const SLOT_DAYS = ['everyday', 'weekdays', 'weekends'];
@@ -172,12 +173,12 @@ function ScheduleDrawer({ template, onClose, onSaved }: { template: ScheduleTemp
     >
       <div className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Schedule name <span className="text-red-500">*</span></label>
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Bootcamp Day, Interview Prep" className={`${field} w-full`} />
+          <label htmlFor="mentor-schedules-schedule-name" className="block text-sm font-medium text-slate-700 mb-1">Schedule name <span className="text-red-500">*</span></label>
+          <input id="mentor-schedules-schedule-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Bootcamp Day, Interview Prep" className={`${field} w-full`} />
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Description <span className="text-slate-400 font-normal">(optional)</span></label>
-          <textarea value={desc} onChange={(e) => setDesc(e.target.value)} rows={2} placeholder="What this day-shape is for." className={`${field} w-full resize-none`} />
+          <label htmlFor="mentor-schedules-description-optional" className="block text-sm font-medium text-slate-700 mb-1">Description <span className="text-slate-400 font-normal">(optional)</span></label>
+          <textarea id="mentor-schedules-description-optional" value={desc} onChange={(e) => setDesc(e.target.value)} rows={2} placeholder="What this day-shape is for." className={`${field} w-full resize-none`} />
         </div>
         <ScheduleJsonPanel
           current={{ name, description: desc, blocks }}
@@ -357,8 +358,8 @@ function RoadmapSlotEditor({ slot, menteeId, roadmaps, onPatch, refreshTick }: {
         </div>
       ) : steps.length > 1 ? (
         <div>
-          <label className="block text-xs font-semibold text-foreground mb-1">Start &ldquo;{head?.name}&rdquo; at step</label>
-          <select
+          <label htmlFor="mentor-schedules-start-at-step" className="block text-xs font-semibold text-foreground mb-1">Start &ldquo;{head?.name}&rdquo; at step</label>
+          <select id="mentor-schedules-start-at-step"
             value={String(slot.startStep ?? firstUndone)}
             onChange={(e) => onPatch({ startStep: Number(e.target.value) })}
             className="w-full rounded-xl border border-border px-3 py-2 text-xs bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 shadow-2xs cursor-pointer"
@@ -578,10 +579,10 @@ function FillTab() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                      <label htmlFor="mentor-schedules-task-title" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                         Task Title <span className="text-red-500">*</span>
                       </label>
-                      <input
+                      <input id="mentor-schedules-task-title"
                         value={s.recurring?.title || ''}
                         onChange={(e) => patchSlot(s.id, {
                           recurring: { ...(s.recurring || { title: '', type: 'discussion' }), title: e.target.value }
@@ -593,8 +594,8 @@ function FillTab() {
 
                     <div className="grid gap-3 sm:grid-cols-3">
                       <div>
-                        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Task Type</label>
-                        <select
+                        <label htmlFor="mentor-schedules-task-type" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Task Type</label>
+                        <select id="mentor-schedules-task-type"
                           value={s.recurring?.type || 'discussion'}
                           onChange={(e) => patchSlot(s.id, {
                             recurring: { ...(s.recurring || { title: '', type: 'discussion' }), type: e.target.value }
@@ -626,8 +627,8 @@ function FillTab() {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Time</label>
-                        <input
+                        <label htmlFor="mentor-schedules-time" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Time</label>
+                        <input id="mentor-schedules-time"
                           type="time"
                           value={s.recurring?.timeLocal || '09:00'}
                           onChange={(e) => patchSlot(s.id, {
@@ -640,8 +641,8 @@ function FillTab() {
 
                     <div className="grid gap-3 sm:grid-cols-4">
                       <div>
-                        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Frequency</label>
-                        <select
+                        <label htmlFor="mentor-schedules-frequency" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Frequency</label>
+                        <select id="mentor-schedules-frequency"
                           value={s.recurring?.intervalWeeks || 1}
                           onChange={(e) => patchSlot(s.id, {
                             recurring: { ...(s.recurring || { title: '', type: 'discussion' }), intervalWeeks: Number(e.target.value) }
@@ -656,8 +657,8 @@ function FillTab() {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Due in (Days)</label>
-                        <input
+                        <label htmlFor="mentor-schedules-due-in-days" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Due in (Days)</label>
+                        <input id="mentor-schedules-due-in-days"
                           type="number"
                           min={1}
                           max={30}
@@ -670,8 +671,8 @@ function FillTab() {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Starts On</label>
-                        <input
+                        <label htmlFor="mentor-schedules-starts-on" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Starts On</label>
+                        <input id="mentor-schedules-starts-on"
                           type="date"
                           value={s.recurring?.startsOn || new Date().toISOString().split('T')[0]}
                           onChange={(e) => patchSlot(s.id, {
@@ -682,8 +683,8 @@ function FillTab() {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Ends On</label>
-                        <input
+                        <label htmlFor="mentor-schedules-ends-on" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Ends On</label>
+                        <input id="mentor-schedules-ends-on"
                           type="date"
                           value={s.recurring?.endsOn || ''}
                           onChange={(e) => patchSlot(s.id, {
@@ -854,8 +855,8 @@ function RecurringHoursEditor({ onSaved, reloadKey = 0 }: { onSaved: () => void;
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <label className="text-xs font-medium text-slate-600 dark:text-slate-400">Slot length</label>
-          <select
+          <label htmlFor="mentor-schedules-slot-length" className="text-xs font-medium text-slate-600 dark:text-slate-400">Slot length</label>
+          <select id="mentor-schedules-slot-length"
             value={slotMins}
             onChange={(e) => setSlotMins(Number(e.target.value))}
             className="rounded-xl border border-slate-200 dark:border-slate-800 px-3 py-1.5 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer shadow-2xs"
@@ -1195,8 +1196,8 @@ function AvailabilityTab() {
           </>
         }
       >
-        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Reason <span className="text-slate-400 font-normal">(shared with the mentee)</span></label>
-        <textarea
+        <label htmlFor="mentor-schedules-reason-shared-with-the" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Reason <span className="text-slate-400 font-normal">(shared with the mentee)</span></label>
+        <textarea id="mentor-schedules-reason-shared-with-the"
           value={cancelReason}
           onChange={(e) => setCancelReason(e.target.value)}
           rows={4}
@@ -1211,41 +1212,24 @@ function AvailabilityTab() {
 }
 
 // ───────────────────────── Page ─────────────────────────
-const TABS = [
-  { key: 'templates', label: 'Templates', icon: LayoutGrid },
-  { key: 'fill', label: 'Fill schedules', icon: Route },
-  { key: 'meals', label: 'Talks with meals', icon: ListVideo },
-  { key: 'availability', label: 'Calendar & 1:1s', icon: CalendarClock },
-] as const;
+type ScheduleTab = 'templates' | 'fill' | 'meals' | 'availability';
+const TABS: (Tab & { id: ScheduleTab })[] = [
+  { id: 'templates', label: 'Templates', icon: LayoutGrid },
+  { id: 'fill', label: 'Fill schedules', icon: Route },
+  { id: 'meals', label: 'Talks with meals', icon: ListVideo },
+  { id: 'availability', label: 'Calendar & 1:1s', icon: CalendarClock },
+];
 
 export default function MentorSchedules() {
-  const [tab, setTab] = useState<'templates' | 'fill' | 'meals' | 'availability'>('availability');
+  const [tab, setTab] = useState<ScheduleTab>('availability');
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight mb-1">Schedules</h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400">Shape the day with reusable templates, fill each mentee&apos;s slots, and publish your 1:1 times.</p>
+        <h1 className="page-title text-slate-900 mb-1">Schedules</h1>
+        <p className="text-sm text-slate-500">Shape the day with reusable templates, fill each mentee&apos;s slots, and publish your 1:1 times.</p>
       </div>
 
-      <div className="flex flex-wrap items-center gap-1 border-b border-slate-200 dark:border-slate-800 pb-px">
-        {TABS.map((t) => {
-          const isActive = tab === t.key;
-          return (
-            <button
-              key={t.key}
-              onClick={() => setTab(t.key)}
-              className={`-mb-px border-b-2 px-4 py-2.5 text-sm font-medium transition-all inline-flex items-center gap-2 rounded-t-xl ${
-                isActive
-                  ? 'border-brand-600 text-brand-700 dark:text-brand-400 bg-brand-50/50 dark:bg-brand-500/10 font-semibold'
-                  : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
-              }`}
-            >
-              <t.icon className={`w-4 h-4 ${isActive ? 'text-brand-600 dark:text-brand-400' : 'text-slate-400'}`} />
-              {t.label}
-            </button>
-          );
-        })}
-      </div>
+      <TabBar scrollable tabs={TABS} activeTab={tab} onChange={(id) => setTab(id as ScheduleTab)} />
       {tab === 'templates' && <TemplatesTab />}
       {tab === 'fill' && <FillTab />}
       {tab === 'meals' && <MealTalksTab />}

@@ -7,6 +7,7 @@ import { Drawer } from '@/components/shared/Drawer';
 import { FileDragDrop } from './FileDragDrop';
 import { feedbackApi, type FeedbackType, type FeedbackReport } from '@/lib/services/feedback-api';
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
+import { formatDate } from '@/lib/utils/datetime';
 
 const STATUS_CLS: Record<string, string> = {
   open: 'bg-slate-100 text-slate-600', in_review: 'bg-blue-100 text-blue-700',
@@ -24,7 +25,7 @@ const STATUS_CLS: Record<string, string> = {
 const TYPES: { value: FeedbackType; label: string; icon: typeof Bug; goesTo: string }[] = [
   { value: 'bug', label: 'Bug', icon: Bug, goesTo: 'Goes to the Pathment team' },
   { value: 'suggestion', label: 'Suggestion', icon: Lightbulb, goesTo: 'Goes to the Pathment team' },
-  { value: 'other', label: 'My programme', icon: MessageSquarePlus, goesTo: 'Goes to your programme admins' },
+  { value: 'other', label: 'My program', icon: MessageSquarePlus, goesTo: 'Goes to your program admins' },
 ];
 const MAX = 10 * 1024 * 1024;
 
@@ -71,7 +72,7 @@ export function FeedbackDrawer({ open, onClose, startOn = 'send' }: { open: bool
   };
 
   return (
-    <Drawer open={open} onClose={onClose} width="md" title="Feedback" subtitle="Report a bug, suggest an improvement, or ask about your programme">
+    <Drawer open={open} onClose={onClose} width="md" title="Feedback" subtitle="Report a bug, suggest an improvement, or ask about your program">
       {/* Tabs */}
       <div className="flex gap-1 p-1 bg-slate-100 rounded-xl mb-4">
         {(['send', 'mine'] as const).map((t) => (
@@ -99,8 +100,8 @@ export function FeedbackDrawer({ open, onClose, startOn = 'send' }: { open: bool
             </p>
           </div>
           <div>
-            <label className="block text-sm text-slate-700 mb-1">Title <span className="text-red-500">*</span></label>
-            <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={200}
+            <label htmlFor="feedback-drawer-title" className="block text-sm text-slate-700 mb-1">Title <span className="text-red-500">*</span></label>
+            <input id="feedback-drawer-title" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={200}
               placeholder={
                 type === 'bug' ? 'e.g. Approvals page crashes on submit'
                   : type === 'suggestion' ? 'e.g. Add a dark mode'
@@ -109,8 +110,8 @@ export function FeedbackDrawer({ open, onClose, startOn = 'send' }: { open: bool
               className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
           </div>
           <div>
-            <label className="block text-sm text-slate-700 mb-1">Details</label>
-            <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={4}
+            <label htmlFor="feedback-drawer-details" className="block text-sm text-slate-700 mb-1">Details</label>
+            <textarea id="feedback-drawer-details" value={description} onChange={(e) => setDescription(e.target.value)} rows={4}
               placeholder="What happened, what did you expect, steps to reproduce…"
               className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
           </div>
@@ -162,7 +163,7 @@ export function FeedbackDrawer({ open, onClose, startOn = 'send' }: { open: bool
                     <span className="text-sm font-medium text-slate-900 truncate">{r.title}</span>
                     <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full shrink-0 ${STATUS_CLS[r.status] || 'bg-slate-100 text-slate-600'}`}>{r.statusLabel}</span>
                   </div>
-                  <p className="text-xs text-slate-400 mt-0.5">{r.typeLabel} · {new Date(r.createdAt).toLocaleDateString()}</p>
+                  <p className="text-xs text-slate-400 mt-0.5">{r.typeLabel} · {formatDate(r.createdAt)}</p>
                   {r.resolutionNote && (
                     <p className="mt-2 text-xs text-slate-600 bg-slate-50 rounded-lg px-2.5 py-2"><span className="font-medium text-slate-700">Reply:</span> {r.resolutionNote}</p>
                   )}

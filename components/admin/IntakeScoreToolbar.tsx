@@ -1,13 +1,14 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { Download, Upload, Sparkles, Loader2, X, AlertTriangle, Check, Send, MailCheck, Layers, Users2, XCircle, BadgeCheck, CheckCircle2, CircleHelp } from 'lucide-react';
+import { Download, Upload, Sparkles, Loader2, AlertTriangle, Check, Send, Layers, Users2, XCircle, BadgeCheck, CheckCircle2, CircleHelp } from 'lucide-react';
 import { toast } from 'sonner';
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
 import { applicationApi, type BulkStepResult } from '@/lib/services/intake-api';
 import type { Decision } from '@/lib/assessments/decisions';
 import { AssignToClansDrawer } from '@/components/admin/AssignToClansDrawer';
 import { AiScoringPreflight } from '@/components/admin/AiScoringPreflight';
+import { Modal, cancelButton, dangerButton, primaryButton } from '@/components/shared/Modal';
 import { BulkApproveLevels } from '@/components/admin/BulkApproveLevels';
 import { ExportApplicantsDialog } from '@/components/admin/ExportApplicantsDialog';
 import type { ExportPerson } from '@/lib/assessments/applicant-export';
@@ -235,7 +236,7 @@ export function IntakeScoreToolbar({
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2 [&>*]:whitespace-nowrap">
         {selectedIds.length > 0 && (
           <button
             onClick={() => setPreflight(true)}
@@ -350,25 +351,25 @@ export function IntakeScoreToolbar({
 
       {/* Irreversible action — always confirm, showing exactly how many emails. */}
       {confirmInvite && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => setConfirmInvite(false)}>
-          <div className="w-full max-w-md rounded-2xl bg-card shadow-2xl p-6" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center gap-2 text-emerald-700">
-              <Send className="w-5 h-5" /><h3 className="font-semibold text-slate-900">Send {inviteIds.length} invite{inviteIds.length === 1 ? '' : 's'}?</h3>
-            </div>
-            <p className="mt-3 text-sm text-slate-600">
-              Each of them is told they are accepted and emailed a link to join the program. This cannot be undone.
-            </p>
-            <p className="mt-2 text-xs text-slate-500">
-              Only accepted applicants who have not been invited yet are included.
-            </p>
-            <div className="mt-5 flex justify-end gap-2">
-              <button onClick={() => setConfirmInvite(false)} className="px-4 py-2 rounded-lg border border-slate-200 text-sm text-slate-700">Cancel</button>
-              <button onClick={sendInvites} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-700">
+        <Modal
+          title={`Send ${inviteIds.length} invite${inviteIds.length === 1 ? '' : 's'}?`}
+          onClose={() => setConfirmInvite(false)}
+          footer={
+            <>
+              <button type="button" onClick={() => setConfirmInvite(false)} className={cancelButton}>Cancel</button>
+              <button type="button" onClick={sendInvites} className={primaryButton}>
                 <Send className="w-4 h-4" /> Send {inviteIds.length} invite{inviteIds.length === 1 ? '' : 's'}
               </button>
-            </div>
-          </div>
-        </div>
+            </>
+          }
+        >
+          <p className="text-sm text-slate-600">
+            Each of them is told they are accepted and emailed a link to join the program. This cannot be undone.
+          </p>
+          <p className="mt-2 text-xs text-slate-500">
+            Only accepted applicants who have not been invited yet are included.
+          </p>
+        </Modal>
       )}
 
       {/* Bulk reject — confirm with a shared reason. Nobody is emailed. */}
@@ -383,62 +384,56 @@ export function IntakeScoreToolbar({
       )}
 
       {confirmReject && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => setConfirmReject(false)}>
-          <div className="w-full max-w-md rounded-2xl bg-card shadow-2xl p-6" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center gap-2 text-rose-700">
-              <XCircle className="w-5 h-5" /><h3 className="font-semibold text-slate-900">Reject {selectedIds.length} applicant{selectedIds.length === 1 ? '' : 's'}?</h3>
-            </div>
-            <p className="mt-3 text-sm text-slate-600">
-              No email is sent, and their page keeps saying they are under review. Anyone already invited, rejected or withdrawn is skipped.
-            </p>
-            <label className="block mt-4 text-xs font-medium text-slate-600 mb-1">Reason <span className="font-normal text-slate-400">(saved for each of them, only your team sees this)</span></label>
-            <textarea value={rejectReason} onChange={(e) => setRejectReason(e.target.value)} rows={3}
-              placeholder="e.g. The required assessment wasn't submitted before the deadline for this cohort."
-              className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-rose-500" />
-            <div className="mt-5 flex justify-end gap-2">
-              <button onClick={() => setConfirmReject(false)} className="px-4 py-2 rounded-lg border border-slate-200 text-sm text-slate-700">Cancel</button>
-              <button onClick={doBulkReject} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-rose-600 text-white text-sm font-medium hover:bg-rose-700">
-                <XCircle className="w-4 h-4" /> Reject {selectedIds.length}
-              </button>
-            </div>
-          </div>
-        </div>
+        <Modal
+          title={`Reject ${selectedIds.length} applicant${selectedIds.length === 1 ? '' : 's'}?`}
+          onClose={() => setConfirmReject(false)}
+          footer={
+            <>
+              <button type="button" onClick={() => setConfirmReject(false)} className={cancelButton}>Cancel</button>
+              <button type="button" onClick={doBulkReject} className={dangerButton}><XCircle className="w-4 h-4" /> Reject {selectedIds.length}</button>
+            </>
+          }
+        >
+          <p className="text-sm text-slate-600">
+            No email is sent, and their page keeps saying they are under review. Anyone already invited, rejected or withdrawn is skipped.
+          </p>
+          <label htmlFor="bulk-reject-reason" className="mb-1 mt-4 block text-sm font-medium text-slate-700">Reason <span className="font-normal text-slate-400">(saved for each of them, only your team sees this)</span></label>
+          <textarea id="bulk-reject-reason" autoFocus value={rejectReason} onChange={(e) => setRejectReason(e.target.value)} rows={3}
+            placeholder="e.g. The required assessment wasn't submitted before the deadline."
+            className="w-full resize-none rounded-lg border border-slate-300 bg-card px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        </Modal>
       )}
 
       {/* Reject result summary. */}
       {rejectResult && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => setRejectResult(null)}>
-          <div className="w-full max-w-lg max-h-[85vh] overflow-hidden rounded-2xl bg-card shadow-2xl flex flex-col" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200">
-              <div className="flex items-center gap-2 text-rose-700"><XCircle className="w-5 h-5" /><h3 className="font-semibold text-slate-900">Rejections saved</h3></div>
-              <button onClick={() => setRejectResult(null)} className="p-1.5 text-slate-400 hover:bg-slate-100 rounded-lg"><X className="w-5 h-5" /></button>
-            </div>
-            <div className="px-5 py-3 flex flex-wrap gap-4 text-sm border-b border-slate-100">
+        <Modal
+          title="Rejections saved"
+          size="md"
+          onClose={() => setRejectResult(null)}
+          footer={<button type="button" onClick={() => setRejectResult(null)} className={primaryButton}>Done</button>}
+        >
+            <div className="flex flex-wrap gap-4 text-sm">
               <span className="text-rose-700 font-medium">{rejectResult.rejected.length} rejected</span>
               {rejectResult.skipped.length > 0 && <span className="text-slate-500">{rejectResult.skipped.length} skipped</span>}
             </div>
             {rejectResult.skipped.length > 0 && (
-              <div className="overflow-y-auto p-5 space-y-1 text-xs">
+              <div className="mt-4 space-y-1 text-xs">
                 <p className="text-slate-500 mb-1">Skipped:</p>
                 {rejectResult.skipped.map((s, i) => <p key={i} className="text-slate-600">{s.id.slice(0, 8)}…: {s.reason}</p>)}
               </div>
             )}
-            <div className="px-5 py-4 border-t border-slate-100 flex justify-end">
-              <button onClick={() => setRejectResult(null)} className="px-4 py-2 rounded-lg bg-brand-600 text-white text-sm font-medium hover:bg-brand-700">Close</button>
-            </div>
-          </div>
-        </div>
+        </Modal>
       )}
 
       {/* Result summary after sending. */}
       {inviteResult && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => setInviteResult(null)}>
-          <div className="w-full max-w-lg max-h-[85vh] overflow-hidden rounded-2xl bg-card shadow-2xl flex flex-col" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200">
-              <div className="flex items-center gap-2 text-emerald-700"><MailCheck className="w-5 h-5" /><h3 className="font-semibold text-slate-900">Invites sent</h3></div>
-              <button onClick={() => setInviteResult(null)} className="p-1.5 text-slate-400 hover:bg-slate-100 rounded-lg"><X className="w-5 h-5" /></button>
-            </div>
-            <div className="px-5 py-3 flex flex-wrap gap-4 text-sm border-b border-slate-100">
+        <Modal
+          title="Invites sent"
+          size="md"
+          onClose={() => setInviteResult(null)}
+          footer={<button type="button" onClick={() => setInviteResult(null)} className={primaryButton}>Done</button>}
+        >
+            <div className="flex flex-wrap gap-4 text-sm">
               <span className="text-emerald-700 font-medium">{inviteResult.invited.length} invited</span>
               {/* Already on Pathment: emailed "you're in, sign in and join" rather than an invitation to create an account. */}
               {inviteResult.invited.some((i) => i.existingAccount) && (
@@ -449,7 +444,7 @@ export function IntakeScoreToolbar({
               {inviteResult.skipped.length > 0 && <span className="text-slate-500">{inviteResult.skipped.length} skipped</span>}
             </div>
             {inviteResult.skipped.length > 0 && (
-              <div className="overflow-y-auto p-5 space-y-1 text-xs">
+              <div className="mt-4 space-y-1 text-xs">
                 <p className="text-slate-500 mb-1">Skipped:</p>
                 {inviteResult.skipped.slice(0, 40).map((s, i) => (
                   <p key={i} className="text-slate-600">{s.email || s.id}: <span className="text-slate-400">{s.reason}</span></p>
@@ -457,29 +452,32 @@ export function IntakeScoreToolbar({
                 {inviteResult.skipped.length > 40 && <p className="text-slate-400">…and {inviteResult.skipped.length - 40} more</p>}
               </div>
             )}
-            <div className="px-5 py-4 border-t border-slate-200 flex justify-end">
-              <button onClick={() => setInviteResult(null)} className="px-4 py-2 rounded-lg bg-brand-600 text-white text-sm font-medium hover:bg-brand-700">Close</button>
-            </div>
-          </div>
-        </div>
+        </Modal>
       )}
 
       {/* Import preview modal — nothing is written until "Apply". */}
       {preview && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => !applying && setPreview(null)}>
-          <div className="w-full max-w-2xl max-h-[85vh] overflow-hidden rounded-2xl bg-card shadow-2xl flex flex-col" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200">
-              <h3 className="font-semibold text-slate-900">Review changes before applying</h3>
-              <button onClick={() => !applying && setPreview(null)} className="p-1.5 text-slate-400 hover:bg-slate-100 rounded-lg"><X className="w-5 h-5" /></button>
-            </div>
-
-            <div className="px-5 py-3 flex flex-wrap gap-4 text-sm border-b border-slate-100">
+        <Modal
+          title="Review changes before applying"
+          size="lg"
+          busy={applying}
+          onClose={() => setPreview(null)}
+          footer={
+            <>
+              <button type="button" onClick={() => setPreview(null)} disabled={applying} className={cancelButton}>Cancel</button>
+              <button type="button" onClick={applyImport} disabled={applying || preview.summary.willUpdate === 0} className={primaryButton}>
+                {applying ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />} Apply {preview.summary.willUpdate} change{preview.summary.willUpdate === 1 ? '' : 's'}
+              </button>
+            </>
+          }
+        >
+            <div className="flex flex-wrap gap-4 text-sm">
               <span className="text-slate-900 font-medium">{preview.summary.willUpdate} will update</span>
               <span className="text-slate-500">{preview.summary.unchanged} unchanged</span>
               {preview.summary.errors > 0 && <span className="text-rose-600 inline-flex items-center gap-1"><AlertTriangle className="w-4 h-4" /> {preview.summary.errors} error{preview.summary.errors === 1 ? '' : 's'}</span>}
             </div>
 
-            <div className="overflow-y-auto p-5 space-y-2">
+            <div className="mt-4 space-y-2">
               {preview.changes.length === 0 && preview.errors.length === 0 && (
                 <p className="text-sm text-slate-500">Nothing to change. The sheet matches what's already saved.</p>
               )}
@@ -502,15 +500,7 @@ export function IntakeScoreToolbar({
                 </div>
               )}
             </div>
-
-            <div className="px-5 py-4 border-t border-slate-200 flex justify-end gap-2">
-              <button onClick={() => setPreview(null)} disabled={applying} className="px-4 py-2 rounded-lg border border-slate-200 text-sm text-slate-700">Cancel</button>
-              <button onClick={applyImport} disabled={applying || preview.summary.willUpdate === 0} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-600 text-white text-sm font-medium hover:bg-brand-700 disabled:opacity-50">
-                {applying ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />} Apply {preview.summary.willUpdate} change{preview.summary.willUpdate === 1 ? '' : 's'}
-              </button>
-            </div>
-          </div>
-        </div>
+        </Modal>
       )}
     </>
   );

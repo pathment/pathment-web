@@ -44,7 +44,7 @@ import { reviewNavigationAction } from '@/lib/utils/review-navigation-keys';
 import { RemoveFromIntakePanel } from '@/components/admin/RemoveFromIntakePanel';
 import RichTextEditor from '@/components/shared/RichTextEditor';
 import { RichContent } from '@/components/shared/RichContent';
-import { formatMomentIn, getBrowserTimeZone, isTimeZone, splitInZone, todayInZone, zonedToInstant, zonePlace } from '@/lib/utils/datetime';
+import { formatMomentIn, getBrowserTimeZone, isTimeZone, splitInZone, todayInZone, zonedToInstant, zonePlace, formatDate, formatDateTime } from '@/lib/utils/datetime';
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
 import { parseCsvToRows } from '@/lib/utils/csv-rows';
 import type { IntakeFormField } from '@/lib/config/intakeFields';
@@ -103,7 +103,7 @@ const STAGE_META: Record<string, { label: string; cls: string }> = {
   submitted: { label: 'To score', cls: 'bg-violet-50 text-violet-700' },
   reviewed: { label: 'Scored', cls: 'bg-indigo-50 text-indigo-700' },
   accepted: { label: 'Accepted, not invited', cls: 'bg-emerald-50 text-emerald-700' },
-  programme_invited: { label: 'Invited to programme', cls: 'bg-emerald-50 text-emerald-700' },
+  programme_invited: { label: 'Invited to program', cls: 'bg-emerald-50 text-emerald-700' },
   joined: { label: 'Joined', cls: 'bg-emerald-100 text-emerald-800' },
   rejected: { label: 'Rejected', cls: 'bg-rose-50 text-rose-700' },
   withdrawn: { label: 'Withdrawn', cls: 'bg-slate-200 text-slate-500' },
@@ -141,7 +141,7 @@ function PipelineTimeline({ timeline }: { timeline: { key: string; label: string
           <li key={step.key} className={`flex items-center gap-2.5 text-xs ${reached ? 'text-slate-700' : 'text-slate-300'}`}>
             <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${reached ? (i === lastReached ? 'bg-brand-600 ring-4 ring-brand-100 dark:ring-brand-500/20' : 'bg-emerald-500') : 'bg-slate-200'}`} />
             <span className="w-36 shrink-0 font-medium">{step.label}{step.key === 'assessment_sent' && (step.count || 0) > 1 ? ` (${step.count}×)` : ''}</span>
-            <span className="tabular-nums">{step.at ? new Date(step.at).toLocaleString() : '—'}</span>
+            <span className="tabular-nums">{step.at ? formatDateTime(step.at) : '—'}</span>
           </li>
         );
       })}
@@ -453,8 +453,8 @@ function ApplicationDrawer({
         <div className="w-full">
           {rejecting ? (
             <div className="space-y-2">
-              <label className="block text-sm font-medium text-slate-700">Reason for rejection <span className="text-slate-400 font-normal">(no email is sent, only your team sees this)</span></label>
-              <textarea value={rejectReason} onChange={(e) => setRejectReason(e.target.value)} rows={3} placeholder="e.g. A strong application, but we filled every spot at this level for this round." className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-rose-500" />
+              <label htmlFor="admin-cohorts-reject-reason" className="block text-sm font-medium text-slate-700">Reason for rejection <span className="text-slate-400 font-normal">(no email is sent, only your team sees this)</span></label>
+              <textarea id="admin-cohorts-reject-reason" value={rejectReason} onChange={(e) => setRejectReason(e.target.value)} rows={3} placeholder="e.g. A strong application, but we filled every spot at this level for this round." className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-rose-500" />
               <div className="flex justify-end gap-2">
                 <button onClick={() => setRejecting(false)} disabled={busy} className="px-4 py-2 text-sm border border-slate-200 text-slate-600 rounded-lg hover:bg-slate-50">Cancel</button>
                 <button onClick={() => run(async () => { await onReject(app.id, rejectReason.trim() || undefined); setRejecting(false); })} disabled={busy} className="inline-flex items-center gap-1.5 px-4 py-2 text-sm bg-rose-600 hover:bg-rose-700 text-white rounded-lg disabled:opacity-50">
@@ -572,7 +572,7 @@ function ApplicationDrawer({
               {detail?.removal ? (
                 <>
                   <p className="mt-0.5 text-xs text-slate-500">
-                    {detail.removal.by ? `By ${detail.removal.by}` : 'By an admin'} · {new Date(detail.removal.at).toLocaleString()}
+                    {detail.removal.by ? `By ${detail.removal.by}` : 'By an admin'} · {formatDateTime(detail.removal.at)}
                   </p>
                   {detail.removal.reason && <p className="mt-2 text-slate-700 whitespace-pre-wrap">{detail.removal.reason}</p>}
                   {detail.removal.undone && (
@@ -582,7 +582,7 @@ function ApplicationDrawer({
                       ))}
                       {detail.removal.undone.invite && <li>Sign-up invitation revoked</li>}
                       {(detail.removal.undone.clans || []).length > 0 && <li>Removed from {detail.removal.undone.clans.join(', ')}{detail.removal.undone.tasksCancelled ? ` (${detail.removal.undone.tasksCancelled} task${detail.removal.undone.tasksCancelled === 1 ? '' : 's'} cancelled)` : ''}</li>}
-                      {detail.removal.undone.enrollmentsDropped > 0 && <li>Programme enrollment dropped</li>}
+                      {detail.removal.undone.enrollmentsDropped > 0 && <li>Program enrollment dropped</li>}
                     </ul>
                   )}
                 </>
@@ -593,8 +593,8 @@ function ApplicationDrawer({
           {/* Rejection reason — editable after a decision; only the team sees it. */}
           {app.status === 'rejected' && (
             <div className="rounded-xl border border-rose-200 bg-rose-50/60 dark:bg-rose-500/10 p-4">
-              <label className="block text-sm font-medium text-slate-700 mb-1">Rejection reason <span className="text-slate-400 font-normal">(only your team sees this)</span></label>
-              <textarea value={decReason} onChange={(e) => setDecReason(e.target.value)} rows={3} placeholder="Add or edit your team's note." className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-rose-500 bg-card" />
+              <label htmlFor="admin-cohorts-saved-reject-reason" className="block text-sm font-medium text-slate-700 mb-1">Rejection reason <span className="text-slate-400 font-normal">(only your team sees this)</span></label>
+              <textarea id="admin-cohorts-saved-reject-reason" value={decReason} onChange={(e) => setDecReason(e.target.value)} rows={3} placeholder="Add or edit your team's note." className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-rose-500 bg-card" />
               <div className="mt-2 flex justify-end">
                 <button onClick={() => run(() => onUpdate(app.id, { decisionReason: decReason.trim() }))} disabled={busy} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm bg-rose-600 hover:bg-rose-700 text-white rounded-lg disabled:opacity-50">{busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}Save reason</button>
               </div>
@@ -609,8 +609,8 @@ function ApplicationDrawer({
                 {/* A submission is scored on the Assessment tab. A second box here could save an older score over it. */}
                 {!submittedAlready && (
                   <div>
-                    <label className="block text-xs text-slate-500 mb-1">Assessment score</label>
-                    <input type="number" min={0} max={100} step="0.5" value={score} onChange={(e) => setScore(e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                    <label htmlFor="admin-cohorts-assessment-score" className="block text-xs text-slate-500 mb-1">Assessment score</label>
+                    <input id="admin-cohorts-assessment-score" type="number" min={0} max={100} step="0.5" value={score} onChange={(e) => setScore(e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
                   </div>
                 )}
                 {!waiting && <div className="flex items-end">
@@ -858,7 +858,7 @@ function IntakePanel({ cohortId, cohort, onChange, onBusyChange }, ref) {
     setBusy(true);
     try {
       await cohortApi.cloneIntake(cohortId, cloneFrom);
-      toast.success('Copied form + assessment from the selected cohort');
+      toast.success('Copied form + assessment from the selected intake');
       setCloneFrom('');
       onChange();
     } catch { toast.error('Could not copy intake'); }
@@ -882,12 +882,12 @@ function IntakePanel({ cohortId, cohort, onChange, onBusyChange }, ref) {
         />
         <div className="mt-3 grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-500">Seats <span className="font-normal text-slate-400">(how many you&apos;ll enroll)</span></label>
-            <input type="number" min={1} value={seats} onChange={(e) => setSeats(e.target.value)} placeholder="Unlimited" className={field} />
+            <label htmlFor="admin-cohorts-seats-how-many-youll" className="mb-1 block text-xs font-medium text-slate-500">Seats <span className="font-normal text-slate-400">(how many you&apos;ll enroll)</span></label>
+            <input id="admin-cohorts-seats-how-many-youll" type="number" min={1} value={seats} onChange={(e) => setSeats(e.target.value)} placeholder="Unlimited" className={field} />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-500">Application limit <span className="font-normal text-slate-400">(blank = unlimited)</span></label>
-            <input type="number" min={1} value={maxApps} onChange={(e) => setMaxApps(e.target.value)} placeholder="Unlimited" className={field} />
+            <label htmlFor="admin-cohorts-application-limit-blank-unlimited" className="mb-1 block text-xs font-medium text-slate-500">Application limit <span className="font-normal text-slate-400">(blank = unlimited)</span></label>
+            <input id="admin-cohorts-application-limit-blank-unlimited" type="number" min={1} value={maxApps} onChange={(e) => setMaxApps(e.target.value)} placeholder="Unlimited" className={field} />
           </div>
         </div>
       </SettingsSection>
@@ -923,16 +923,16 @@ function IntakePanel({ cohortId, cohort, onChange, onBusyChange }, ref) {
 
         <div className="grid sm:grid-cols-2 gap-4 pt-3">
           <div>
-            <label className="block text-xs font-medium text-slate-500 mb-1">Apply opens</label>
+            <label htmlFor="admin-cohorts-apply-opens" className="block text-xs font-medium text-slate-500 mb-1">Apply opens</label>
             <div className="flex gap-2">
-              <input type="date" min={todayStr} value={opensDate} onChange={(e) => setOpensDate(e.target.value)} className={`${field} flex-1 [color-scheme:light] dark:[color-scheme:dark]`} />
+              <input id="admin-cohorts-apply-opens" type="date" min={todayStr} value={opensDate} onChange={(e) => setOpensDate(e.target.value)} className={`${field} flex-1 [color-scheme:light] dark:[color-scheme:dark]`} />
               <input type="time" value={opensTime} onChange={(e) => setOpensTime(e.target.value)} title="Time (default start of day)" className={`${field} w-28 [color-scheme:light] dark:[color-scheme:dark]`} />
             </div>
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-500 mb-1">Apply closes</label>
+            <label htmlFor="admin-cohorts-apply-closes" className="block text-xs font-medium text-slate-500 mb-1">Apply closes</label>
             <div className="flex gap-2">
-              <input type="date" min={closesMin} value={closesDate} onChange={(e) => setClosesDate(e.target.value)} className={`${field} flex-1 [color-scheme:light] dark:[color-scheme:dark]`} />
+              <input id="admin-cohorts-apply-closes" type="date" min={closesMin} value={closesDate} onChange={(e) => setClosesDate(e.target.value)} className={`${field} flex-1 [color-scheme:light] dark:[color-scheme:dark]`} />
               <input type="time" value={closesTime} onChange={(e) => setClosesTime(e.target.value)} title="Time (default end of day)" className={`${field} w-28 [color-scheme:light] dark:[color-scheme:dark]`} />
             </div>
           </div>
@@ -945,8 +945,8 @@ function IntakePanel({ cohortId, cohort, onChange, onBusyChange }, ref) {
         <div className="flex flex-wrap items-center gap-2 rounded-lg bg-slate-50 border border-slate-200 px-3 py-2">
           <CopyPlus className="w-4 h-4 text-slate-400" />
           <span className="text-xs text-slate-600">Reuse setup from</span>
-          <select value={cloneFrom} onChange={(e) => setCloneFrom(e.target.value)} className="flex-1 min-w-40 border border-slate-200 rounded-lg px-2 py-1.5 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500">
-            <option value="">another cohort…</option>
+          <select aria-label="Copy from another intake" value={cloneFrom} onChange={(e) => setCloneFrom(e.target.value)} className="flex-1 min-w-40 border border-slate-200 rounded-lg px-2 py-1.5 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <option value="">another intake…</option>
             {otherCohorts.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
           <button onClick={doClone} disabled={!cloneFrom || busy} className="px-3 py-1.5 rounded-lg border border-slate-200 text-sm text-slate-700 hover:bg-slate-100 disabled:opacity-50">Copy</button>
@@ -1023,14 +1023,14 @@ function IntakePanel({ cohortId, cohort, onChange, onBusyChange }, ref) {
         <div className="space-y-2">
           {pool.map((row, i) => (
             <div key={i} className="flex flex-wrap items-center gap-2">
-              <select value={row.assessmentId} onChange={(e) => updatePool(i, { assessmentId: e.target.value })} className={`${field} flex-1 min-w-48`}>
+              <select aria-label="Assessment" value={row.assessmentId} onChange={(e) => updatePool(i, { assessmentId: e.target.value })} className={`${field} flex-1 min-w-48`}>
                 <option value="">Pick an assessment…</option>
                 {publishedAssessments.map((a) => <option key={a.id} value={a.id}>{a.title}</option>)}
                 {/* Keep an already-selected, now-unpublished one visible. */}
                 {row.assessmentId && !publishedAssessments.some((a) => a.id === row.assessmentId) && <option value={row.assessmentId}>{titleById(row.assessmentId)} (unpublished)</option>}
               </select>
               {levelOptions.length > 0 && (
-                <select value={row.level ?? ''} onChange={(e) => updatePool(i, { level: e.target.value || null })} className={`${field} w-40`}>
+                <select aria-label="For which level" value={row.level ?? ''} onChange={(e) => updatePool(i, { level: e.target.value || null })} className={`${field} w-40`}>
                   <option value="">Everyone</option>
                   {levelOptions.map((l) => <option key={l.key} value={l.key}>{l.label}</option>)}
                 </select>
@@ -1573,7 +1573,7 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
     if (key === 'wants') return a.programPreference || '-';
     if (key === 'email') return a.email;
     if (key === 'phone') return a.phone || '-';
-    if (key === 'applied') return a.createdAt ? new Date(a.createdAt).toLocaleDateString() : '-';
+    if (key === 'applied') return a.createdAt ? formatDate(a.createdAt) : '-';
     if (key === 'level') {
       return (
         <div className="flex items-center gap-1.5">
@@ -1688,16 +1688,17 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
     <div className="space-y-6">
       <div>
         <Link href="/admin/cohorts" className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 mb-4">
-          <ArrowLeft className="w-5 h-5" /> Back to cohorts
+          <ArrowLeft className="w-5 h-5" /> Back to intakes
         </Link>
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-slate-900">{cohort?.name ?? 'Cohort'}</h1>
+            <h1 className="text-slate-900">{cohort?.name ?? 'Intake'}</h1>
             <p className="text-slate-600 text-sm">{cohort?.program?.name ?? ''}</p>
           </div>
           <div className="flex items-center gap-2">
             {cohort && (
               <select
+                aria-label="Intake status"
                 value={cohort.status}
                 onChange={(e) => cohortApi.update(id, { status: e.target.value }).then(refetch).catch(() => toast.error('Could not update status'))}
                 className="px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
@@ -1776,28 +1777,6 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
           )}
         </div>
       ); })()}
-
-      {/*
-        Deleting the intake. Down here on purpose: the preview is the point,
-        and it belongs where somebody has already read what this intake is
-        rather than next to the buttons they press every day.
-      */}
-      {cohort && (
-        <div className="rounded-2xl border border-slate-200 p-5">
-          <p className="text-sm font-medium text-slate-800">Danger zone</p>
-          <p className="mt-0.5 mb-3 text-xs text-slate-500">
-            Deleting an intake takes its applications and their assessment attempts with it. Accounts, enrollments
-            and clan memberships that came out of it are left alone.
-          </p>
-          <DeleteWithPreview
-            what="intake"
-            label="Delete this intake"
-            load={() => cohortApi.deletionPreview(id)}
-            remove={(force) => cohortApi.remove(id, force)}
-            onDeleted={() => router.push(workspacePath('/admin/cohorts'))}
-          />
-        </div>
-      )}
 
       {cohort && (
         <Drawer
@@ -1895,7 +1874,7 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
                 <div className="fixed inset-0 z-20" onClick={() => setSelMenuOpen(false)} />
                 <div className="absolute right-0 z-30 mt-1 w-60 rounded-lg border border-slate-200 bg-card shadow-lg p-1.5">
                   <p className="px-2 pt-1 pb-1.5 text-[11px] text-slate-400">
-                    Selects from the {filtered.length} matching the current filters &amp; sort
+                    Selects from the {filtered.length}{' '}matching the current filters &amp; sort
                   </p>
                   <button onClick={() => { setSelected(new Set(filteredIds)); setSelMenuOpen(false); }} className="w-full text-left px-2 py-1.5 rounded-md text-sm text-slate-700 hover:bg-slate-100">
                     All {filtered.length}
@@ -1978,7 +1957,7 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
             className="w-full pl-9 pr-3 py-2 border border-slate-200 rounded-lg text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500"
           />
         </div>
-        <select value={scoreFilter} onChange={(e) => setScoreFilter(e.target.value as typeof scoreFilter)} className="px-3 py-2 border border-slate-200 rounded-lg text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500">
+        <select aria-label="Filter by score" value={scoreFilter} onChange={(e) => setScoreFilter(e.target.value as typeof scoreFilter)} className="px-3 py-2 border border-slate-200 rounded-lg text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500">
           <option value="all">Any score</option>
           <option value="scored">Scored</option>
           <option value="unscored">Not scored</option>
@@ -1986,7 +1965,7 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
           <option value="fail">Failed</option>
         </select>
         {(cohort?.levels?.length ?? 0) > 0 && (
-          <select value={levelFit} onChange={(e) => setLevelFit(e.target.value as typeof levelFit)} className="px-3 py-2 border border-slate-200 rounded-lg text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500">
+          <select aria-label="Filter by level fit" value={levelFit} onChange={(e) => setLevelFit(e.target.value as typeof levelFit)} className="px-3 py-2 border border-slate-200 rounded-lg text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500">
             <option value="all">Any level fit</option>
             <option value="mismatch">Level mismatch</option>
             <option value="match">Level confirmed</option>
@@ -1994,7 +1973,7 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
           </select>
         )}
         {(cohort?.levels?.length ?? 0) > 0 && (
-          <select value={levelFilter} onChange={(e) => setLevelFilter(e.target.value)} className="px-3 py-2 border border-slate-200 rounded-lg text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500">
+          <select aria-label="Filter by level" value={levelFilter} onChange={(e) => setLevelFilter(e.target.value)} className="px-3 py-2 border border-slate-200 rounded-lg text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500">
             <option value="all">All levels</option>
             {(cohort?.levels || []).map((l) => <option key={l.key} value={l.key}>{l.label}</option>)}
           </select>
@@ -2090,7 +2069,7 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
       ) : (
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-card">
           {/* Any number of columns can be shown: the table scrolls sideways, and the row's action stays in view. */}
-          <div ref={tableRef} className="overflow-x-auto">
+          <div ref={tableRef} className="relative overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="bg-slate-50 text-slate-500">
               <tr>
@@ -2116,6 +2095,8 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
                   <td className="px-3 py-3" onClick={(e) => e.stopPropagation()}>
                     <button
                       onClick={(e) => toggleOne(a.id, globalIndex, e.shiftKey)}
+                      aria-label={`Select ${fullName(a)}`}
+                      aria-pressed={selected.has(a.id)}
                       title="Click to select · Shift-click to select a range"
                       className="text-slate-400 hover:text-brand-600 align-middle"
                     >
@@ -2169,6 +2150,27 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
           onRemoved={() => { void refetch(); }}
           onUpdated={() => { void refetch(); }}
         />
+      )}
+
+      {/*
+        Deleting the intake. Last on the page on purpose: the applicants are what
+        people come here for, and this is not a button they press every day.
+      */}
+      {cohort && (
+        <div className="rounded-2xl border border-slate-200 p-5">
+          <p className="text-sm font-medium text-slate-800">Danger zone</p>
+          <p className="mt-0.5 mb-3 text-xs text-slate-500">
+            Deleting an intake takes its applications and their assessment attempts with it. Accounts, enrollments
+            and clan memberships that came out of it are left alone.
+          </p>
+          <DeleteWithPreview
+            what="intake"
+            label="Delete this intake"
+            load={() => cohortApi.deletionPreview(id)}
+            remove={(force) => cohortApi.remove(id, force)}
+            onDeleted={() => router.push(workspacePath('/admin/cohorts'))}
+          />
+        </div>
       )}
     </div>
   );

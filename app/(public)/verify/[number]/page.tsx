@@ -96,7 +96,7 @@ function VerifiedCard({ result }: { result: VerifiedCertificate }) {
             emphasis
           />
         )}
-        {result.programName && <Field label="Programme" value={result.programName} />}
+        {result.programName && <Field label="Program" value={result.programName} />}
         {issued && <Field label="Issued" value={issued} />}
 
         <div className="border-t border-border pt-4">

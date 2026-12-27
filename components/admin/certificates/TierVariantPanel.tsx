@@ -48,7 +48,7 @@ export function TierVariantPanel({ element, criteria, onChange }: TierVariantPan
 
   if (criteria.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-border px-3 py-2.5 text-[10px] text-muted-foreground">
+      <div className="rounded-xl border border-dashed border-border px-3 py-2.5 text-[11px] text-muted-foreground">
         Add at least one certificate type below to give this layer per-tier content.
       </div>
     );
@@ -100,7 +100,7 @@ export function TierVariantPanel({ element, criteria, onChange }: TierVariantPan
     <div className="space-y-3 pt-3 border-t border-border">
       {/* ── Which tiers get this layer at all ─────────────────────────────── */}
       <div className="space-y-1.5">
-        <label className="text-[10px] font-semibold text-muted-foreground uppercase flex items-center gap-1.5">
+        <label className="text-[11px] font-semibold text-muted-foreground uppercase flex items-center gap-1.5">
           <Layers className="w-3 h-3 text-brand-500" /> Shown for
         </label>
         <div className="flex flex-wrap gap-1.5">
@@ -111,7 +111,7 @@ export function TierVariantPanel({ element, criteria, onChange }: TierVariantPan
                 key={tier.id}
                 type="button"
                 onClick={() => toggleVisibleTier(tier.id)}
-                className={`px-2 py-1 rounded-lg border text-[10px] font-bold transition-colors ${
+                className={`px-2 py-1 rounded-lg border text-[11px] font-bold transition-colors ${
                   active
                     ? 'border-brand-500 bg-brand-500/10 text-brand-700 dark:text-brand-400'
                     : 'border-border bg-background text-muted-foreground hover:text-foreground'
@@ -122,7 +122,7 @@ export function TierVariantPanel({ element, criteria, onChange }: TierVariantPan
             );
           })}
         </div>
-        <p className="text-[10px] text-muted-foreground leading-relaxed">
+        <p className="text-[11px] text-muted-foreground leading-relaxed">
           {visibleFor.length === 0
             ? 'On every certificate. Deselect a type to leave this layer off it.'
             : `Only on ${visibleFor.length} of ${criteria.length} certificate types.`}
@@ -150,13 +150,13 @@ export function TierVariantPanel({ element, criteria, onChange }: TierVariantPan
               <Award className="w-3.5 h-3.5 text-brand-500" />
               {isBadge ? 'Different badge per type' : 'Different wording per type'}
             </span>
-            <span className="flex items-center gap-1 text-[10px] font-bold text-brand-600 dark:text-brand-400 shrink-0">
+            <span className="flex items-center gap-1 text-[11px] font-bold text-brand-600 dark:text-brand-400 shrink-0">
               {hasVariants ? `${Object.keys(tierValues).length} set` : expanded ? 'Close' : 'Set up'}
               <ChevronDown className={`w-3 h-3 transition-transform ${expanded ? 'rotate-180' : ''}`} />
             </span>
           </span>
           {!expanded && (
-            <span className="mt-1 block text-[10px] font-normal leading-relaxed text-muted-foreground">
+            <span className="mt-1 block text-[11px] font-normal leading-relaxed text-muted-foreground">
               {isBadge
                 ? 'Show a different badge on Gold, Silver, Bronze…'
                 : 'Say something different on Gold, Silver, Bronze…'}
@@ -166,7 +166,7 @@ export function TierVariantPanel({ element, criteria, onChange }: TierVariantPan
 
         {expanded && (
           <div className="space-y-2">
-            <p className="text-[10px] text-muted-foreground leading-relaxed">
+            <p className="text-[11px] text-muted-foreground leading-relaxed">
               {isBadge
                 ? 'Leave a type empty to fall back to the badge set on that certificate type itself.'
                 : 'Leave a type empty to use the layer’s own text. Variables like {{mentee_name}} still work here.'}
@@ -179,7 +179,7 @@ export function TierVariantPanel({ element, criteria, onChange }: TierVariantPan
               return (
                 <div key={tier.id} className="rounded-xl border border-border bg-background p-2.5 space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-bold text-foreground truncate">{tier.name}</span>
+                    <span className="text-[11px] font-bold text-foreground truncate">{tier.name}</span>
                     {!isBlank(value) && (
                       <button
                         type="button"
@@ -210,7 +210,7 @@ export function TierVariantPanel({ element, criteria, onChange }: TierVariantPan
                             type="button"
                             onClick={openFilePicker}
                             disabled={busy}
-                            className="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg border border-border bg-muted hover:bg-muted/70 text-[10px] font-bold text-foreground disabled:opacity-50"
+                            className="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg border border-border bg-muted hover:bg-muted/70 text-[11px] font-bold text-foreground disabled:opacity-50"
                           >
                             {busy ? <Loader2 className="w-3 h-3 animate-spin" /> : <Upload className="w-3 h-3" />}
                             {value ? 'Replace' : 'Upload'}
@@ -259,7 +259,7 @@ export function TierPreviewSwitcher({
 
   return (
     <div className="flex items-center gap-1.5 flex-wrap">
-      <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider mr-0.5">Designing</span>
+      <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mr-0.5">Designing</span>
       {criteria.map(tier => {
         const active = value === tier.id;
         const ready = Boolean(tier.artworkUrl);
@@ -268,7 +268,7 @@ export function TierPreviewSwitcher({
             key={tier.id}
             type="button"
             onClick={() => onChange(tier.id)}
-            className={`px-2 py-1 rounded-lg border text-[10px] font-bold transition-colors flex items-center gap-1.5 ${
+            className={`px-2 py-1 rounded-lg border text-[11px] font-bold transition-colors flex items-center gap-1.5 ${
               active
                 ? 'border-brand-500 bg-brand-500/10 text-brand-700 dark:text-brand-400'
                 : 'border-border bg-background text-muted-foreground hover:text-foreground'

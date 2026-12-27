@@ -21,6 +21,7 @@ import { extractApiErrorMessage } from '@/lib/utils/api-error';
 import { Avatar } from '@/components/shared/Avatar';
 import { Drawer } from '@/components/shared/Drawer';
 import { useConfirm } from '@/lib/context/ConfirmContext';
+import { PageHeader } from '@/components/admin/ui';
 
 type NamedOption = { id: string; name: string };
 
@@ -65,10 +66,7 @@ export default function RolesAccessPage() {
   const [tab, setTab] = useState<'people' | 'roles'>('people');
   return (
     <div className="space-y-6">
-      <div className="admin-page-heading">
-        <h1 className="text-slate-900 mb-2 inline-flex items-center gap-2"><ShieldCheck className="w-6 h-6 text-brand-600" /> Roles &amp; Access</h1>
-        <p className="text-slate-600">Grant scoped roles to people, and define your own custom roles. Changes take effect immediately.</p>
-      </div>
+      <PageHeader title="Roles and access" subtitle="Give people roles, and define your own. Changes take effect immediately." />
 
       <div className="inline-flex gap-1 rounded-2xl border border-border bg-card p-1.5">
         {(['people', 'roles'] as const).map((t) => (
@@ -300,8 +298,8 @@ function InviteWithAccessDrawer({ onClose, onInvited }: { onClose: () => void; o
     >
       <div className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Email</label>
-          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="person@example.com" className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          <label htmlFor="admin-access-email" className="block text-sm font-medium text-slate-700 mb-1">Email</label>
+          <input id="admin-access-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="person@example.com" className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" />
         </div>
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-1">Account type</label>
@@ -316,8 +314,8 @@ function InviteWithAccessDrawer({ onClose, onInvited }: { onClose: () => void; o
           <p className="mt-1 text-xs text-slate-500">Their base account; the role below is layered on top.</p>
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Role to grant</label>
-          <select value={roleKey} onChange={(e) => { setRoleKey(e.target.value); setScopeId(''); }} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500">
+          <label htmlFor="admin-access-role-to-grant" className="block text-sm font-medium text-slate-700 mb-1">Role to grant</label>
+          <select id="admin-access-role-to-grant" value={roleKey} onChange={(e) => { setRoleKey(e.target.value); setScopeId(''); }} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500">
             <option value="">Select a role…</option>
             <optgroup label="Built-in">{builtIn.map((r) => <option key={r.key} value={r.key}>{r.label}</option>)}</optgroup>
             {custom.length > 0 && <optgroup label="Custom">{custom.map((r) => <option key={r.key} value={r.key}>{r.label}</option>)}</optgroup>}
@@ -327,8 +325,8 @@ function InviteWithAccessDrawer({ onClose, onInvited }: { onClose: () => void; o
         </div>
         {needsTarget && (
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">{scopeLevel === 'program' ? 'Program' : 'Clan'}</label>
-            <select value={scopeId} onChange={(e) => setScopeId(e.target.value)} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <label htmlFor="access-scope" className="block text-sm font-medium text-slate-700 mb-1">{scopeLevel === 'program' ? 'Program' : 'Clan'}</label>
+            <select id="access-scope" value={scopeId} onChange={(e) => setScopeId(e.target.value)} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500">
               <option value="">Select…</option>
               {(scopeLevel === 'program' ? programs : clans).map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
             </select>
@@ -544,8 +542,8 @@ function GrantDrawer({ user, onClose, onGranted }: { user: DirectoryUser; onClos
     >
       <div className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Role</label>
-          <select value={roleKey} onChange={(e) => { setRoleKey(e.target.value); setScopeId(''); }} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500">
+          <label htmlFor="admin-access-role" className="block text-sm font-medium text-slate-700 mb-1">Role</label>
+          <select id="admin-access-role" value={roleKey} onChange={(e) => { setRoleKey(e.target.value); setScopeId(''); }} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500">
             <option value="">Select a role…</option>
             <optgroup label="Built-in">
               {builtIn.map((r) => <option key={r.key} value={r.key}>{r.label}</option>)}
@@ -562,8 +560,8 @@ function GrantDrawer({ user, onClose, onGranted }: { user: DirectoryUser; onClos
 
         {needsTarget && (
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">{scopeLevel === 'program' ? 'Program' : 'Clan'}</label>
-            <select value={scopeId} onChange={(e) => setScopeId(e.target.value)} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <label htmlFor="access-grant-scope" className="block text-sm font-medium text-slate-700 mb-1">{scopeLevel === 'program' ? 'Program' : 'Clan'}</label>
+            <select id="access-grant-scope" value={scopeId} onChange={(e) => setScopeId(e.target.value)} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500">
               <option value="">Select…</option>
               {(scopeLevel === 'program' ? programs : clans).map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
             </select>
@@ -664,16 +662,16 @@ function CustomRoleDrawer({ role, onClose, onSaved }: { role: CustomRole | null;
     >
       <div className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Name</label>
-          <input value={label} onChange={(e) => setLabel(e.target.value)} placeholder="e.g. TA Lead" className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          <label htmlFor="admin-access-name" className="block text-sm font-medium text-slate-700 mb-1">Name</label>
+          <input id="admin-access-name" value={label} onChange={(e) => setLabel(e.target.value)} placeholder="e.g. TA Lead" className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" />
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Description</label>
-          <textarea rows={2} value={description} onChange={(e) => setDescription(e.target.value)} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          <label htmlFor="admin-access-description" className="block text-sm font-medium text-slate-700 mb-1">Description</label>
+          <textarea id="admin-access-description" rows={2} value={description} onChange={(e) => setDescription(e.target.value)} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" />
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Scope level</label>
-          <select value={scopeLevel} onChange={(e) => setScopeLevel(e.target.value as CustomRole['scopeLevel'])} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500">
+          <label htmlFor="admin-access-scope-level" className="block text-sm font-medium text-slate-700 mb-1">Scope level</label>
+          <select id="admin-access-scope-level" value={scopeLevel} onChange={(e) => setScopeLevel(e.target.value as CustomRole['scopeLevel'])} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500">
             <option value="org">Organization-wide</option>
             <option value="program">Per program</option>
             <option value="clan">Per clan</option>

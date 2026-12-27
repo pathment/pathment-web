@@ -304,9 +304,9 @@ export function SubmitTaskDrawer({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Time spent <span className="text-slate-400 font-normal">(optional)</span></label>
+          <label htmlFor="submit-task-drawer-time-spent-optional" className="block text-sm font-medium text-slate-700 mb-1">Time spent <span className="text-slate-400 font-normal">(optional)</span></label>
           <div className="flex items-center gap-2">
-            <input type="number" min="0.5" max="200" step="0.5" value={timeSpent} onChange={(e) => setTimeSpent(e.target.value)} placeholder="e.g. 3" className={`${field} w-32`} />
+            <input id="submit-task-drawer-time-spent-optional" type="number" min="0.5" max="200" step="0.5" value={timeSpent} onChange={(e) => setTimeSpent(e.target.value)} placeholder="e.g. 3" className={`${field} w-32`} />
             <span className="text-sm text-slate-500">hours</span>
           </div>
         </div>

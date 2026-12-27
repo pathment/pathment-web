@@ -7,6 +7,7 @@ import { Star, MessageSquare, Loader2, Play } from 'lucide-react';
 import { talksApi, type TalkItem, type TalkReview } from '@/lib/services/talks-api';
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
 import { toast } from 'sonner';
+import { formatDate } from '@/lib/utils/datetime';
 
 export interface TalkReviewsDrawerProps {
   talk: TalkItem | null;
@@ -214,11 +215,7 @@ export function TalkReviewsDrawer({ talk, onClose, onPlay, onTalkUpdated }: Talk
                       </p>
                     )}
                     <p className="text-[10px] text-slate-400">
-                      {new Date(r.createdAt).toLocaleDateString(undefined, {
-                        month: 'short',
-                        day: 'numeric',
-                        year: 'numeric'
-                      })}
+                      {formatDate(r.createdAt)}
                     </p>
                   </div>
                 );

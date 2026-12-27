@@ -107,7 +107,7 @@ export function ReassignClanModal({
           </AlertDialogTitle>
           <AlertDialogDescription>
             {isStanding
-              ? 'A standing clan runs alongside the programme, so they join it and keep the clan they are in.'
+              ? 'A standing clan runs alongside the program, so they join it and keep the clan they are in.'
               : 'Removes their current clan placement and assigns them to the one you pick.'}
           </AlertDialogDescription>
         </AlertDialogHeader>

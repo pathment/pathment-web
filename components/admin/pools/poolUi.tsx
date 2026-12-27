@@ -3,6 +3,7 @@
 import { Loader2, type LucideIcon } from 'lucide-react';
 import type { PoolBucket, PoolStatus } from '@/lib/services/pool-api';
 import { Kiko, type KikoMood } from '@/components/shared/Kiko';
+import { formatDate } from '@/lib/utils/datetime';
 
 /** Shared look for the Selection pools screens (same tokens as the rest of admin). */
 export const field = 'w-full px-3 py-2 border border-border rounded-xl bg-card text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:bg-muted disabled:text-muted-foreground';
@@ -146,7 +147,7 @@ export function Chip({ cls, children }: { cls: string; children: React.ReactNode
 }
 
 export const fmtDate = (value?: string | null) =>
-  value ? new Date(value).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : '—';
+  value ? formatDate(value) : '—';
 
 /** <input type="datetime-local"> wants local time without a zone. */
 export const toLocalInput = (value?: string | null) => {

@@ -17,6 +17,7 @@ import {
   type ReviewLockGrant,
   type ReviewLockLog,
 } from '@/lib/services/review-lock-api';
+import { formatDate } from '@/lib/utils/datetime';
 
 const DURATION_OPTIONS = [
   { value: '24', label: '24 hours' },
@@ -212,7 +213,7 @@ export default function ReviewLockTab() {
                 When locked, mentors can&apos;t delete or reopen saved cohort-review records, protecting attendance and review history for compliance and audit integrity. Mentors can request time-boxed access, which you approve below.
               </p>
               <p className="text-slate-500 text-sm mt-1 max-w-2xl">
-                This switch covers the whole workspace. To protect one programme or one clan
+                This switch covers the whole workspace. To protect one program or one clan
                 instead, add it below and leave this off.
               </p>
               <div className="mt-3 flex items-center gap-2 text-sm">
@@ -248,9 +249,9 @@ export default function ReviewLockTab() {
           to freeze deletion for every mentor in every clan — including the
           ones mid-cohort. */}
       <section>
-        <h2 className="text-slate-900 flex items-center gap-2"><Target className="w-5 h-5 text-brand-600" /> Locked programmes and clans</h2>
+        <h2 className="text-slate-900 flex items-center gap-2"><Target className="w-5 h-5 text-brand-600" /> Locked programs and clans</h2>
         <p className="text-slate-500 text-sm mt-0.5 mb-4">
-          Protect one programme or one clan without locking the whole workspace. These apply
+          Protect one program or one clan without locking the whole workspace. These apply
           on top of the switch above. They add, they never undo it.
         </p>
 
@@ -263,21 +264,21 @@ export default function ReviewLockTab() {
               <SelectMenu
                 value={scopeKind}
                 onChange={(value) => { setScopeKind(value as 'program' | 'clan'); setScopeTarget(''); }}
-                options={[{ value: 'program', label: 'Programme' }, { value: 'clan', label: 'Clan' }]}
-                ariaLabel="Lock a programme or a clan"
+                options={[{ value: 'program', label: 'Program' }, { value: 'clan', label: 'Clan' }]}
+                ariaLabel="Lock a program or a clan"
                 className="w-full"
               />
             </div>
             <div className="min-w-0 flex-1">
               <label htmlFor="review-lock-target" className="mb-1.5 block text-xs font-medium text-slate-600 dark:text-slate-300">
-                {scopeKind === 'program' ? 'Which programme' : 'Which clan'}
+                {scopeKind === 'program' ? 'Which program' : 'Which clan'}
               </label>
               <SelectMenu
                 value={scopeTarget}
                 onChange={setScopeTarget}
                 options={scopeOptions}
                 placeholder={scopeOptions.length ? 'Choose one…' : 'Nothing left to lock'}
-                ariaLabel={scopeKind === 'program' ? 'Which programme' : 'Which clan'}
+                ariaLabel={scopeKind === 'program' ? 'Which program' : 'Which clan'}
                 searchable
                 disabled={!scopeOptions.length}
                 className="w-full"
@@ -311,7 +312,7 @@ export default function ReviewLockTab() {
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium text-slate-900 dark:text-slate-100">{row.name}</p>
                     <p className="text-xs capitalize text-slate-500">
-                      {row.scopeType === 'program' ? 'Programme' : 'Clan'}
+                      {row.scopeType === 'program' ? 'Program' : 'Clan'}
                       {' · locked '}
                       {whenLabel(row.createdAt)}
                     </p>
@@ -458,7 +459,7 @@ function RequestRow({
           </div>
           {req.sessionDate && (
             <p className="text-xs text-slate-500 mt-0.5">
-              Session {new Date(`${req.sessionDate}T00:00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
+              Session {formatDate(`${req.sessionDate}T00:00:00Z`, { timeZone: 'UTC' })}
             </p>
           )}
           <p className="text-sm text-slate-700 mt-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 px-3 py-2">&ldquo;{req.reason}&rdquo;</p>

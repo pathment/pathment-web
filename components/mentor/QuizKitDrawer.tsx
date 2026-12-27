@@ -670,12 +670,12 @@ export function QuizKitDrawer({
           {/* Meta */}
           <div className="space-y-3">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Title <span className="text-red-500">*</span></label>
-              <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. React fundamentals check" className={field} autoFocus />
+              <label htmlFor="quiz-kit-drawer-title" className="block text-sm font-medium text-slate-700 mb-1">Title <span className="text-red-500">*</span></label>
+              <input id="quiz-kit-drawer-title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. React fundamentals check" className={field} autoFocus />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Description</label>
-              <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} placeholder="What this quiz covers (optional)" className={field} />
+              <label htmlFor="quiz-kit-drawer-description" className="block text-sm font-medium text-slate-700 mb-1">Description</label>
+              <textarea id="quiz-kit-drawer-description" value={description} onChange={(e) => setDescription(e.target.value)} rows={2} placeholder="What this quiz covers (optional)" className={field} />
             </div>
             <div>
               <span className="block text-sm font-medium text-slate-700 mb-1.5">Status</span>

@@ -6,6 +6,7 @@ import { qk, useApiQuery } from '@/lib/query';
 import { useParams } from 'next/navigation';
 import { programManagementApi } from '@/lib/services/program-api';
 import { enrollmentApi } from '@/lib/services/enrollment-api';
+import { usePrompt } from '@/lib/context/ConfirmContext';
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
 import { toast } from 'sonner';
 
@@ -69,6 +70,7 @@ export function useProgramDetail(): UseProgramDetailReturn {
   const id = params?.id as string;
 
   const client = useQueryClient();
+  const prompt = usePrompt();
   const [shareOpen, setShareOpen] = useState(false);
   const [updatingStatus, setUpdatingStatus] = useState(false);
   const shareRef = useRef<HTMLDivElement>(null!);
@@ -131,16 +133,18 @@ export function useProgramDetail(): UseProgramDetailReturn {
   }, [fetchEnrollments]);
 
   const handleRejectEnrollment = useCallback(async (enrollmentId: string) => {
-    const reason = prompt('Reason for rejection (optional):');
+    const reason = await prompt({ title: 'Reject this enrollment?', label: 'Reason (optional)', confirmLabel: 'Reject', variant: 'danger' });
+    // Cancelled, which is not the same as rejecting without a reason.
+    if (reason === null) return;
     try {
-      await enrollmentApi.reject(enrollmentId, reason ?? undefined);
+      await enrollmentApi.reject(enrollmentId, reason || undefined);
       toast.success('Enrollment rejected');
       await fetchEnrollments();
     } catch (err: unknown) {
       console.error('Failed to reject enrollment:', err);
       toast.error(extractApiErrorMessage(err, 'Failed to reject enrollment'));
     }
-  }, [fetchEnrollments]);
+  }, [fetchEnrollments, prompt]);
 
   const handleStatusUpdate = useCallback(async (newStatus: string) => {
     if (!program) return;

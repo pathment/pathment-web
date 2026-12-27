@@ -28,16 +28,6 @@ import {
   SearchAndFilterBar,
 } from '@/components/admin/ui';
 import { Person } from '@/components/shared/Person';
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
 import { useMenteesList, MenteeListItem } from '@/lib/hooks/admin/useMenteesList';
 import { PausedMenteesPanel } from '@/components/mentor/PausedMenteesPanel';
 import { ReassignClanModal } from '@/components/admin/ReassignClanModal';
@@ -46,6 +36,7 @@ import { menteeApi } from '@/lib/services/mentee-api';
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
 import { toast } from 'sonner';
 import { useConfirm } from '@/lib/context/ConfirmContext';
+import { formatDate } from '@/lib/utils/datetime';
 
 // ─── Column definitions ───────────────────────────────────────────────────────
 
@@ -94,8 +85,6 @@ export default function AdminMenteesListPage() {
   const confirm = useConfirm();
   const [deleteLoading, setDeleteLoading] = useState<string | null>(null);
   const [suspendLoading, setSuspendLoading] = useState<string | null>(null);
-  const [suspendModalOpen, setSuspendModalOpen] = useState(false);
-  const [suspendRow, setSuspendRow] = useState<MenteeListItem | null>(null);
   const [movingMentee, setMovingMentee] = useState<MenteeListItem | null>(null);
   const [editUser, setEditUser] = useState<MenteeListItem | null>(null);
 
@@ -113,22 +102,12 @@ export default function AdminMenteesListPage() {
     }
   };
 
-  const handleOpenSuspendModal = (row: MenteeListItem) => {
-    setSuspendRow(row);
-    setSuspendModalOpen(true);
-  };
-
-  const handleCloseSuspendModal = () => {
-    setSuspendModalOpen(false);
-    setSuspendRow(null);
-  };
-
-  const handleConfirmSuspend = async () => {
-    if (!suspendRow) return;
-
-    const row = suspendRow;
+  const toggleSuspended = async (row: MenteeListItem) => {
     const isSuspended = row.status === 'suspended';
     const name = `${row.firstName} ${row.lastName}`;
+    if (!(await confirm(isSuspended
+      ? { title: `Let ${name} back in?`, description: 'They get their access to this workspace back.', confirmLabel: 'Let back in' }
+      : { title: `Suspend ${name}?`, description: 'They lose access to this workspace until you let them back in. Their other workspaces are not affected.', confirmLabel: 'Suspend', variant: 'danger' }))) return;
 
     try {
       setSuspendLoading(row.id);
@@ -139,7 +118,6 @@ export default function AdminMenteesListPage() {
         await menteeApi.suspendUser(row.id);
         toast.success(`${name} has been suspended in this workspace.`);
       }
-      handleCloseSuspendModal();
       refetch();
     } catch (err: unknown) {
       toast.error(
@@ -174,9 +152,7 @@ export default function AdminMenteesListPage() {
     <div className="space-y-6">
       <PageHeader
         title="Mentees"
-        subtitle="All registered mentees on the platform"
-        backHref="/admin/dashboard"
-        backLabel="Back to Dashboard"
+        subtitle="Everyone learning in this workspace."
       />
 
       {/* Inactive mentees: suggested-to-pause queue + currently paused (org-wide). */}
@@ -186,27 +162,27 @@ export default function AdminMenteesListPage() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <StatsCard
           icon={School}
-          label="Total Mentees"
+          label="Mentees"
           value={isLoading ? '-' : pagination.total}
           colorClass="text-brand-600 bg-brand-50"
         />
         <StatsCard
           icon={BookOpen}
-          label="Currently Enrolled"
+          label="Enrolled now"
           value={isLoading ? '-' : enrolledCount}
           colorClass="text-blue-600 bg-blue-50"
           sub="on this page"
         />
         <StatsCard
           icon={CheckCircle2}
-          label="Programs Completed"
+          label="Programs completed"
           value={isLoading ? '-' : completedPrograms}
           colorClass="text-green-600 bg-green-50"
           sub="on this page"
         />
         <StatsCard
           icon={Trophy}
-          label="Total Points Earned"
+          label="Points earned"
           value={isLoading ? '-' : totalPoints.toLocaleString()}
           colorClass="text-amber-600 bg-amber-50"
           sub="on this page"
@@ -390,7 +366,7 @@ export default function AdminMenteesListPage() {
                     <div className="bg-slate-100/50 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-600 border border-slate-200/50">
                       <div className="flex items-center gap-2">
                         <Calendar className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                        <span>Joined: <span className="font-medium text-slate-800">{row.createdAt ? new Date(row.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '-'}</span></span>
+                        <span>Joined: <span className="font-medium text-slate-800">{row.createdAt ? formatDate(row.createdAt) : '-'}</span></span>
                       </div>
                       {secondaryBg && (
                         <div className="flex items-center gap-2 min-w-0">
@@ -419,7 +395,7 @@ export default function AdminMenteesListPage() {
                         Move clan
                       </button>
                       <button
-                        onClick={() => handleOpenSuspendModal(row)}
+                        onClick={() => toggleSuspended(row)}
                         disabled={suspendLoading === row.id}
                         title={isSuspended ? 'Reactivate workspace membership' : 'Suspend workspace membership'}
                         className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white border rounded-lg shadow-2xs transition-colors disabled:opacity-50 ${
@@ -462,38 +438,6 @@ export default function AdminMenteesListPage() {
       )}
 
       <TablePagination pagination={pagination} isLoading={isLoading} />
-
-      {/* Suspend Confirmation Dialog */}
-      <AlertDialog open={suspendModalOpen} onOpenChange={setSuspendModalOpen}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>
-              {suspendRow?.status === 'suspended' ? 'Unsuspend User?' : 'Suspend User?'}
-            </AlertDialogTitle>
-            <AlertDialogDescription>
-              {suspendRow?.status === 'suspended'
-                ? `You are about to unsuspend ${suspendRow.firstName} ${suspendRow.lastName}. They will regain access to this workspace.`
-                : `You are about to suspend ${suspendRow?.firstName} ${suspendRow?.lastName}. They will lose access to this workspace. Their other workspaces remain accessible.`}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={suspendLoading === suspendRow?.id}>
-              Cancel
-            </AlertDialogCancel>
-            <AlertDialogAction
-              onClick={handleConfirmSuspend}
-              disabled={suspendLoading === suspendRow?.id}
-              className={suspendRow?.status === 'suspended' ? 'bg-green-600 hover:bg-green-700' : 'bg-red-600 hover:bg-red-700'}
-            >
-              {suspendLoading === suspendRow?.id
-                ? 'Processing...'
-                : suspendRow?.status === 'suspended'
-                  ? 'Unsuspend'
-                  : 'Suspend'}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
 
       {movingMentee && (
         <ReassignClanModal

@@ -25,7 +25,7 @@ function formatReason(item: PointsHistoryEntry): string {
     daily_login: "Daily Login Check-in",
     task_completion: "Task Completed",
     task_approved: "Task Approved",
-    review_contribution: "Cohort Review Contribution",
+    review_contribution: "Clan Review Contribution",
     community_kudos: "Received Kudos",
     community_answer: "Accepted Answer",
     quiz_passed: "Quiz Passed",

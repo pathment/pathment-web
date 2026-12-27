@@ -56,10 +56,10 @@ export default function MentorAssignment() {
     <>
       {/* Header */}
       <PageHeader
-        title="Mentor Assignment"
-        subtitle="Match mentees with mentors using AI-powered recommendations"
+        title="Mentor assignment"
         backHref="/admin/dashboard"
-        backLabel="Back to Dashboard"
+        backLabel="Back to overview"
+        subtitle="Match mentees with mentors using AI-powered recommendations"
       />
 
       {/* Clan-based placement banner - the preferred path */}
@@ -88,7 +88,7 @@ export default function MentorAssignment() {
               <Sparkles className="w-6 h-6 text-white" />
             </div>
             <div className="flex-1">
-              <h2 className="text-brand-900 mb-2">AI Matching Enabled</h2>
+              <h2 className="text-brand-900 mb-2">AI matching</h2>
               <p className="text-brand-700 text-sm mb-4">
                 Our AI analyzes mentee backgrounds, skills, and learning goals to suggest the best mentor matches
                 based on expertise, availability, and teaching style compatibility.
@@ -101,7 +101,7 @@ export default function MentorAssignment() {
                 {autoMatching ? (
                   <><Loader2 className="w-4 h-4 animate-spin" /> Matching…</>
                 ) : (
-                  'Auto-Match All Pending'
+                  'Match everyone pending'
                 )}
               </button>
             </div>
@@ -114,8 +114,8 @@ export default function MentorAssignment() {
 
       {/* Program Filter */}
       <div className="bg-card rounded-2xl border border-slate-200 p-6 mb-6">
-        <label className="block text-slate-900 mb-3">Filter by Program</label>
-        <select
+        <label htmlFor="admin-matching-mentor-assignment-filter-by-program" className="block text-slate-900 mb-3">Filter by Program</label>
+        <select id="admin-matching-mentor-assignment-filter-by-program"
           value={selectedProgram}
           onChange={(e) => setSelectedProgram(e.target.value)}
           className="w-full md:w-96 px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent"
@@ -138,7 +138,7 @@ export default function MentorAssignment() {
           <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
             <Users className="w-8 h-8 text-slate-400" />
           </div>
-          <h3 className="text-slate-900 mb-2">No Pending Matches</h3>
+          <h3 className="text-slate-900 mb-2">No pending matches</h3>
           <p className="text-slate-600 text-sm">All mentees in this program have been matched with mentors.</p>
         </div>
       ) : (
@@ -235,8 +235,8 @@ export default function MentorAssignment() {
                           <div className="p-4 bg-card border-t border-slate-200 space-y-3">
                             {/* Mentor picker */}
                             <div>
-                              <label className="block text-slate-600 text-xs mb-1.5">Mentor</label>
-                              <select
+                              <label htmlFor="admin-matching-mentor-assignment-mentor" className="block text-slate-600 text-xs mb-1.5">Mentor</label>
+                              <select id="admin-matching-mentor-assignment-mentor"
                                 value={overrides[enrollment.id]?.mentorId || ''}
                                 onChange={(e) => patchOverride(enrollment.id, { mentorId: e.target.value })}
                                 className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 bg-card"

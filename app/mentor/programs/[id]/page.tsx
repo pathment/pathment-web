@@ -134,7 +134,7 @@ export default function MentorProgramDetail() {
           <ProgramPicture name={program.name} src={program.pictureUrl} size="lg" />
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-slate-900">{program.name}</h1>
+              <h1 className="page-title text-slate-900">{program.name}</h1>
               {program.status && <span className={`inline-flex items-center px-2 py-0.5 rounded-full border text-xs font-medium capitalize ${statusCls}`}>{program.status}</span>}
               {program.visibility && (
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-slate-200 text-slate-500 text-xs">

@@ -27,6 +27,7 @@ import { isMissingDescription } from '@/lib/utils/html';
 import { MyDiscussionResult } from '@/components/mentee/discussions/MyDiscussionResult';
 import { discussionReviewText } from '@/components/mentee/discussions/discussionReviewText';
 import { workspacePath } from '@/lib/services/workspace-scope';
+import { formatDate } from '@/lib/utils/datetime';
 
 /**
  * One task, opened where the mentee already is.
@@ -371,7 +372,7 @@ export function TaskDrawer({
 /** "Due 29 Aug · 4h estimated · 10 points" — the facts, in the subtitle slot. */
 function subtitleFor(task: any): string {
   const bits: string[] = [];
-  if (task.dueDate) bits.push(`Due ${new Date(task.dueDate).toLocaleDateString()}`);
+  if (task.dueDate) bits.push(`Due ${formatDate(task.dueDate)}`);
   const hours = task.roadmapTask?.estimatedHours;
   if (hours) bits.push(`${hours}h estimated`);
   const points = task.pointsBase ?? task.roadmapTask?.pointsBase;

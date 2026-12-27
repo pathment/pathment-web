@@ -27,8 +27,6 @@ export default function AdminReportsPage() {
       <PageHeader
         title="Reports"
         subtitle="How each mentee is doing over a period you choose - ready to download or send on."
-        backHref="/admin/dashboard"
-        backLabel="Back to Dashboard"
       />
 
       <div className="no-print rounded-3xl border border-border bg-card p-5">
@@ -36,7 +34,7 @@ export default function AdminReportsPage() {
           <div className="min-w-0">
             <h2 className="font-semibold text-foreground">Who to report on</h2>
             <p className="text-sm text-muted-foreground">
-              Pick a programme for everybody on it, or narrow to a single clan.
+              Pick a program for everybody on it, or narrow to a single clan.
             </p>
           </div>
           <ProgramClanFilter
@@ -49,9 +47,9 @@ export default function AdminReportsPage() {
       {!scope.programId && !scope.clanId ? (
         <div className="rounded-2xl border border-border bg-card py-14 text-center">
           <FileText className="mx-auto mb-3 h-10 w-10 text-muted-foreground/40" aria-hidden />
-          <p className="text-sm font-medium text-foreground">Choose a programme to begin</p>
+          <p className="text-sm font-medium text-foreground">Choose a program to begin</p>
           <p className="mt-1 text-sm text-muted-foreground">
-            A clan is optional - without one you get everybody on the programme.
+            A clan is optional - without one you get everybody on the program.
           </p>
         </div>
       ) : (

@@ -27,6 +27,7 @@ import securityService, {
 } from '@/lib/services/security-api';
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
 import { validatePassword } from '@/lib/utils/validation';
+import { Modal, cancelButton, primaryButton } from '@/components/shared/Modal';
 import { PasswordRequirements } from './PasswordRequirements';
 import { BackupCodesModal } from './BackupCodesModal';
 import { TablePagination } from './TablePagination';
@@ -103,16 +104,22 @@ function PasswordChangeForm({ onClose, onSubmit }: PasswordChangeFormProps) {
   };
 
   return (
-       <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[70] p-4">
-      <div className="bg-card rounded-2xl max-w-md w-full mx-4 p-6 space-y-4">
-        <div className="flex items-center justify-between">
-          <h3 className="text-lg font-semibold text-slate-900">Change Password</h3>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-600">
-            <X className="w-5 h-5" />
+    <Modal
+      title="Change password"
+      onClose={onClose}
+      busy={loading}
+      onSubmit={handleSubmit}
+      footer={
+        <>
+          <button type="button" onClick={onClose} disabled={loading} className={cancelButton}>Cancel</button>
+          <button type="submit" disabled={loading} className={primaryButton}>
+            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
+            Change password
           </button>
-        </div>
-
-        <form onSubmit={handleSubmit} className="space-y-4">
+        </>
+      }
+    >
+        <div className="space-y-4">
           {error && (
             <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
               {error}
@@ -120,9 +127,11 @@ function PasswordChangeForm({ onClose, onSubmit }: PasswordChangeFormProps) {
           )}
 
           <div>
-            <label className="block text-slate-700 mb-2 text-sm font-medium">Current Password</label>
+            <label htmlFor="password-current" className="mb-1 block text-sm font-medium text-slate-700">Current password</label>
             <div className="relative">
               <input
+                id="password-current"
+                autoComplete="current-password"
                 type={showCurrentPassword ? 'text' : 'password'}
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
@@ -132,6 +141,7 @@ function PasswordChangeForm({ onClose, onSubmit }: PasswordChangeFormProps) {
               <button
                 type="button"
                 onClick={() => setShowCurrentPassword(!showCurrentPassword)}
+                aria-label={showCurrentPassword ? 'Hide password' : 'Show password'}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
               >
                 {showCurrentPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -140,9 +150,11 @@ function PasswordChangeForm({ onClose, onSubmit }: PasswordChangeFormProps) {
           </div>
 
           <div>
-            <label className="block text-slate-700 mb-2 text-sm font-medium">New Password</label>
+            <label htmlFor="password-new" className="mb-1 block text-sm font-medium text-slate-700">New password</label>
             <div className="relative">
               <input
+                id="password-new"
+                autoComplete="new-password"
                 type={showNewPassword ? 'text' : 'password'}
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
@@ -152,6 +164,7 @@ function PasswordChangeForm({ onClose, onSubmit }: PasswordChangeFormProps) {
               <button
                 type="button"
                 onClick={() => setShowNewPassword(!showNewPassword)}
+                aria-label={showNewPassword ? 'Hide password' : 'Show password'}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
               >
                 {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -161,9 +174,11 @@ function PasswordChangeForm({ onClose, onSubmit }: PasswordChangeFormProps) {
           </div>
 
           <div>
-            <label className="block text-slate-700 mb-2 text-sm font-medium">Confirm New Password</label>
+            <label htmlFor="password-confirm" className="mb-1 block text-sm font-medium text-slate-700">New password again</label>
             <div className="relative">
               <input
+                id="password-confirm"
+                autoComplete="new-password"
                 type={showConfirmPassword ? 'text' : 'password'}
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
@@ -173,6 +188,7 @@ function PasswordChangeForm({ onClose, onSubmit }: PasswordChangeFormProps) {
               <button
                 type="button"
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
               >
                 {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -180,26 +196,8 @@ function PasswordChangeForm({ onClose, onSubmit }: PasswordChangeFormProps) {
             </div>
           </div>
 
-          <div className="flex gap-2 pt-4">
-            <button
-              type="button"
-              onClick={onClose}
-              className="flex-1 px-4 py-2 border border-slate-200 text-slate-700 rounded-lg hover:bg-slate-50"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              disabled={loading}
-              className="flex-1 px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 disabled:bg-brand-400 flex items-center justify-center gap-2"
-            >
-              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
-              Change Password
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
+        </div>
+    </Modal>
   );
 }
 
@@ -259,14 +257,7 @@ function Setup2FAForm({ onClose, onSetupComplete }: Setup2FAFormProps) {
   };
 
   return (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-60 p-4">
-      <div className="bg-card rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-4">
-        <div className="flex items-center justify-between">
-          <h3 className="text-lg font-semibold text-slate-900">Enable Two-Factor Authentication</h3>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-600">
-            <X className="w-5 h-5" />
-          </button>
-        </div>
+    <Modal title="Turn on two-step verification" onClose={onClose} busy={loading && step === 'verify'}>
 
         {step === 'setup' && (
           <div className="space-y-3 sm:space-y-4">
@@ -339,8 +330,7 @@ function Setup2FAForm({ onClose, onSetupComplete }: Setup2FAFormProps) {
             </div>
           </div>
         )}
-      </div>
-    </div>
+    </Modal>
   );
 }
 

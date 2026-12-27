@@ -90,7 +90,12 @@ export function useMenteeTasks(): UseMenteeTasksReturn {
   const tasks = tasksQuery.data ?? NO_TASKS;
   const stats = statsQuery.data ?? null;
   const loading = tasksQuery.loading;
-  const fetchTasks = tasksQuery.refetch;
+  const refetchList = tasksQuery.refetch;
+  const refetchStats = statsQuery.refetch;
+  const fetchTasks = useCallback(() => {
+    refetchStats();
+    return refetchList();
+  }, [refetchList, refetchStats]);
 
   const handleStartTask = useCallback(async (taskId: string) => {
     try {
@@ -138,14 +143,12 @@ export function useMenteeTasks(): UseMenteeTasksReturn {
     return list;
   }, [tasks, view, searchTerm]);
 
-  const activeCount = useMemo(
-    () => tasks.filter((task) => isActiveStatus(task.status)).length,
-    [tasks]
-  );
-  const completedCount = useMemo(
-    () => tasks.filter((task) => task.status === 'completed').length,
-    [tasks]
-  );
+  // From the stats, not the list: the list is fetched already filtered, so
+  // choosing "In progress" used to make the Completed tab read 0.
+  const activeCount = stats
+    ? stats.pending + stats.inProgress + stats.submitted + stats.revisionNeeded
+    : tasks.filter((task) => isActiveStatus(task.status)).length;
+  const completedCount = stats ? stats.completed : tasks.filter((task) => task.status === 'completed').length;
 
   return {
     tasks,

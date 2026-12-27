@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
+import { useDialog } from '@/components/shared/useDialog';
 import Link from "next/link";
 import { useAuth } from "@/lib/context/AuthContext";
 import { toast } from "sonner";
@@ -78,6 +79,8 @@ export default function MenteeCertificatesPage() {
   const [previewCert, setPreviewCert] = useState<CertificateInstance | null>(
     null,
   );
+  const previewRef = useRef<HTMLDivElement>(null);
+  useDialog(previewRef, !!previewCert, () => setPreviewCert(null));
   /**
    * Which certificate the mentee is asking "why did I get this?" about.
    * Read-only for them: they see the same evidence their mentor reviewed —
@@ -145,11 +148,8 @@ export default function MenteeCertificatesPage() {
     <div className="space-y-6">
       {/* Header */}
       <div className="mentee-page-heading">
-        <h1 className="text-2xl font-semibold text-foreground mb-2 inline-flex items-center gap-2">
-          <Award className="w-6 h-6 text-brand-600" />
-          My certificates
-        </h1>
-        <p className="text-slate-600">
+        <h1 className="page-title text-slate-900 mb-1">My certificates</h1>
+        <p className="text-sm text-slate-500">
           View, download, and share what you have earned.
         </p>
       </div>
@@ -336,10 +336,16 @@ export default function MenteeCertificatesPage() {
       {/* Full-screen preview modal */}
       {previewCert && (
         <div
+            ref={previewRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Certificate"
+            tabIndex={-1}
           className="fixed inset-0 z-50 flex flex-col items-center justify-start md:justify-center overflow-y-auto bg-black/90 backdrop-blur-md p-4 md:p-6 animate-fade-in"
           onClick={() => setPreviewCert(null)}
         >
           <button
+              aria-label="Close"
             onClick={() => setPreviewCert(null)}
             className="fixed top-4 right-4 z-50 p-2.5 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors border border-white/10 shadow-lg cursor-pointer"
           >

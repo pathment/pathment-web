@@ -19,6 +19,9 @@ import {
   Plus,
   PauseCircle,
   PlayCircle,
+  MoreHorizontal,
+  ArrowRightLeft,
+  type LucideIcon,
   Target,
   TrendingUp,
   TrendingDown,
@@ -61,14 +64,18 @@ import {
 import { AssignTaskDrawer } from '@/components/mentor/AssignTaskDrawer';
 import { TaskDrawerById } from '@/components/mentor/TaskDrawerById';
 import { NudgeButton } from '@/components/mentor/NudgeButton';
-import { MoveMenteeButton } from '@/components/mentor/MoveMenteeButton';
+import { NewBadge, useMoveMentee } from '@/components/mentor/MoveMenteeButton';
 import { CollaboratorsCard } from '@/components/mentor/CollaboratorsCard';
 import { TracksPanel } from '@/components/mentor/TracksPanel';
+import { Modal, cancelButton, dangerButton, primaryButton } from '@/components/shared/Modal';
 import { Drawer } from '@/components/shared/Drawer';
+import { Dropdown } from '@/components/shared/Dropdown';
 import { Avatar } from '@/components/shared/Avatar';
 import { MenteeRecordPanel } from '@/components/mentor/MenteeRecordPanel';
 import { DayPlanner } from '@/components/mentee/DayPlanner';
 import { ProgramPicture } from '@/components/shared/ProgramPicture';
+import { TabBar } from '@/components/admin/ui';
+import { formatDate } from '@/lib/utils/datetime';
 
 // ── Small presentational helpers (current indigo/slate design system) ────────
 const RISK_PILL: Record<
@@ -343,6 +350,10 @@ export default function MenteeDetail() {
   const [pauseBusy, setPauseBusy] = useState(false);
   // Handing this mentee on to whoever can take them (the handover pool).
   const [showHandover, setShowHandover] = useState(false);
+  const move = useMoveMentee({
+    menteeId,
+    menteeName: insights?.name || [match?.mentee?.firstName, match?.mentee?.lastName].filter(Boolean).join(' '),
+  });
   const togglePause = async () => {
     setPauseBusy(true);
     const clanId = activeClanId !== ALL_CLANS ? activeClanId : undefined;
@@ -544,7 +555,7 @@ export default function MenteeDetail() {
             />
             <div>
               <div className="flex items-center gap-3 flex-wrap">
-                <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+                <h1 className="page-title text-slate-900">
                   {mentee?.firstName} {mentee?.lastName}
                 </h1>
                 {insights && <MomentumPill momentum={insights.momentum} />}
@@ -598,7 +609,7 @@ export default function MenteeDetail() {
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3 lg:shrink-0 lg:flex-nowrap">
             <button
               onClick={() =>
                 router.push(`/mentor/messages?participantId=${menteeId}`)
@@ -623,76 +634,69 @@ export default function MenteeDetail() {
               disabled={historical}
               className="!rounded-xl !px-4"
             />
-            <MoveMenteeButton
-              menteeId={menteeId}
-              menteeName={
-                insights?.name ||
-                `${mentee?.firstName ?? ''} ${mentee?.lastName ?? ''}`.trim()
-              }
-              disabled={historical}
-              className="!rounded-xl !px-4 !py-2"
-            />
-            <button
-              onClick={openAttendance}
-              disabled={historical}
-              title={historical ? 'Completed programs are read-only' : undefined}
-              className="px-4 py-2 bg-card hover:bg-slate-50 border border-slate-200 text-slate-700 rounded-xl transition-colors flex items-center gap-2 disabled:opacity-50"
-            >
-              <CalendarCheck className="w-4 h-4" />
-              Attendance
-            </button>
-            {/*
-              * Read-only stops a NEW pause, not the undo of an old one. The
-              * read-only rule exists so a finished programme is not edited
-              * after the fact; a pause left behind in one is a loose end from
-              * before it closed, and the person it is attached to is the one
-              * who most needs it untied.
-              */}
-            <button
-              onClick={togglePause}
-              disabled={pauseBusy || (historical && !pauseState?.paused)}
-              title={historical && !pauseState?.paused ? 'Completed programs are read-only' : undefined}
-              className={`px-4 py-2 rounded-xl transition-colors flex items-center gap-2 border disabled:opacity-50 ${pauseState?.paused ? 'bg-brand-50 border-brand-200 text-brand-700 hover:bg-brand-100' : 'bg-card border-slate-200 text-slate-700 hover:bg-slate-50'}`}
-            >
-              {pauseState?.paused ? (
-                <>
-                  <PlayCircle className="w-4 h-4" />
-                  Resume
-                </>
-              ) : (
-                <>
-                  <PauseCircle className="w-4 h-4" />
-                  Pause
-                </>
+            {/* Paused is a state to undo, so its way back is never inside the menu. */}
+            {pauseState?.paused && (
+              <button
+                onClick={togglePause}
+                disabled={pauseBusy}
+                className="px-4 py-2 rounded-xl transition-colors flex items-center gap-2 border disabled:opacity-50 bg-brand-50 border-brand-200 text-brand-700 hover:bg-brand-100"
+              >
+                <PlayCircle className="w-4 h-4" />
+                Resume
+              </button>
+            )}
+            <Dropdown
+              align="end"
+              width="w-60"
+              menuClassName="p-1.5"
+              trigger={({ open, toggle }) => (
+                <button
+                  type="button"
+                  onClick={toggle}
+                  aria-haspopup="menu"
+                  aria-expanded={open}
+                  className="px-4 py-2 bg-card hover:bg-slate-50 border border-slate-200 text-slate-700 rounded-xl transition-colors flex items-center gap-2"
+                >
+                  <MoreHorizontal className="w-4 h-4" />
+                  More
+                </button>
               )}
-            </button>
-            {(enrollment?.status === 'active' ||
-              enrollment?.status === 'matched') && (
-              <button
-                onClick={() => setShowCompleteConfirm(true)}
-                disabled={completionLoading || historical}
-                title={historical ? 'Completed programs are read-only' : undefined}
-                className="px-4 py-2 bg-green-50 hover:bg-green-100 border border-green-300 text-green-700 rounded-xl transition-colors flex items-center gap-2 disabled:opacity-50"
-              >
-                <CheckCircle2 className="w-4 h-4" />
-                Complete level
-              </button>
-            )}
-            {/*
-              * Not gated on `historical`. A closed programme is the commonest
-              * reason to hand somebody on, and the push itself writes nothing
-              * to the old clan - the mentee stays in it until another mentor
-              * actually takes them.
-              */}
-            {activeClanId !== ALL_CLANS && (
-              <button
-                onClick={() => setShowHandover(true)}
-                className="px-4 py-2 bg-card hover:bg-slate-50 border border-slate-200 text-slate-700 rounded-xl transition-colors flex items-center gap-2"
-              >
-                <HandHeart className="w-4 h-4" />
-                Hand over
-              </button>
-            )}
+            >
+              {(close) => {
+                const item = (label: string, Icon: LucideIcon, run: () => void, disabled = historical, extra?: React.ReactNode) => (
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => { close(); run(); }}
+                    disabled={disabled}
+                    title={disabled && historical ? 'Completed programs are read-only' : undefined}
+                    className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm text-slate-700 hover:bg-muted disabled:opacity-50"
+                  >
+                    <Icon className="w-4 h-4 text-slate-500" />
+                    {label}
+                    {extra}
+                  </button>
+                );
+                return (
+                  <>
+                    {item('Attendance', CalendarCheck, openAttendance)}
+                    {(enrollment?.status === 'active' || enrollment?.status === 'matched') &&
+                      item('Complete level', CheckCircle2, () => setShowCompleteConfirm(true), completionLoading || historical)}
+                    {/* Read-only stops a NEW pause, not the undo of an old one: see Resume above. */}
+                    {!pauseState?.paused && item('Pause', PauseCircle, togglePause, pauseBusy || historical)}
+                    {move.available && item('Move to another clan', ArrowRightLeft, move.start, historical, move.isNew ? <NewBadge /> : undefined)}
+                    {/*
+                      * Not gated on `historical`. A closed programme is the commonest
+                      * reason to hand somebody on, and the push itself writes nothing
+                      * to the old clan - the mentee stays in it until another mentor
+                      * actually takes them.
+                      */}
+                    {activeClanId !== ALL_CLANS && item('Hand over', HandHeart, () => setShowHandover(true), false)}
+                  </>
+                );
+              }}
+            </Dropdown>
+            {move.dialog}
           </div>
         </div>
       </div>
@@ -739,52 +743,48 @@ export default function MenteeDetail() {
         </div>
       )}
 
-      <nav
-        aria-label="Mentee profile sections"
-        className="flex gap-1 overflow-x-auto rounded-2xl border border-border bg-card p-1.5"
-      >
-        {['overview', 'work', 'history', 'mentoring', 'activity', 'schedule'].map(
-          (tab) => (
-            <button
-              key={tab}
-              type="button"
-              aria-current={section === tab ? 'page' : undefined}
-              onClick={() => setSection(tab)}
-              className={`whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-medium capitalize ${section === tab ? 'bg-brand-600 text-white' : 'text-muted-foreground hover:bg-muted'}`}
-            >
-              {tab}
-              {tab === 'work' ? ` (${totalTasks})` : ''}
-            </button>
-          ),
-        )}
+      <nav aria-label="Mentee profile sections">
+        <TabBar
+          scrollable
+          tabs={[
+            { id: 'overview', label: 'Overview' },
+            { id: 'work', label: 'Work', count: totalTasks },
+            { id: 'history', label: 'History' },
+            { id: 'mentoring', label: 'Mentoring' },
+            { id: 'activity', label: 'Activity' },
+            { id: 'schedule', label: 'Schedule' },
+          ]}
+          activeTab={section}
+          onChange={setSection}
+        />
       </nav>
-
-      {/* ── Metric chips ─────────────────────────────────────────────── */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <MetricChip
-          label="On-time"
-          value={insights ? `${insights.onTimeRate}%` : '-'}
-        />
-        <MetricChip
-          label="Awaiting review"
-          value={insights?.pendingApprovals ?? 0}
-        />
-        <MetricChip
-          label="Open roadblocks"
-          value={insights?.openBlockers ?? 0}
-        />
-        <MetricChip
-          label="Avg rating"
-          value={
-            insights && insights.avgRating > 0
-              ? insights.avgRating.toFixed(1)
-              : '-'
-          }
-        />
-      </div>
 
       {section === 'overview' && (
         <>
+          {/* ── Metric chips ─────────────────────────────────────────────── */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <MetricChip
+              label="On-time"
+              value={insights ? `${insights.onTimeRate}%` : '-'}
+            />
+            <MetricChip
+              label="Awaiting review"
+              value={insights?.pendingApprovals ?? 0}
+            />
+            <MetricChip
+              label="Open roadblocks"
+              value={insights?.openBlockers ?? 0}
+            />
+            <MetricChip
+              label="Avg rating"
+              value={
+                insights && insights.avgRating > 0
+                  ? insights.avgRating.toFixed(1)
+                  : '-'
+              }
+            />
+          </div>
+
           {/* ── AI summary + measured fairly ─────────────────────────────── */}
           {insights && (
             <div className="grid lg:grid-cols-3 gap-6">
@@ -837,14 +837,7 @@ export default function MenteeDetail() {
           {/* ── Work history ─────────────────────────────────────────────── */}
           <div className="bg-card rounded-2xl border border-slate-200">
             <div className="px-6 py-5 border-b border-slate-200 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <h2 className="text-slate-900">Work history</h2>
-                {totalTasks > 0 && (
-                  <span className="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">
-                    {totalTasks}
-                  </span>
-                )}
-              </div>
+              <h2 className="text-slate-900">Work history</h2>
               <div className="flex items-center gap-3">
                 {totalTasks > 0 && (
                   <FilterToggle
@@ -1190,7 +1183,7 @@ export default function MenteeDetail() {
                           </span>
                           <span className="text-xs text-slate-400 ml-auto">
                             {n.date
-                              ? new Date(n.date).toLocaleDateString()
+                              ? formatDate(n.date)
                               : ''}
                             {n.by ? ` · ${n.by}` : ''}
                           </span>
@@ -1409,89 +1402,67 @@ export default function MenteeDetail() {
 
       {/* ── Complete level confirmation modal ────────────────────────── */}
       {showCompleteConfirm && (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
-          <div className="bg-card rounded-2xl p-6 w-full max-w-md shadow-xl">
-            <h3 className="text-slate-900 text-lg font-semibold mb-2">
-              Complete this level?
-            </h3>
-            {progress < 100 && (
-              <div className="flex items-start gap-2 p-3 bg-amber-50 border border-amber-200 rounded-xl mb-4">
-                <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                <p className="text-amber-800 text-sm">
-                  This mentee has completed <strong>{progress}%</strong> of
-                  tasks. Are you sure they&apos;re ready to advance?
-                </p>
-              </div>
-            )}
-            <p className="text-slate-600 text-sm mb-5">
-              This marks <strong>{mentee?.firstName}&apos;s</strong> current
-              level complete.
-            </p>
-            <div className="flex gap-3 justify-end">
+        <Modal
+          title="Complete this level?"
+          onClose={() => setShowCompleteConfirm(false)}
+          footer={
+            <>
+              <button type="button" onClick={() => setShowCompleteConfirm(false)} className={cancelButton}>Cancel</button>
               <button
-                onClick={() => setShowCompleteConfirm(false)}
-                className="px-4 py-2 border border-slate-200 text-slate-700 rounded-xl text-sm hover:bg-slate-50"
-              >
-                Cancel
-              </button>
-              <button
+                type="button"
                 onClick={async () => {
                   setShowCompleteConfirm(false);
                   await handleApproveCompletion();
                 }}
                 disabled={completionLoading}
-                className="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-sm flex items-center gap-2 disabled:opacity-50"
+                className={primaryButton}
               >
-                {completionLoading ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : null}
                 Yes, complete level
               </button>
+            </>
+          }
+        >
+          {progress < 100 && (
+            <div className="mb-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+              <p className="text-sm text-amber-800">
+                This mentee has completed <strong>{progress}%</strong>{' '}of tasks. Are you sure they&apos;re ready to advance?
+              </p>
             </div>
-          </div>
-        </div>
+          )}
+          <p className="text-sm text-slate-600">
+            This marks <strong>{mentee?.firstName}&apos;s</strong> current level complete.
+          </p>
+        </Modal>
       )}
 
       {/* ── Reject completion modal ──────────────────────────────────── */}
       {showRejectModal && (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
-          <div className="bg-card rounded-2xl p-6 w-full max-w-md shadow-xl">
-            <h3 className="text-slate-900 text-lg font-semibold mb-2">
-              Reject completion request
-            </h3>
-            <p className="text-slate-600 text-sm mb-4">
-              Provide a reason so the mentee knows what still needs doing.
-            </p>
-            <textarea
-              value={rejectReason}
-              onChange={(e) => setRejectReason(e.target.value)}
-              placeholder="e.g. Final project submission is still outstanding..."
-              rows={4}
-              className="w-full border border-slate-300 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none mb-4"
-            />
-            <div className="flex gap-3 justify-end">
-              <button
-                onClick={() => {
-                  setShowRejectModal(false);
-                  setRejectReason('');
-                }}
-                className="px-4 py-2 border border-slate-200 text-slate-700 rounded-xl text-sm hover:bg-slate-50"
-              >
-                Cancel
+        <Modal
+          title="Reject completion request"
+          subtitle="Say what still needs doing, so the mentee knows."
+          onClose={() => { setShowRejectModal(false); setRejectReason(''); }}
+          busy={completionLoading}
+          footer={
+            <>
+              <button type="button" onClick={() => { setShowRejectModal(false); setRejectReason(''); }} disabled={completionLoading} className={cancelButton}>Cancel</button>
+              <button type="button" onClick={handleRejectCompletion} disabled={completionLoading} className={dangerButton}>
+                {completionLoading && <Loader2 className="h-4 w-4 animate-spin" />}Reject request
               </button>
-              <button
-                onClick={handleRejectCompletion}
-                disabled={completionLoading}
-                className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm flex items-center gap-2 disabled:opacity-50"
-              >
-                {completionLoading ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : null}
-                Confirm rejection
-              </button>
-            </div>
-          </div>
-        </div>
+            </>
+          }
+        >
+          <label htmlFor="completion-reject-reason" className="mb-1 block text-sm font-medium text-slate-700">Reason</label>
+          <textarea
+            id="completion-reject-reason"
+            autoFocus
+            value={rejectReason}
+            onChange={(e) => setRejectReason(e.target.value)}
+            placeholder="e.g. Final project submission is still outstanding..."
+            rows={4}
+            className="w-full resize-none rounded-lg border border-slate-300 bg-card p-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+          />
+        </Modal>
       )}
     </div>
   );

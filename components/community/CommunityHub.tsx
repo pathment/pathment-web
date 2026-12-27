@@ -18,6 +18,7 @@ import { toExternalHref } from '@/lib/utils/url';
 import { Avatar } from '@/components/shared/Avatar';
 import { SelectMenu } from '@/components/shared/SelectMenu';
 import { useProgramClans } from '@/lib/hooks/shared/useProgramClans';
+import { formatDate } from '@/lib/utils/datetime';
 
 /* ── Mention picker ─────────────────────────────────────────────────────── */
 function MentionPicker({ people, value, onChange }: { people: CommunityPerson[]; value: string[]; onChange: (ids: string[]) => void }) {
@@ -91,7 +92,7 @@ function timeAgo(iso: string) {
   if (s < 3600) return `${Math.floor(s / 60)}m`;
   if (s < 86400) return `${Math.floor(s / 3600)}h`;
   if (s < 604800) return `${Math.floor(s / 86400)}d`;
-  return new Date(iso).toLocaleDateString();
+  return formatDate(iso);
 }
 
 /* ── Comment thread ─────────────────────────────────────────────────────── */
@@ -530,7 +531,7 @@ function SpaceSwitcher({ hub }: { hub: ReturnType<typeof useCommunityHub> }) {
             <div className="mt-1 space-y-1">
               {finished.map(row)}
               <p className="px-2.5 pt-1 pb-0.5 text-[11px] leading-relaxed text-slate-400">
-                The programme is closed, the conversation is not. You can still post here.
+                The program is closed, the conversation is not. You can still post here.
               </p>
             </div>
           )}
@@ -773,7 +774,7 @@ function Hub() {
                 <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">{space.subtitle}</span>
               )}
               {space?.workClosed && (
-                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400">Programme finished</span>
+                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400">Program finished</span>
               )}
             </div>
             <p className="mt-0.5 text-sm text-muted-foreground">

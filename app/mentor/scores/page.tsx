@@ -84,8 +84,8 @@ export default function MentorScores() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-slate-900 mb-2">Progress scores</h1>
-        <p className="text-slate-600">
+        <h1 className="page-title text-slate-900 mb-1">Progress scores</h1>
+        <p className="text-sm text-slate-500">
           One score per mentee, worked out on the server so it matches the standings and the app.
         </p>
       </div>

@@ -1,9 +1,9 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { createPortal } from 'react-dom';
 import { toast } from 'sonner';
 import { Loader2, Send } from 'lucide-react';
+import { Modal, cancelButton, primaryButton } from '@/components/shared/Modal';
 import { applicationApi } from '@/lib/services/intake-api';
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
 import { parseEmails } from '@/lib/utils/email-list';
@@ -64,30 +64,31 @@ export function SendAssessmentButton({ cohortId, applicationIds, onDone }: { coh
         className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-brand-700 disabled:opacity-50">
         <Send className="h-3.5 w-3.5" /> Send assessment ({n})
       </button>
-      {open && createPortal(
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4" onKeyDown={(e) => { if (e.key === 'Escape') close(); }}>
-          <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={close} />
-          <form onSubmit={send} role="dialog" aria-modal="true" aria-labelledby="send-assessment-title" noValidate
-            className="relative z-10 max-h-full w-full max-w-md overflow-y-auto rounded-2xl bg-card p-6 shadow-xl">
-            <h3 id="send-assessment-title" className="text-lg font-semibold text-slate-900">Send the assessment to {n} applicant{s(n)}?</h3>
-            <p className="mt-1 text-sm text-slate-500">
-              Each gets an email with the assessment for their level and a private link. Anyone who already submitted, or was removed, rejected or withdrew, is skipped.
-            </p>
-            <label htmlFor="send-assessment-copy" className="mt-5 block text-sm font-medium text-slate-900">Send a copy to <span className="font-normal text-slate-500">(optional)</span></label>
+      {open && (
+        <Modal
+          title={`Send the assessment to ${n} applicant${s(n)}?`}
+          subtitle="Each gets an email with the assessment for their level and a private link. Anyone who already submitted, or was removed, rejected or withdrew, is skipped."
+          onClose={close}
+          busy={busy}
+          onSubmit={send}
+          footer={
+            <>
+              <button type="button" onClick={close} disabled={busy} className={cancelButton}>Cancel</button>
+              <button type="submit" disabled={busy || !!problem} className={primaryButton}>
+                {busy && <Loader2 className="h-4 w-4 animate-spin text-white" />}Send to {n}
+              </button>
+            </>
+          }
+        >
+            <label htmlFor="send-assessment-copy" className="block text-sm font-medium text-slate-900">Send a copy to <span className="font-normal text-slate-500">(optional)</span></label>
             <textarea id="send-assessment-copy" autoFocus rows={2} value={copy} disabled={busy} onChange={(e) => setCopy(e.target.value)}
               placeholder="name@example.com, name2@example.com" aria-invalid={!!problem} aria-describedby="send-assessment-copy-help"
               className={`mt-1.5 w-full resize-none rounded-lg border bg-card px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 ${problem ? 'border-rose-400' : 'border-slate-300'}`} />
             <p id="send-assessment-copy-help" role={problem ? 'alert' : undefined} className={`mt-1 text-xs ${problem ? 'text-rose-600' : 'text-slate-500'}`}>
               {problem || 'They get one summary email listing the applicants’ names and emails. It leaves out the private links, and applicants aren’t told.'}
             </p>
-            <div className="mt-6 flex justify-end gap-3">
-              <button type="button" onClick={close} disabled={busy} className="rounded-xl border border-slate-200 bg-card px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50">Cancel</button>
-              <button type="submit" disabled={busy || !!problem} className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-50">
-                {busy && <Loader2 className="h-4 w-4 animate-spin text-white" />}Send to {n}
-              </button>
-            </div>
-          </form>
-        </div>, document.body)}
+        </Modal>
+      )}
     </>
   );
 }

@@ -25,7 +25,7 @@ export function PageHeader({ title, subtitle, backHref, backLabel = 'Back', acti
             {backLabel}
           </Link>
         )}
-        {title && <h1 className="text-2xl font-bold text-slate-900 mb-1">{title}</h1>}
+        {title && <h1 className="page-title text-2xl font-bold text-slate-900 mb-1">{title}</h1>}
         {subtitle && <p className="text-slate-500 text-sm">{subtitle}</p>}
       </div>
       {actions && (

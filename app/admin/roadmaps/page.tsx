@@ -11,6 +11,7 @@ import { downloadRoadmapJson } from '@/lib/utils/roadmap-json';
 import { useConfirm } from '@/lib/context/ConfirmContext';
 
 import { OpenSourceOrgAvatar } from '@/components/shared/OpenSourceOrgAvatar';
+import { PageHeader } from '@/components/admin/ui';
 
 const TYPE_LABEL: Record<string, string> = { assignment: 'Assignment', project: 'Project', quiz: 'Quiz', reading: 'Reading', video: 'Video', discussion: 'Discussion', custom: 'Custom', practical: 'Practical', assessment: 'Assessment', open_source: 'Open Source', talk: 'Talk' };
 
@@ -71,16 +72,16 @@ export default function AdminRoadmapsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="admin-page-heading flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-slate-900 mb-1 flex items-center gap-2"><Route className="w-5 h-5 text-brand-600" /> Org Roadmaps</h1>
-          <p className="text-slate-600 text-sm">Author the shared roadmap library. Mentors import published roadmaps and assign them to mentees.</p>
-        </div>
-        <button onClick={() => setCreating(true)}
+      <PageHeader
+        title="Roadmaps"
+        subtitle="The shared roadmap library. Mentors import published roadmaps and assign them to mentees."
+        actions={
+          <button onClick={() => setCreating(true)}
           className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-700 shrink-0">
           <Plus className="w-4 h-4" /> New roadmap
         </button>
-      </div>
+        }
+      />
 
       <input aria-label="Search roadmaps" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Find a roadmap by name or skill…" className="w-full rounded-xl border bg-card px-4 py-3 text-sm" />
 

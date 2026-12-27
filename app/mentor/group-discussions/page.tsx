@@ -229,10 +229,8 @@ export default function MentorGroupDiscussionsPage() {
     <div className="space-y-6 pb-20 lg:pb-0">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900 flex items-center gap-2">
-            <MessageSquareQuote className="w-6 h-6 text-brand-600" aria-hidden /> Group discussions
-          </h1>
-          <p className="text-sm text-slate-500 mt-1 max-w-2xl">Give a scenario to a group of mentees and follow how they discuss it.</p>
+          <h1 className="page-title text-slate-900 mb-1">Group discussions</h1>
+          <p className="text-sm text-slate-500 max-w-2xl">Give a scenario to a group of mentees and follow how they discuss it.</p>
         </div>
         {!needsClan && (
           <button

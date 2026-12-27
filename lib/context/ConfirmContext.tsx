@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useCallback, useContext, useRef, useState } from 'react';
+import React, { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
 import { ConfirmDialog } from '@/components/admin/ui/ConfirmDialog';
 
 export interface ConfirmOptions {
@@ -11,34 +11,50 @@ export interface ConfirmOptions {
   variant?: 'default' | 'danger';
 }
 
-type ConfirmFn = (options: ConfirmOptions) => Promise<boolean>;
+export interface PromptOptions extends ConfirmOptions {
+  /** Above the box to type in. */
+  label: string;
+  placeholder?: string;
+  initial?: string;
+  /** Nothing typed cannot be confirmed. */
+  required?: boolean;
+}
 
-const ConfirmContext = createContext<ConfirmFn | null>(null);
+type ConfirmFn = (options: ConfirmOptions) => Promise<boolean>;
+type PromptFn = (options: PromptOptions) => Promise<string | null>;
+
+const ConfirmContext = createContext<{ confirm: ConfirmFn; prompt: PromptFn } | null>(null);
 
 /**
- * App-wide confirmation provider. Renders the shared ConfirmDialog and exposes an
- * imperative `confirm(opts)` that resolves to true/false — a drop-in replacement for
- * the native window.confirm(), so we get one consistent dialog everywhere.
+ * App-wide questions. Renders the shared ConfirmDialog and exposes two
+ * imperative calls, in place of the browser's own confirm() and prompt(), so
+ * every question looks and behaves the same.
  */
 export function ConfirmProvider({ children }: { children: React.ReactNode }) {
-  const [state, setState] = useState<ConfirmOptions | null>(null);
-  const resolverRef = useRef<((value: boolean) => void) | null>(null);
+  const [state, setState] = useState<ConfirmOptions | PromptOptions | null>(null);
+  // null: answered no. A string: yes, with what was typed.
+  const resolverRef = useRef<((value: string | null) => void) | null>(null);
 
-  const confirm = useCallback<ConfirmFn>((options) => {
+  const ask = useCallback((options: ConfirmOptions | PromptOptions) => {
+    // One already open is answered no, so nothing waits on it for ever.
+    resolverRef.current?.(null);
     setState(options);
-    return new Promise<boolean>((resolve) => {
-      resolverRef.current = resolve;
-    });
+    return new Promise<string | null>((resolve) => { resolverRef.current = resolve; });
   }, []);
 
-  const settle = useCallback((value: boolean) => {
+  const settle = useCallback((value: string | null) => {
     resolverRef.current?.(value);
     resolverRef.current = null;
     setState(null);
   }, []);
 
+  const value = useMemo(() => ({
+    confirm: (async (options) => (await ask(options)) !== null) as ConfirmFn,
+    prompt: ask as PromptFn,
+  }), [ask]);
+
   return (
-    <ConfirmContext.Provider value={confirm}>
+    <ConfirmContext.Provider value={value}>
       {children}
       <ConfirmDialog
         open={state !== null}
@@ -47,19 +63,31 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
         confirmLabel={state?.confirmLabel}
         cancelLabel={state?.cancelLabel}
         variant={state?.variant}
-        onConfirm={() => settle(true)}
-        onCancel={() => settle(false)}
+        input={state && 'label' in state ? state : undefined}
+        onConfirm={settle}
+        onCancel={() => settle(null)}
       />
     </ConfirmContext.Provider>
   );
 }
 
-/**
- * Returns an async confirm() — `if (!(await confirm({ title, description, variant: 'danger' }))) return;`
- * Replaces native window.confirm with the shared in-app dialog.
- */
-export function useConfirm(): ConfirmFn {
+function useQuestions() {
   const ctx = useContext(ConfirmContext);
   if (!ctx) throw new Error('useConfirm must be used within a ConfirmProvider');
   return ctx;
+}
+
+/**
+ * Returns an async confirm() — `if (!(await confirm({ title, description, variant: 'danger' }))) return;`
+ */
+export function useConfirm(): ConfirmFn {
+  return useQuestions().confirm;
+}
+
+/**
+ * Returns an async prompt() for one line of text. `null` means they cancelled,
+ * which is not the same as an empty answer: stop when you get it.
+ */
+export function usePrompt(): PromptFn {
+  return useQuestions().prompt;
 }

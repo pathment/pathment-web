@@ -10,6 +10,7 @@ import { Drawer } from '@/components/shared/Drawer';
 import { Avatar } from '@/components/shared/Avatar';
 import { qk, STALE, useApiQuery } from '@/lib/query';
 import { handoverPoolApi, type PoolEntry } from '@/lib/services/handover-pool-api';
+import { formatDate } from '@/lib/utils/datetime';
 
 type Tab = 'overview' | 'work' | 'context';
 
@@ -55,7 +56,7 @@ export function PoolMenteeProfileDrawer({
       onClose={close}
       width="lg"
       title={entry?.mentee?.name || 'Mentee profile'}
-      subtitle={entry ? `${entry.program?.name || 'No programme'} · currently in ${entry.fromClan?.name || 'their clan'}` : undefined}
+      subtitle={entry ? `${entry.program?.name || 'No program'} · currently in ${entry.fromClan?.name || 'their clan'}` : undefined}
       headerMeta={entry ? (
         <div className="flex items-center gap-3">
           <Avatar name={entry.mentee?.name} src={entry.mentee?.avatarUrl} size="md" />
@@ -137,7 +138,7 @@ export function PoolMenteeProfileDrawer({
               <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
                 <div className="flex items-start gap-2.5"><Mail className="mt-0.5 h-4 w-4 text-muted-foreground" aria-hidden /><div><dt className="text-xs text-muted-foreground">Email</dt><dd className="break-all text-foreground">{profile.email}</dd></div></div>
                 <div className="flex items-start gap-2.5"><Briefcase className="mt-0.5 h-4 w-4 text-muted-foreground" aria-hidden /><div><dt className="text-xs text-muted-foreground">Current focus</dt><dd className="text-foreground">{profile.currentOccupation || profile.program || 'Not provided'}</dd></div></div>
-                <div className="flex items-start gap-2.5"><BookOpen className="mt-0.5 h-4 w-4 text-muted-foreground" aria-hidden /><div><dt className="text-xs text-muted-foreground">Programme</dt><dd className="text-foreground">{profile.program || entry?.program?.name || 'Not assigned'}</dd></div></div>
+                <div className="flex items-start gap-2.5"><BookOpen className="mt-0.5 h-4 w-4 text-muted-foreground" aria-hidden /><div><dt className="text-xs text-muted-foreground">Program</dt><dd className="text-foreground">{profile.program || entry?.program?.name || 'Not assigned'}</dd></div></div>
                 <div className="flex items-start gap-2.5"><Users2 className="mt-0.5 h-4 w-4 text-muted-foreground" aria-hidden /><div><dt className="text-xs text-muted-foreground">Clan</dt><dd className="text-foreground">{profile.clan?.name || entry?.fromClan?.name || 'Not assigned'}</dd></div></div>
               </dl>
             </section>
@@ -175,7 +176,7 @@ export function PoolMenteeProfileDrawer({
                       <div className="min-w-0 flex-1">
                         <p className="text-sm font-medium text-foreground">{task.title}</p>
                         <p className="mt-0.5 text-xs capitalize text-muted-foreground">
-                          {task.type || 'Task'}{task.dueDate ? ` · due ${new Date(task.dueDate).toLocaleDateString()}` : ''}{task.isLate ? ' · late' : ''}
+                          {task.type || 'Task'}{task.dueDate ? ` · due ${formatDate(task.dueDate)}` : ''}{task.isLate ? ' · late' : ''}
                         </p>
                       </div>
                       {task.finalRating != null && <span className="shrink-0 text-xs font-medium text-amber-600">★ {task.finalRating}</span>}
@@ -216,7 +217,7 @@ export function PoolMenteeProfileDrawer({
                   {profile.notes.slice(0, 5).map((note) => (
                     <li key={note.id} className="border-l-2 border-brand-200 pl-3">
                       <p className="text-sm leading-6 text-foreground">{note.summary}</p>
-                      <p className="mt-1 text-xs text-muted-foreground">{new Date(note.date).toLocaleDateString()}{note.by ? ` · ${note.by}` : ''}</p>
+                      <p className="mt-1 text-xs text-muted-foreground">{formatDate(note.date)}{note.by ? ` · ${note.by}` : ''}</p>
                     </li>
                   ))}
                 </ul>

@@ -260,7 +260,7 @@ export function RoundSelection({ data, onChange, canSelect, onManage }: {
         {shown.length === 0 ? (
           <EmptyState icon={Users} title="Nobody matches" text="Try another search or filter." />
         ) : (
-          <div className="overflow-x-auto border-t border-border">
+          <div className="relative overflow-x-auto border-t border-border">
             <table className="w-full min-w-[720px] text-sm">
               <thead>
                 <tr className="text-left text-xs text-muted-foreground">
@@ -369,7 +369,7 @@ function MoveToClan({ roundId, programId, targetCount, people, onClose, onDone }
   const destinations = useApiQuery({
     queryKey: qk.round.destinations(roundId, programId),
     queryFn: () => roundApi.destinations(roundId, programId),
-    errorMessage: 'Could not load the programmes',
+    errorMessage: 'Could not load the programs',
   });
   const preview = useApiQuery({
     queryKey: qk.round.placementFor(roundId, viewing || null, memberIds),
@@ -490,7 +490,7 @@ function MoveToClan({ roundId, programId, targetCount, people, onClose, onDone }
         )}
 
         <div>
-          <p className="mb-1 text-sm font-medium text-slate-700">Programme</p>
+          <p className="mb-1 text-sm font-medium text-slate-700">Program</p>
           <ProgramPicker destinations={destinations.data} value={viewing} onChange={switchProgram} leading={leading} disabled={saving} />
           {destinations.error && <p className="mt-1 text-xs text-rose-700">{destinations.error}</p>}
         </div>
@@ -521,7 +521,7 @@ function MoveToClan({ roundId, programId, targetCount, people, onClose, onDone }
             initialFilters={ACTIVE_ONLY}
             facets={FACETS}
             scroll
-            emptyText="This programme has no clans to place into yet. Choose another programme above."
+            emptyText="This program has no clans to place into yet. Choose another program above."
             suggestedId={one?.proposedClanId ?? commonPick}
             value={chosenOne}
             onChange={(c) => setOneClanId(c.id)}
@@ -532,7 +532,7 @@ function MoveToClan({ roundId, programId, targetCount, people, onClose, onDone }
           />
         )}
         <p className="text-xs text-muted-foreground">
-          Each person joins the clan and is enrolled in its programme (a standing clan enrols nobody), and the clan&apos;s
+          Each person joins the clan and is enrolled in its program (a standing clan enrols nobody), and the clan&apos;s
           mentors are told. A full clan, or one
           with no lead mentor, fails that person only. They stay here and the reason is shown.
         </p>

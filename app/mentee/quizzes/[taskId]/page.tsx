@@ -594,7 +594,7 @@ export default function QuizRunnerPage({ params }: { params: Promise<{ taskId: s
           {screenRequired && <div className="mt-4"><ScreenShareStep screen={screen} tone="light" /></div>}
           <div className="mt-4 flex items-start gap-2 text-xs text-slate-500 bg-slate-50 rounded-lg p-3 border border-slate-200">
             <ShieldCheck className="w-4 h-4 text-brand-500 shrink-0 mt-0.5" />
-            Once you start, the clock runs continuously. Turning the camera off{screenRequired ? ' or stopping the screen share' : ''} pauses you until it&apos;s back, and is noted for your mentor.
+            Once you start, the clock runs continuously. Turning the camera off{screenRequired ? ' or stopping the screen share' : ''}{' '}pauses you until it&apos;s back, and is noted for your mentor.
           </div>
           <div className="mt-5 flex items-center justify-between gap-3">
             <button onClick={() => { releaseSetup(); screen.stop(); setPhase('intro'); }} className="px-4 py-2 text-slate-600 text-sm hover:text-slate-900">Back</button>

@@ -391,24 +391,24 @@ export function RoadmapEditorDrawer({
           </div>
         )}
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Name <span className="text-red-500">*</span></label>
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Backend Foundations" className={fld} />
+          <label htmlFor="roadmap-editor-drawer-name" className="block text-sm font-medium text-slate-700 mb-1">Name <span className="text-red-500">*</span></label>
+          <input id="roadmap-editor-drawer-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Backend Foundations" className={fld} />
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Program <span className="text-red-500">*</span></label>
-          <select value={programId} onChange={(e) => setProgramId(e.target.value)} disabled={editing} className={`${fld} bg-card disabled:opacity-60`}>
+          <label htmlFor="roadmap-editor-drawer-program" className="block text-sm font-medium text-slate-700 mb-1">Program <span className="text-red-500">*</span></label>
+          <select id="roadmap-editor-drawer-program" value={programId} onChange={(e) => setProgramId(e.target.value)} disabled={editing} className={`${fld} bg-card disabled:opacity-60`}>
             <option value="">{programsLoading ? 'Loading…' : 'Select a program'}</option>
             {programs.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>
           {editing && <p className="text-xs text-slate-400 mt-1">A roadmap stays in its program.</p>}
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Description <span className="text-slate-400 font-normal">(optional)</span></label>
-          <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} className={`${fld} resize-none`} placeholder="What this roadmap covers…" />
+          <label htmlFor="roadmap-editor-drawer-description-optional" className="block text-sm font-medium text-slate-700 mb-1">Description <span className="text-slate-400 font-normal">(optional)</span></label>
+          <textarea id="roadmap-editor-drawer-description-optional" value={description} onChange={(e) => setDescription(e.target.value)} rows={2} className={`${fld} resize-none`} placeholder="What this roadmap covers…" />
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Skill tags <span className="text-slate-400 font-normal">(comma-separated)</span></label>
-          <input value={tags} onChange={(e) => setTags(e.target.value)} placeholder="node, express, sql" className={fld} />
+          <label htmlFor="roadmap-editor-drawer-skill-tags-comma-separated" className="block text-sm font-medium text-slate-700 mb-1">Skill tags <span className="text-slate-400 font-normal">(comma-separated)</span></label>
+          <input id="roadmap-editor-drawer-skill-tags-comma-separated" value={tags} onChange={(e) => setTags(e.target.value)} placeholder="node, express, sql" className={fld} />
         </div>
 
         {/* AI generation */}

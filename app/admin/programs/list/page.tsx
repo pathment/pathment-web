@@ -8,6 +8,8 @@ import {
   MoreVertical, Eye, Edit, Trash2, ArrowUpDown,
 } from 'lucide-react';
 import { TablePagination } from '@/components/shared/TablePagination';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { formatDate } from '@/lib/utils/datetime';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { ErrorState } from '@/components/shared/ErrorState';
 import { PageHeader, StatusBadge, SearchAndFilterBar, ConfirmDialog } from '@/components/admin/ui';
@@ -238,7 +240,7 @@ export default function ProgramListPage() {
                           <span>·</span>
                           <span className="flex items-center gap-1">
                             <Calendar className="w-3.5 h-3.5" />
-                            {new Date(program.startDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                            {formatDate(program.startDate)}
                           </span>
                         </>
                       )}
@@ -282,37 +284,16 @@ export default function ProgramListPage() {
                     </div>
 
                     {/* Dropdown actions */}
-                    <div className="relative group">
-                      <button className="p-2 hover:bg-slate-100 rounded-lg transition-colors">
-                        <MoreVertical className="w-5 h-5 text-slate-500" />
-                      </button>
-                      <div className="absolute right-0 top-full mt-2 w-48 bg-card border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl dark:shadow-[0_8px_30px_rgba(0,0,0,0.55)] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10">
-                        <Link
-                          href={`/admin/programs/${program.id}`}
-                          className="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-700 rounded-t-xl text-sm"
-                        >
-                          <Eye className="w-4 h-4" />
-                          View Details
-                        </Link>
-                        <Link
-                          href="/admin/roadmaps"
-                          className="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-700 text-sm"
-                        >
-                          <Edit className="w-4 h-4" />
-                          Roadmaps
-                        </Link>
-                        <button
-                          onClick={() => {
-                            setDeleteProgramId(program.id);
-                            setDeleteProgramName(program.name);
-                          }}
-                          className="flex items-center gap-3 px-4 py-3 hover:bg-red-50 dark:hover:bg-red-500/10 text-red-600 w-full rounded-b-xl text-sm"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                          Delete Program
-                        </button>
-                      </div>
-                    </div>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger aria-label={`Actions for ${program.name}`} className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100">
+                        <MoreVertical className="h-5 w-5" />
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" className="w-48">
+                        <DropdownMenuItem asChild><Link href={`/admin/programs/${program.id}`}><Eye />Open program</Link></DropdownMenuItem>
+                        <DropdownMenuItem asChild><Link href="/admin/roadmaps"><Edit />Roadmaps</Link></DropdownMenuItem>
+                        <DropdownMenuItem variant="destructive" onSelect={() => { setDeleteProgramId(program.id); setDeleteProgramName(program.name); }}><Trash2 />Delete program</DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
                   </div>
                 </div>
               </div>

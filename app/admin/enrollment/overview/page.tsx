@@ -25,6 +25,7 @@ import {
   SearchAndFilterBar,
   ConfirmDialog,
 } from '@/components/admin/ui';
+import { formatDate } from '@/lib/utils/datetime';
 import { Person } from '@/components/shared/Person';
 import { useEnrollmentList, Enrollment } from '@/lib/hooks/admin/useEnrollmentList';
 import { enrollmentApi } from '@/lib/services/enrollment-api';
@@ -168,11 +169,9 @@ const columns: DataTableColumn<Enrollment>[] = [
       // Prefer a direct 1:1 match; otherwise show the clan's lead mentor (how
       // mentors are actually assigned here), so this isn't perpetually empty.
       const mentor = row.matches?.[0]?.mentor || row.clan?.leadMentor;
-      const viaClan = !row.matches?.[0]?.mentor && !!row.clan?.leadMentor;
       return mentor ? (
         <div className="flex items-center gap-1.5">
           <Person person={mentor} href={mentor.id ? `/admin/mentors/${mentor.id}` : undefined} size="md" />
-          {viaClan && <span className="text-[10px] text-slate-400 rounded-full bg-slate-100 px-1.5 py-0.5 shrink-0" title="Assigned via the clan's lead mentor">via clan</span>}
         </div>
       ) : (
         <span className="text-slate-400 text-sm">Not assigned</span>
@@ -180,22 +179,17 @@ const columns: DataTableColumn<Enrollment>[] = [
     },
   },
   {
+    // One column for both, so the table fits beside the menu with its actions in view.
     key: 'program',
-    label: 'Program',
+    label: 'Program and clan',
     render: (_, row) => (
-      <div className="flex min-w-0 items-center gap-2">
+      <div className="flex min-w-0 max-w-[190px] items-center gap-2">
         {row.program && <ProgramPicture name={row.program.name} src={row.program.pictureUrl} size="xs" />}
-        <p className="text-sm text-slate-900 truncate max-w-[180px]">{row.program?.name ?? '-'}</p>
+        <div className="min-w-0">
+          <p className="truncate text-sm text-slate-900">{row.program?.name ?? '-'}</p>
+          <p className="truncate text-xs text-slate-500">{row.clan?.name ?? 'No clan'}</p>
+        </div>
       </div>
-    ),
-  },
-  {
-    key: 'clan',
-    label: 'Clan',
-    render: (_, row) => (
-      row.clan?.name
-        ? <span className="text-sm text-slate-900 truncate max-w-[160px]">{row.clan.name}</span>
-        : <span className="text-slate-400 text-sm">-</span>
     ),
   },
   {
@@ -223,7 +217,7 @@ const columns: DataTableColumn<Enrollment>[] = [
     render: (val) =>
       val ? (
         <span className="text-sm text-slate-600">
-          {new Date(val).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+          {formatDate(val)}
         </span>
       ) : <span className="text-slate-400">-</span>,
   },
@@ -413,20 +407,18 @@ function EnrollmentOverviewContent() {
   const tableColumns = [...columns, actionColumn];
 
   const statCards = [
-    { label: 'Total Enrollments', value: pagination.total,      icon: Users,     color: 'text-brand-600 bg-brand-50' },
-    { label: 'Active / Matched',      value: stats.active,            icon: UserCheck, color: 'text-green-600 bg-green-50'   },
-    { label: 'Pending Completion',     value: stats.pendingCompletion, icon: Hourglass, color: 'text-amber-600 bg-amber-50'   },
-    { label: 'Pending Match',          value: stats.pendingMatch,      icon: Clock,     color: 'text-blue-600 bg-blue-50'     },
+    { label: 'Enrollments', value: pagination.total,      icon: Users,     color: 'text-brand-600 bg-brand-50' },
+    { label: 'Active',      value: stats.active,            icon: UserCheck, color: 'text-green-600 bg-green-50'   },
+    { label: 'Waiting to complete',     value: stats.pendingCompletion, icon: Hourglass, color: 'text-amber-600 bg-amber-50'   },
+    { label: 'Waiting for a mentor',          value: stats.pendingMatch,      icon: Clock,     color: 'text-blue-600 bg-blue-50'     },
   ];
 
   return (
     <>
       {/* ── Header ── */}
       <PageHeader
-        title="Enrollment Overview"
-        subtitle="Track mentee-mentor pairings and program progress"
-        backHref="/admin/dashboard"
-        backLabel="Back to Dashboard"
+        title="Enrollments"
+        subtitle="Who is on which program, with which mentor, and how far they are."
         actions={
           <button 
             onClick={handleExportCSV}
@@ -512,7 +504,7 @@ function EnrollmentOverviewContent() {
 
       <ConfirmDialog
         open={!!removeEnrollmentId}
-        title="Remove Enrollment"
+        title="Remove this enrollment?"
         description={`Are you sure you want to remove ${removeMenteeName} from this program? This action cannot be undone and will permanently delete all progress and matching logs.`}
         confirmLabel="Remove"
         cancelLabel="Cancel"

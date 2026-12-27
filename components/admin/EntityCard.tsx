@@ -57,7 +57,7 @@ export function EntityCard({
 }) {
   const primaryClass = 'inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-700';
   return (
-    <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-card transition-all hover:border-brand-300 hover:shadow-md">
+    <div className="@container group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-card transition-all hover:border-brand-300 hover:shadow-md">
       <div className="h-2 bg-gradient-to-r from-brand-600 via-brand-400 to-brand-200" aria-hidden="true" />
       <div className="flex flex-1 flex-col p-6">
         <span className={`inline-flex w-fit items-center rounded-full border px-3 py-1 text-xs font-medium ${status.cls}`}>{status.label}</span>
@@ -83,7 +83,7 @@ export function EntityCard({
           </div>
         )}
 
-        <dl className={`mt-5 grid gap-3 border-y border-border py-4 ${stats.length >= 4 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'}`}>
+        <dl className={`mt-5 grid gap-3 border-y border-border py-4 ${stats.length >= 4 ? 'grid-cols-2 @md:grid-cols-4' : 'grid-cols-3'}`}>
           {stats.map((s) => (
             <div key={s.label} className="min-w-0">
               <dt className="truncate text-xs text-slate-500">{s.label}</dt>

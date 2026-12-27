@@ -45,8 +45,6 @@ export default function AdminPoolPage() {
         subtitle={shown === 'move'
           ? 'Move a whole clan’s mentees, with their work and history, into another clan.'
           : 'Mentees whose mentor cannot carry on with them, waiting for another clan to pick them up.'}
-        backHref="/admin/dashboard"
-        backLabel="Back to Dashboard"
       />
       {canHandle && canMove && (
         <div className="inline-flex rounded-2xl border border-border bg-card p-1.5" role="tablist" aria-label="Handover pool">
@@ -114,7 +112,7 @@ function WaitingForAClan() {
     try {
       const result = await handoverPoolApi.claim(claiming.id, toClanId);
       toast.success(result.freshStart
-        ? `${claiming.mentee?.name || 'They'} placed. Fresh start on that programme`
+        ? `${claiming.mentee?.name || 'They'} placed. Fresh start on that program`
         : `${claiming.mentee?.name || 'They'} placed with ${result.carried?.tasks ?? 0} tasks`);
       setClaiming(null);
       await refresh();
@@ -205,7 +203,7 @@ function WaitingForAClan() {
       {!!data?.byProgram?.length && data.byProgram.length > 1 && (
         <div className="rounded-3xl border border-border bg-card p-5">
           <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-            By programme
+            By program
           </h2>
           <ul className="divide-y divide-border">
             {data.byProgram.map((row) => (
@@ -242,7 +240,7 @@ function WaitingForAClan() {
           <p className="text-sm font-medium text-foreground">Nobody is waiting for a clan</p>
           <p className="mt-1 text-sm text-muted-foreground">
             Mentors put mentees here when they cannot carry on with them &mdash; usually when a
-            programme closes.
+            program closes.
           </p>
         </div>
       ) : (

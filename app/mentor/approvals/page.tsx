@@ -17,6 +17,7 @@ import { Avatar } from '@/components/shared/Avatar';
 import { TablePagination } from '@/components/shared/TablePagination';
 import { SelectMenu } from '@/components/shared/SelectMenu';
 import { usePagination } from '@/lib/hooks/shared/usePagination';
+import { TabBar } from '@/components/admin/ui';
 import { todayInZone, dateInZone, addDaysToDateStr, zoneLabel } from '@/lib/utils/datetime';
 
 const TASK_TYPE_LABEL: Record<string, string> = {
@@ -368,8 +369,8 @@ export default function MentorApprovals() {
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-slate-900 mb-2">Approvals</h1>
-          <p className="text-slate-600">
+          <h1 className="page-title text-slate-900 mb-1">Approvals</h1>
+          <p className="text-sm text-slate-500">
             {loading
               ? 'Loading…'
               : `${reviewItems.length} submission${reviewItems.length === 1 ? '' : 's'} to review` +
@@ -394,30 +395,12 @@ export default function MentorApprovals() {
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap items-center gap-1 border-b border-slate-200">
-        {tabs.map((t) => (
-          <button
-            key={t.key}
-            onClick={() => setTab(t.key)}
-            className={`relative inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium transition-colors -mb-px border-b-2 ${
-              tab === t.key
-                ? 'border-brand-600 text-brand-700'
-                : 'border-transparent text-slate-500 hover:text-slate-700'
-            }`}
-          >
-            {t.label}
-            {t.count > 0 && (
-              <span className={`inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-xs ${
-                t.key === 'extensions' ? 'bg-amber-100 text-amber-700'
-                  : t.key === 'changes' ? 'bg-orange-100 text-orange-700'
-                  : 'bg-slate-100 text-slate-600'
-              }`}>
-                {t.count}
-              </span>
-            )}
-          </button>
-        ))}
-      </div>
+      <TabBar
+        scrollable
+        tabs={tabs.map((t) => ({ id: t.key, label: t.label, count: t.count || undefined }))}
+        activeTab={tab}
+        onChange={(id) => setTab(id as Tab)}
+      />
 
       {/* Loading / error */}
       {loading ? (

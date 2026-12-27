@@ -2,11 +2,12 @@
 
 import type { LucideIcon } from 'lucide-react';
 import { CheckCircle2, Clock } from 'lucide-react';
+import { TabBar } from '@/components/admin/ui';
 import { LearningStat } from '@/components/mentee/LearningStat';
 import { Kiko, type KikoMood } from '@/components/shared/Kiko';
 
 /**
- * The furniture above a learner's work list: the four counts, and the
+ * The furniture above a learner's work list: the counts, and the
  * Active/Completed switch.
  *
  * Shared for the same reason the row is - a selection round and a clan are the
@@ -23,6 +24,11 @@ export interface MenteeTaskStat {
   hint: string;
 }
 
+/**
+ * What is waiting where, inside the active list. Finished and open totals are on
+ * the switch below, so they are not repeated here. A phone skips the tiles, or
+ * they fill the screen before the first task: its counts are in the filter.
+ */
 export function MenteeTaskStats({
   stats, loading, onPick,
 }: {
@@ -31,7 +37,7 @@ export function MenteeTaskStats({
   onPick?: (key: string) => void;
 }) {
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="hidden sm:grid sm:grid-cols-3 gap-4">
       {stats.map((stat, i) => {
         const card = (
           <LearningStat
@@ -71,22 +77,15 @@ export function MenteeTaskViewToggle({
   /** A round approves work rather than completing it. */
   completedLabel?: string;
 }) {
-  const tab = (active: boolean) =>
-    `flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-      active ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-600 hover:text-brand-600'
-    }`;
-  const count = (active: boolean, n: number) =>
-    loading ? null : <span className={`text-xs tabular-nums ${active ? 'text-white/80' : 'text-slate-400'}`}>{n}</span>;
-
   return (
-    <div className="inline-flex rounded-xl border border-slate-200 bg-card p-1">
-      <button onClick={() => onChange('active')} aria-pressed={view === 'active'} className={tab(view === 'active')}>
-        <Clock className="w-4 h-4" /> Active {count(view === 'active', activeCount)}
-      </button>
-      <button onClick={() => onChange('completed')} aria-pressed={view === 'completed'} className={tab(view === 'completed')}>
-        <CheckCircle2 className="w-4 h-4" /> {completedLabel} {count(view === 'completed', completedCount)}
-      </button>
-    </div>
+    <TabBar
+      tabs={[
+        { id: 'active', label: 'Active', icon: Clock, count: loading ? undefined : activeCount },
+        { id: 'completed', label: completedLabel, icon: CheckCircle2, count: loading ? undefined : completedCount },
+      ]}
+      activeTab={view}
+      onChange={(id) => onChange(id as 'active' | 'completed')}
+    />
   );
 }
 

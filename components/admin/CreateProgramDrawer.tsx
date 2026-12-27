@@ -306,6 +306,7 @@ export function CreateProgramDrawer({ onClose }: { onClose: () => void }) {
                 />
                 <button
                   type="button"
+                  aria-label="Add tag"
                   onClick={addTag}
                   className="px-3 py-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm shrink-0"
                 >
@@ -336,6 +337,7 @@ export function CreateProgramDrawer({ onClose }: { onClose: () => void }) {
                 />
                 <button
                   type="button"
+                  aria-label="Add outcome"
                   onClick={addOutcome}
                   className="px-3 py-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm shrink-0"
                 >
@@ -369,6 +371,7 @@ export function CreateProgramDrawer({ onClose }: { onClose: () => void }) {
                 />
                 <button
                   type="button"
+                  aria-label="Add prerequisite"
                   onClick={addPrerequisite}
                   className="px-3 py-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm shrink-0"
                 >

@@ -10,6 +10,7 @@ import { TablePagination } from '@/components/shared/TablePagination';
 import { usePagination } from '@/lib/hooks/shared/usePagination';
 import { feedbackApi, type FeedbackReport, type FeedbackStatus } from '@/lib/services/feedback-api';
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
+import { formatDate, formatDateTime } from '@/lib/utils/datetime';
 
 const STATUS_CLS: Record<string, string> = {
   open: 'bg-slate-100 text-slate-600', in_review: 'bg-blue-100 text-blue-700',
@@ -41,7 +42,7 @@ const TYPE_ICON: Record<string, typeof Bug> = { bug: Bug, suggestion: Lightbulb,
  */
 function formatReportsForClipboard(reports: FeedbackReport[]): string {
   const out: string[] = [
-    `# Pathment feedback export: ${reports.length} report${reports.length === 1 ? '' : 's'} (${new Date().toLocaleString()})`,
+    `# Pathment feedback export: ${reports.length} report${reports.length === 1 ? '' : 's'} (${formatDateTime(new Date())})`,
     '',
     '_Each "Attachment" is a public Cloudinary URL. Open it to view the screenshot/clip._',
     '',
@@ -58,7 +59,7 @@ function formatReportsForClipboard(reports: FeedbackReport[]): string {
     out.push(`- Where: ${r.platformLabel || r.platform || 'Web'}${r.appVersion ? ` v${r.appVersion}` : ''}${r.device ? ` · ${r.device}` : ''}`);
     if (r.pageUrl) out.push(`- Page: ${r.pageUrl}`);
     if (r.userAgent) out.push(`- Browser: ${r.userAgent}`);
-    out.push(`- Submitted: ${new Date(r.createdAt).toLocaleString()}`);
+    out.push(`- Submitted: ${formatDateTime(r.createdAt)}`);
     if (r.attachmentUrl) out.push(`- Attachment (${r.attachmentType || 'file'}): ${r.attachmentUrl}`);
     out.push('- Description:');
     out.push(r.description ? r.description.split('\n').map((l) => `  ${l}`).join('\n') : '  (none)');
@@ -122,7 +123,7 @@ export default function AdminFeedbackPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Feedback" subtitle={`${openCount} open · what your people have reported`} backHref="/admin/dashboard" backLabel="Back to Dashboard" />
+      <PageHeader title="Feedback" subtitle={`${openCount} open · what your people have reported`} />
 
       {/* Filters */}
       <div className="flex flex-wrap items-center gap-3">
@@ -167,7 +168,7 @@ export default function AdminFeedbackPage() {
                       <p className="text-sm font-medium text-slate-900 truncate">{r.title}</p>
                       {r.attachmentUrl && <Paperclip className="w-3.5 h-3.5 text-slate-400 shrink-0" />}
                     </div>
-                    <p className="text-xs text-slate-500 truncate">{r.reporter?.name || 'Unknown'}{r.reporter?.role ? ` (${r.reporter.role})` : ''} · {new Date(r.createdAt).toLocaleDateString()}</p>
+                    <p className="text-xs text-slate-500 truncate">{r.reporter?.name || 'Unknown'}{r.reporter?.role ? ` (${r.reporter.role})` : ''} · {formatDate(r.createdAt)}</p>
                   </div>
                   {r.lane === 'product' && (
                     <span
@@ -268,7 +269,7 @@ function FeedbackDetail({ report, onClose, onSaved }: { report: FeedbackReport; 
           {report.pageUrl && <p><span className="font-medium text-slate-600">Page:</span> {report.pageUrl}</p>}
           {report.reporter?.email && <p><span className="font-medium text-slate-600">Reporter:</span> {report.reporter.email}</p>}
           {report.userAgent && <p className="truncate"><span className="font-medium text-slate-600">Browser:</span> {report.userAgent}</p>}
-          <p><span className="font-medium text-slate-600">Submitted:</span> {new Date(report.createdAt).toLocaleString()}</p>
+          <p><span className="font-medium text-slate-600">Submitted:</span> {formatDateTime(report.createdAt)}</p>
         </div>
 
         {/* Triage, or the record of somebody else's */}
@@ -301,8 +302,8 @@ function FeedbackDetail({ report, onClose, onSaved }: { report: FeedbackReport; 
               <SelectMenu value={status} onChange={(v) => setStatus(v as FeedbackStatus)} options={WORKSPACE_STATUS_OPTS} ariaLabel="Set status" className="w-56" />
             </div>
             <div>
-              <label className="block text-sm text-slate-700 mb-1.5">Reply to the reporter <span className="text-slate-400">(shown to them, sent by email)</span></label>
-              <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3}
+              <label htmlFor="admin-feedback-reply-to-the-reporter" className="block text-sm text-slate-700 mb-1.5">Reply to the reporter <span className="text-slate-400">(shown to them, sent by email)</span></label>
+              <textarea id="admin-feedback-reply-to-the-reporter" value={note} onChange={(e) => setNote(e.target.value)} rows={3}
                 placeholder="e.g. Moved you into the right clan. Sorry about that!"
                 className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
             </div>

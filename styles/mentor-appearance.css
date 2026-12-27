@@ -246,3 +246,13 @@
 .mentor-stat::before { content: ''; position: absolute; z-index: -1; inset: 0; opacity: .15; background-image: radial-gradient(var(--stat-ink) .7px, transparent .7px); background-size: 6px 6px; mask-image: linear-gradient(130deg, #000, transparent 40%, transparent 75%, #000); }
 :root:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) .mentor-stat * { color: var(--stat-ink); border-color: color-mix(in srgb, var(--stat-ink) 14%, transparent); }
 .mentor-stat .bg-muted { background: rgb(255 255 255 / .45); }
+
+/* One page title for the mentor and mentee portals, the same size and weight as
+   the admin portal's. Welcome banners and full-screen quizzes and interviews
+   keep their own. */
+:is([data-mentor-appearance], [data-mentee-appearance]) .page-title {
+  font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+}

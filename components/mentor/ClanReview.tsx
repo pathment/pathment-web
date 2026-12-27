@@ -30,6 +30,7 @@ import dynamic from 'next/dynamic';
 import { MenteeTaskDrawer } from '@/components/mentor/MenteeTaskDrawer';
 import { InterviewReviewDrawer } from '@/components/mentor/InterviewReviewDrawer';
 import { QuizReviewDrawer } from '@/components/mentor/QuizReviewDrawer';
+import { Modal } from '@/components/shared/Modal';
 import { Drawer } from '@/components/shared/Drawer';
 import { Avatar } from '@/components/shared/Avatar';
 import { useConfirm } from '@/lib/context/ConfirmContext';
@@ -37,7 +38,7 @@ import { AttendanceSection } from '@/components/mentor/attendance/AttendanceSect
 import { ReviewMeetingPanel } from '@/components/mentor/ReviewMeetingPanel';
 import { LeaveRequestsPanel, MentorAbsenceButton } from '@/components/absence/MentorAbsenceCredits';
 import { ReviewScheduleDrawer } from '@/components/mentor/ReviewScheduleDrawer';
-import { getViewerTimeZone } from '@/lib/utils/datetime';
+import { getViewerTimeZone, formatDate, formatDateTime } from '@/lib/utils/datetime';
 import { MobileReviewActionBar } from '@/components/mentor/MobileReviewActionBar';
 import { ContinueWorkLauncher } from '@/components/mentor/ContinueWorkLauncher';
 import { MenteeRecordPanel } from '@/components/mentor/MenteeRecordPanel';
@@ -1093,7 +1094,7 @@ export function ClanReview({
       if (k === 't') {
         e.preventDefault();
         if (historical) {
-          toast.error('This cohort is historical. An admin must reopen the program before assigning tasks.');
+          toast.error('This clan is read-only. An admin must reopen the program before assigning tasks.');
           return;
         }
         setAssigning(true);
@@ -1138,7 +1139,7 @@ export function ClanReview({
       : historical
         ? {
           title: `${activeClanName || 'This clan'} has finished`,
-          body: 'Its programme is closed, so there is nothing left to review here. The work and the feedback are all still readable from each mentee’s record.',
+          body: 'Its program is closed, so there is nothing left to review here. The work and the feedback are all still readable from each mentee’s record.',
           action: { href: '/mentor/mentees', label: 'Open my mentees' },
         }
         : {
@@ -1255,7 +1256,7 @@ export function ClanReview({
         <div className="min-w-0">
           {!onRound && (
           <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="text-slate-900 text-xl sm:text-2xl font-bold">Clan review</h1>
+            <h1 className="page-title text-slate-900">Clan review</h1>
             {sessionDateLabel && (
               <span className="inline-flex items-center gap-1 text-xs text-slate-500 bg-slate-100 rounded-full px-2.5 py-0.5"><CalendarDays className="w-3 h-3" />{sessionDateLabel}</span>
             )}
@@ -1362,7 +1363,7 @@ export function ClanReview({
       {sessionError && !sessionLoading && (
         <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 flex items-center gap-3 text-sm">
           <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
-          <span className="text-amber-800">Couldn&apos;t load the review session, so attendance, deferrals and notes won&apos;t be saved. This usually means the cohort-review tables aren&apos;t set up on the server yet.</span>
+          <span className="text-amber-800">Couldn&apos;t load the review session, so attendance, deferrals and notes won&apos;t be saved. This usually means the clan review tables aren&apos;t set up on the server yet.</span>
           <button onClick={loadSession} className="ml-auto shrink-0 px-3 py-1.5 rounded-lg border border-amber-300 text-amber-800 text-xs font-medium hover:bg-amber-100">Retry</button>
         </div>
       )}
@@ -1548,7 +1549,7 @@ export function ClanReview({
                       {ext.reason && <p className="text-xs text-slate-500 truncate">&ldquo;{ext.reason}&rdquo;</p>}
                       <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-slate-500">
                         {ext.days != null && <span>+{ext.days} day{ext.days === 1 ? '' : 's'} requested</span>}
-                        {ext.currentDue && <><span className="text-slate-300">·</span><span>due {new Date(ext.currentDue).toLocaleDateString()}</span></>}
+                        {ext.currentDue && <><span className="text-slate-300">·</span><span>due {formatDate(ext.currentDue)}</span></>}
                       </div>
                     </div>
                     <button onClick={() => openExtReview(ext)} disabled={historical}
@@ -1742,7 +1743,7 @@ export function ClanReview({
                 actions are and where it is actually visible. This card keeps
                 the tallies that tell you whether you are ready to. */}
             {session?.status === 'finished' && session?.finishedAt && (
-              <p className="mt-3 text-[11px] text-slate-500 text-center">Finished {new Date(session.finishedAt).toLocaleString()}</p>
+              <p className="mt-3 text-[11px] text-slate-500 text-center">Finished {formatDateTime(session.finishedAt)}</p>
             )}
           </div>
           )}
@@ -1766,18 +1767,18 @@ export function ClanReview({
       >
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">What&apos;s blocking them?</label>
-            <textarea value={bTitle} onChange={(e) => setBTitle(e.target.value)} rows={2} placeholder="e.g. Stuck on async patterns" className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-brand-500" autoFocus />
+            <label htmlFor="clan-review-whats-blocking-them" className="block text-sm font-medium text-slate-700 mb-1">What&apos;s blocking them?</label>
+            <textarea id="clan-review-whats-blocking-them" value={bTitle} onChange={(e) => setBTitle(e.target.value)} rows={2} placeholder="e.g. Stuck on async patterns" className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-brand-500" autoFocus />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Category</label>
-            <select value={bCat} onChange={(e) => setBCat(e.target.value)} className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm capitalize focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <label htmlFor="clan-review-category" className="block text-sm font-medium text-slate-700 mb-1">Category</label>
+            <select id="clan-review-category" value={bCat} onChange={(e) => setBCat(e.target.value)} className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm capitalize focus:outline-none focus:ring-2 focus:ring-brand-500">
               {['technical', 'knowledge', 'access', 'personal'].map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Severity</label>
-            <select value={bSev} onChange={(e) => setBSev(e.target.value)} className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm capitalize focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <label htmlFor="clan-review-severity" className="block text-sm font-medium text-slate-700 mb-1">Severity</label>
+            <select id="clan-review-severity" value={bSev} onChange={(e) => setBSev(e.target.value)} className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm capitalize focus:outline-none focus:ring-2 focus:ring-brand-500">
               {['low', 'medium', 'high'].map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
           </div>
@@ -1812,13 +1813,13 @@ export function ClanReview({
               </div>
             )}
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Extend by (days)</label>
-              <input type="number" min={1} max={60} value={extDays}
+              <label htmlFor="clan-review-extend-by-days" className="block text-sm font-medium text-slate-700 mb-1">Extend by (days)</label>
+              <input id="clan-review-extend-by-days" type="number" min={1} max={60} value={extDays}
                 onChange={(e) => setExtDays(Math.max(1, Math.min(60, Number(e.target.value) || 1)))}
                 className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
               <p className="mt-1.5 text-xs text-slate-500">
-                {extReview.currentDue ? <>Current due {new Date(extReview.currentDue).toLocaleDateString()} → </> : <>New due </>}
-                <span className="font-medium text-slate-700">{new Date(computeNewDue(extReview.currentDue, extDays)).toLocaleDateString()}</span>
+                {extReview.currentDue ? <>Current due {formatDate(extReview.currentDue)} → </> : <>New due </>}
+                <span className="font-medium text-slate-700">{formatDate(computeNewDue(extReview.currentDue, extDays))}</span>
                 {extReview.days != null && extReview.days !== extDays && <span className="text-slate-400"> · they asked for {extReview.days}</span>}
               </p>
             </div>
@@ -2046,16 +2047,13 @@ export function ClanReview({
       </Drawer>
 
       {showHelp && (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4" onClick={() => setShowHelp(false)}>
-          <div className="bg-card rounded-2xl p-6 w-full max-w-sm shadow-xl" onClick={(e) => e.stopPropagation()}>
-            <h3 className="font-semibold text-slate-900 mb-3">Keyboard shortcuts</h3>
+        <Modal title="Keyboard shortcuts" onClose={() => setShowHelp(false)}>
             <div className="space-y-1.5 text-sm text-slate-600">
               {[['← / →', 'Prev / next mentee'], ['S', 'Skip (defer)'], ['J / K', 'Focus next / prev submission'], ['A', 'Approve focused'], ['C', 'Request changes'], ['R', 'Open full review'], ['T', 'Assign a task'], ['P / X / E', 'Present / absent / excused'], ['?', 'Toggle this help']].map(([k, d]) => (
                 <div key={k} className="flex justify-between gap-4"><kbd className="px-1.5 py-0.5 bg-slate-100 rounded text-xs font-mono">{k}</kbd><span className="text-right flex-1">{d}</span></div>
               ))}
             </div>
-          </div>
-        </div>
+        </Modal>
       )}
 
       {/* Mobile sticky action bar for clan review */}

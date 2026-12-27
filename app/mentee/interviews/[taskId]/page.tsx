@@ -940,8 +940,8 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
                 {!recorderSupported() && <p className="text-xs text-amber-400 mt-2">Recording isn&apos;t supported here. Type your answer below.</p>}
               </div>
               <div className="mt-5">
-                <label className="block text-xs font-medium text-slate-400 mb-1">Transcript {recognitionSupported() && <span className="text-slate-500">(auto, edit if needed)</span>}</label>
-                <textarea
+                <label htmlFor="mentee-interviews-transcript" className="block text-xs font-medium text-slate-400 mb-1">Transcript {recognitionSupported() && <span className="text-slate-500">(auto, edit if needed)</span>}</label>
+                <textarea id="mentee-interviews-transcript"
                   value={draft?.transcript || ''}
                   onChange={(e) => q && queueSave(q.id, { transcript: e.target.value })}
                   rows={5}

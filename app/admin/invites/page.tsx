@@ -21,6 +21,8 @@ import { DataTable, type DataTableColumn } from '@/components/shared/DataTable';
 import { SelectMenu } from '@/components/shared/SelectMenu';
 import { TablePagination } from '@/components/shared/TablePagination';
 import { ProgramPicture } from '@/components/shared/ProgramPicture';
+import { PageHeader } from '@/components/admin/ui';
+import { formatDateTime } from '@/lib/utils/datetime';
 
 export default function AdminInvitesPage() {
   const {
@@ -123,6 +125,7 @@ export default function AdminInvitesPage() {
         const roleBad = !VALID_ROLES.includes(row.role);
         return (
           <select
+            aria-label="Role"
             value={VALID_ROLES.includes(row.role) ? row.role : ''}
             onChange={(e) => updateCsvRow(row._idx, 'role', e.target.value)}
             className={`px-2 py-1 border rounded-md focus:outline-none focus:ring-1 text-sm ${roleBad
@@ -223,16 +226,13 @@ export default function AdminInvitesPage() {
 
   return (
     <div className="space-y-6">
-      <div className="admin-page-heading flex flex-col gap-2">
-        <h1 className="text-slate-900 font-semibold">Invites</h1>
-        <p className="text-slate-600">Mentor and mentee signup is invite-only. Create one-time invites below.</p>
-      </div>
+      <PageHeader title="Invites" subtitle="People can only sign up with an invite. Create one-time invites below." />
 
       {/* Single invite form */}
       <details className="bg-card border border-slate-200 rounded-2xl p-6 space-y-4"><summary className="cursor-pointer font-semibold text-brand-700">Invite one person</summary>
         <div className="flex items-center gap-2 text-slate-900">
           <UserPlus className="w-5 h-5 text-brand-600" />
-          <h2>Create Invite</h2>
+          <h2>One invite</h2>
         </div>
 
         <form onSubmit={handleCreateInvite} className="space-y-4">
@@ -245,6 +245,7 @@ export default function AdminInvitesPage() {
               className="md:col-span-2 w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
             <select
+              aria-label="Role"
               value={form.role}
               onChange={(e) => setForm((prev) => ({ ...prev, role: e.target.value as 'mentor' | 'mentee' }))}
               className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500"
@@ -275,12 +276,12 @@ export default function AdminInvitesPage() {
               mentors need a clan (program just narrows the clan list). */}
           <div className="grid md:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-slate-500 mb-1">
+              <label htmlFor="admin-invites-program" className="block text-xs font-medium text-slate-500 mb-1">
                 Program {form.role === 'mentee'
                   ? <span className="text-red-500">*</span>
                   : <span className="text-slate-400 font-normal">(filters clans)</span>}
               </label>
-              <select
+              <select id="admin-invites-program"
                 value={form.programId}
                 onChange={(e) => setForm((prev) => ({ ...prev, programId: e.target.value, clanId: '' }))}
                 className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500"
@@ -290,12 +291,12 @@ export default function AdminInvitesPage() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-500 mb-1">
+              <label htmlFor="admin-invites-clan" className="block text-xs font-medium text-slate-500 mb-1">
                 Clan {form.role === 'mentor'
                   ? <span className="text-red-500">*</span>
                   : <span className="text-slate-400 font-normal">(optional)</span>}
               </label>
-              <select
+              <select id="admin-invites-clan"
                 value={form.clanId}
                 onChange={(e) => setForm((prev) => ({ ...prev, clanId: e.target.value }))}
                 disabled={!form.programId}
@@ -514,11 +515,12 @@ export default function AdminInvitesPage() {
       <div className="bg-card border border-slate-200 rounded-2xl p-6 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div>
-            <h2 className="text-slate-900">Invite Inventory</h2>
+            <h2 className="text-slate-900">Invites sent</h2>
             <p className="text-slate-600 text-sm">{inviteCountLabel}</p>
           </div>
           <div className="flex gap-2">
             <select
+              aria-label="Filter by status"
               value={status}
               onChange={(e) => setStatus(e.target.value as InviteStatusFilter)}
               className="px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500"
@@ -592,7 +594,7 @@ export default function AdminInvitesPage() {
                     <div className="space-y-1">
                       <div className="text-slate-900 font-medium">{invite.email}</div>
                       <div className="text-slate-600 text-sm">
-                        <span className="capitalize">{invite.role}</span> invite · Expires {new Date(invite.expiresAt).toLocaleString()}
+                        <span className="capitalize">{invite.role}</span> invite · Expires {formatDateTime(invite.expiresAt)}
                       </div>
                       {(invite.program || invite.clan) && (
                         <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
@@ -607,7 +609,7 @@ export default function AdminInvitesPage() {
                           )}
                         </div>
                       )}
-                      <div className="text-xs text-slate-500">Created {new Date(invite.createdAt).toLocaleString()}</div>
+                      <div className="text-xs text-slate-500">Created {formatDateTime(invite.createdAt)}</div>
                     </div>
 
                     <div className="flex items-center gap-2">

@@ -166,7 +166,7 @@ export default function MenteeProgress() {
   }
   if (error || !progress) {
     return (
-      <div className="bg-card rounded-2xl border border-slate-200 py-16 text-center max-w-3xl">
+      <div className="bg-card rounded-2xl border border-slate-200 py-16 text-center max-w-5xl">
         <p className="text-slate-600 mb-3">{error || 'No progress data yet - once you start tasks this fills in.'}</p>
         {error && <button onClick={refetch} className="text-brand-600 hover:text-brand-700 text-sm font-medium">Try again</button>}
       </div>
@@ -189,10 +189,10 @@ export default function MenteeProgress() {
   const consistency = progress.consistency;
 
   return (
-    <div className="space-y-6 max-w-4xl">
+    <div className="space-y-6 max-w-5xl">
       <div>
-        <h1 className="text-slate-900 mb-2">My progress</h1>
-        <p className="text-slate-600">Where you are, measured fairly with your real constraints counted.</p>
+        <h1 className="page-title text-slate-900 mb-1">My progress</h1>
+        <p className="text-sm text-slate-500">Where you are, measured fairly with your real constraints counted.</p>
       </div>
 
       {/* Metrics */}
@@ -220,7 +220,7 @@ export default function MenteeProgress() {
             work that is actually open.
         */}
         {progress.totalWeeks ? (
-          <MetricChip label="Week" value={`${progress.week}/${progress.totalWeeks}`} hint="of the programme" />
+          <MetricChip label="Week" value={`${progress.week}/${progress.totalWeeks}`} hint="of the program" />
         ) : (
           <MetricChip
             label="In flight"

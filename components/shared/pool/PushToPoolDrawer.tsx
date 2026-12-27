@@ -21,7 +21,7 @@ import { toast } from 'sonner';
  */
 
 const REASONS: { value: HandoverReason; label: string; hint: string }[] = [
-  { value: 'program_closed', label: 'The programme has closed', hint: 'and I am not carrying on with them' },
+  { value: 'program_closed', label: 'The program has closed', hint: 'and I am not carrying on with them' },
   { value: 'mentor_leaving', label: 'I am stepping away', hint: 'somebody else needs to pick them up' },
   { value: 'capacity', label: 'I have too many mentees', hint: 'they would do better with more attention' },
   { value: 'fit', label: 'Not the right fit', hint: 'a different mentor would suit them better' },

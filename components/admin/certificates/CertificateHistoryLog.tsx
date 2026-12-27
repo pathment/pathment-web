@@ -6,7 +6,8 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { certificatesApi } from '@/lib/services/certificates-api';
-import { ConfirmModal } from '@/components/shared';
+import { useConfirm } from '@/lib/context/ConfirmContext';
+import { formatDate } from '@/lib/utils/datetime';
 
 type HistoryItem = {
   id:        string;
@@ -64,15 +65,7 @@ export default function CertificateHistoryLog({ templateId, userRole }: Certific
   const [actioningId, setActioningId] = useState<string | null>(null);
   const [criteria,   setCriteria]   = useState<Array<{ id: string; name: string }>>([]);
 
-  const [confirmConfig, setConfirmConfig] = useState<{
-    isOpen:        boolean;
-    title:         string;
-    message:       string;
-    confirmLabel?: string;
-    cancelLabel?:  string;
-    type?:         'warning' | 'danger' | 'info';
-    onConfirm:     () => void;
-  }>({ isOpen: false, title: '', message: '', onConfirm: () => {} });
+  const confirm = useConfirm();
 
   // ── Data fetching ─────────────────────────────────────────────────────────
 
@@ -118,79 +111,64 @@ export default function CertificateHistoryLog({ templateId, userRole }: Certific
 
   // ── Actions ───────────────────────────────────────────────────────────────
 
-  const handleResend = (id: string) => {
-    setConfirmConfig({
-      isOpen:       true,
-      title:        'Resend Certificate Notification?',
-      message:      'This will resend the certificate email and in-app notification to the recipient. Their certificate is already available in their dashboard.',
-      confirmLabel: 'Resend Notification',
-      cancelLabel:  'Cancel',
-      type:         'info',
-      onConfirm: async () => {
-        setConfirmConfig(prev => ({ ...prev, isOpen: false }));
-        try {
-          setActioningId(id);
-          await certificatesApi.resendCertificateInstance(id);
-          toast.success('Notification resent successfully!');
-        } catch (err: any) {
-          toast.error(err.message || 'Failed to resend notification');
-        } finally {
-          setActioningId(null);
-        }
-      }
-    });
+  const handleResend = async (id: string) => {
+    if (!(await confirm({
+      title: 'Resend this certificate notification?',
+      description: 'This will resend the certificate email and in-app notification to the recipient. Their certificate is already available in their dashboard.',
+      confirmLabel: 'Resend',
+    }))) return;
+    try {
+      setActioningId(id);
+      await certificatesApi.resendCertificateInstance(id);
+      toast.success('Notification resent successfully!');
+    } catch (err: any) {
+      toast.error(err.message || 'Failed to resend notification');
+    } finally {
+      setActioningId(null);
+    }
   };
 
-  const handleRevoke = (id: string) => {
-    setConfirmConfig({
-      isOpen:       true,
-      title:        'Revoke Certificate?',
-      message:      'Are you sure you want to revoke and delete this certificate? This action is permanent and cannot be undone.',
+  const handleRevoke = async (id: string) => {
+    if (!(await confirm({
+      title: 'Revoke this certificate?',
+      description: 'This permanently deletes the certificate. It cannot be undone.',
       confirmLabel: 'Revoke',
-      cancelLabel:  'Keep Certificate',
-      type:         'danger',
-      onConfirm: async () => {
-        setConfirmConfig(prev => ({ ...prev, isOpen: false }));
-        try {
-          setActioningId(id);
-          const res = await certificatesApi.deleteCertificateInstance(id);
-          if (res.success) {
-            toast.success('Certificate revoked successfully!');
-            setHistory(prev => prev.filter(item => item.id !== id));
-          }
-        } catch (err: any) {
-          toast.error(err.message || 'Failed to revoke certificate');
-        } finally {
-          setActioningId(null);
-        }
+      cancelLabel: 'Keep it',
+      variant: 'danger',
+    }))) return;
+    try {
+      setActioningId(id);
+      const res = await certificatesApi.deleteCertificateInstance(id);
+      if (res.success) {
+        toast.success('Certificate revoked successfully!');
+        setHistory(prev => prev.filter(item => item.id !== id));
       }
-    });
+    } catch (err: any) {
+      toast.error(err.message || 'Failed to revoke certificate');
+    } finally {
+      setActioningId(null);
+    }
   };
 
-  const handleRevokeAll = () => {
-    setConfirmConfig({
-      isOpen:       true,
-      title:        'REVOKE ALL CERTIFICATES?',
-      message:      'This will permanently delete ALL certificates issued under this template. This cannot be undone.',
-      confirmLabel: 'Revoke All',
-      cancelLabel:  'Cancel',
-      type:         'danger',
-      onConfirm: async () => {
-        setConfirmConfig(prev => ({ ...prev, isOpen: false }));
-        try {
-          setLoading(true);
-          const res = await certificatesApi.revokeAllTemplateCertificates(templateId);
-          if (res.success) {
-            toast.success('All certificates revoked successfully!');
-            setHistory([]);
-          }
-        } catch (err: any) {
-          toast.error(err.message || 'Failed to revoke certificates');
-        } finally {
-          setLoading(false);
-        }
+  const handleRevokeAll = async () => {
+    if (!(await confirm({
+      title: 'Revoke every certificate?',
+      description: 'This permanently deletes every certificate issued under this template. It cannot be undone.',
+      confirmLabel: 'Revoke all',
+      variant: 'danger',
+    }))) return;
+    try {
+      setLoading(true);
+      const res = await certificatesApi.revokeAllTemplateCertificates(templateId);
+      if (res.success) {
+        toast.success('All certificates revoked successfully!');
+        setHistory([]);
       }
-    });
+    } catch (err: any) {
+      toast.error(err.message || 'Failed to revoke certificates');
+    } finally {
+      setLoading(false);
+    }
   };
 
   /**
@@ -222,10 +200,9 @@ export default function CertificateHistoryLog({ templateId, userRole }: Certific
     const clans = [...new Set(preview.certificates.map(c => c.clanName || 'No clan'))].sort();
     const noRow = preview.certificates.filter(c => c.reviewStatus === null).length;
 
-    setConfirmConfig({
-      isOpen:       true,
-      title:        `Revoke ${preview.count} unreviewed certificate${preview.count === 1 ? '' : 's'}?`,
-      message:
+    if (!(await confirm({
+      title: `Revoke ${preview.count} unreviewed certificate${preview.count === 1 ? '' : 's'}?`,
+      description:
         `${preview.count} certificate(s) went out without a mentor or admin signing off the grade`
         + `${noRow ? `, ${noRow} of them for someone with no review record at all` : ''}.`
         + `\n\nAffected clans: ${clans.join(', ')}.`
@@ -234,45 +211,35 @@ export default function CertificateHistoryLog({ templateId, userRole }: Certific
         + ' removed is written to the audit log first.'
         + '\n\nCertificates that WERE signed off are left untouched.',
       confirmLabel: `Revoke ${preview.count}`,
-      cancelLabel:  'Cancel',
-      type:         'danger',
-      onConfirm: async () => {
-        setConfirmConfig(prev => ({ ...prev, isOpen: false }));
-        try {
-          setLoading(true);
-          const res = await certificatesApi.revokeUnreviewed(templateId);
-          toast.success(res.message || `Revoked ${res.data?.revoked ?? preview.count} certificate(s)`);
-          await fetchHistory(false);
-        } catch (err: any) {
-          toast.error(err.message || 'Failed to revoke the unreviewed certificates');
-        } finally {
-          setLoading(false);
-        }
-      }
-    });
+      variant: 'danger',
+    }))) return;
+    try {
+      setLoading(true);
+      const res = await certificatesApi.revokeUnreviewed(templateId);
+      toast.success(res.message || `Revoked ${res.data?.revoked ?? preview.count} certificate(s)`);
+      await fetchHistory(false);
+    } catch (err: any) {
+      toast.error(err.message || 'Failed to revoke the unreviewed certificates');
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const handleResendAll = () => {
-    setConfirmConfig({
-      isOpen:       true,
-      title:        'Resend Notifications to All Recipients?',
-      message:      'This will resend the certificate email and in-app notification to every recipient under this template.',
-      confirmLabel: 'Resend All Notifications',
-      cancelLabel:  'Cancel',
-      type:         'info',
-      onConfirm: async () => {
-        setConfirmConfig(prev => ({ ...prev, isOpen: false }));
-        try {
-          setLoading(true);
-          await certificatesApi.resendAllTemplateCertificates(templateId, false);
-          toast.success('Notifications queued for all recipients!');
-        } catch (err: any) {
-          toast.error(err.message || 'Failed to resend notifications');
-        } finally {
-          setLoading(false);
-        }
-      }
-    });
+  const handleResendAll = async () => {
+    if (!(await confirm({
+      title: 'Resend to everyone?',
+      description: 'This will resend the certificate email and in-app notification to every recipient under this template.',
+      confirmLabel: 'Resend to all',
+    }))) return;
+    try {
+      setLoading(true);
+      await certificatesApi.resendAllTemplateCertificates(templateId, false);
+      toast.success('Notifications queued for all recipients!');
+    } catch (err: any) {
+      toast.error(err.message || 'Failed to resend notifications');
+    } finally {
+      setLoading(false);
+    }
   };
 
   // ── Helpers ───────────────────────────────────────────────────────────────
@@ -369,7 +336,7 @@ export default function CertificateHistoryLog({ templateId, userRole }: Certific
       ) : (
         <div className="border border-border rounded-2xl overflow-hidden divide-y divide-border">
           {/* Header */}
-          <div className="grid grid-cols-12 gap-2 px-4 py-3 bg-muted/40 text-[10px] font-semibold text-muted-foreground uppercase tracking-wider items-center">
+          <div className="grid grid-cols-12 gap-2 px-4 py-3 bg-muted/40 text-[11px] font-semibold text-muted-foreground uppercase tracking-wider items-center">
             <div className="col-span-3">Recipient</div>
             <div className="col-span-2 text-center">Badge Tier</div>
             <div className="col-span-3">Issued By</div>
@@ -380,9 +347,7 @@ export default function CertificateHistoryLog({ templateId, userRole }: Certific
           {/* Rows */}
           <div className="max-h-[350px] overflow-y-auto divide-y divide-border">
             {filtered.map(item => {
-              const dateStr = new Date(item.createdAt).toLocaleDateString('en-US', {
-                year: 'numeric', month: 'short', day: 'numeric',
-              });
+              const dateStr = formatDate(item.createdAt);
 
               return (
                 <div key={item.id} className="grid grid-cols-12 gap-2 px-4 py-3.5 items-center text-xs hover:bg-muted/10 transition-colors">
@@ -395,19 +360,19 @@ export default function CertificateHistoryLog({ templateId, userRole }: Certific
                           : 'Deleted User'}
                       </span>
                       {userRole === 'admin' && item.recipient && (
-                        <span className={`px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider ${roleBadge(item.recipient.role)}`}>
+                        <span className={`px-1.5 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider ${roleBadge(item.recipient.role)}`}>
                           {roleLabel(item.recipient.role)}
                         </span>
                       )}
                     </div>
-                    <div className="text-[10px] text-muted-foreground truncate">
+                    <div className="text-[11px] text-muted-foreground truncate">
                       {item.recipient?.email || 'N/A'}
                     </div>
                   </div>
 
                   {/* Tier */}
                   <div className="col-span-2 flex justify-center">
-                    <span className={`inline-flex items-center gap-1 px-2.5 py-1 border rounded-full text-[10px] font-semibold uppercase tracking-wider ${getTierColor(item.tier)}`}>
+                    <span className={`inline-flex items-center gap-1 px-2.5 py-1 border rounded-full text-[11px] font-semibold uppercase tracking-wider ${getTierColor(item.tier)}`}>
                       <Award className="w-3.5 h-3.5" /> {getTierName(item.tier)}
                     </span>
                   </div>
@@ -420,11 +385,11 @@ export default function CertificateHistoryLog({ templateId, userRole }: Certific
                           <span className="truncate">
                             {item.issuedBy.firstName} {item.issuedBy.lastName}
                           </span>
-                          <span className={`px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider ${roleBadge(item.issuedBy.role)}`}>
+                          <span className={`px-1.5 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider ${roleBadge(item.issuedBy.role)}`}>
                             {roleLabel(item.issuedBy.role)}
                           </span>
                         </div>
-                        <div className="text-[10px] text-muted-foreground truncate">
+                        <div className="text-[11px] text-muted-foreground truncate">
                           {item.issuedBy.email}
                         </div>
                       </div>
@@ -471,10 +436,6 @@ export default function CertificateHistoryLog({ templateId, userRole }: Certific
         </div>
       )}
 
-      <ConfirmModal
-        {...confirmConfig}
-        onCancel={() => setConfirmConfig(prev => ({ ...prev, isOpen: false }))}
-      />
     </div>
   );
 }

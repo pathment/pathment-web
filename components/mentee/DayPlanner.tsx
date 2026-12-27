@@ -22,6 +22,7 @@ import { taskApi } from '@/lib/services/task-api';
 import { useVideoPlayer } from '@/components/shared/VideoPlayerModal';
 import { useOnTalkWatched } from '@/lib/hooks/useTalkWatch';
 import { DayTemplates } from '@/components/mentee/DayTemplates';
+import { formatDate } from '@/lib/utils/datetime';
 
 /**
  * A day as blocks you can put things in.
@@ -1176,7 +1177,7 @@ function ItemRow({
             }
             const days = Math.round((new Date(`${dueKey}T00:00:00`).getTime() - new Date(`${todayKey}T00:00:00`).getTime()) / dayMs);
             if (days === 1) return <span className="text-[10px] text-muted-foreground">due tomorrow</span>;
-            return <span className="text-[10px] text-muted-foreground">due {new Date(item.dueDate).toLocaleDateString()}</span>;
+            return <span className="text-[10px] text-muted-foreground">due {formatDate(item.dueDate)}</span>;
           })()}
         </div>
       </div>

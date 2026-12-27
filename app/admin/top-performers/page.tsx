@@ -10,6 +10,7 @@ import { AgreementBadge, SignalStrip } from '@/components/top-performers/Agreeme
 import { topPerformersApi, type PerformanceNomination } from '@/lib/services/top-performers-api';
 import { programsApi } from '@/lib/services/program-api';
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
+import { PageHeader } from '@/components/admin/ui';
 
 /**
  * Top performers, as the admin sees them.
@@ -35,7 +36,7 @@ export default function AdminTopPerformersPage() {
         setPrograms(list);
         if (list.length && !programId) setProgramId(list[0].id);
       })
-      .catch(() => toast.error('Could not load programmes'));
+      .catch(() => toast.error('Could not load programs'));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -72,25 +73,21 @@ export default function AdminTopPerformersPage() {
 
   return (
     <div className="space-y-6">
-      <div className="admin-page-heading flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-slate-900 mb-2 inline-flex items-center gap-2">
-            <Trophy className="w-6 h-6 text-brand-600" /> Top performers
-          </h1>
-          <p className="text-slate-600">
-            Mentors put people forward and say why. The record ranks them independently. You decide.
-          </p>
-        </div>
-        {programs.length > 0 && (
+      <PageHeader
+        title="Top performers"
+        subtitle="Mentors put people forward and say why. The record ranks them independently. You decide."
+        actions={
+          programs.length > 0 && (
           <SelectMenu
             value={programId}
             onChange={setProgramId}
             options={programs.map((p) => ({ value: p.id, label: p.name }))}
-            ariaLabel="Programme"
+            ariaLabel="Program"
             className="min-w-[220px]"
           />
-        )}
-      </div>
+        )
+        }
+      />
 
       {loading ? (
         <div className="flex items-center justify-center py-20">

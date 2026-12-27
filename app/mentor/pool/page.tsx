@@ -232,7 +232,7 @@ export default function MentorPoolPage() {
       const carried = result.carried?.tasks ?? 0;
       toast.success(
         result.freshStart
-          ? `${claiming.mentee?.name || 'They'} joined your clan. Fresh start on this programme.`
+          ? `${claiming.mentee?.name || 'They'} joined your clan. Fresh start on this program.`
           : `${claiming.mentee?.name || 'They'} joined your clan with ${carried} task${carried === 1 ? '' : 's'}`,
       );
       setClaiming(null);
@@ -287,8 +287,8 @@ export default function MentorPoolPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-foreground">Handover pool</h1>
-        <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
+        <h1 className="page-title text-slate-900 mb-1">Handover pool</h1>
+        <p className="text-sm text-slate-500 max-w-3xl">
           Take on a mentee whose mentor cannot carry on, or hand your own on. Their work travels
           with them either way: every task as it stands, with what they submitted and the feedback
           they were given. Nothing moves until somebody takes them.

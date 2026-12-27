@@ -46,13 +46,11 @@ export default function MentorInterviewsPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6">
+    <div>
       <div className="flex items-start justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900 flex items-center gap-2">
-            <Mic className="w-6 h-6 text-brand-600" /> Interview kits
-          </h1>
-          <p className="text-sm text-slate-500 mt-1 max-w-2xl">
+          <h1 className="page-title text-slate-900 mb-1">Interview kits</h1>
+          <p className="text-sm text-slate-500 max-w-2xl">
             Build a structured interview once (voice, code, or written questions), then assign it to
             any mentee as an interview task. They answer in a real interview flow; you grade what they said.
           </p>

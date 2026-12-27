@@ -145,13 +145,6 @@ export function PoolQualification({ poolId }: { poolId?: string | null }) {
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Your qualification at a glance">
-        <LearningStat label="To do" value={count(['assigned', 'not_started', 'in_progress'])} icon={ListTodo} tone={0} hint="Work still to hand in" />
-        <LearningStat label="Awaiting review" value={count(['submitted'])} icon={Clock} tone={1} hint="Handed in, waiting for a reviewer" />
-        <LearningStat label="Approved" value={count(['completed'])} icon={CheckCircle2} tone={2} hint="Reviewed and accepted" />
-        <LearningStat label="Changes requested" value={count(['revision_needed'])} icon={Flag} tone={3} hint="Read the notes and hand in again" />
-      </div>
-
       {next && (
         <Link href={poolTaskHref(next.id)} className="mentee-next-task block transition-colors">
           <div className="mb-2 flex items-center gap-2">
@@ -173,6 +166,13 @@ export function PoolQualification({ poolId }: { poolId?: string | null }) {
         </Link>
       )}
 
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Your qualification at a glance">
+        <LearningStat label="To do" value={count(['assigned', 'not_started', 'in_progress'])} icon={ListTodo} tone={0} hint="Work still to hand in" />
+        <LearningStat label="Awaiting review" value={count(['submitted'])} icon={Clock} tone={1} hint="Handed in, waiting for a reviewer" />
+        <LearningStat label="Approved" value={count(['completed'])} icon={CheckCircle2} tone={2} hint="Reviewed and accepted" />
+        <LearningStat label="Changes requested" value={count(['revision_needed'])} icon={Flag} tone={3} hint="Read the notes and hand in again" />
+      </div>
+
       {loading && <div className="flex justify-center py-16"><Loader2 className="h-6 w-6 animate-spin text-brand-600" /></div>}
       {(pools.error || tasks.error) && (
         <p className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{pools.error || tasks.error}</p>
@@ -190,7 +190,7 @@ export function PoolQualification({ poolId }: { poolId?: string | null }) {
 /**
  * Just the work, for `/mentee/tasks` in pool scope.
  *
- * The same screen a clan learner gets, with the round's wording: the four
+ * The same screen a clan learner gets, with the round's wording: the
  * counts, the Active/Approved switch, search and a status filter, and the
  * shared task row with its drawer. It used to be three flat lists of titles,
  * which meant the same person saw a visibly poorer product on the days they
@@ -252,9 +252,10 @@ export function PoolWorkList({ poolId }: { poolId?: string | null }) {
   const stats = [
     { key: 'assigned', label: 'To do', value: count(['assigned', 'not_started']), icon: ListTodo, hint: 'Work still to hand in →' },
     { key: 'submitted', label: 'Awaiting review', value: count(['submitted']), icon: Clock, hint: 'Handed in, with a reviewer →' },
-    { key: 'completed', label: 'Approved', value: done.length, icon: CheckCircle2, hint: 'Reviewed and accepted →' },
     { key: 'revision_needed', label: 'Changes requested', value: count(['revision_needed']), icon: Flag, hint: 'Read the notes and hand it in again →' },
   ];
+
+  const filters = POOL_FILTERS.map((f) => (f.value === 'all' || loading ? f : { ...f, label: `${f.label} (${count([f.value])})` }));
 
   const openWork = openTaskId ? byId(openTaskId) : null;
   const askToSubmit = (row: MenteeTaskView) => {
@@ -268,8 +269,8 @@ export function PoolWorkList({ poolId }: { poolId?: string | null }) {
   return (
     <div className="space-y-6">
       <div className="mentee-welcome">
-        <h1 className="mb-2 font-bold text-slate-900">Your qualifying work</h1>
-        <p className="text-slate-600">
+        <h1 className="page-title text-slate-900 mb-1">Your qualifying work</h1>
+        <p className="text-sm text-slate-500">
           Everything this round has given you. Hand each piece in before it is due. A reviewer looks at it and may ask
           for changes, and only approved work counts.
         </p>
@@ -278,10 +279,7 @@ export function PoolWorkList({ poolId }: { poolId?: string | null }) {
       <MenteeTaskStats
         stats={stats}
         loading={loading}
-        onPick={(key) => {
-          setView(key === 'completed' ? 'completed' : 'active');
-          setStatus(key === 'completed' ? 'all' : key);
-        }}
+        onPick={(key) => { setView('active'); setStatus(key); }}
       />
 
       <MenteeTaskViewToggle
@@ -297,7 +295,7 @@ export function PoolWorkList({ poolId }: { poolId?: string | null }) {
         search={search}
         onSearch={setSearch}
         placeholder={view === 'completed' ? 'Search approved work...' : 'Search your work...'}
-        filters={view === 'active' ? [{ value: status, onChange: setStatus, options: POOL_FILTERS }] : []}
+        filters={view === 'active' ? [{ value: status, onChange: setStatus, options: filters }] : []}
       />
 
       {error && <p className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}

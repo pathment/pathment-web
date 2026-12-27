@@ -283,11 +283,11 @@ export default function Navigation({ role }: NavigationProps) {
    */
   const clanGroupOf = (c: ClanLite) => (
     c.kind === 'standing' ? 'Standing clans'
-      : c.frozenAt ? 'Past programmes'
-        : 'Active programme'
+      : c.frozenAt ? 'Past programs'
+        : 'Active program'
   );
   // Current work first, history last; alphabetical inside each group.
-  const GROUP_ORDER = ['Active programme', 'Standing clans', 'Past programmes'];
+  const GROUP_ORDER = ['Active program', 'Standing clans', 'Past programs'];
   const clanOptions = (list: ClanLite[]) => [...list]
     .sort((a, b) => GROUP_ORDER.indexOf(clanGroupOf(a)) - GROUP_ORDER.indexOf(clanGroupOf(b))
       || a.name.localeCompare(b.name))
@@ -299,8 +299,8 @@ export default function Navigation({ role }: NavigationProps) {
       description: c.kind === 'standing'
         ? `Standing${c.programName ? ` · ${c.programName}` : ''}`
         : c.frozenAt
-          ? `${c.programName || 'Programme'} · finished`
-          : c.programName || 'Active programme',
+          ? `${c.programName || 'Program'} · finished`
+          : c.programName || 'Active program',
       group: clanGroupOf(c),
       meta: c.kind !== 'standing' && c.frozenAt ? 'Read-only' : undefined,
       icon: <ClanAvatar name={c.name} src={c.avatarUrl} size="sm" />,

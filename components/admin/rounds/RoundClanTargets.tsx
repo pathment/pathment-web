@@ -60,7 +60,7 @@ export function RoundClanTargets({ roundId, programId, value, onChange, disabled
         <p className="text-xs text-muted-foreground">
           {value.length
             ? 'Selected candidates are suggested these clans. You can still send anybody elsewhere when you move them.'
-            : "None chosen, so candidates are suggested any active clan of this round's programme."}
+            : "None chosen, so candidates are suggested any active clan of this round's program."}
         </p>
       </div>
 
@@ -100,7 +100,7 @@ export function RoundClanTargets({ roundId, programId, value, onChange, disabled
           initialFilters={ACTIVE_ONLY}
           facets={['kind', 'state', 'availability', 'audience', 'level']}
           scroll
-          emptyText="This programme has no clans to place into yet. Choose another programme above."
+          emptyText="This program has no clans to place into yet. Choose another program above."
         />
       )}
     </div>

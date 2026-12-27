@@ -24,6 +24,7 @@ import { communityApi } from "@/lib/services/community-api";
 import { Avatar } from "@/components/shared/Avatar";
 import { usePagination } from "@/lib/hooks/shared/usePagination";
 import { TablePagination } from "@/components/shared/TablePagination";
+import { formatDate, formatDateTime } from "@/lib/utils/datetime";
 
 interface CommunityStanding {
   rank: number | null;
@@ -196,8 +197,8 @@ export default function MenteeGamificationPage() {
       <div className="rounded-2xl border border-brand-200 bg-linear-to-r from-brand-50 dark:from-brand-500/10 to-cyan-50 dark:to-transparent p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h1 className="text-slate-900 mb-2">XP, coins & badges</h1>
-            <p className="text-slate-600">
+            <h1 className="page-title text-slate-900 mb-1">XP, coins & badges</h1>
+            <p className="text-sm text-slate-500">
               XP builds your level. Coins buy gifts. Performance rank reflects learning quality.
             </p>
           </div>
@@ -447,7 +448,7 @@ export default function MenteeGamificationPage() {
                       {badge.clanName ? ` · ${badge.clanName}` : ''}
                       {!badge.clanName && badge.programName ? ` · ${badge.programName}` : ''}
                       {badge.unlockedAt
-                        ? ` · ${new Date(badge.unlockedAt).toLocaleDateString()}`
+                        ? ` · ${formatDate(badge.unlockedAt)}`
                         : ''}
                     </div>
                   </div>
@@ -485,7 +486,7 @@ export default function MenteeGamificationPage() {
                   {item.reason || item.sourceType}
                 </p>
                 <p className="text-slate-500 text-xs">
-                  {new Date(item.createdAt).toLocaleString()}
+                  {formatDateTime(item.createdAt)}
                 </p>
               </div>
               <div

@@ -18,6 +18,7 @@ import { roleFromPathname } from '@/lib/utils/notification-audience';
 import { certificatesApi, type MenteeEvidence, type EvidenceRoadmap, type CertificateReviewQuestion } from '@/lib/services/certificates-api';
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
 import { getTierBadgeColor } from '@/lib/utils/certificates';
+import { formatDate, formatDateTime } from '@/lib/utils/datetime';
 
 interface MenteeEvidenceDrawerProps {
   templateId: string | null;
@@ -383,8 +384,8 @@ export function MenteeEvidenceDrawer({
                     <span className="inline-flex items-center gap-1.5">
                       Review progress
                       <span className="hidden items-center gap-1 font-normal sm:inline-flex">
-                        <kbd className="rounded border border-border bg-muted px-1 font-mono text-[10px] leading-4">←</kbd>
-                        <kbd className="rounded border border-border bg-muted px-1 font-mono text-[10px] leading-4">→</kbd>
+                        <kbd className="rounded border border-border bg-muted px-1 font-mono text-[11px] leading-4">←</kbd>
+                        <kbd className="rounded border border-border bg-muted px-1 font-mono text-[11px] leading-4">→</kbd>
                         to move
                       </span>
                     </span>
@@ -419,7 +420,7 @@ export function MenteeEvidenceDrawer({
               <ol className="mt-3 space-y-3">
                 {v.decisionHistory.map((entry, index) => (
                   <li key={`${entry.at}-${index}`}>
-                    <p>{new Date(entry.at).toLocaleString()} · {entry.byName || 'Reviewer'} · {entry.from.decision === 'no_certificate' ? 'No certificate' : tierName(entry.from.tier)} → {entry.to.decision === 'no_certificate' ? 'No certificate' : tierName(entry.to.tier)}</p>
+                    <p>{formatDateTime(entry.at)} · {entry.byName || 'Reviewer'} · {entry.from.decision === 'no_certificate' ? 'No certificate' : tierName(entry.from.tier)} → {entry.to.decision === 'no_certificate' ? 'No certificate' : tierName(entry.to.tier)}</p>
                     <p className="text-muted-foreground">{entry.reason || 'Confirmed the recommendation.'}</p>
                   </li>
                 ))}
@@ -510,7 +511,7 @@ export function MenteeEvidenceDrawer({
                 </p>
                 {evidence.ai.evaluation_summary && (
                   <div className="rounded-xl border border-violet-500/15 bg-background/70 px-3 py-2">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">
                       Evaluation summary
                     </p>
                     <p className="mt-1 text-xs leading-relaxed text-foreground">
@@ -555,7 +556,7 @@ export function MenteeEvidenceDrawer({
 
               {(evidence.ai.criteria_checks || []).length > 0 && (
                 <div className="space-y-1.5">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">AI checklist evidence</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">AI checklist evidence</p>
                   {evidence.ai.criteria_checks!.map((check, index) => (
                     <div key={`${check.item}-${index}`} className="flex items-start gap-2 rounded-xl border border-border bg-card p-2.5">
                       {check.passed && check.evidence
@@ -596,7 +597,7 @@ export function MenteeEvidenceDrawer({
                     }`}
                   >
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+                      <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide ${
                         q.status === 'open' ? 'bg-amber-500/15 text-amber-700 dark:text-amber-400'
                           : q.status === 'answered' ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
                             : 'bg-muted text-muted-foreground'
@@ -612,7 +613,7 @@ export function MenteeEvidenceDrawer({
                         {q.kind === 'change_request'
                           ? `${q.askedBy || 'A mentor'} asked the admins`
                           : `${q.askedBy || 'An admin'} asked ${q.addressedToName || 'the mentor'}`}
-                        {q.askedAt ? ` · ${new Date(q.askedAt).toLocaleDateString()}` : ''}
+                        {q.askedAt ? ` · ${formatDate(q.askedAt)}` : ''}
                       </span>
                     </div>
 
@@ -629,9 +630,9 @@ export function MenteeEvidenceDrawer({
                     {q.answer ? (
                       <div className="rounded-lg border-l-2 border-emerald-500/40 bg-emerald-500/5 py-2 pl-3 pr-2">
                         <p className="whitespace-pre-wrap text-xs text-foreground">{q.answer}</p>
-                        <p className="mt-1 text-[10px] text-muted-foreground">
+                        <p className="mt-1 text-[11px] text-muted-foreground">
                           {q.answeredBy || 'The mentor'}
-                          {q.answeredAt ? ` · ${new Date(q.answeredAt).toLocaleDateString()}` : ''}
+                          {q.answeredAt ? ` · ${formatDate(q.answeredAt)}` : ''}
                         </p>
                       </div>
                     ) : q.status === 'open' && (
@@ -865,10 +866,10 @@ export function MenteeEvidenceDrawer({
                     overruled. The server rejects an override without one. */}
                 {needsReason && (
                   <div className="space-y-1.5">
-                    <label className="block text-[11px] font-medium text-foreground">
+                    <label htmlFor="mentee-evidence-drawer-explain-this-decision-required" className="block text-[11px] font-medium text-foreground">
                       Explain this decision ({tierName(draftTier)}). <span className="text-amber-600">Required</span>
                     </label>
-                    <textarea
+                    <textarea id="mentee-evidence-drawer-explain-this-decision-required"
                       rows={3}
                       value={reason}
                       onChange={(e) => setReason(e.target.value)}
@@ -990,7 +991,7 @@ function DecisionBlock({
         <span className="text-sm font-semibold text-foreground">
           {v.stage === 'admin_approved' ? 'Admin approved' : 'Signed off as'} {tierName(reviewSelection(v))}
         </span>
-        <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${getTierBadgeColor(v.finalTier || '')}`}>
+        <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${getTierBadgeColor(v.finalTier || '')}`}>
           {tierName(reviewSelection(v))}
         </span>
       </div>
@@ -998,7 +999,7 @@ function DecisionBlock({
         {v.stage === 'admin_approved'
           ? 'This is the finalized grade. A mentor must request an admin-approved change.'
           : (v.verifiedBy ? `by ${v.verifiedBy}` : 'by a mentor')}
-        {v.verifiedAt && ` · ${new Date(v.verifiedAt).toLocaleDateString()}`}
+        {v.verifiedAt && ` · ${formatDate(v.verifiedAt)}`}
       </p>
       {v.overrideReason && <OverrideNote v={v} tierName={tierName} />}
     </div>

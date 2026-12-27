@@ -8,6 +8,7 @@ import { scheduleApi, type ScheduleBlock } from '@/lib/services/schedule-api';
 import { ScheduleJsonPanel } from '@/components/shared/ScheduleJsonPanel';
 import { downloadScheduleTemplateJson } from '@/lib/utils/schedule-json';
 import { useConfirm } from '@/lib/context/ConfirmContext';
+import { PageHeader } from '@/components/admin/ui';
 
 interface OrgTemplate { id: string; name: string; description?: string | null; blocks: ScheduleBlock[]; menteeSelectable?: boolean }
 interface DraftBlock { label: string; time: string; days: string; bookable: boolean }
@@ -38,15 +39,15 @@ export default function AdminSchedulesPage() {
 
   return (
     <div className="space-y-6">
-      <div className="admin-page-heading flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-slate-900 mb-1 flex items-center gap-2"><CalendarClock className="w-5 h-5 text-brand-600" /> Org Schedule Templates</h1>
-          <p className="text-slate-600 text-sm">Author day-shape templates (standups, study blocks, rituals). Mentors import these and fill each slot with a roadmap or recurring task for their mentees.</p>
-        </div>
-        <button onClick={() => setEditing('new')} className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-700 shrink-0">
+      <PageHeader
+        title="Schedule templates"
+        subtitle="Day templates with standups, study blocks and rituals. Mentors import one and fill each slot for their mentees."
+        actions={
+          <button onClick={() => setEditing('new')} className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-700 shrink-0">
           <Plus className="w-4 h-4" /> New template
         </button>
-      </div>
+        }
+      />
 
       {loading ? (
         <div className="flex items-center justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-brand-600" /></div>
@@ -164,12 +165,12 @@ function TemplateDrawer({ template, onClose, onSaved }: { template: OrgTemplate 
     >
       <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Name <span className="text-red-500">*</span></label>
-            <input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Daily fellowship rhythm" className={field} />
+            <label htmlFor="admin-schedules-name" className="block text-sm font-medium text-slate-700 mb-1">Name <span className="text-red-500">*</span></label>
+            <input id="admin-schedules-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Daily fellowship rhythm" className={field} />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Description</label>
-            <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} className={`${field} resize-none`} />
+            <label htmlFor="admin-schedules-description" className="block text-sm font-medium text-slate-700 mb-1">Description</label>
+            <textarea id="admin-schedules-description" value={description} onChange={(e) => setDescription(e.target.value)} rows={2} className={`${field} resize-none`} />
           </div>
 
           <div>
@@ -193,7 +194,7 @@ function TemplateDrawer({ template, onClose, onSaved }: { template: OrgTemplate 
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <input value={b.time} onChange={(e) => setBlock(i, { time: e.target.value })} placeholder="Time (e.g. 9:00 AM)" className="flex-1 min-w-[120px] border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
-                    <select value={b.days} onChange={(e) => setBlock(i, { days: e.target.value })} className="border border-slate-300 rounded-lg px-2 py-1.5 text-sm capitalize focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <select aria-label="Repeats" value={b.days} onChange={(e) => setBlock(i, { days: e.target.value })} className="border border-slate-300 rounded-lg px-2 py-1.5 text-sm capitalize focus:outline-none focus:ring-2 focus:ring-brand-500">
                       {DAY_OPTS.map((d) => <option key={d} value={d}>{d}</option>)}
                     </select>
                     <label className="inline-flex items-center gap-1.5 text-sm text-slate-600">

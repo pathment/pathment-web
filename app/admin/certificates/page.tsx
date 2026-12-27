@@ -5,11 +5,13 @@ import Link from 'next/link';
 import { Plus, Trash2, Loader2, Award, Calendar, User } from 'lucide-react';
 import { toast } from 'sonner';
 import { certificatesApi, CertificateTemplate } from '@/lib/services/certificates-api';
-import { ConfirmModal } from '@/components/shared';
+import { useConfirm } from '@/lib/context/ConfirmContext';
 import { SelectMenu } from '@/components/shared/SelectMenu';
 import { programsApi } from '@/lib/services/program-api';
 import { CertificateTemplateCover } from '@/components/certificates/shared/CertificateTemplateCover';
 import { ProgramPicture } from '@/components/shared/ProgramPicture';
+import { PageHeader } from '@/components/admin/ui';
+import { formatDate } from '@/lib/utils/datetime';
 
 export default function AdminCertificatesPage() {
   const [templates, setTemplates] = useState<CertificateTemplate[]>([]);
@@ -18,8 +20,7 @@ export default function AdminCertificatesPage() {
   const [selectedProgramFilter, setSelectedProgramFilter] = useState<string>('all');
   const [loadingPrograms, setLoadingPrograms] = useState(true);
   
-  const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
-  const [templateToDelete, setTemplateToDelete] = useState<string | null>(null);
+  const confirm = useConfirm();
 
   const fetchTemplates = async (progId?: string) => {
     try {
@@ -58,37 +59,27 @@ export default function AdminCertificatesPage() {
     fetchTemplates();
   }, [selectedProgramFilter]);
 
-  const requestDelete = (id: string) => {
-    setTemplateToDelete(id);
-    setDeleteConfirmOpen(true);
-  };
-
-  const confirmDelete = async () => {
-    if (!templateToDelete) return;
+  const requestDelete = async (id: string) => {
+    if (!(await confirm({ title: 'Delete this certificate template?', description: 'Certificates already issued from it are not affected.', confirmLabel: 'Delete', variant: 'danger' }))) return;
     try {
-      const res = await certificatesApi.deleteTemplate(templateToDelete);
+      const res = await certificatesApi.deleteTemplate(id);
       if (res.success) {
         toast.success('Template deleted successfully');
         fetchTemplates();
       }
     } catch (err: any) {
       toast.error(err.message || 'Failed to delete template');
-    } finally {
-      setDeleteConfirmOpen(false);
-      setTemplateToDelete(null);
     }
   };
 
   return (
     <div className="space-y-6">
       {/* Header & Controls */}
-      <div className="admin-page-heading flex flex-col md:flex-row md:items-center justify-between border-b border-border/60 pb-5 gap-4">
-        <div>
-          <h1 className="text-slate-900 mb-2">Certificates</h1>
-          <p className="text-slate-600">Design templates, grade a cohort, and issue credentials clan by clan.</p>
-        </div>
-
-        <div className="flex items-center gap-3.5 flex-wrap">
+      <PageHeader
+        title="Certificates"
+        subtitle="Design templates, grade a program, and issue certificates clan by clan."
+        actions={
+          <div className="flex items-center gap-3.5 flex-wrap">
           {/* The shared menu, like every other in-page filter in the app. */}
           <SelectMenu
             value={selectedProgramFilter}
@@ -109,7 +100,8 @@ export default function AdminCertificatesPage() {
             Create Template
           </Link>
         </div>
-      </div>
+        }
+      />
 
       {/* Templates Grid / Empty State */}
       {loading ? (
@@ -134,11 +126,7 @@ export default function AdminCertificatesPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {templates.map((template) => {
-            const dateStr = new Date(template.createdAt).toLocaleDateString('en-US', {
-              year: 'numeric',
-              month: 'short',
-              day: 'numeric'
-            });
+            const dateStr = formatDate(template.createdAt);
 
             return (
               <div 
@@ -197,18 +185,6 @@ export default function AdminCertificatesPage() {
       )}
 
       {}
-      <ConfirmModal
-        isOpen={deleteConfirmOpen}
-        title="Delete Certificate Template"
-        message="Are you sure you want to delete this template? Issued certificates using this template will not be affected."
-        confirmLabel="Delete"
-        type="danger"
-        onConfirm={confirmDelete}
-        onCancel={() => {
-          setDeleteConfirmOpen(false);
-          setTemplateToDelete(null);
-        }}
-      />
     </div>
   );
 }

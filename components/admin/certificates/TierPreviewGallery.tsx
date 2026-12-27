@@ -1,11 +1,10 @@
 'use client';
 
-import { useEffect } from 'react';
-import { AlertTriangle, X } from 'lucide-react';
+import { AlertTriangle } from 'lucide-react';
 import { CertificatePreview } from '@/components/certificates/shared';
 import type { CertificateRenderData, RenderableTemplate } from '@/lib/utils/certificate-renderer';
 import type { TierCriteria } from './certificate-constants';
-import { useScrollLock } from '@/lib/hooks/useScrollLock';
+import { Modal } from '@/components/shared/Modal';
 
 /**
  * Stand-in values for a certificate nobody has earned yet.
@@ -19,7 +18,7 @@ import { useScrollLock } from '@/lib/hooks/useScrollLock';
 export const PREVIEW_PLACEHOLDERS = {
   menteeName: 'Muhammad Abdulrehman',
   issuerName: 'Dev Weekends',
-  issuerTitle: 'Programme Director',
+  issuerTitle: 'Program Director',
   certificateNumber: 'ABCD1234EFGH',
 } as const;
 
@@ -60,51 +59,16 @@ interface TierPreviewGalleryProps {
 export function TierPreviewGallery({
   open, onClose, template, criteria, programName, onEditTier,
 }: TierPreviewGalleryProps) {
-  // Escape closes, and the page behind does not scroll while it is open.
-  useScrollLock(open);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    document.addEventListener('keydown', onKey);
-    return () => { document.removeEventListener('keydown', onKey); };
-  }, [open, onClose]);
-
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/60 p-4 sm:p-8">
-      <button
-        type="button"
-        aria-label="Close preview"
-        onClick={onClose}
-        className="fixed inset-0 cursor-default"
-        tabIndex={-1}
-      />
-
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Certificate previews"
-        className="relative w-full max-w-5xl rounded-2xl border border-border bg-card shadow-2xl"
-      >
-        <div className="flex items-start justify-between gap-4 border-b border-border px-6 py-4">
-          <div>
-            <h2 className="text-sm font-bold text-foreground">Preview every certificate type</h2>
-            <p className="mt-0.5 text-xs text-muted-foreground">
-              Placeholder details, real layout. This is what each type produces when it is issued.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-xl p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
-
-        <div className="grid gap-6 p-6 md:grid-cols-2">
+    <Modal
+      title="Preview every certificate type"
+      subtitle="Placeholder details, real layout. This is what each type produces when it is issued."
+      onClose={onClose}
+      size="xl"
+    >
+        <div className="grid gap-6 md:grid-cols-2">
           {criteria.map((tier) => (
             <TierPreviewCard
               key={tier.id}
@@ -117,12 +81,11 @@ export function TierPreviewGallery({
         </div>
 
         {criteria.length === 0 && (
-          <p className="px-6 pb-6 text-xs text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             Add a certificate type below to preview it.
           </p>
         )}
-      </div>
-    </div>
+    </Modal>
   );
 }
 
@@ -145,7 +108,7 @@ function TierPreviewCard({
           <button
             type="button"
             onClick={onEdit}
-            className="text-[10px] font-bold text-brand-600 hover:underline"
+            className="text-[11px] font-bold text-brand-600 hover:underline"
           >
             Edit this type
           </button>
@@ -162,7 +125,7 @@ function TierPreviewCard({
       {/* A type that cannot produce a certificate should say so here, where the
           admin is already looking at it, rather than at download time. */}
       {(!hasArtwork || placementCount === 0) && (
-        <p className="flex items-start gap-1.5 text-[10px] font-semibold text-amber-600">
+        <p className="flex items-start gap-1.5 text-[11px] font-semibold text-amber-600">
           <AlertTriangle className="mt-px h-3 w-3 shrink-0" />
           {!hasArtwork
             ? 'No artwork uploaded. This type will render blank.'

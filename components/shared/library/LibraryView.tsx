@@ -127,10 +127,8 @@ export default function LibraryView({
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4 rounded-3xl border border-border bg-card p-6">
         <div>
-          <h1 className="text-2xl font-semibold text-foreground mb-2">
-            Library
-          </h1>
-          <p className="text-slate-600">
+          <h1 className="page-title text-slate-900 mb-1">Library</h1>
+          <p className="text-sm text-slate-500">
             {canCurate
               ? "Write and share mentoring guidance, templates, reading and policies - the team’s shared playbook."
               : "Guidance, templates, reading and policies shared by your mentors and the team."}
@@ -597,10 +595,10 @@ function EditorDrawer({
     >
       <div className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">
+          <label htmlFor="library-view-title" className="block text-sm font-medium text-slate-700 mb-1">
             Title
           </label>
-          <input
+          <input id="library-view-title"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="e.g. How to give feedback that lands"
@@ -633,10 +631,10 @@ function EditorDrawer({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">
+          <label htmlFor="library-view-summary-shown-on-the" className="block text-sm font-medium text-slate-700 mb-1">
             Summary <span className="text-slate-400">(shown on the card)</span>
           </label>
-          <textarea
+          <textarea id="library-view-summary-shown-on-the"
             rows={2}
             value={summary}
             onChange={(e) => setSummary(e.target.value)}
@@ -669,10 +667,10 @@ function EditorDrawer({
 
         <div className="grid sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label htmlFor="library-view-external-link-optional" className="block text-sm font-medium text-slate-700 mb-1">
               External link <span className="text-slate-400">(optional)</span>
             </label>
-            <input
+            <input id="library-view-external-link-optional"
               value={url}
               onChange={(e) => setUrl(e.target.value)}
               placeholder="https://…"
@@ -680,10 +678,10 @@ function EditorDrawer({
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label htmlFor="library-view-read-time-min" className="block text-sm font-medium text-slate-700 mb-1">
               Read time (min)
             </label>
-            <input
+            <input id="library-view-read-time-min"
               type="number"
               min={0}
               value={readMins}

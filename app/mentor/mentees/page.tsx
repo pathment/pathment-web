@@ -131,11 +131,11 @@ function MentorMentees() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-slate-900 mb-1">My mentees</h1>
-          <p className="text-slate-600">
+          <h1 className="page-title text-slate-900 mb-1">My mentees</h1>
+          <p className="text-sm text-slate-500">
             {totals
               ? `${totals.mentees} mentee${totals.mentees === 1 ? '' : 's'} across ${clans.length || 1} clan${clans.length === 1 ? '' : 's'}`
-              : 'Your cohort across all your clans.'}
+              : 'Your mentees across all your clans.'}
           </p>
         </div>
       </div>

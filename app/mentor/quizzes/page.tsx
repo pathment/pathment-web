@@ -46,13 +46,11 @@ export default function MentorQuizzesPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6">
+    <div>
       <div className="flex items-start justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900 flex items-center gap-2">
-            <ListChecks className="w-6 h-6 text-brand-600" /> Quizzes
-          </h1>
-          <p className="text-sm text-slate-500 mt-1 max-w-2xl">
+          <h1 className="page-title text-slate-900 mb-1">Quizzes</h1>
+          <p className="text-sm text-slate-500 max-w-2xl">
             Build a quiz once (multiple choice, true/false, or short-answer questions), then assign it to
             any mentee as a quiz task. Auto-grade instantly, or review short answers yourself.
           </p>

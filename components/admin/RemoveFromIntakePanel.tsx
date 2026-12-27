@@ -50,14 +50,14 @@ export function RemoveFromIntakePanel({ applicationId, name, onCancel, onRemoved
   if (preview) {
     for (const p of preview.pools) {
       lines.push(p.placed
-        ? `${p.poolName}: already placed into a clan from this pool (handled with the programme below)`
+        ? `${p.poolName}: already placed into a clan from this pool (handled with the program below)`
         : `Withdrawn from ${p.poolName}${p.openTasks ? ` (${p.openTasks} open task${p.openTasks === 1 ? '' : 's'} cancelled, Edorax seats released)` : ''}`);
     }
     if (preview.invite) lines.push('Their unused sign-up invitation is revoked');
     if (preview.programme) {
       const { clans, openTasks, enrollments } = preview.programme;
       if (clans.length) lines.push(`Removed from ${clans.map((c) => c.name).join(', ')}${openTasks ? ` (${openTasks} open task${openTasks === 1 ? '' : 's'} cancelled)` : ''}`);
-      if (enrollments.length) lines.push('Their enrollment in the programme is marked dropped');
+      if (enrollments.length) lines.push('Their enrollment in the program is marked dropped');
     }
   }
 
@@ -78,8 +78,8 @@ export function RemoveFromIntakePanel({ applicationId, name, onCancel, onRemoved
         </div>
       </div>
       <div>
-        <label className="block text-sm font-medium text-slate-700 mb-1">Why? <span className="text-slate-400 font-normal">(kept on their record, not sent to them)</span></label>
-        <textarea value={reason} onChange={(e) => setReason(e.target.value)} rows={2}
+        <label htmlFor="remove-from-intake-panel-why-kept-on-their" className="block text-sm font-medium text-slate-700 mb-1">Why? <span className="text-slate-400 font-normal">(kept on their record, not sent to them)</span></label>
+        <textarea id="remove-from-intake-panel-why-kept-on-their" value={reason} onChange={(e) => setReason(e.target.value)} rows={2}
           placeholder="e.g. Duplicate application, or they asked to leave by email."
           className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-rose-500" />
       </div>

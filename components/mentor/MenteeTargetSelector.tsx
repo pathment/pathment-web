@@ -140,7 +140,7 @@ export function MenteeTargetSelector({
         <div className="space-y-3 pt-1">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
-              Select cohort members to include:
+              Select clan members to include:
             </span>
             <button
               type="button"
@@ -206,13 +206,13 @@ export function MenteeTargetSelector({
             </div>
           ) : (
             <div className="relative">
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+              <label htmlFor="mentee-target-selector-select-mentee" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                 Select Mentee:
               </label>
 
               <div className="relative">
                 <Search className="absolute left-3 top-2.5 w-4 h-4 text-slate-400" />
-                <input
+                <input id="mentee-target-selector-select-mentee"
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}

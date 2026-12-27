@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Megaphone, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { useAnnouncements } from '@/lib/hooks/shared/useAnnouncements';
 import { AnnouncementFeed } from '@/components/shared/AnnouncementFeed';
 import { AnnouncementComposer, type AudienceTarget } from '@/components/shared/AnnouncementComposer';
@@ -24,10 +24,8 @@ export default function MentorAnnouncements() {
     <div className="max-w-5xl space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4 rounded-3xl border border-border bg-card p-6 sm:p-8">
         <div>
-          <h1 className="mb-2 flex items-center gap-2 text-2xl font-semibold text-slate-900">
-            <Megaphone className="h-5 w-5 text-brand-600" /> Announcements
-          </h1>
-          <p className="text-slate-600">
+          <h1 className="page-title text-slate-900 mb-1">Announcements</h1>
+          <p className="text-sm text-slate-500">
             Post updates to your clan&apos;s mentees, and see what admins have shared.
           </p>
         </div>

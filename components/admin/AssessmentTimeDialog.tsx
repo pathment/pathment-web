@@ -1,9 +1,9 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { createPortal } from 'react-dom';
 import { toast } from 'sonner';
 import { Clock, Loader2, Mail } from 'lucide-react';
+import { Modal, cancelButton, primaryButton } from '@/components/shared/Modal';
 import { applicationApi } from '@/lib/services/intake-api';
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
 import { formatMomentIn, getViewerTimeZone, isTimeZone, splitInZone, todayInZone, zonedToInstant, zonePlace } from '@/lib/utils/datetime';
@@ -81,7 +81,6 @@ export function AssessmentTimeDialog({ cohortId, cohort, applicants, onClose, on
     if (!endDate || endDate === opensDate) setEndDate(date);
     setOpensDate(date);
   };
-  const close = () => { if (!busy) onClose(); };
 
   const save = async (clear: boolean) => {
     if (busy || (!clear && (problem || !opensAt || !startBy))) return;
@@ -104,15 +103,26 @@ export function AssessmentTimeDialog({ cohortId, cohort, applicants, onClose, on
     }
   };
 
-  return createPortal(
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4" onKeyDown={(e) => { if (e.key === 'Escape') { e.preventDefault(); close(); } }}>
-      <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={close} />
-      <form onSubmit={(e: FormEvent) => { e.preventDefault(); void save(false); }} role="dialog" aria-modal="true" aria-labelledby="own-time-title" noValidate
-        className="relative z-10 max-h-full w-full max-w-md overflow-y-auto rounded-2xl bg-card p-6 shadow-xl">
-        <h3 id="own-time-title" className="text-lg font-semibold text-slate-900">Assessment time for {who}</h3>
-        <p className="mt-1 text-sm text-slate-500">Only {one ? 'they get' : 'these applicants get'} this time. Everyone else keeps the intake’s: {describeTimes(cohort.assessmentOpensAt, cohort.assessmentDeadline || cohort.applyClosesAt, zone)}.</p>
-
-        <fieldset disabled={!!busy} className="mt-5 space-y-4">
+  return (
+    <Modal
+      title={`Assessment time for ${who}`}
+      subtitle={<>Only {one ? 'they get' : 'these applicants get'} this time. Everyone else keeps the intake’s: {describeTimes(cohort.assessmentOpensAt, cohort.assessmentDeadline || cohort.applyClosesAt, zone)}.</>}
+      onClose={onClose}
+      busy={!!busy}
+      onSubmit={(e: FormEvent) => { e.preventDefault(); void save(false); }}
+      footer={<>
+          {anyOwn && (
+            <button type="button" onClick={() => void save(true)} disabled={!!busy} className="mr-auto inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-900 disabled:opacity-50">
+              {busy === 'clear' && <Loader2 className="h-4 w-4 animate-spin" />}Use the intake’s time
+            </button>
+          )}
+          <button type="button" onClick={onClose} disabled={!!busy} className={cancelButton}>Cancel</button>
+          <button type="submit" disabled={!!busy || !!problem || !opensAt || !startBy} className={primaryButton}>
+            {busy === 'save' && <Loader2 className="h-4 w-4 animate-spin" />}Save and send email
+          </button>
+      </>}
+    >
+        <fieldset disabled={!!busy} className="space-y-4">
           <div>
             <label htmlFor="own-opens-date" className="mb-1.5 block text-sm font-medium text-slate-900">Opens</label>
             <div className="grid grid-cols-[1fr_8rem] gap-2">
@@ -140,20 +150,8 @@ export function AssessmentTimeDialog({ cohortId, cohort, applicants, onClose, on
             <p>{one ? 'They get an email' : 'Each gets an email'} with the new time and a new link. Their old links stop working.</p>
           </div>
         </fieldset>
-
-        <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
-          {anyOwn && (
-            <button type="button" onClick={() => void save(true)} disabled={!!busy} className="mr-auto inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-900 disabled:opacity-50">
-              {busy === 'clear' && <Loader2 className="h-4 w-4 animate-spin" />}Use the intake’s time
-            </button>
-          )}
-          <button type="button" onClick={close} disabled={!!busy} className="rounded-xl border border-slate-200 bg-card px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50">Cancel</button>
-          <button type="submit" disabled={!!busy || !!problem || !opensAt || !startBy} className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-50">
-            {busy === 'save' && <Loader2 className="h-4 w-4 animate-spin" />}Save and send email
-          </button>
-        </div>
-      </form>
-    </div>, document.body);
+    </Modal>
+  );
 }
 
 /** The toolbar's way in, for whoever is selected in the list. */

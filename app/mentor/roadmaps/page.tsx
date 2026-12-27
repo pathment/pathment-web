@@ -140,7 +140,7 @@ function AssignDrawer({ roadmap, onClose, onAssigned }: { roadmap: LinearRoadmap
             {loading ? (
               <div className="flex justify-center py-6"><Loader2 className="w-5 h-5 animate-spin text-brand-600" /></div>
             ) : cohort.length === 0 ? (
-              <p className="text-sm text-slate-500">No mentees in your cohort yet.</p>
+              <p className="text-sm text-slate-500">No mentees in your clan yet.</p>
             ) : (
               <>
                 <div className="relative mb-2">
@@ -374,8 +374,8 @@ export default function MentorRoadmaps() {
     <div className="space-y-8">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-slate-900 mb-2">Roadmaps</h1>
-          <p className="text-slate-600">Build a sequence of steps, then assign it. Approving a step advances the mentee automatically.</p>
+          <h1 className="page-title text-slate-900 mb-1">Roadmaps</h1>
+          <p className="text-sm text-slate-500">Build a sequence of steps, then assign it. Approving a step advances the mentee automatically.</p>
         </div>
         <button
           onClick={() => setCreating(true)}

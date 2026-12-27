@@ -1,5 +1,6 @@
 'use client';
 
+import { useId } from 'react';
 import { PhoneField } from './PhoneField';
 import type { IntakeFormField } from '@/lib/config/intakeFields';
 
@@ -14,6 +15,7 @@ export function IntakeFormFields({ fields, values, onChange }: {
   values: Record<string, string>;
   onChange: (key: string, value: string) => void;
 }) {
+  const ids = useId();
   const inputCls = 'w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-card';
   return (
     <>
@@ -26,15 +28,15 @@ export function IntakeFormFields({ fields, values, onChange }: {
         };
         return (
           <div key={field.key}>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label htmlFor={`${ids}-${field.key}`} className="block text-sm font-medium text-slate-700 mb-1">
               {field.label}{field.required && <span className="text-rose-500"> *</span>}
             </label>
             {field.type === 'phone' ? (
               <PhoneField value={val} onChange={(v) => onChange(field.key, v)} />
             ) : field.type === 'textarea' ? (
-              <textarea rows={3} value={val} onChange={(e) => onChange(field.key, e.target.value)} className={inputCls} />
+              <textarea id={`${ids}-${field.key}`} rows={3} value={val} onChange={(e) => onChange(field.key, e.target.value)} className={inputCls} />
             ) : field.type === 'select' ? (
-              <select value={val} onChange={(e) => onChange(field.key, e.target.value)} className={inputCls}>
+              <select id={`${ids}-${field.key}`} value={val} onChange={(e) => onChange(field.key, e.target.value)} className={inputCls}>
                 <option value="">Select…</option>
                 {(field.options || []).map((opt) => <option key={opt} value={opt}>{opt}</option>)}
               </select>
@@ -58,6 +60,7 @@ export function IntakeFormFields({ fields, values, onChange }: {
               </div>
             ) : (
               <input
+                id={`${ids}-${field.key}`}
                 type={field.type === 'number' ? 'number' : field.type === 'date' ? 'date' : field.type === 'email' ? 'email' : field.type === 'url' ? 'url' : 'text'}
                 placeholder={field.type === 'url' ? 'https://…' : undefined}
                 value={val} onChange={(e) => onChange(field.key, e.target.value)} className={inputCls} />

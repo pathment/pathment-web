@@ -45,7 +45,7 @@ export function ClaimDrawer({
   const programs = useMemo(() => {
     const seen = new Map<string, { id: string; name: string; status: string | null }>();
     for (const clan of clans) if (clan.programId) seen.set(clan.programId, {
-      id: clan.programId, name: clan.programName || 'Programme', status: clan.programStatus,
+      id: clan.programId, name: clan.programName || 'Program', status: clan.programStatus,
     });
     return [...seen.values()].sort((a, b) => a.name.localeCompare(b.name));
   }, [clans]);
@@ -99,7 +99,7 @@ export function ClaimDrawer({
             <div className="min-w-0">
               <p className="truncate font-medium text-foreground">{entry.mentee?.name}</p>
               <p className="text-sm text-muted-foreground">
-                {entry.work.completed} of {entry.work.tasks} tasks done &middot; {entry.program?.name || 'no programme'}
+                {entry.work.completed} of {entry.work.tasks} tasks done &middot; {entry.program?.name || 'no program'}
               </p>
             </div>
           </div>
@@ -163,7 +163,7 @@ export function ClaimDrawer({
           )}
 
           <div>
-            <label htmlFor="claim-program" className="text-sm font-medium text-foreground">Programme</label>
+            <label htmlFor="claim-program" className="text-sm font-medium text-foreground">Program</label>
             <select
               id="claim-program"
               value={effectiveProgramId}
@@ -207,9 +207,9 @@ export function ClaimDrawer({
               <p className="flex gap-2.5 rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-sm leading-6 text-amber-900 dark:border-amber-500/30 dark:bg-amber-950/25 dark:text-amber-100">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
                 <span>
-                  <span className="font-medium">{chosen.name}</span> is on a different programme, so
+                  <span className="font-medium">{chosen.name}</span>{' '}is on a different program, so
                   their work cannot come across &mdash; a different roadmap&apos;s tasks would not
-                  mean anything here. They start fresh. Their old programme keeps its record.
+                  mean anything here. They start fresh. Their old program keeps its record.
                 </span>
               </p>
             )

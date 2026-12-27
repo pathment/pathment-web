@@ -168,10 +168,10 @@ export default function MenteeClanPage() {
   }
 
   return (
-    <div className="space-y-6 max-w-3xl">
+    <div className="space-y-6 max-w-5xl">
       <div>
-        <h1 className="text-slate-900 mb-2">My clan</h1>
-        <p className="text-slate-600">
+        <h1 className="page-title text-slate-900 mb-1">My clan</h1>
+        <p className="text-sm text-slate-500">
           The group you learn with, and your mentor. If it is not the right fit, you can ask your
           program admin to move you.
         </p>

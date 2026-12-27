@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { Loader2, Trophy } from 'lucide-react';
+import { Modal, cancelButton, primaryButton } from '@/components/shared/Modal';
 import { mentorApi } from '@/lib/services/mentor-api';
 
 export interface ScoreRow { menteeId: string; name: string; talkSeconds: number; proposed: boolean; alreadyAwarded: boolean }
@@ -47,11 +48,21 @@ export function ContributionModal({ proposed, sessionId, onClose, onDone }: {
   };
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 p-4" onClick={() => !busy && onClose()}>
-      <div className="w-full max-w-md rounded-2xl bg-card p-5 shadow-2xl" onClick={(e) => e.stopPropagation()}>
-        <h3 className="font-semibold text-slate-900 flex items-center gap-1.5"><Trophy className="w-5 h-5 text-amber-500" /> Contribution points</h3>
-        <p className="mt-1 text-sm text-slate-500">Award a point to whoever contributed. Speakers are pre-checked. Tick anyone who helped in chat too.</p>
-        <div className="mt-3 space-y-1 max-h-64 overflow-y-auto">
+    <Modal
+      title="Contribution points"
+      subtitle="Award a point to whoever contributed. Speakers are already ticked. Tick anyone who helped in chat too."
+      onClose={onClose}
+      busy={busy}
+      footer={
+        <>
+          <button type="button" onClick={skip} disabled={busy} className={cancelButton}>Skip</button>
+          <button type="button" onClick={award} disabled={busy || picked.size === 0} className={primaryButton}>
+            {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trophy className="w-4 h-4" />} Award {picked.size}
+          </button>
+        </>
+      }
+    >
+        <div className="space-y-1">
           {proposed.length === 0 && <p className="text-sm text-slate-400">Nobody attended this session.</p>}
           {proposed.map((p) => (
             <label key={p.menteeId} className={`flex items-center gap-2 rounded-lg px-2 py-1.5 ${p.alreadyAwarded ? 'opacity-50' : 'hover:bg-slate-50 cursor-pointer'}`}>
@@ -79,13 +90,6 @@ export function ContributionModal({ proposed, sessionId, onClose, onDone }: {
             <span className="text-xs text-slate-600">Send &quot;We missed you at today&apos;s review&quot; email to absent mentees</span>
           </label>
         </div>
-        <div className="mt-4 flex justify-end gap-2">
-          <button onClick={skip} disabled={busy} className="px-4 py-2 rounded-lg border border-slate-200 text-sm text-slate-700">Skip</button>
-          <button onClick={award} disabled={busy || picked.size === 0} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-600 text-white text-sm font-medium hover:bg-brand-700 disabled:opacity-50">
-            {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trophy className="w-4 h-4" />} Award {picked.size}
-          </button>
-        </div>
-      </div>
-    </div>
+    </Modal>
   );
 }

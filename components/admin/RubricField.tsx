@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { BookmarkPlus, ChevronDown, Loader2, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
+import { usePrompt } from '@/lib/context/ConfirmContext';
 import { assessmentApi, type RubricSnippet } from '@/lib/services/assessment-api';
 
 /**
@@ -22,6 +23,8 @@ export function RubricField({
   label?: string;
   hint?: string;
 }) {
+  const id = useId();
+  const prompt = usePrompt();
   const [snippets, setSnippets] = useState<RubricSnippet[]>([]);
   const [open, setOpen] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -34,10 +37,10 @@ export function RubricField({
   useEffect(() => {
     if (!open) return;
     const onDown = (e: MouseEvent) => { if (boxRef.current && !boxRef.current.contains(e.target as Node)) setOpen(false); };
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); setOpen(false); } };
     document.addEventListener('mousedown', onDown);
-    document.addEventListener('keydown', onKey);
-    return () => { document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey); };
+    document.addEventListener('keydown', onKey, true);
+    return () => { document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey, true); };
   }, [open]);
 
   const insert = (s: RubricSnippet) => {
@@ -49,11 +52,11 @@ export function RubricField({
   const saveAsSnippet = async () => {
     const body = value.trim();
     if (!body) { toast.error('Write the rubric first, then save it for reuse'); return; }
-    const title = window.prompt('Name this snippet (so you can find it later):', body.slice(0, 40));
-    if (!title || !title.trim()) return;
+    const title = await prompt({ title: 'Save this rubric for reuse', label: 'Name', initial: body.slice(0, 40), required: true, confirmLabel: 'Save' });
+    if (!title) return;
     setSaving(true);
     try {
-      await assessmentApi.createSnippet({ title: title.trim(), body });
+      await assessmentApi.createSnippet({ title, body });
       toast.success('Saved to your snippet library');
       load();
     } catch { toast.error('Could not save the snippet'); }
@@ -69,8 +72,10 @@ export function RubricField({
 
   return (
     <div ref={boxRef} className="relative">
-      {label && <label className="block text-xs font-medium text-slate-600 mb-1">{label}</label>}
+      {label && <label htmlFor={id} className="block text-xs font-medium text-slate-600 mb-1">{label}</label>}
       <textarea
+        id={id}
+        aria-label={label ? undefined : 'Rubric'}
         rows={rows}
         value={value}
         onChange={(e) => onChange(e.target.value)}

@@ -23,6 +23,7 @@ import { ResourceError } from '@/components/shared/ResourceError';
 import { toExternalHref } from '@/lib/utils/url';
 import { RichContent } from '@/components/shared/RichContent';
 import { SubmissionFileList } from '@/components/shared/SubmissionFileList';
+import { formatDate, formatDateTime } from '@/lib/utils/datetime';
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -74,7 +75,7 @@ export default function FeedbackView({ params }: PageProps) {
   const rating = latestFeedback?.rating ?? task.finalRating ?? null;
 
   return (
-    <div className="space-y-6 max-w-4xl">
+    <div className="space-y-6 max-w-5xl">
       {/* Header */}
       <button
         onClick={() => router.push('/mentee/tasks')}
@@ -89,7 +90,7 @@ export default function FeedbackView({ params }: PageProps) {
         <div className="flex items-start justify-between mb-4">
           <div className="flex-1 mr-4">
             <div className="flex items-center gap-3 mb-2 flex-wrap">
-              <h1 className="text-slate-900">{taskTitle}</h1>
+              <h1 className="page-title text-slate-900">{taskTitle}</h1>
               {task.isCustomTask ? (
                 <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs font-medium flex items-center gap-1">
                   <Sparkles className="w-3 h-3" /> Custom
@@ -116,16 +117,14 @@ export default function FeedbackView({ params }: PageProps) {
           {latestSubmission?.submittedAt && (
             <span className="flex items-center gap-2">
               <Calendar className="w-4 h-4" />
-              Submitted: {new Date(latestSubmission.submittedAt).toLocaleDateString()}
+              Submitted: {formatDate(latestSubmission.submittedAt)}
             </span>
           )}
           {(latestSubmission?.reviewedAt || task.completedAt) && (
             <span className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-green-600" />
               Reviewed:{' '}
-              {new Date(
-                latestSubmission?.reviewedAt || task.completedAt
-              ).toLocaleDateString()}
+              {formatDate(latestSubmission?.reviewedAt || task.completedAt)}
             </span>
           )}
         </div>
@@ -227,7 +226,7 @@ export default function FeedbackView({ params }: PageProps) {
           {latestFeedback.createdAt && (
             <p className="mt-4 text-xs text-slate-400 flex items-center gap-1">
               <Clock className="w-3.5 h-3.5" />
-              Reviewed on {new Date(latestFeedback.createdAt).toLocaleString()}
+              Reviewed on {formatDateTime(latestFeedback.createdAt)}
             </p>
           )}
         </div>
@@ -290,7 +289,7 @@ export default function FeedbackView({ params }: PageProps) {
           {latestSubmission.submittedAt && (
             <p className="text-xs text-slate-400 flex items-center gap-1">
               <Clock className="w-3.5 h-3.5" />
-              Submitted on {new Date(latestSubmission.submittedAt).toLocaleString()}
+              Submitted on {formatDateTime(latestSubmission.submittedAt)}
             </p>
           )}
         </div>

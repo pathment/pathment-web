@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
+import { useConfirm } from '@/lib/context/ConfirmContext';
 import { Github, Layers, Loader2, Sparkles, UsersRound } from 'lucide-react';
 import { applicationApi } from '@/lib/services/intake-api';
 import { roundApi, type RoundSummary } from '@/lib/services/round-api';
@@ -22,6 +23,7 @@ type IntakePool = { id: string; name: string; status: string; attached: boolean 
  * any point for a person to decide.
  */
 export function IntakeAutomationPanel({ cohortId, programId, hasLevels }: { cohortId: string; programId?: string | null; hasLevels: boolean }) {
+  const confirm = useConfirm();
   const [autoReview, setAutoReview] = useState<boolean | null>(null);
   const [readGithub, setReadGithub] = useState<boolean | null>(null);
   const [pools, setPools] = useState<IntakePool[] | null>(null);
@@ -51,7 +53,7 @@ export function IntakeAutomationPanel({ cohortId, programId, hasLevels }: { coho
     const next = (rounds || []).find((r) => r.id === nextId) || null;
     if ((next?.id || '') === (round?.id || '')) return;
     if (next?.cohort && next.cohort.id !== cohortId
-      && !window.confirm(`${next.name} is fed by "${next.cohort.name}". Attach it to this intake instead? "${next.cohort.name}" will stop feeding it.`)) return;
+      && !(await confirm({ title: `Attach ${next.name} to this intake?`, description: `It is fed by "${next.cohort.name}" now, which will stop feeding it.`, confirmLabel: 'Attach it here' }))) return;
     setBusy('round');
     try {
       let placed = 0;
@@ -144,7 +146,7 @@ export function IntakeAutomationPanel({ cohortId, programId, hasLevels }: { coho
           <div className="mt-2 flex items-center gap-2 text-xs text-slate-400"><Loader2 className="h-3.5 w-3.5 animate-spin" />Loading rounds…</div>
         ) : rounds.length === 0 ? (
           <p className="mt-2 text-xs text-slate-500">
-            No selection round in this programme yet. <Link href="/admin/pools" className="font-medium text-brand-700 hover:underline">Create one</Link>, then attach it here.
+            No selection round in this program yet. <Link href="/admin/pools" className="font-medium text-brand-700 hover:underline">Create one</Link>, then attach it here.
           </p>
         ) : (
           <div className="mt-2 flex items-center gap-2">

@@ -225,10 +225,8 @@ export default function MenteeBlockers() {
     <div className="space-y-6 max-w-5xl">
       <div className="mentee-page-heading flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-slate-900 mb-1 flex items-center gap-2">
-            <Flag className="w-5 h-5 text-brand-600" /> Roadblocks
-          </h1>
-          <p className="text-slate-600">
+          <h1 className="page-title text-slate-900 mb-1">Roadblocks</h1>
+          <p className="text-sm text-slate-500">
             What&apos;s slowing you down. Your mentor can see these and help you
             clear them.
           </p>
@@ -413,10 +411,10 @@ function AddBlockerModal({
     >
       <div className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">
+          <label htmlFor="mentee-blockers-whats-blocking-you" className="block text-sm font-medium text-slate-700 mb-1">
             What&apos;s blocking you?
           </label>
-          <textarea
+          <textarea id="mentee-blockers-whats-blocking-you"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             rows={2}
@@ -427,12 +425,12 @@ function AddBlockerModal({
         </div>
         {tasks.length > 0 && (
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1 flex items-center gap-1">
+            <label htmlFor="mentee-blockers-which-task-optional" className="block text-sm font-medium text-slate-700 mb-1 flex items-center gap-1">
               <Link2 className="w-3.5 h-3.5 text-slate-400" />
               Which task?{" "}
               <span className="text-slate-400 font-normal">(optional)</span>
             </label>
-            <select
+            <select id="mentee-blockers-which-task-optional"
               value={taskId}
               onChange={(e) => setTaskId(e.target.value)}
               className={field}

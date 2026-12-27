@@ -109,12 +109,12 @@ export function ReviewRecordsPanel() {
           <SelectMenu value={mentorId} onChange={setMentorId} options={mentorOptions} ariaLabel="Filter by mentor" searchable />
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-600 mb-1">From</label>
-          <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="px-3 py-2 border border-slate-200 rounded-lg text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          <label htmlFor="review-records-panel-from" className="block text-xs font-medium text-slate-600 mb-1">From</label>
+          <input id="review-records-panel-from" type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="px-3 py-2 border border-slate-200 rounded-lg text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" />
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-600 mb-1">To</label>
-          <input type="date" value={to} onChange={(e) => setTo(e.target.value)} className="px-3 py-2 border border-slate-200 rounded-lg text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          <label htmlFor="review-records-panel-to" className="block text-xs font-medium text-slate-600 mb-1">To</label>
+          <input id="review-records-panel-to" type="date" value={to} onChange={(e) => setTo(e.target.value)} className="px-3 py-2 border border-slate-200 rounded-lg text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" />
         </div>
         {hasFilters && (
           <button onClick={() => { setProgramId(''); setClanId(''); setMentorId(''); setFrom(''); setTo(''); }} className="ml-auto px-3 py-2 rounded-lg text-slate-500 text-sm hover:bg-slate-50 inline-flex items-center gap-1"><X className="w-4 h-4" />Clear</button>

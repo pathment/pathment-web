@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { BookOpen, Calendar, Sparkles, Star, Video, XCircle } from 'lucide-react';
 import { StatusBadge } from '@/components/admin/ui';
 import { stripHtml } from '@/lib/utils/html';
+import { formatDate } from '@/lib/utils/datetime';
 
 /**
  * One piece of a learner's work, wherever that work comes from.
@@ -194,7 +195,7 @@ export function MenteeTaskRow({
               <>
                 <span className={`flex items-center gap-1 shrink-0 ${overdue ? 'text-red-600' : ''}`}>
                   <Calendar className="w-4 h-4 shrink-0" />
-                  Due {new Date(task.dueDate).toLocaleDateString()}
+                  Due {formatDate(task.dueDate)}
                   {overdue && ' (Overdue)'}
                 </span>
                 <span className="hidden sm:inline">•</span>

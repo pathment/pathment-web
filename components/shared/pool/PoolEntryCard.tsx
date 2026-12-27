@@ -19,7 +19,7 @@ import type { PoolEntry, HandoverReason } from '@/lib/services/handover-pool-api
  */
 
 const REASON_LABEL: Record<HandoverReason, string> = {
-  program_closed: 'Programme closed',
+  program_closed: 'Program closed',
   mentor_leaving: 'Mentor stepping away',
   capacity: 'Over capacity',
   fit: 'Not the right fit',
@@ -113,7 +113,7 @@ export function PoolEntryCard({
           </div>
 
           <p className="mt-0.5 text-sm text-muted-foreground">
-            {entry.program?.name || 'No programme'}
+            {entry.program?.name || 'No program'}
             {entry.fromClan && (
               <>
                 {' '}&middot; from <span className="text-foreground">{entry.fromClan.name}</span>

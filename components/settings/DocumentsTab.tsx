@@ -5,6 +5,7 @@ import { UploadCloud, FileText, Trash2, Loader2, CheckCircle2, AlertCircle, Bot,
 import { useDocumentsTab } from '@/lib/hooks/mentor';
 import { AutoReplyQuotaCard } from './AutoReplyQuotaCard';
 import { ConfirmDialog } from '@/components/admin/ui';
+import { formatDate } from '@/lib/utils/datetime';
 
 interface DocumentsTabProps {
   autoReplyEnabled?: boolean;
@@ -228,7 +229,7 @@ export function DocumentsTab(props: DocumentsTabProps = {}) {
                       {doc.fileName}
                     </h4>
                     <p className="text-slate-500 text-xs mt-0.5">
-                      Uploaded on {new Date(doc.createdAt).toLocaleDateString()}
+                      Uploaded on {formatDate(doc.createdAt)}
                     </p>
                   </div>
                 </div>

@@ -220,7 +220,7 @@ export function MoveMenteeDrawer({
             <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3">
               <Clock className="w-4 h-4 text-amber-600 mt-0.5 shrink-0" />
               <p className="text-xs text-amber-900">
-                {name} already has a move request waiting for a decision. You&apos;ll be able to send a new
+                {name}{' '}already has a move request waiting for a decision. You&apos;ll be able to send a new
                 one once that&apos;s answered or withdrawn.
               </p>
             </div>
@@ -288,7 +288,7 @@ export function MoveMenteeDrawer({
           </div>
 
           <p className="text-xs text-slate-500">
-            Nothing changes yet. {picked?.leadMentor?.name || 'The receiving lead mentor'} (and any co-mentor
+            Nothing changes yet. {picked?.leadMentor?.name || 'The receiving lead mentor'}{' '}(and any co-mentor
             they&apos;ve given this permission) gets a notification and decides. {name} only moves if they accept.
           </p>
         </div>

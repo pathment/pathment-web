@@ -24,10 +24,10 @@ const COMMON_TAIL = (role: UserRole): TourStep[] => [
 export const WALKTHROUGHS: Record<UserRole, TourStep[]> = {
   mentor: [
     { target: null, title: 'Welcome to Pathment', body: 'A quick 60-second tour of your mentor workspace. You can skip anytime - and replay it later.' },
-    { target: 'a[href="/mentor/dashboard"]', title: 'Cockpit', body: 'Your home base. See who needs attention today, your cohort health, and jump straight in.' },
-    { target: '[data-tour="group:mentees"]', title: 'My Mentees', body: 'Everyone you mentor lives in this section - your mentee directory, Clan Team, approvals, cohort review, at-risk, and promotions.' },
-    { target: null, title: 'Inactive mentee suggestions', body: 'At the top of My Mentees you will see a suggestions queue - Pathment flags mentees who have gone quiet based on attendance and submissions. Pause them with one click to keep your cohort focused.' },
-    { target: null, title: 'Pause in Cohort Review', body: 'You can also pause a mentee mid-review: hit the pause icon next to their name. They are removed from the queue for the current session and you can resume them any time from the same page.' },
+    { target: 'a[href="/mentor/dashboard"]', title: 'Cockpit', body: 'Your home base. See who needs attention today, your clan health, and jump straight in.' },
+    { target: '[data-tour="group:mentees"]', title: 'My Mentees', body: 'Everyone you mentor lives in this section - your mentee directory, Clan team, approvals, clan review, at-risk, and promotions.' },
+    { target: null, title: 'Inactive mentee suggestions', body: 'At the top of My Mentees you will see a suggestions queue - Pathment flags mentees who have gone quiet based on attendance and submissions. Pause them with one click to keep your clan focused.' },
+    { target: null, title: 'Pause in Clan review', body: 'You can also pause a mentee mid-review: hit the pause icon next to their name. They are removed from the queue for the current session and you can resume them any time from the same page.' },
     { target: '[data-tour="group:teaching"]', title: 'Teaching', body: 'Build and run the curriculum: roadmaps, your programs, schedules, reports, and progress scores.' },
     ...COMMON_TAIL('mentor'),
   ],

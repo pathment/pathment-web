@@ -653,14 +653,14 @@ function RunDrawer({ connection, intakes, onClose, onQueued }: { connection: Syn
         <button onClick={() => void run()} disabled={busy || !cohortId || !records.trim()} className={primaryBtn}>{busy && <Loader2 className="h-4 w-4 animate-spin" />}{dryRun ? 'Run a dry run' : 'Sync now'}</button>
       </>}>
       <div className="space-y-4">
-        <label className="block">
+        <label htmlFor="integrations-sync-records" className="block">
           <span className="mb-1 block text-sm font-medium text-slate-700">Into intake</span>
           <select value={cohortId} onChange={(e) => setCohortId(e.target.value)} className={field}>
             <option value="">Choose an intake</option>
             {intakes.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
         </label>
-        <textarea value={records} onChange={(e) => setRecords(e.target.value)} rows={12} spellCheck={false} placeholder={`[\n${SAMPLE_HINT}\n]`} className={`${field} font-mono text-xs`} />
+        <textarea id="integrations-sync-records" value={records} onChange={(e) => setRecords(e.target.value)} rows={12} spellCheck={false} placeholder={`[\n${SAMPLE_HINT}\n]`} className={`${field} font-mono text-xs`} />
         <label className="flex items-start gap-2 text-sm text-slate-700">
           <input type="checkbox" checked={dryRun} onChange={(e) => setDryRun(e.target.checked)} className="mt-0.5 accent-brand-600" />
           <span>Dry run <span className="block text-xs text-slate-500">See the full report without adding anyone or sending anything.</span></span>

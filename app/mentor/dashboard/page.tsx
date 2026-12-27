@@ -77,8 +77,8 @@ export default function MentorCockpit() {
           </h1>
           <p className="text-slate-600">
             {totals
-              ? `${totals.mentees} mentee${totals.mentees === 1 ? '' : 's'} in your cohort`
-              : 'Your cohort at a glance'}
+              ? `${totals.mentees} mentee${totals.mentees === 1 ? '' : 's'} in your clan${activeClanId || clans.length === 1 ? '' : 's'}`
+              : 'Your mentees at a glance'}
           </p>
         </div>
         <div className="mentor-cockpit-actions flex flex-wrap items-center gap-2">
@@ -156,7 +156,7 @@ export default function MentorCockpit() {
             href: '/mentor/mentees?filter=blockers',
           },
           {
-            label: 'Cohort on-time',
+            label: 'Finished on time',
             value: totals ? `${totals.onTimeRate}%` : undefined,
             icon: Users,
             href: '/mentor/reports',
@@ -185,7 +185,7 @@ export default function MentorCockpit() {
                   ? 'See who needs support'
                   : stat.label === 'Open roadblocks'
                     ? 'Help someone move forward'
-                    : 'Explore cohort progress'}
+                    : 'Explore clan progress'}
               <ArrowRight className="h-4 w-4" />
             </span>
           </Link>

@@ -35,7 +35,7 @@ export function QueueProgressBanner({
             <Icon className="w-3.5 h-3.5 animate-spin text-brand-600" style={{ animationDuration: '3s' }} />
             {title}
           </span>
-          <span className="text-muted-foreground font-mono text-[10px] bg-brand-500/15 px-2 py-0.5 rounded-full font-semibold">
+          <span className="text-muted-foreground font-mono text-[11px] bg-brand-500/15 px-2 py-0.5 rounded-full font-semibold">
             {total > 0 ? `${completed} / ${total} (${percent}%)` : 'Initializing queue...'}
           </span>
         </div>
@@ -52,7 +52,7 @@ export function QueueProgressBanner({
   if (!lastRunAt && count == null) return null;
 
   return (
-    <div className="flex items-center justify-between bg-brand-500/5 border border-brand-500/20 rounded-xl px-3.5 py-2 text-[10px] text-muted-foreground font-semibold mb-4">
+    <div className="flex items-center justify-between bg-brand-500/5 border border-brand-500/20 rounded-xl px-3.5 py-2 text-[11px] text-muted-foreground font-semibold mb-4">
       <span className="flex items-center gap-1.5 text-brand-600 font-bold">
         <Icon className="w-3.5 h-3.5" />
         {completedLabel || `Completed for ${count ?? 0} item(s)`}

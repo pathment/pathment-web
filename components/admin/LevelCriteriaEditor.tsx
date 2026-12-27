@@ -81,7 +81,7 @@ export function LevelCriteriaEditor({ cohortId }: { cohortId: string }) {
   if (!rules) return null;
 
   if (!rules.cohortLevels.length) {
-    return <p className="text-xs text-slate-500">Add levels to this cohort first. Then you can set what qualifies someone for each one.</p>;
+    return <p className="text-xs text-slate-500">Add levels to this intake first. Then you can set what qualifies someone for each one.</p>;
   }
 
   return (

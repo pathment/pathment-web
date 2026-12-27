@@ -39,6 +39,8 @@ function DropdownMenuContent({
   return (
     <DropdownMenuPrimitive.Portal>
       <DropdownMenuPrimitive.Content
+        // An item that opened a dialog hands the focus to it, not back to the menu's button.
+        onCloseAutoFocus={(e) => { if (document.querySelector('[aria-modal="true"]')) e.preventDefault(); }}
         data-slot="dropdown-menu-content"
         sideOffset={sideOffset}
         className={cn(

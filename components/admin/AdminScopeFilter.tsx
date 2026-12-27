@@ -30,7 +30,7 @@ export function AdminScopeFilter({
   const { programId, setProgramId, clanId, setClanId, programs, clans, loading } = useAdminScope();
 
   const programOptions = useMemo(() => [
-    { value: ALL_PROGRAMS, label: 'All programmes' },
+    { value: ALL_PROGRAMS, label: 'All programs' },
     ...programs.map((p) => ({
       value: p.id,
       label: p.name,
@@ -75,7 +75,7 @@ export function AdminScopeFilter({
         value={programId}
         onChange={setProgramId}
         options={programOptions}
-        ariaLabel="Filter by programme"
+        ariaLabel="Filter by program"
         searchable={programs.length > 8}
         className="min-w-48"
       />

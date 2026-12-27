@@ -110,11 +110,11 @@ export default function MentorOnboardingPage() {
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Title */}
             <div>
-              <label className="block text-slate-700 font-medium mb-2">
+              <label htmlFor="onboarding-mentor-professional-title" className="block text-slate-700 font-medium mb-2">
                 <Award className="inline w-5 h-5 mr-2" />
                 Professional Title *
               </label>
-              <input
+              <input id="onboarding-mentor-professional-title"
                 type="text"
                 required
                 value={formData.title}
@@ -127,11 +127,11 @@ export default function MentorOnboardingPage() {
             {/* Organization & Experience */}
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-slate-700 font-medium mb-2">
+                <label htmlFor="onboarding-mentor-organization" className="block text-slate-700 font-medium mb-2">
                   <Briefcase className="inline w-5 h-5 mr-2" />
                   Organization
                 </label>
-                <input
+                <input id="onboarding-mentor-organization"
                   type="text"
                   value={formData.organization}
                   onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
@@ -140,10 +140,10 @@ export default function MentorOnboardingPage() {
                 />
               </div>
               <div>
-                <label className="block text-slate-700 font-medium mb-2">
+                <label htmlFor="onboarding-mentor-years-of-experience" className="block text-slate-700 font-medium mb-2">
                   Years of Experience *
                 </label>
-                <input
+                <input id="onboarding-mentor-years-of-experience"
                   type="number"
                   required
                   min="0"
@@ -157,11 +157,11 @@ export default function MentorOnboardingPage() {
 
             {/* Specialization */}
             <div>
-              <label className="block text-slate-700 font-medium mb-2">
+              <label htmlFor="onboarding-mentor-specialization" className="block text-slate-700 font-medium mb-2">
                 Specialization *
               </label>
               <div className="flex gap-2 mb-3">
-                <input
+                <input id="onboarding-mentor-specialization"
                   type="text"
                   value={specializationInput}
                   onChange={(e) => setSpecializationInput(e.target.value)}
@@ -198,10 +198,10 @@ export default function MentorOnboardingPage() {
 
             {/* Bio */}
             <div>
-              <label className="block text-slate-700 font-medium mb-2">
+              <label htmlFor="onboarding-mentor-professional-bio" className="block text-slate-700 font-medium mb-2">
                 Professional Bio
               </label>
-              <textarea
+              <textarea id="onboarding-mentor-professional-bio"
                 value={formData.bio}
                 onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
                 rows={4}
@@ -215,11 +215,11 @@ export default function MentorOnboardingPage() {
               <h3 className="text-slate-700 font-medium">Professional Links</h3>
               
               <div>
-                <label className="block text-slate-600 text-sm mb-2">
+                <label htmlFor="onboarding-mentor-linkedin-url" className="block text-slate-600 text-sm mb-2">
                   <Linkedin className="inline w-4 h-4 mr-2" />
                   LinkedIn URL
                 </label>
-                <input
+                <input id="onboarding-mentor-linkedin-url"
                   type="url"
                   value={formData.linkedinUrl}
                   onChange={(e) => setFormData({ ...formData, linkedinUrl: e.target.value })}
@@ -229,11 +229,11 @@ export default function MentorOnboardingPage() {
               </div>
 
               <div>
-                <label className="block text-slate-600 text-sm mb-2">
+                <label htmlFor="onboarding-mentor-github-url" className="block text-slate-600 text-sm mb-2">
                   <Github className="inline w-4 h-4 mr-2" />
                   GitHub URL
                 </label>
-                <input
+                <input id="onboarding-mentor-github-url"
                   type="url"
                   value={formData.githubUrl}
                   onChange={(e) => setFormData({ ...formData, githubUrl: e.target.value })}
@@ -243,11 +243,11 @@ export default function MentorOnboardingPage() {
               </div>
 
               <div>
-                <label className="block text-slate-600 text-sm mb-2">
+                <label htmlFor="onboarding-mentor-portfolio-url" className="block text-slate-600 text-sm mb-2">
                   <Globe className="inline w-4 h-4 mr-2" />
                   Portfolio URL
                 </label>
-                <input
+                <input id="onboarding-mentor-portfolio-url"
                   type="url"
                   value={formData.portfolioUrl}
                   onChange={(e) => setFormData({ ...formData, portfolioUrl: e.target.value })}
@@ -259,11 +259,11 @@ export default function MentorOnboardingPage() {
 
             {/* Mentoring Preferences */}
             <div>
-              <label className="block text-slate-700 font-medium mb-2">
+              <label htmlFor="onboarding-mentor-maximum-mentees" className="block text-slate-700 font-medium mb-2">
                 <Users className="inline w-5 h-5 mr-2" />
                 Maximum Mentees
               </label>
-              <input
+              <input id="onboarding-mentor-maximum-mentees"
                 type="number"
                 min="1"
                 max="500"

@@ -16,6 +16,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { StatusBadge } from '@/components/admin/ui';
+import { formatDate } from '@/lib/utils/datetime';
 
 export interface TaskCardProps {
   id: string;
@@ -124,7 +125,7 @@ export function TaskCard({
               }`}
             >
               <Calendar className="w-4 h-4" />
-              <span>Due {new Date(dueDate).toLocaleDateString()}</span>
+              <span>Due {formatDate(dueDate)}</span>
             </div>
           )}
           {estimatedHours && (
@@ -155,7 +156,7 @@ export function TaskCard({
             {completedAt && (
               <div className="flex items-center gap-2 text-sm text-green-600">
                 <CheckCircle2 className="w-4 h-4" />
-                <span>Completed {new Date(completedAt).toLocaleDateString()}</span>
+                <span>Completed {formatDate(completedAt)}</span>
               </div>
             )}
             {pointsAwarded != null && (

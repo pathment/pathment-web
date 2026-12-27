@@ -14,6 +14,7 @@ import { extractApiErrorMessage } from '@/lib/utils/api-error';
 import { CourseProgressCard } from '@/components/shared/CourseProgressCard';
 import { FrictionPanel } from '@/components/mentee/FrictionPanel';
 import { POOL_WORK_STATUS, poolField as field } from './poolUi';
+import { formatDateTime } from '@/lib/utils/datetime';
 
 /**
  * One piece of qualifying work, in the learner workspace.
@@ -95,7 +96,7 @@ export function PoolTaskDetail({ id }: { id: string }) {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <p className="text-xs font-medium uppercase tracking-wide text-brand-600">{task.pool?.name}</p>
-            <h1 className="mt-1 text-2xl text-slate-900">{task.title}</h1>
+            <h1 className="page-title mt-1 text-slate-900">{task.title}</h1>
             <p className="mt-1 flex flex-wrap gap-x-2 text-sm text-slate-500">
               <span className="capitalize">{task.kind === 'task' ? task.type.replace('_', ' ') : task.kind}</span>
               {!task.required && <><span className="text-slate-300">·</span><span>Optional</span></>}
@@ -171,8 +172,8 @@ export function PoolTaskDetail({ id }: { id: string }) {
           <h2 className="text-base font-semibold text-slate-900">{task.status === 'revision_needed' ? 'Hand in again' : 'Hand in your work'}</h2>
           <div className="mt-4 space-y-4">
             <div>
-              <label className="mb-1 block text-sm font-medium text-slate-700">Notes</label>
-              <textarea value={text} onChange={(e) => setText(e.target.value)} rows={5} className={field} placeholder="What you did, and anything the reviewer should know" />
+              <label htmlFor="pool-task-detail-notes" className="mb-1 block text-sm font-medium text-slate-700">Notes</label>
+              <textarea id="pool-task-detail-notes" value={text} onChange={(e) => setText(e.target.value)} rows={5} className={field} placeholder="What you did, and anything the reviewer should know" />
             </div>
             <div>
               <label className="mb-1 block text-sm font-medium text-slate-700">Links</label>
@@ -191,8 +192,8 @@ export function PoolTaskDetail({ id }: { id: string }) {
               </div>
             </div>
             <div>
-              <label className="mb-1 block text-sm font-medium text-slate-700">Files <span className="font-normal text-slate-400">(up to 5, 10 MB each)</span></label>
-              <input
+              <label htmlFor="pool-task-detail-files-up-to-5" className="mb-1 block text-sm font-medium text-slate-700">Files <span className="font-normal text-slate-400">(up to 5, 10 MB each)</span></label>
+              <input id="pool-task-detail-files-up-to-5"
                 type="file"
                 multiple
                 onChange={(e) => setFiles(Array.from(e.target.files || []).slice(0, 5))}
@@ -217,7 +218,7 @@ export function PoolTaskDetail({ id }: { id: string }) {
           <ol className="mt-4 space-y-4">
             {handIns.map((s) => (
               <li key={s.id} className="rounded-2xl border border-slate-100 bg-slate-50/50 p-4">
-                <p className="text-xs text-slate-400">Version {s.version} · {new Date(s.submittedAt).toLocaleString()}</p>
+                <p className="text-xs text-slate-400">Version {s.version} · {formatDateTime(s.submittedAt)}</p>
                 {s.submissionText && <p className="mt-2 whitespace-pre-wrap text-sm text-slate-700">{s.submissionText}</p>}
                 {(s.submissionUrls?.length > 0 || s.files?.length > 0) && (
                   <div className="mt-2 flex flex-wrap gap-2">

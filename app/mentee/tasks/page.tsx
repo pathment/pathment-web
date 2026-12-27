@@ -1,12 +1,12 @@
 "use client";
 
 import { Suspense, useEffect, useState } from "react";
-import { LearningStat } from "@/components/mentee/LearningStat";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   Clock,
   CheckCircle2,
   FileText,
+  Flag,
   Loader2,
   GraduationCap,
   ClipboardList,
@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useMenteeTasks } from "@/lib/hooks/mentee";
 import { SearchAndFilterBar } from "@/components/admin/ui";
+import { MenteeTaskStats, MenteeTaskViewToggle } from "@/components/mentee/tasks/MenteeTaskChrome";
 import {
   SubmitTaskDrawer,
   type SubmitTaskTarget,
@@ -27,6 +28,8 @@ import { useClan, isHistoricalCohortClan } from "@/lib/context/ClanContext";
 import { useMenteeScope } from "@/lib/hooks/mentee";
 import { PoolWorkList } from "@/components/mentee/pool/PoolQualification";
 import { ProgramPicture } from "@/components/shared/ProgramPicture";
+
+const withCount = (label: string, n?: number) => (n === undefined ? label : `${label} (${n})`);
 
 function MenteeTasksContent() {
   const searchParams = useSearchParams();
@@ -135,8 +138,8 @@ function MenteeTasksContent() {
     <div className="space-y-6">
       {/* Header */}
       <div className="mentee-page-heading">
-        <h1 className="text-slate-900 mb-2">My tasks</h1>
-        <p className="flex items-center gap-2 text-slate-600">
+        <h1 className="page-title text-slate-900 mb-1">My tasks</h1>
+        <p className="flex items-center gap-2 text-sm text-slate-500">
           {!standing && enrollments.length === 1 && enrollments[0].program && (
             <ProgramPicture name={enrollments[0].program.name} src={enrollments[0].program.pictureUrl} size="xs" />
           )}
@@ -192,105 +195,27 @@ function MenteeTasksContent() {
         </div>
       )}
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {[
-          {
-            label: "In progress",
-            value: stats?.inProgress || 0,
-            icon: Clock,
-            tone: 0,
-            status: "in_progress",
-            hint: "Keep your momentum →",
-          },
-          {
-            label: "With your mentor",
-            value: stats?.submitted || 0,
-            icon: FileText,
-            tone: 1,
-            status: "submitted",
-            hint: "Submitted, awaiting feedback →",
-          },
-          {
-            label: "Completed",
-            value: stats?.completed || 0,
-            icon: CheckCircle2,
-            tone: 2,
-            status: "completed",
-            hint: "Revisit your work and feedback →",
-          },
-          {
-            label: "Active tasks",
-            value: activeCount,
-            icon: ClipboardList,
-            tone: 3,
-            status: "all",
-            hint: "Explore your active work →",
-          },
-        ].map((stat) => (
-          <button
-            key={stat.status}
-            type="button"
-            className="text-left rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            onClick={() => {
-              setView(stat.status === "completed" ? "completed" : "active");
-              setFilterStatus(
-                stat.status === "completed" ? "all" : stat.status,
-              );
-            }}
-          >
-            <LearningStat
-              compact
-              label={stat.label}
-              value={loading ? "—" : stat.value}
-              icon={stat.icon}
-              tone={stat.tone as 0 | 1 | 2 | 3}
-              hint={stat.hint}
-            />
-          </button>
-        ))}
-      </div>
+      <MenteeTaskStats
+        loading={loading}
+        stats={[
+          { key: "in_progress", label: "In progress", value: stats?.inProgress || 0, icon: Clock, hint: "Keep your momentum →" },
+          { key: "submitted", label: "With your mentor", value: stats?.submitted || 0, icon: FileText, hint: "Submitted, awaiting feedback →" },
+          { key: "revision_needed", label: "Needs another look", value: stats?.revisionNeeded || 0, icon: Flag, hint: "Put mentor feedback into practice →" },
+        ]}
+        onPick={(key) => {
+          setView("active");
+          setFilterStatus(key);
+        }}
+      />
 
       {/* Active / Completed toggle */}
-      <div className="inline-flex rounded-xl border border-slate-200 bg-card p-1">
-        <button
-          onClick={() => setView("active")}
-          aria-pressed={view === "active"}
-          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-            view === "active"
-              ? "bg-brand-600 text-white shadow-sm"
-              : "text-slate-600 hover:text-brand-600"
-          }`}
-        >
-          <Clock className="w-4 h-4" />
-          Active
-          {loading ? null : (
-            <span
-              className={`text-xs tabular-nums ${view === "active" ? "text-white/80" : "text-slate-400"}`}
-            >
-              {activeCount}
-            </span>
-          )}
-        </button>
-        <button
-          onClick={() => setView("completed")}
-          aria-pressed={view === "completed"}
-          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-            view === "completed"
-              ? "bg-brand-600 text-white shadow-sm"
-              : "text-slate-600 hover:text-brand-600"
-          }`}
-        >
-          <CheckCircle2 className="w-4 h-4" />
-          Completed
-          {loading ? null : (
-            <span
-              className={`text-xs tabular-nums ${view === "completed" ? "text-white/80" : "text-slate-400"}`}
-            >
-              {completedCount}
-            </span>
-          )}
-        </button>
-      </div>
+      <MenteeTaskViewToggle
+        view={view}
+        onChange={setView}
+        activeCount={activeCount}
+        completedCount={completedCount}
+        loading={loading}
+      />
 
       {/* Filters */}
       <SearchAndFilterBar
@@ -307,10 +232,10 @@ function MenteeTasksContent() {
                   onChange: setFilterStatus,
                   options: [
                     { value: "all", label: "All Tasks" },
-                    { value: "assigned", label: "New Tasks" },
-                    { value: "in_progress", label: "In Progress" },
-                    { value: "submitted", label: "Submitted" },
-                    { value: "revision_needed", label: "Needs Revision" },
+                    { value: "assigned", label: withCount("New Tasks", stats?.pending) },
+                    { value: "in_progress", label: withCount("In Progress", stats?.inProgress) },
+                    { value: "submitted", label: withCount("Submitted", stats?.submitted) },
+                    { value: "revision_needed", label: withCount("Needs Revision", stats?.revisionNeeded) },
                   ],
                 },
               ]

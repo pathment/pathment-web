@@ -7,13 +7,13 @@ import {
   GraduationCap,
   UserCheck,
   TrendingDown,
-  Star,
   ExternalLink,
   Loader2,
   Trash2,
   ShieldOff,
   ShieldCheck,
   Pencil,
+  MoreVertical,
 } from 'lucide-react';
 import { EditUserDrawer } from '@/components/admin/EditUserDrawer';
 import { DataTable, DataTableColumn } from '@/components/shared/DataTable';
@@ -23,17 +23,9 @@ import {
   PageHeader,
   SearchAndFilterBar,
 } from '@/components/admin/ui';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { formatDate } from '@/lib/utils/datetime';
 import { Person } from '@/components/shared/Person';
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
 import { useMentorsList, MentorListItem, AcceptingFilter } from '@/lib/hooks/admin/useMentorsList';
 import { mentorApi } from '@/lib/services/mentor-api';
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
@@ -70,14 +62,18 @@ const columns: DataTableColumn<MentorListItem>[] = [
   },
   {
     key: 'mentorProfile' as keyof MentorListItem,
-    label: 'Title / Organization',
+    label: 'Expertise',
     render: (_, row) => {
-      const mp = row.mentorProfile;
+      const about = [row.mentorProfile?.title, row.mentorProfile?.organization].filter(Boolean).join(' · ');
+      const specs = row.specializations ?? [];
+      if (!about && !specs.length) return <span className="text-sm text-slate-400">—</span>;
       return (
-        <div className="min-w-0">
-          <p className="text-sm text-slate-900 truncate">{mp?.title ?? '-'}</p>
-          {mp?.organization && (
-            <p className="text-xs text-slate-500 mt-0.5 truncate">{mp.organization}</p>
+        <div className="min-w-0 max-w-[200px]">
+          {about && <p className="truncate text-sm text-slate-900" title={about}>{about}</p>}
+          {specs.length > 0 && (
+            <p className="truncate text-xs text-slate-500" title={specs.join(', ')}>
+              {specs.slice(0, 2).join(', ')}{specs.length > 2 ? ` +${specs.length - 2}` : ''}
+            </p>
           )}
         </div>
       );
@@ -85,11 +81,11 @@ const columns: DataTableColumn<MentorListItem>[] = [
   },
   {
     key: 'capacity' as keyof MentorListItem,
-    label: 'Capacity',
+    label: 'Mentees',
     render: (_, row) => {
-      const mp = row.mentorProfile;
-      const current = mp?.currentMenteeCount ?? 0;
-      const max = mp?.maxMentees ?? 0;
+      // Counted from the clans they run, like the mentor's own page.
+      const current = row.activeMentees ?? 0;
+      const max = row.mentorProfile?.maxMentees ?? 0;
       const pct = max > 0 ? Math.round((current / max) * 100) : 0;
       return (
         <div className="min-w-[110px]">
@@ -133,33 +129,6 @@ const columns: DataTableColumn<MentorListItem>[] = [
     },
   },
   {
-    key: 'specializations' as keyof MentorListItem,
-    label: 'Specializations',
-    render: (_, row) => {
-      const specs = row.specializations ?? [];
-      if (specs.length === 0) return <span className="text-slate-400 text-sm">—</span>;
-      const visible = specs.slice(0, 2);
-      const remaining = specs.length - visible.length;
-      return (
-        <div className="flex flex-wrap gap-1">
-          {visible.map((s) => (
-            <span
-              key={s}
-              className="px-2 py-0.5 bg-purple-50 text-purple-700 rounded-full text-xs font-medium"
-            >
-              {s}
-            </span>
-          ))}
-          {remaining > 0 && (
-            <span className="px-2 py-0.5 bg-slate-100 text-slate-600 rounded-full text-xs">
-              +{remaining}
-            </span>
-          )}
-        </div>
-      );
-    },
-  },
-  {
     key: 'accepting' as keyof MentorListItem,
     label: 'Status',
     render: (_, row) => {
@@ -179,11 +148,6 @@ const columns: DataTableColumn<MentorListItem>[] = [
     },
   },
   {
-    key: 'activeMentees' as keyof MentorListItem,
-    label: 'Active mentees',
-    render: (_, row) => <span className="text-sm font-medium text-slate-700 tabular-nums">{row.activeMentees ?? 0}</span>,
-  },
-  {
     key: 'lastLoginAt' as keyof MentorListItem,
     label: 'Last active',
     render: (_, row) => <span className="text-sm text-slate-600">{relativeTime(row.lastLoginAt)}</span>,
@@ -195,11 +159,7 @@ const columns: DataTableColumn<MentorListItem>[] = [
     render: (val) =>
       val ? (
         <span className="text-sm text-slate-600">
-          {new Date(val).toLocaleDateString('en-US', {
-            month: 'short',
-            day: 'numeric',
-            year: 'numeric',
-          })}
+          {formatDate(val)}
         </span>
       ) : (
         <span className="text-slate-400">-</span>
@@ -232,8 +192,6 @@ export default function AdminMentorsListPage() {
   const [deleteLoading, setDeleteLoading] = useState<string | null>(null);
   const [suspendLoading, setSuspendLoading] = useState<string | null>(null);
   const [editUser, setEditUser] = useState<MentorListItem | null>(null);
-  const [suspendModalOpen, setSuspendModalOpen] = useState(false);
-  const [suspendRow, setSuspendRow] = useState<MentorListItem | null>(null);
 
   const handleDelete = async (id: string, name: string) => {
     if (!(await confirm({ title: `Remove ${name} from this workspace?`, description: `This removes their workspace access. Their account, records, and access to other workspaces are preserved.`, variant: 'danger', confirmLabel: 'Remove' }))) return;
@@ -249,30 +207,21 @@ export default function AdminMentorsListPage() {
     }
   };
 
-  const handleOpenSuspendModal = (row: MentorListItem) => {
-    setSuspendRow(row);
-    setSuspendModalOpen(true);
-  };
-
-  const handleCloseSuspendModal = () => {
-    setSuspendModalOpen(false);
-    setSuspendRow(null);
-  };
-
-  const handleConfirmSuspend = async () => {
-    if (!suspendRow) return;
-    const isSuspended = suspendRow.status === 'suspended';
-    const name = `${suspendRow.firstName} ${suspendRow.lastName}`;
+  const toggleSuspended = async (row: MentorListItem) => {
+    const isSuspended = row.status === 'suspended';
+    const name = `${row.firstName} ${row.lastName}`;
+    if (!(await confirm(isSuspended
+      ? { title: `Let ${name} back in?`, description: 'They get their access to this workspace back.', confirmLabel: 'Let back in' }
+      : { title: `Suspend ${name}?`, description: 'They lose access to this workspace until you let them back in. Their other workspaces are not affected.', confirmLabel: 'Suspend', variant: 'danger' }))) return;
     try {
-      setSuspendLoading(suspendRow.id);
+      setSuspendLoading(row.id);
       if (isSuspended) {
-        await mentorApi.unsuspendUser(suspendRow.id);
+        await mentorApi.unsuspendUser(row.id);
         toast.success(`${name} has been reactivated in this workspace.`);
       } else {
-        await mentorApi.suspendUser(suspendRow.id);
+        await mentorApi.suspendUser(row.id);
         toast.success(`${name} has been suspended in this workspace.`);
       }
-      handleCloseSuspendModal();
       refetch();
     } catch (err: unknown) {
       toast.error(extractApiErrorMessage(err, `Could not ${isSuspended ? 'unsuspend' : 'suspend'} user`));
@@ -287,67 +236,36 @@ export default function AdminMentorsListPage() {
   ).length;
 
   const atCapacityCount = mentors.filter((m) => {
-    const mp = m.mentorProfile;
-    return mp?.maxMentees ? (mp.currentMenteeCount ?? 0) >= mp.maxMentees : false;
+    const max = m.mentorProfile?.maxMentees;
+    return !!max && (m.activeMentees ?? 0) >= max;
   }).length;
-
-  const avgRating = (() => {
-    const rated = mentors.filter((m) => m.mentorProfile?.avgFeedbackRating);
-    if (!rated.length) return '-';
-    const avg =
-      rated.reduce((s, m) => s + Number(m.mentorProfile!.avgFeedbackRating), 0) / rated.length;
-    return avg.toFixed(1);
-  })();
 
   const actionColumn: DataTableColumn<MentorListItem> = {
     key: 'actions' as keyof MentorListItem,
-    label: 'Actions',
+    label: '',
     align: 'right',
     render: (_, row) => {
       const isSuspended = row.status === 'suspended';
       const name = `${row.firstName} ${row.lastName}`;
       return (
         <div className="flex items-center justify-end gap-2">
-          <Link
-            href={`/admin/mentors/${row.id}`}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-brand-600 hover:bg-brand-50 rounded-lg transition-colors"
-          >
-            <ExternalLink className="w-3.5 h-3.5" />
-            Profile
-          </Link>
-          <button
-            onClick={() => handleOpenSuspendModal(row)}
-            disabled={suspendLoading === row.id}
-            title={isSuspended ? 'Reactivate workspace membership' : 'Suspend workspace membership'}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-colors disabled:opacity-50 ${
-              isSuspended
-                ? 'text-green-700 hover:bg-green-50'
-                : 'text-amber-700 hover:bg-amber-50'
-            }`}
-          >
-            {suspendLoading === row.id
-              ? <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              : isSuspended
-                ? <ShieldCheck className="w-3.5 h-3.5" />
-                : <ShieldOff className="w-3.5 h-3.5" />}
-            {isSuspended ? 'Unsuspend' : 'Suspend'}
-          </button>
-          <button
-            onClick={() => setEditUser(row)}
-            title="View shared account details"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
-          >
-            <Pencil className="w-3.5 h-3.5" />Account
-          </button>
-          <button
-            onClick={() => handleDelete(row.id, name)}
-            disabled={deleteLoading === row.id}
-            title="Remove from workspace"
-            aria-label="Remove workspace membership"
-            className="inline-flex items-center justify-center w-7 h-7 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors disabled:opacity-50"
-          >
-            {deleteLoading === row.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
-          </button>
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              aria-label={`Actions for ${name}`}
+              disabled={suspendLoading === row.id || deleteLoading === row.id}
+              className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 disabled:opacity-50"
+            >
+              {suspendLoading === row.id || deleteLoading === row.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <MoreVertical className="h-4 w-4" />}
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-52">
+              <DropdownMenuItem asChild><Link href={`/admin/mentors/${row.id}`}><ExternalLink />Open profile</Link></DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => setEditUser(row)}><Pencil />Account details</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => toggleSuspended(row)}>
+                {isSuspended ? <ShieldCheck /> : <ShieldOff />}{isSuspended ? 'Let back in' : 'Suspend'}
+              </DropdownMenuItem>
+              <DropdownMenuItem variant="destructive" onSelect={() => handleDelete(row.id, name)}><Trash2 />Remove from workspace</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       );
     },
@@ -357,38 +275,29 @@ export default function AdminMentorsListPage() {
     <div className="space-y-6">
       <PageHeader
         title="Mentors"
-        subtitle="All registered mentors on the platform"
-        backHref="/admin/dashboard"
-        backLabel="Back to Dashboard"
+        subtitle="Everyone mentoring in this workspace."
       />
 
       {/* Stats */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
         <StatsCard
           icon={GraduationCap}
-          label="Total Mentors"
+          label="Mentors"
           value={isLoading ? '-' : pagination.total}
           colorClass="text-purple-600 bg-purple-50"
         />
         <StatsCard
           icon={UserCheck}
-          label="Accepting Now"
+          label="Accepting mentees"
           value={isLoading ? '-' : acceptingCount}
           colorClass="text-green-600 bg-green-50"
           sub="on this page"
         />
         <StatsCard
           icon={TrendingDown}
-          label="At Full Capacity"
+          label="At full capacity"
           value={isLoading ? '-' : atCapacityCount}
           colorClass="text-amber-600 bg-amber-50"
-          sub="on this page"
-        />
-        <StatsCard
-          icon={Star}
-          label="Avg Rating"
-          value={isLoading ? '-' : avgRating}
-          colorClass="text-brand-600 bg-brand-50"
           sub="on this page"
         />
       </div>
@@ -429,32 +338,6 @@ export default function AdminMentorsListPage() {
       />
 
       <TablePagination pagination={pagination} isLoading={isLoading} />
-
-      {/* Suspend/Unsuspend Modal */}
-      <AlertDialog open={suspendModalOpen} onOpenChange={setSuspendModalOpen}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>
-              {suspendRow?.status === 'suspended' ? 'Unsuspend Mentor?' : 'Suspend Mentor?'}
-            </AlertDialogTitle>
-            <AlertDialogDescription>
-              {suspendRow?.status === 'suspended'
-                ? `${suspendRow.firstName} ${suspendRow.lastName} will regain access to this workspace.`
-                : `${suspendRow?.firstName} ${suspendRow?.lastName} will lose access to this workspace. Their other workspaces remain accessible.`}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={suspendLoading === suspendRow?.id}>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={handleConfirmSuspend}
-              disabled={suspendLoading === suspendRow?.id}
-              className={suspendRow?.status === 'suspended' ? 'bg-green-600' : 'bg-red-600'}
-            >
-              {suspendLoading === suspendRow?.id ? 'Processing...' : suspendRow?.status === 'suspended' ? 'Unsuspend' : 'Suspend'}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
 
       {editUser && (
         <EditUserDrawer

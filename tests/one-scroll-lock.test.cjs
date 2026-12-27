@@ -70,7 +70,8 @@ test('every overlay that used to lock still does', () => {
     [path.join('components', 'shared', 'ChangelogMount.tsx'), 'useScrollLock(open)'],
     [path.join('components', 'shared', 'LiveMeetingOverlay.tsx'), 'useScrollLock()'],
     [path.join('components', 'mentor', 'AssignTaskDrawer.tsx'), 'useScrollLock()'],
-    [path.join('components', 'admin', 'certificates', 'TierPreviewGallery.tsx'), 'useScrollLock(open)'],
+    [path.join('components', 'shared', 'Modal.tsx'), 'useScrollLock()'],
+    [path.join('components', 'admin', 'ui', 'ConfirmDialog.tsx'), 'useScrollLock()'],
   ];
   for (const [rel, call] of expected) {
     const src = read(rel);

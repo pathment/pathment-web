@@ -186,10 +186,10 @@ export function MentorFeedbackDrawer({ open, enrollmentId, programName, onClose,
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-900 mb-1.5">
+            <label htmlFor="mentor-feedback-drawer-anything-else-optional" className="block text-sm font-medium text-slate-900 mb-1.5">
               Anything else? <span className="text-slate-400 font-normal">(optional)</span>
             </label>
-            <textarea
+            <textarea id="mentor-feedback-drawer-anything-else-optional"
               value={reviewText}
               onChange={(e) => setReviewText(e.target.value)}
               rows={4}

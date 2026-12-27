@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import { CheckCircle2, AlertTriangle, GraduationCap, History } from 'lucide-react';
+import { CheckCircle2, AlertTriangle, History } from 'lucide-react';
 import { fromPreviousClan, standingLabel, type CourseStanding } from '@/lib/courses/standing';
+import { Modal, cancelButton, primaryButton } from '@/components/shared/Modal';
 import { Avatar } from '@/components/shared/Avatar';
 
 interface Row {
@@ -35,14 +35,6 @@ interface Props {
  * always skipped.
  */
 export function CourseRepeatDialog({ courseTitle, repeat, blocked, clearCount, busy, onAssignAgain, onSkip, onCancel }: Props) {
-  const firstButton = useRef<HTMLButtonElement>(null);
-  useEffect(() => { firstButton.current?.focus(); }, []);
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); onCancel(); } };
-    document.addEventListener('keydown', onKey, true);
-    return () => document.removeEventListener('keydown', onKey, true);
-  }, [onCancel]);
-
   const total = repeat.length + blocked.length;
   const finished = repeat.filter((r) => !fromPreviousClan(r.standing));
   const moved = repeat.filter((r) => fromPreviousClan(r.standing));
@@ -60,22 +52,31 @@ export function CourseRepeatDialog({ courseTitle, repeat, blocked, clearCount, b
   );
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-900/40 p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) onCancel(); }}>
-      <div role="dialog" aria-modal="true" aria-labelledby="course-repeat-title" className="w-full max-w-md rounded-2xl border border-border bg-card p-5 shadow-xl">
-        <div className="flex items-start gap-3">
-          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600 dark:bg-brand-500/10">
-            <GraduationCap className="h-5 w-5" />
-          </span>
-          <div className="min-w-0">
-            <h2 id="course-repeat-title" className="text-base font-semibold text-slate-900">
-              {total === 1 ? 'This mentee already has this course' : `${total} mentees already have this course`}
-            </h2>
-            <p className="mt-0.5 truncate text-sm text-slate-500">{courseTitle}</p>
-          </div>
-        </div>
-
+    <Modal
+      title={total === 1 ? 'This mentee already has this course' : `${total} mentees already have this course`}
+      subtitle={courseTitle}
+      onClose={onCancel}
+      busy={busy}
+      footer={
+        <>
+          <button type="button" onClick={onCancel} disabled={busy} className={cancelButton}>Cancel</button>
+          {others > 0 && (
+            <button autoFocus={!repeat.length} type="button" onClick={onSkip} disabled={busy}
+              className="rounded-xl border border-brand-200 bg-brand-50 px-4 py-2 text-sm font-medium text-brand-700 hover:bg-brand-100 disabled:opacity-50">
+              Skip them, assign {others} other{others === 1 ? '' : 's'}
+            </button>
+          )}
+          {repeat.length > 0 && (
+            <button autoFocus type="button" onClick={onAssignAgain} disabled={busy} className={primaryButton}>
+              {finished.length ? 'Assign again anyway' : 'Assign in this clan'}
+            </button>
+          )}
+        </>
+      }
+    >
+      <div className="space-y-4">
         {moved.length > 0 && (
-          <div className="mt-4">
+          <div>
             <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Already assigned in another clan</p>
             <ul className="mt-1 rounded-lg border border-border">{moved.map((r) => rowOf(r, History, 'text-amber-600'))}</ul>
             <p className="mt-1.5 text-xs text-slate-500">
@@ -84,7 +85,7 @@ export function CourseRepeatDialog({ courseTitle, repeat, blocked, clearCount, b
           </div>
         )}
         {finished.length > 0 && (
-          <div className="mt-4">
+          <div>
             <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Already completed</p>
             <ul className="mt-1 rounded-lg border border-border">{finished.map((r) => rowOf(r, CheckCircle2, 'text-emerald-600'))}</ul>
             <p className="mt-1.5 text-xs text-slate-500">
@@ -93,7 +94,7 @@ export function CourseRepeatDialog({ courseTitle, repeat, blocked, clearCount, b
           </div>
         )}
         {blocked.length > 0 && (
-          <div className="mt-4">
+          <div>
             <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Can&apos;t be assigned again</p>
             <ul className="mt-1 rounded-lg border border-border">{blocked.map((r) => rowOf(r, AlertTriangle, 'text-amber-600'))}</ul>
             <p className="mt-1.5 text-xs text-slate-500">
@@ -101,26 +102,7 @@ export function CourseRepeatDialog({ courseTitle, repeat, blocked, clearCount, b
             </p>
           </div>
         )}
-
-        <div className="mt-5 flex flex-wrap justify-end gap-2">
-          <button type="button" onClick={onCancel} disabled={busy}
-            className="rounded-lg border border-slate-200 bg-card px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50">
-            Cancel
-          </button>
-          {others > 0 && (
-            <button ref={repeat.length ? undefined : firstButton} type="button" onClick={onSkip} disabled={busy}
-              className="rounded-lg border border-brand-200 bg-brand-50 px-3 py-2 text-sm font-medium text-brand-700 hover:bg-brand-100 disabled:opacity-50">
-              Skip them, assign {others} other{others === 1 ? '' : 's'}
-            </button>
-          )}
-          {repeat.length > 0 && (
-            <button ref={firstButton} type="button" onClick={onAssignAgain} disabled={busy}
-              className="rounded-lg bg-brand-600 px-3 py-2 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-50">
-              {finished.length ? 'Assign again anyway' : 'Assign in this clan'}
-            </button>
-          )}
-        </div>
       </div>
-    </div>
+    </Modal>
   );
 }

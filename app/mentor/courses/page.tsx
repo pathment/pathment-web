@@ -21,7 +21,7 @@ export default function MentorCoursesPage() {
 
   if (!connected) {
     return (
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6">
+      <div>
         <div className="rounded-2xl border border-dashed border-slate-200 p-12 text-center">
           <GraduationCap className="w-10 h-10 text-slate-300 mx-auto mb-3" />
           <p className="text-slate-900 font-medium">Courses aren&apos;t connected</p>
@@ -32,13 +32,11 @@ export default function MentorCoursesPage() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6">
+    <div>
       <div className="flex items-start justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900 flex items-center gap-2">
-            <GraduationCap className="w-6 h-6 text-brand-600" /> Courses
-          </h1>
-          <p className="text-sm text-slate-500 mt-1 max-w-2xl">
+          <h1 className="page-title text-slate-900 mb-1">Courses</h1>
+          <p className="text-sm text-slate-500 max-w-2xl">
             Edorax courses available to {status.organizationName || 'your workspace'}. Assign one to a mentee as a
             task. They&apos;re enrolled right away and their progress shows up on the task.
           </p>

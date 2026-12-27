@@ -200,12 +200,12 @@ export default function AdminMeetings() {
         <h3 className="text-sm font-semibold text-slate-900 inline-flex items-center gap-1.5"><Plus className="w-4 h-4" />Schedule a meeting</h3>
         <div className="grid sm:grid-cols-2 gap-3">
           <div className="sm:col-span-2">
-            <label className="block text-xs font-medium text-slate-600 mb-1">Title</label>
-            <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Monthly all-hands" className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <label htmlFor="admin-meetings-title" className="block text-xs font-medium text-slate-600 mb-1">Title</label>
+            <input id="admin-meetings-title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Monthly all-hands" className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-xs font-medium text-slate-600 mb-1">Description <span className="text-slate-400 font-normal">(optional)</span></label>
-            <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} placeholder="What's this about?" className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-card resize-none focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <label htmlFor="admin-meetings-description-optional" className="block text-xs font-medium text-slate-600 mb-1">Description <span className="text-slate-400 font-normal">(optional)</span></label>
+            <textarea id="admin-meetings-description-optional" value={description} onChange={(e) => setDescription(e.target.value)} rows={2} placeholder="What's this about?" className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-card resize-none focus:outline-none focus:ring-2 focus:ring-brand-500" />
           </div>
           <div>
             <label className="block text-xs font-medium text-slate-600 mb-1">Audience</label>
@@ -227,13 +227,13 @@ export default function AdminMeetings() {
             <SelectMenu value={clanId} onChange={setClanId} options={clanOptions} placeholder={needsClan ? 'Pick a clan' : 'Not needed'} ariaLabel="Clan" />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">Date</label>
-            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <label htmlFor="admin-meetings-date" className="block text-xs font-medium text-slate-600 mb-1">Date</label>
+            <input id="admin-meetings-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Time</label>
-              <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              <label htmlFor="admin-meetings-time" className="block text-xs font-medium text-slate-600 mb-1">Time</label>
+              <input id="admin-meetings-time" type="time" value={time} onChange={(e) => setTime(e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" />
             </div>
             <div>
               <label className="block text-xs font-medium text-slate-600 mb-1">Duration</label>

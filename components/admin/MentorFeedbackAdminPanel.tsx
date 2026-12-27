@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Loader2, MessageSquareHeart, Star, ThumbsUp } from 'lucide-react';
 import { programReviewApi } from '@/lib/services/program-review-api';
+import { formatDate } from '@/lib/utils/datetime';
 
 interface AdminReview {
   id: string;
@@ -87,7 +88,7 @@ export function MentorFeedbackAdminPanel({ mentorId }: { mentorId: string }) {
             {data.reviews.map((r) => (
               <div key={r.id} className="px-6 py-3">
                 <div className="flex items-center justify-between gap-2 mb-1">
-                  <span className="text-xs text-slate-400">{r.program?.name ?? 'Program'} · {new Date(r.createdAt).toLocaleDateString()}</span>
+                  <span className="text-xs text-slate-400">{r.program?.name ?? 'Program'} · {formatDate(r.createdAt)}</span>
                   <span className="inline-flex items-center gap-1 text-xs text-slate-600">
                     <Star className="w-3 h-3 fill-amber-400 text-amber-400" />{r.rating.toFixed(1)}
                   </span>
