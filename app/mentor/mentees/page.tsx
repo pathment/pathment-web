@@ -1,13 +1,14 @@
 'use client';
 import { Avatar } from '@/components/shared/Avatar';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useClan, isHistoricalMentorScope } from '@/lib/context/ClanContext';
 import { usePathname, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Suspense } from 'react';
-import { Loader2, Search, Users, Inbox, ListPlus } from 'lucide-react';
+import { Loader2, Search, Users, Inbox, ListPlus, UserPlus } from 'lucide-react';
 import { useMentorCohort } from '@/lib/hooks/mentor';
+import { clanApi } from '@/lib/services/clan-api';
 import {
   needsMentorAttention,
   mentorAttentionReason,
@@ -43,6 +44,18 @@ function MentorMentees() {
   const activeClan = mentoredClans.find((c) => c.id === activeClanId) ?? null;
   const activeClanName = activeClan?.name ?? null;
   const historical = isHistoricalMentorScope(mentoredClans, activeClanId);
+  // Adding people lives on Clan team. The button only shows to someone who may.
+  const [canAddTo, setCanAddTo] = useState<string | null>(null);
+  const canAdd = !!activeClan && canAddTo === activeClan.id;
+  useEffect(() => {
+    const id = activeClan?.id;
+    if (!id) return;
+    let live = true;
+    clanApi.myClanAccess(id)
+      .then((r: any) => { if (live) setCanAddTo(r.data?.canAddMentees ? id : null); }) // eslint-disable-line @typescript-eslint/no-explicit-any
+      .catch(() => {});
+    return () => { live = false; };
+  }, [activeClan?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const [search, setSearch] = useState('');
   const requestedFilter = params.get('filter');
   const filter: Filter = [
@@ -138,6 +151,14 @@ function MentorMentees() {
               : 'Your cohort across all your clans.'}
           </p>
         </div>
+        {canAdd && !historical && (
+          <Link
+            href="/mentor/clan-team?add=mentees"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-brand-700"
+          >
+            <UserPlus className="w-4 h-4" /> Add mentees
+          </Link>
+        )}
       </div>
 
       {/* Inactive mentees: suggested-to-pause queue + currently paused list. */}

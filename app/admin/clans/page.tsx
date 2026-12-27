@@ -20,6 +20,7 @@ import { ClanAudienceField } from '@/components/shared/clan-suggest/ClanAudience
 import { audienceFromTags, setAudienceTags, type Audience } from '@/lib/clans/suggest';
 import { useAdminClanPublicJoin, useAdminClans, type Clan, type ClanMembershipRow } from '@/lib/hooks/admin';
 import { CLAN_PAGE_SIZES, type ClanDirectoryFilters } from '@/lib/hooks/admin/useAdminClans';
+import { extractApiErrorMessage } from '@/lib/utils/api-error';
 import { clanApi } from '@/lib/services/clan-api';
 import { programsApi } from '@/lib/services/program-api';
 import { mentorApi } from '@/lib/services/mentor-api';
@@ -184,6 +185,9 @@ function ClanDrawer({ clanId, mentors, mentees, onClose, onChanged }: {
   const [pickResults, setPickResults] = useState<Person[]>([]);
   const [searching, setSearching] = useState(false);
   const [picked, setPicked] = useState<Person | null>(null);
+  /** The search that finished and found nobody, so the box can say so. */
+  const [noMatchFor, setNoMatchFor] = useState<string | null>(null);
+  const foundNobody = !!noMatchFor && !searching && noMatchFor === pickQuery.trim();
 
   const load = async () => {
     setLoading(true);
@@ -247,15 +251,20 @@ function ClanDrawer({ clanId, mentors, mentees, onClose, onChanged }: {
       setSearching(true);
       const req = role === 'mentee' ? clanApi.availableMembers(clanId, q) : clanApi.candidates(clanId, q);
       req
-        .then((r: any) => { if (alive) setPickResults((r.data?.people || []).map((p: any) => ({
-          id: p.id,
-          firstName: p.firstName ?? (p.name || '').split(' ')[0] ?? '',
-          lastName: p.lastName ?? (p.name || '').split(' ').slice(1).join(' '),
-          email: p.email, role: p.role,
-          placedClanId: p.placedClanId ?? null, placedClanName: p.placedClanName ?? null,
-          blockedReason: p.blockedReason ?? null,
-        }))); })
-        .catch(() => { if (alive) setPickResults([]); })
+        .then((r: any) => {
+          if (!alive) return;
+          const people = r.data?.people || [];
+          setNoMatchFor(people.length ? null : q);
+          setPickResults(people.map((p: any) => ({
+            id: p.id,
+            firstName: p.firstName ?? (p.name || '').split(' ')[0] ?? '',
+            lastName: p.lastName ?? (p.name || '').split(' ').slice(1).join(' '),
+            email: p.email, role: p.role,
+            placedClanId: p.placedClanId ?? null, placedClanName: p.placedClanName ?? null,
+            blockedReason: p.blockedReason ?? null,
+          })));
+        })
+        .catch(() => { if (alive) { setPickResults([]); toast.error('Could not search. Try again.'); } })
         .finally(() => { if (alive) setSearching(false); });
     }, 250);
     return () => { alive = false; clearTimeout(t); };
@@ -270,6 +279,17 @@ function ClanDrawer({ clanId, mentors, mentees, onClose, onChanged }: {
       setPicked(null); setPickQuery(''); setPickResults([]);
       await load(); onChanged();
     } catch (e: any) { toast.error(e?.response?.data?.message || 'Could not add member'); }
+    finally { setBusy(false); }
+  };
+
+  /** Someone with no account cannot be added, only invited. The invite places them here. */
+  const invite = async (email: string) => {
+    try {
+      setBusy(true);
+      await clanApi.inviteToClan(clanId, email);
+      toast.success(`Invite sent to ${email}`);
+      setPickQuery('');
+    } catch (e) { toast.error(extractApiErrorMessage(e, 'Could not send the invite')); }
     finally { setBusy(false); }
   };
 
@@ -289,6 +309,11 @@ function ClanDrawer({ clanId, mentors, mentees, onClose, onChanged }: {
   const loadDeletionPreview = useCallback(() => clanApi.deletionPreview(clanId), [clanId]);
 
   const allMembers = clan?.memberships ?? [];
+  // Why a search came back empty: they are here already, or they need an invite.
+  const alreadyHere = !!noMatchFor && allMembers.some((m) =>
+    m.user?.email?.toLowerCase() === noMatchFor.toLowerCase()
+    && (role !== 'mentee' || m.role === 'mentee'));
+  const canInvite = role === 'mentee' && !!noMatchFor && /^\S+@\S+\.\S+$/.test(noMatchFor);
   const mentorCount = allMembers.filter((m) => m.role.includes('mentor')).length;
   const menteeCount = allMembers.length - mentorCount;
   const byRole = memberRole === 'all'
@@ -477,6 +502,24 @@ function ClanDrawer({ clanId, mentors, mentees, onClose, onChanged }: {
                               </button>
                               );
                             })}
+                          </div>
+                        )}
+                        {foundNobody && (
+                          <div className="absolute z-20 mt-1 w-full rounded-lg border border-slate-200 bg-card px-3 py-2 text-sm shadow-lg dark:shadow-[0_8px_30px_rgba(0,0,0,0.5)]">
+                            {alreadyHere ? (
+                              <p className="text-slate-600">{noMatchFor} is already in this clan.</p>
+                            ) : (
+                              <>
+                                <p className="text-slate-600">Nobody to add matches &ldquo;{noMatchFor}&rdquo;.</p>
+                                {canInvite ? (
+                                  <button onClick={() => invite(noMatchFor)} disabled={busy} className="mt-1 text-left font-medium text-brand-600 hover:text-brand-700 disabled:opacity-50">
+                                    Invite {noMatchFor} to this clan as a mentee
+                                  </button>
+                                ) : role === 'mentee' && (
+                                  <p className="mt-1 text-xs text-slate-400">New here? Type their full email to invite them.</p>
+                                )}
+                              </>
+                            )}
                           </div>
                         )}
                       </div>
