@@ -7,6 +7,9 @@ import { apiClient } from '@/lib/services/api-client';
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
 import { ArrowRight, Loader2, Award, Briefcase, Globe, Github, Linkedin, Users } from 'lucide-react';
 import { toast } from 'sonner';
+import { useSessionDraft } from '@/lib/hooks/useSessionDraft';
+import { withTyped } from '@/lib/utils/typed-list';
+import { workspacePath } from '@/lib/services/workspace-scope';
 
 export default function MentorOnboardingPage() {
   const router = useRouter();
@@ -26,6 +29,8 @@ export default function MentorOnboardingPage() {
   });
 
   const [specializationInput, setSpecializationInput] = useState('');
+  // Kept until setup is finished, so going back a step does not empty the form.
+  useSessionDraft(user ? `onboarding:${user.id}` : null, formData, setFormData);
 
   const menteeLevels = ['beginner', 'intermediate', 'advanced', 'all'];
 
@@ -60,7 +65,12 @@ export default function MentorOnboardingPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (formData.specialization.length === 0) {
+    // Something typed but not added yet still counts.
+    const profile = { ...formData, specialization: withTyped(formData.specialization, specializationInput) };
+    setFormData(profile);
+    setSpecializationInput('');
+
+    if (profile.specialization.length === 0) {
       toast.error('Please add at least one specialization');
       return;
     }
@@ -73,13 +83,13 @@ export default function MentorOnboardingPage() {
     setLoading(true);
     try {
       await apiClient.post('/profile/complete-mentor', {
-        ...formData,
+        ...profile,
         yearsOfExperience: parseInt(formData.yearsOfExperience) || 0,
         maxMentees: parseInt(formData.maxMentees) || 100
       });
       toast.success('Profile saved - let\'s add your skills.');
       if (updateUser) updateUser({ ...user, onboardingStep: 1 });
-      router.push('/onboarding/skills');
+      router.push(workspacePath('/onboarding/skills'));
     } catch (error: unknown) {
       toast.error(extractApiErrorMessage(error, 'Could not save your profile'));
     } finally {
@@ -166,7 +176,7 @@ export default function MentorOnboardingPage() {
                   value={specializationInput}
                   onChange={(e) => setSpecializationInput(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addSpecialization())}
-                  className="flex-1 px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  className="min-w-0 flex-1 px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
                   placeholder="e.g., Full-Stack Development, DevOps, Machine Learning"
                 />
                 <button
@@ -186,6 +196,7 @@ export default function MentorOnboardingPage() {
                     {spec}
                     <button
                       type="button"
+                      aria-label={`Remove ${spec}`}
                       onClick={() => removeSpecialization(spec)}
                       className="text-brand-500 hover:text-brand-700"
                     >

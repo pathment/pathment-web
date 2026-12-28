@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./status-dark.css";
 @plugin "@tailwindcss/typography";
 
 /* Evidence drawers may contain pasted code, tables, or long unbroken URLs.
@@ -18,7 +19,8 @@
   word-break: break-word;
 }
 
-@custom-variant dark (&:is(.dark *));
+/* Public pages have one, light look (public-appearance.css), so dark: does not apply there. */
+@custom-variant dark (&:is(.dark *):not(:where([data-public-appearance] *)));
 
 :root {
   color-scheme: light;
@@ -607,6 +609,8 @@ input[type="number"].points-input-enabled {
   padding: 0.5rem 0.75rem;
   font-size: 0.875rem;
 }
+/* iOS zooms the page into a field with text under 16px. */
+@media (max-width: 639px) { .pf-wrap .PhoneInputInput { font-size: 1rem; } }
 .pf-wrap .PhoneInputCountryIcon { width: 1.4em; height: 1em; box-shadow: none; }
 .pf-wrap .PhoneInputCountryIconImg { display: block; }
 

@@ -8,10 +8,10 @@ import { Mail, Lock, User, ArrowRight, CheckCircle2, AlertCircle, Loader2, Eye, 
 import { toast } from 'sonner';
 import { apiClient } from '@/lib/services/api-client';
 import { apiConfig } from '@/lib/config/api';
-import { extractApiErrorMessage } from '@/lib/utils/api-error';
+import { extractApiErrorMessage, isOffline, OFFLINE_MESSAGE } from '@/lib/utils/api-error';
 import { validatePassword } from '@/lib/utils/validation';
 import { PasswordRequirements } from '@/components/shared/PasswordRequirements';
-import { workspacePath, workspaceSlugFromPathname } from '@/lib/services/workspace-scope';
+import { workspaceLandingPath, workspacePath, workspaceSlugFromPathname } from '@/lib/services/workspace-scope';
 import { OrganizationSignup } from '@/components/auth/OrganizationSignup';
 import { ProgramPicture } from '@/components/shared/ProgramPicture';
 
@@ -42,7 +42,7 @@ export default function RegisterPage() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const { register, user, isLoading, refreshUser } = useAuth();
+  const { register, login, user, isLoading, refreshUser } = useAuth();
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -218,17 +218,18 @@ export default function RegisterPage() {
       };
       const result = await register(payload);
       setShowSuccess(true);
+      const joinPath = clanJoinSlug ? result?.clanJoin?.joinPath || joinReturnPath : '';
 
-      if (clanJoinSlug) {
-        const next = result?.clanJoin?.joinPath || joinReturnPath;
-        toast.success('Account created! Log in to continue joining the clan.');
-        setTimeout(() => router.push(scopedPath(`/login?next=${encodeURIComponent(next)}`)), 1500);
-      } else {
-        toast.success('Account created! You can now log in.');
-        setTimeout(() => router.push(scopedPath('/login')), 1500);
+      // They have just chosen this password, so they are not asked for it again.
+      const signedIn = await login({ email: formData.email, password: formData.password }).catch(() => null);
+      if (signedIn?.user) {
+        router.replace(scopedPath(joinPath || workspaceLandingPath(signedIn.user)));
+        return;
       }
+      toast.success('Account created! You can now log in.');
+      router.push(scopedPath(joinPath ? `/login?next=${encodeURIComponent(joinPath)}` : '/login'));
     } catch (err: unknown) {
-      const message = extractApiErrorMessage(err, 'Registration failed');
+      const message = isOffline(err) ? OFFLINE_MESSAGE : extractApiErrorMessage(err, 'Registration failed');
       toast.error(message);
       setErrors({ general: message });
     } finally {
@@ -246,7 +247,7 @@ export default function RegisterPage() {
       <div className="text-center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={registrationLogo} alt={organizationName ? `${organizationName} logo` : 'Pathment'} className="inline-block h-14 w-14 rounded-2xl object-cover shadow-sm mb-4" />
-        <p className="mb-2 text-xs font-semibold uppercase tracking-[.16em] text-brand-700">{registrationName ? `Invited by ${registrationName}` : 'Secure invitation'}</p>
+        <p className="mb-2 text-xs font-semibold uppercase tracking-[.16em] text-brand-700">{clanJoinDetails ? 'Join a clan' : registrationName ? `Invited by ${registrationName}` : 'Secure invitation'}</p>
         <h1 className="text-brand-900 mb-2">{registrationName ? `Join ${registrationName}` : 'Create your Pathment account'}</h1>
         <p className="text-slate-600">
           {clanJoinSlug ? 'Create your account to continue your clan request.' : 'Set up your account with this verified organization invitation.'}
@@ -275,7 +276,7 @@ export default function RegisterPage() {
               <p className="text-brand-900 text-sm">
                 {organizationName ? <>Invitation from <span className="font-semibold">{organizationName}</span></> : <>You are invited as <span className="font-semibold capitalize">{inviteDetails.role}</span></>}
               </p>
-              <p className="text-brand-700 text-sm mt-1">Joining as <span className="font-medium capitalize">{inviteDetails.role}</span> · {inviteDetails.email}</p>
+              <p className="text-brand-700 text-sm mt-1 wrap-anywhere">Joining as <span className="font-medium capitalize">{inviteDetails.role}</span> · {inviteDetails.email}</p>
               {(inviteDetails.program || inviteDetails.clan) && (
                 <p className="text-brand-700 text-sm mt-1">
                   {inviteDetails.role === 'mentor' ? 'Mentoring' : 'Joining'}
@@ -315,7 +316,7 @@ export default function RegisterPage() {
                 {clanJoinDetails.program ? <> in <span className="font-semibold">{clanJoinDetails.program.name}</span></> : null}
               </p>
               <p className="text-brand-700 text-sm mt-1">
-                After you create your account and log in, you&apos;ll send a join request for Lead Mentor approval.
+                Next, you&apos;ll send a join request for the Lead Mentor to approve.
               </p>
             </div>
           </div>
@@ -327,7 +328,7 @@ export default function RegisterPage() {
             <div>
               <p className="text-green-900">Account created successfully!</p>
               <p className="text-green-700 text-sm mt-1">
-                {clanJoinSlug ? 'Redirecting to login to continue joining…' : 'Redirecting to login...'}
+                {clanJoinSlug ? 'Taking you back to your clan request…' : 'Opening your workspace…'}
               </p>
             </div>
           </div>

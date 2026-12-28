@@ -5,7 +5,9 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useMutation } from '@tanstack/react-query';
 import { CircleCheck, Eye, EyeOff, KeyRound, Loader2, ShieldAlert } from 'lucide-react';
 import { platformApi, type ActivationInfo } from '@/lib/services/platform-api';
-import { extractApiErrorMessage } from '@/lib/utils/api-error';
+import { extractApiErrorMessage, getErrorCode } from '@/lib/utils/api-error';
+import { validatePassword } from '@/lib/utils/validation';
+import { PasswordRequirements } from '@/components/shared/PasswordRequirements';
 
 /**
  * Workspace-owner activation - the public page the provisioning email points
@@ -13,6 +15,8 @@ import { extractApiErrorMessage } from '@/lib/utils/api-error';
  * password, then continue to the normal workspace login (2FA and session
  * rules apply there unchanged - this page never mints a session).
  */
+const INCOMPLETE = 'This activation link is incomplete. Open the link from your email again.';
+
 function ActivateInner() {
   const params = useSearchParams();
   const router = useRouter();
@@ -32,7 +36,7 @@ function ActivateInner() {
     let cancelled = false;
     platformApi.activation.validate(token)
       .then((valid) => { if (!cancelled) setInfo(valid); })
-      .catch((error) => { if (!cancelled) setInvalid(extractApiErrorMessage(error, 'This activation link is invalid or has expired.')); });
+      .catch((error) => { if (!cancelled) setInvalid(getErrorCode(error) === 'VALIDATION_ERROR' ? INCOMPLETE : extractApiErrorMessage(error, 'This activation link is invalid or has expired.')); });
     return () => { cancelled = true; };
   }, [token]);
 
@@ -42,7 +46,7 @@ function ActivateInner() {
   });
 
   const mismatch = confirm.length > 0 && password !== confirm;
-  const ready = password.length >= 8 && password === confirm;
+  const ready = validatePassword(password).valid && password === confirm;
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-background px-4 py-12">
@@ -61,7 +65,7 @@ function ActivateInner() {
                 <ShieldAlert className="h-6 w-6" aria-hidden />
               </span>
               <p className="mt-4 text-sm font-medium">This link no longer works</p>
-              <p className="mt-1 text-sm text-muted-foreground">{invalid || 'This activation link is incomplete. Open the link from your email again.'}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{invalid || INCOMPLETE}</p>
               <p className="mt-4 text-xs text-muted-foreground">Ask the person who set up your workspace to send a fresh activation link.</p>
             </div>
           ) : done ? (
@@ -107,8 +111,8 @@ function ActivateInner() {
                     {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </span>
-                <span className="mt-1 block text-[11px] text-muted-foreground">At least 8 characters.</span>
               </label>
+              <PasswordRequirements password={password} />
 
               <label className="mt-3 block">
                 <span className="text-xs font-medium">Confirm password</span>

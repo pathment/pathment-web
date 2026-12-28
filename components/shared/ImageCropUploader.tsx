@@ -40,6 +40,8 @@ export interface ImageCropUploaderProps {
   description?: string;
   /** Required mode (e.g. onboarding): no close / cancel — must upload. */
   required?: boolean;
+  /** Required mode: the way out, beside the save button. */
+  wayOut?: React.ReactNode;
   /** Circle for people/clan; rectangle for org logos. Default: circle. */
   shape?: ImageCropShape;
   /**
@@ -80,6 +82,7 @@ export function ImageCropUploader({
   title = 'Upload image',
   description = 'PNG or JPG, up to 5 MB. Drag to reposition, slide to zoom.',
   required = false,
+  wayOut,
   shape = 'circle',
   aspectRatio = 2,
   accept = ACCEPT,
@@ -434,7 +437,8 @@ export function ImageCropUploader({
           }}
         />
 
-        <div className="mt-6 flex justify-end gap-2">
+        <div className="mt-6 flex items-center justify-end gap-2">
+          {required && wayOut && <div className="mr-auto">{wayOut}</div>}
           {!required && (
             <button
               type="button"

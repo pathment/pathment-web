@@ -7,6 +7,7 @@ import { apiClient } from '@/lib/services/api-client';
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
 import { ArrowRight, Loader2, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
+import { workspacePath } from '@/lib/services/workspace-scope';
 import { SkillsTab } from '@/components/settings/SkillsTab';
 
 /**
@@ -26,8 +27,10 @@ export default function SkillsOnboardingPage() {
       // Skills are already persisted by SkillsTab's auto-save; this just advances onboarding.
       await apiClient.post('/profile/skip-skills', {});
       if (updateUser) updateUser({ ...user, onboardingStep: 2, profileCompleted: true });
-      toast.success('Welcome to Pathment!');
-      router.push(user?.profilePictureUrl ? `/${user.role}/dashboard` : '/onboarding/photo');
+      try { sessionStorage.removeItem(`onboarding:${user?.id}`); } catch { /* no storage */ }
+      // The welcome waits for the photo when there is one to add.
+      if (user?.profilePictureUrl) toast.success('Welcome to Pathment!');
+      router.push(workspacePath(user?.profilePictureUrl ? `/${user.role}/dashboard` : '/onboarding/photo'));
     } catch (error: unknown) {
       toast.error(extractApiErrorMessage(error, 'Could not finish setup'));
       setFinishing(false);

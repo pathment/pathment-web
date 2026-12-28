@@ -252,11 +252,6 @@
 :root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) .bg-brand-100 { background-color: #20493f; }
 :root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) .border-brand-200,
 :root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) .border-brand-300 { border-color: #356658; }
-:root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) .bg-amber-50 { background-color: #302616; }
-:root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) .bg-amber-100 { background-color: #3d301b; }
-:root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) .text-amber-700,
-:root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) .text-amber-800 { color: #e9c181; }
-:root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) .border-amber-200 { border-color: #665133; }
 .mentor-inbox .conversation-list > div:first-child > div:first-child { flex-wrap: wrap; }
 .mentor-inbox .conversation-list > div:first-child > div:first-child > div:first-child { min-width: 120px; }
 

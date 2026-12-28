@@ -158,7 +158,7 @@ export function ProgramCompletionPanel({
               <div className="rounded-2xl bg-slate-50 p-4">
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">What happens next</p>
                 <ul className="mt-3 space-y-2 text-sm text-slate-700">
-                  {['Final performance is calculated through the selected date.', 'Cohort clans and their past work become read-only.', 'Future cohort reviews are stopped; existing history remains available.'].map((item) => <li key={item} className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />{item}</li>)}
+                  {['Final performance is calculated through the selected date.', 'Cohort clans and their past work become read-only.', 'Future clan reviews are stopped; existing history remains available.'].map((item) => <li key={item} className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />{item}</li>)}
                 </ul>
               </div>
 

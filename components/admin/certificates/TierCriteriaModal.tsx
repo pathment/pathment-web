@@ -378,7 +378,7 @@ export function TierCriteriaModal({ isOpen, editingTier, onClose, onSave }: Tier
                 <div className="flex items-center justify-between">
                   <label className="text-[11px] font-semibold text-muted-foreground">
                     Min Attendance %
-                    <span className="ml-1 text-[11px] font-normal text-muted-foreground/60">(cohort reviews)</span>
+                    <span className="ml-1 text-[11px] font-normal text-muted-foreground/60">(clan reviews)</span>
                   </label>
                   <label className="relative inline-flex items-center cursor-pointer">
                     <input

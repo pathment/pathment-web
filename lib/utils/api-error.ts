@@ -71,6 +71,12 @@ export const extractApiErrorMessage = (error: any, fallback = 'Something went wr
   return fallback;
 };
 
+/** The request never reached the server: no connection, or the server is down. */
+export const isOffline = (error: any): boolean => // eslint-disable-line @typescript-eslint/no-explicit-any
+  Boolean(error?.isAxiosError && !error.response) || error?.code === 'ERR_NETWORK';
+
+export const OFFLINE_MESSAGE = 'We could not reach Pathment. Check your connection and try again.';
+
 /** Format a seconds count as a friendly "1m 20s" / "45s" / "2m". */
 export const formatRetryAfter = (sec: number): string => {
   const s = Math.max(0, Math.ceil(sec));

@@ -19,6 +19,10 @@ export interface ProfileImageUploaderProps {
   /** Required mode (onboarding gate): no close/skip, must upload to proceed. */
   required?: boolean;
   title?: string;
+  /** Why the photo is wanted, before the rules about the file. */
+  reason?: string;
+  /** Required mode: the way out, beside the save button. */
+  wayOut?: React.ReactNode;
 }
 
 export function ProfileImageUploader({
@@ -27,6 +31,8 @@ export function ProfileImageUploader({
   onUploaded,
   required = false,
   title,
+  reason,
+  wayOut,
 }: ProfileImageUploaderProps) {
   const { updateUser } = useAuth();
 
@@ -37,7 +43,8 @@ export function ProfileImageUploader({
       required={required}
       shape="circle"
       title={title || 'Add your profile photo'}
-      description="PNG or JPG, up to 5 MB. Drag to reposition, slide to zoom."
+      description={`${reason ? `${reason} ` : ''}PNG or JPG, up to 5 MB. Drag to reposition, slide to zoom.`}
+      wayOut={wayOut}
       successMessage="Profile photo updated"
       saveLabel="Save photo"
       requiredSaveLabel="Save & continue"

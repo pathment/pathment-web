@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/lib/context/AuthContext';
 import { TwoFactorCodeInput } from '@/components/shared/TwoFactorCodeInput';
-import { extractApiErrorMessage, getRateLimit, formatRetryAfter, getErrorCode } from '@/lib/utils/api-error';
+import { extractApiErrorMessage, getRateLimit, formatRetryAfter, getErrorCode, isOffline, OFFLINE_MESSAGE } from '@/lib/utils/api-error';
 import { Mail, Lock, ArrowRight, ArrowLeft, AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { LoadingSpinner } from '@/components/shared/LoadingSpinner';
 import { Kiko } from '@/components/shared/Kiko';
@@ -26,6 +26,7 @@ export default function LoginPage() {
   const [step, setStep] = useState<'email' | 'password'>(initialEmail ? 'password' : 'email');
   const [rememberMe, setRememberMe] = useState(true);
   const [error, setError] = useState('');
+  const [offline, setOffline] = useState(false);
   const [workspaceError, setWorkspaceError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -139,7 +140,10 @@ export default function LoginPage() {
       const code = getErrorCode(err);
       setWorkspaceError(code?.startsWith('WORKSPACE_') ? code : null);
       const rl = getRateLimit(err);
-      if (rl.limited) {
+      setOffline(isOffline(err));
+      if (isOffline(err)) {
+        setError(OFFLINE_MESSAGE);
+      } else if (rl.limited) {
         setCooldownUntil(Date.now() + rl.retryAfterSec * 1000);
         setNow(Date.now());
         setError(rl.message);
@@ -222,7 +226,7 @@ export default function LoginPage() {
         />
         <h1 className="text-brand-900 mb-3">{step === 'email' ? 'Sign in to Pathment' : 'Enter your password'}</h1>
         <p className="text-slate-600">
-          {step === 'email' ? 'Use the email address connected to your organization.' : 'Continue with your Pathment account.'}
+          {step === 'email' ? 'Use the email you signed up with, or were invited with.' : 'Continue with your Pathment account.'}
         </p>
       </div>
 
@@ -233,13 +237,13 @@ export default function LoginPage() {
             <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
             <div>
               <p className="text-red-900">{error}</p>
-              <p className="text-red-700 text-sm mt-1">
+              {!offline && <p className="text-red-700 text-sm mt-1">
                 {workspaceError
                   ? 'This is a workspace setup or selection issue. Your password has not been checked.'
                   : cooldownSec > 0
                   ? `You can try again in ${formatRetryAfter(cooldownSec)}.`
                   : 'Please check your credentials and try again'}
-              </p>
+              </p>}
               {scopedWorkspace && workspaceError === 'WORKSPACE_NOT_FOUND' && (
                 <Link className="mt-2 inline-block text-sm underline" href="/">
                   Choose another workspace
@@ -270,7 +274,7 @@ export default function LoginPage() {
                 value={formData.email}
                 onChange={(event) => setFormData((current) => ({ ...current, email: event.target.value }))}
                 className="w-full rounded-xl border border-slate-300 py-3.5 pl-12 pr-4 text-base focus:border-transparent focus:outline-none focus:ring-2 focus:ring-brand-500"
-                placeholder="name@work-email.com"
+                placeholder="you@example.com"
                 required
               />
             </div>
@@ -312,6 +316,7 @@ export default function LoginPage() {
         <p className="mt-8 text-center text-sm text-slate-600">
           New to Pathment? <Link href="/register" className="font-semibold text-brand-700 hover:text-brand-800">Create an organization</Link>
         </p>
+        <p className="mt-2 text-center text-sm text-slate-600">Joining a program? Open the link in your invitation email.</p>
       </div>
 
       {/* Security Notice */}

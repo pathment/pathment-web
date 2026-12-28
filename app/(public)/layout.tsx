@@ -13,7 +13,8 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
       <header className="border-b border-slate-200 bg-card">
         <div className="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between">
           <Link href="/programs" className="flex items-center gap-2 font-semibold text-slate-900">
-            <span className="inline-flex w-9 h-9 rounded-xl bg-brand-600 text-white items-center justify-center text-lg">P</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo-tile.png" alt="" width={36} height={36} className="rounded-xl" />
             Pathment
           </Link>
           <nav className="flex items-center gap-2 text-sm">

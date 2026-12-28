@@ -7,6 +7,13 @@
   --background: #f5f8f7; --canvas: #f5f8f7; --card: #fff;
   --foreground: #183a37; --card-foreground: #183a37;
   --muted: #edf3f1; --muted-foreground: #617773; --border: #dce7e3;
+  --popover: #fff; --popover-foreground: #183a37; --input: #dce7e3;
+  /* Dark mode turns the neutrals over on <html>. These pages stay light, so they
+     set their own, or their text is near-white on white. */
+  --color-slate-50: #f8fafc; --color-slate-100: #f1f5f9; --color-slate-200: #e2e8f0;
+  --color-slate-300: #cad5e2; --color-slate-400: #5f708a; --color-slate-500: #4f5f78;
+  --color-slate-600: #45556c; --color-slate-700: #314158; --color-slate-800: #1d293d;
+  --color-slate-900: #0f172b; --color-slate-950: #020618;
   color: var(--foreground); background: var(--background);
 }
 [data-public-appearance] :where(a, button, input, select, textarea):focus-visible { outline: 2px solid var(--brand-500); outline-offset: 3px; }

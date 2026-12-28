@@ -127,8 +127,8 @@ export function SkillsTab({ heading = 'Your skills', blurb = 'Type to add skills
           onKeyDown={onKey}
           onFocus={() => setFocused(true)}
           onBlur={() => setTimeout(() => setFocused(false), 120)}
-          placeholder="Search skills to add…"
-          className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+          placeholder="Search skills to add…" aria-label="Search skills to add"
+          className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
         />
         {focused && query.trim() && (
           <div className="absolute z-10 mt-1 w-full rounded-xl border border-slate-200 bg-card shadow-lg overflow-hidden">

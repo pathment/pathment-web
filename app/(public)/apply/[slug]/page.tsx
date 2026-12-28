@@ -1,17 +1,18 @@
 'use client';
 
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, Lock, Clock, Users, CalendarX2, type LucideIcon } from 'lucide-react';
 import { toast } from 'sonner';
 
 import { publicApi, type ApplyInfo } from '@/lib/services/public-api';
-import { validateIntakeValue } from '@/lib/config/intakeFields';
-import { IntakeFormFields } from '@/components/shared/IntakeFormFields';
+import { applicationErrors } from '@/lib/config/applyForm';
+import { useSessionDraft } from '@/lib/hooks/useSessionDraft';
+import { FieldError, IntakeFormFields, fieldClass, fieldState, focusFirstError } from '@/components/shared/IntakeFormFields';
 import { RichContent } from '@/components/shared/RichContent';
 import { isValidPhoneNumber } from 'react-phone-number-input';
-import { extractApiErrorMessage } from '@/lib/utils/api-error';
+import { extractApiErrorMessage, isOffline, OFFLINE_MESSAGE } from '@/lib/utils/api-error';
 import { validWorkspaceSlug, workspacePath, workspaceSlugFromPathname } from '@/lib/services/workspace-scope';
 import { ProgramPicture } from '@/components/shared/ProgramPicture';
 
@@ -20,10 +21,10 @@ import { ProgramPicture } from '@/components/shared/ProgramPicture';
 type ClosedMeta = { label: string; copy: string; Icon: LucideIcon; tile: string; icon: string; badge: string };
 const CLOSED_META: Record<string, ClosedMeta> = {
   disabled:     { label: 'Closed',              copy: 'This application link is currently turned off.',        Icon: Lock,       tile: 'bg-slate-100 dark:bg-slate-800', icon: 'text-slate-500', badge: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' },
-  not_open:     { label: 'Not open',            copy: 'This cohort is not open for applications.',             Icon: Lock,       tile: 'bg-slate-100 dark:bg-slate-800', icon: 'text-slate-500', badge: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' },
-  not_yet_open: { label: 'Opening soon',        copy: 'Applications for this cohort haven’t opened yet. Check back shortly.', Icon: Clock, tile: 'bg-brand-50 dark:bg-brand-500/15', icon: 'text-brand-600', badge: 'bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300' },
-  closed:       { label: 'Applications closed', copy: 'Applications for this cohort have closed.',             Icon: CalendarX2, tile: 'bg-slate-100 dark:bg-slate-800', icon: 'text-slate-500', badge: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' },
-  full:         { label: 'Cohort full',         copy: 'This cohort has reached its application limit.',        Icon: Users,      tile: 'bg-amber-50 dark:bg-amber-500/15', icon: 'text-amber-600', badge: 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300' },
+  not_open:     { label: 'Not open',            copy: 'This intake is not open for applications.',             Icon: Lock,       tile: 'bg-slate-100 dark:bg-slate-800', icon: 'text-slate-500', badge: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' },
+  not_yet_open: { label: 'Opening soon',        copy: 'Applications for this intake haven’t opened yet. Check back shortly.', Icon: Clock, tile: 'bg-brand-50 dark:bg-brand-500/15', icon: 'text-brand-600', badge: 'bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300' },
+  closed:       { label: 'Applications closed', copy: 'Applications for this intake have closed.',             Icon: CalendarX2, tile: 'bg-slate-100 dark:bg-slate-800', icon: 'text-slate-500', badge: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' },
+  full:         { label: 'Intake full',         copy: 'This intake has reached its application limit.',        Icon: Users,      tile: 'bg-amber-50 dark:bg-amber-500/15', icon: 'text-amber-600', badge: 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300' },
 };
 
 export default function ApplyPage() {
@@ -42,6 +43,13 @@ export default function ApplyPage() {
 
   const [form, setForm] = useState<Record<string, string>>({ firstName: '', lastName: '', email: '', phone: '' });
   const [level, setLevel] = useState('');
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const formRef = useRef<HTMLFormElement>(null);
+  // Long answers survive a refresh.
+  const clearDraft = useSessionDraft(slug ? `pathment-apply-draft:${slug}` : null, { form, level }, (saved) => {
+    setForm((blank) => ({ ...blank, ...saved.form }));
+    setLevel(saved.level || '');
+  });
 
   // "Already applied? Continue" — re-issue the magic link by email.
   const [resumeOpen, setResumeOpen] = useState(false);
@@ -54,8 +62,8 @@ export default function ApplyPage() {
     try {
       const r = await publicApi.resume(slug, resumeEmail.trim());
       setResumeMsg(r?.message || 'If an application exists for that email, we\'ve sent a link to continue.');
-    } catch {
-      setResumeMsg('If an application exists for that email, we\'ve sent a link to continue.');
+    } catch (e) {
+      toast.error(isOffline(e) ? OFFLINE_MESSAGE : extractApiErrorMessage(e, 'Could not send the link. Try again.'));
     } finally { setResumeBusy(false); }
   };
 
@@ -76,41 +84,22 @@ export default function ApplyPage() {
     try { const t = localStorage.getItem(`pathment-application:${slug}`); if (t) setPriorToken(t); } catch { /* no storage */ }
   }, [slug]);
 
-  const setField = (key: string, value: string) => setForm((prev) => ({ ...prev, [key]: value }));
+  const clearError = (key: string) => setErrors((prev) => ({ ...prev, [key]: '' }));
+  const setField = (key: string, value: string) => { setForm((prev) => ({ ...prev, [key]: value })); clearError(key); };
 
-  const handleSubmit = async () => {
-    if (!info) return;
-    if (!form.firstName.trim() || !form.lastName.trim()) {
-      toast.error('Please enter your first and last name');
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!info || submitting) return;
+    const problems = applicationErrors(form, {
+      level, needsLevel: (info.levels?.length ?? 0) > 0, fields: info.formSchema || [], isPhone: isValidPhoneNumber,
+    });
+    setErrors(problems);
+    if (Object.keys(problems).length) {
+      // Once the messages are on the page.
+      requestAnimationFrame(() => formRef.current && focusFirstError(formRef.current));
       return;
     }
-    if (!form.email.trim()) {
-      toast.error('Please enter your email');
-      return;
-    }
-    if ((info.levels?.length ?? 0) > 0 && !level) {
-      toast.error('Please select your level');
-      return;
-    }
-    // Collect configurable fields into `responses`.
-    const responses: Record<string, string> = {};
-    for (const field of info.formSchema || []) {
-      responses[field.key] = form[field.key] || '';
-      if (field.required && !responses[field.key].trim()) {
-        toast.error(`Please complete: ${field.label}`);
-        return;
-      }
-      const formatError = validateIntakeValue(field, responses[field.key]);
-      if (formatError) {
-        toast.error(`${field.label}: ${formatError}`);
-        return;
-      }
-      // Strict per-country phone check (libphonenumber) on top of the format rule.
-      if (field.type === 'phone' && responses[field.key].trim() && !isValidPhoneNumber(responses[field.key])) {
-        toast.error(`${field.label}: Enter a valid phone number`);
-        return;
-      }
-    }
+    const responses = Object.fromEntries((info.formSchema || []).map((field) => [field.key, form[field.key] || '']));
 
     setSubmitting(true);
     try {
@@ -125,8 +114,9 @@ export default function ApplyPage() {
       setDone({ statusToken: result.accessToken, requiresAssessment: result.requiresAssessment });
       try { localStorage.setItem(`pathment-application:${slug}`, result.accessToken); } catch { /* no storage */ }
       setPriorToken(result.accessToken);
+      clearDraft();
     } catch (e) {
-      toast.error(extractApiErrorMessage(e, 'Could not submit your application'));
+      toast.error(isOffline(e) ? OFFLINE_MESSAGE : extractApiErrorMessage(e, 'Could not submit your application'));
     } finally {
       setSubmitting(false);
     }
@@ -200,7 +190,7 @@ export default function ApplyPage() {
             <div className="mt-8 flex flex-col gap-2 text-left">
               <p className="text-sm text-slate-500">Enter the email you applied with and we&apos;ll send you a link to your application.</p>
               <div className="flex flex-wrap items-center gap-2">
-                <input type="email" value={resumeEmail} onChange={(e) => setResumeEmail(e.target.value)} placeholder="you@email.com" className="flex-1 min-w-48 border border-slate-200 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                <input type="email" value={resumeEmail} onChange={(e) => setResumeEmail(e.target.value)} placeholder="you@email.com" aria-label="The email you applied with" autoComplete="email" className="flex-1 min-w-48 border border-slate-200 rounded-lg px-3 py-2 text-base sm:text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" />
                 <button onClick={submitResume} disabled={resumeBusy} className="px-4 py-2 rounded-lg bg-brand-600 text-white text-sm font-medium hover:bg-brand-700 disabled:opacity-50 inline-flex items-center gap-1.5">{resumeBusy && <Loader2 className="w-4 h-4 animate-spin" />}Email me my link</button>
               </div>
             </div>
@@ -218,11 +208,14 @@ export default function ApplyPage() {
 
   return (
     <div className="max-w-xl mx-auto px-4 py-12">
-      <Link href={info.program ? `/programs/${info.program.id}` : '/programs'} className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-700">
-        <ArrowLeft className="w-4 h-4" /> Back
-      </Link>
+      {/* Only a public program has a page to go back to. */}
+      {info.program?.isPublic && (
+        <Link href={workspacePath(`/programs/${info.program.id}`)} className="mb-4 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-700">
+          <ArrowLeft className="w-4 h-4" /> About this program
+        </Link>
+      )}
 
-      <div className="mt-4 flex items-center gap-4">
+      <div className="flex items-center gap-4">
         {info.program && <ProgramPicture name={info.program.name} src={info.program.pictureUrl} size="lg" />}
         <div className="min-w-0">
           <h1 className="text-2xl font-semibold text-slate-900">Apply - {info.program?.name}</h1>
@@ -241,7 +234,7 @@ export default function ApplyPage() {
       {/* Same browser already applied → jump straight to their application. */}
       {priorToken && (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand-200 bg-brand-50 dark:bg-brand-500/10 px-4 py-3">
-          <span className="text-sm font-medium text-brand-900 dark:text-brand-200">You&apos;ve already applied to this cohort.</span>
+          <span className="text-sm font-medium text-brand-900 dark:text-brand-200">You&apos;ve already applied to this intake.</span>
           <button onClick={() => router.push(workspacePath(`/apply/status/${encodeURIComponent(priorToken)}`))} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brand-600 text-white text-sm font-medium hover:bg-brand-700">
             View your application <ArrowRight className="w-4 h-4" />
           </button>
@@ -256,7 +249,7 @@ export default function ApplyPage() {
           <p className="rounded-lg bg-emerald-50 text-emerald-800 px-3 py-2">{resumeMsg}</p>
         ) : (
           <div className="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-card p-3">
-            <input type="email" value={resumeEmail} onChange={(e) => setResumeEmail(e.target.value)} placeholder="The email you applied with" className="flex-1 min-w-48 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-card" />
+            <input type="email" value={resumeEmail} onChange={(e) => setResumeEmail(e.target.value)} placeholder="The email you applied with" aria-label="The email you applied with" autoComplete="email" className="flex-1 min-w-48 border border-slate-200 rounded-lg px-3 py-2 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-card" />
             <button onClick={submitResume} disabled={resumeBusy} className="px-3 py-2 rounded-lg bg-brand-600 text-white text-sm font-medium hover:bg-brand-700 disabled:opacity-50 inline-flex items-center gap-1.5">
               {resumeBusy && <Loader2 className="w-4 h-4 animate-spin" />} Email me a link
             </button>
@@ -265,55 +258,55 @@ export default function ApplyPage() {
         )}
       </div>
 
-      <div className="mt-6 space-y-4 rounded-2xl border border-slate-200 bg-card p-6">
-        <div className="grid grid-cols-2 gap-4">
-          <Field label="First name" required value={form.firstName} onChange={(v) => setField('firstName', v)} />
-          <Field label="Last name" required value={form.lastName} onChange={(v) => setField('lastName', v)} />
+      <form ref={formRef} onSubmit={handleSubmit} noValidate className="mt-6 space-y-4 rounded-2xl border border-slate-200 bg-card p-5 sm:p-6">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="First name" required value={form.firstName} onChange={(v) => setField('firstName', v)} autoComplete="given-name" error={errors.firstName} />
+          <Field label="Last name" required value={form.lastName} onChange={(v) => setField('lastName', v)} autoComplete="family-name" error={errors.lastName} />
         </div>
-        <Field label="Email" type="email" required value={form.email} onChange={(v) => setField('email', v)} />
+        <Field label="Email" type="email" required value={form.email} onChange={(v) => setField('email', v)} autoComplete="email" error={errors.email} />
 
         {(info.levels?.length ?? 0) > 0 && (
-          <div>
+          <div data-invalid={errors.level ? '' : undefined}>
             <label htmlFor="apply-your-level" className="block text-sm font-medium text-slate-700 mb-1">Your level <span className="text-rose-500">*</span></label>
-            <select id="apply-your-level" value={level} onChange={(e) => setLevel(e.target.value)} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-card">
+            <select id="apply-your-level" value={level} onChange={(e) => { setLevel(e.target.value); clearError('level'); }} className={fieldClass(errors.level)} {...fieldState('apply-your-level', errors.level)}>
               <option value="">Select your level…</option>
               {info.levels.map((l) => <option key={l.key} value={l.key}>{l.label}</option>)}
             </select>
-            <p className="mt-1 text-xs text-slate-400">This tailors your assessment to the right level.</p>
+            <FieldError id="apply-your-level" error={errors.level} />
+            {info.assessment && <p className="mt-1 text-xs text-slate-400">This tailors your assessment to the right level.</p>}
           </div>
         )}
 
-        <IntakeFormFields fields={info.formSchema || []} values={form} onChange={setField} />
+        <IntakeFormFields fields={info.formSchema || []} values={form} onChange={setField} errors={errors} />
 
         <button
-          onClick={handleSubmit}
+          type="submit"
           disabled={submitting}
           className="w-full h-11 bg-brand-600 hover:bg-brand-700 text-white rounded-lg font-medium disabled:opacity-50 inline-flex items-center justify-center gap-2"
         >
           {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
           Submit application
         </button>
-      </div>
+      </form>
     </div>
   );
 }
 
 function Field({
-  label, value, onChange, type = 'text', required = false,
-}: { label: string; value: string; onChange: (v: string) => void; type?: string; required?: boolean }) {
+  label, value, onChange, autoComplete, error, type = 'text', required = false,
+}: {
+  label: string; value: string; onChange: (v: string) => void; autoComplete: string;
+  error?: string; type?: string; required?: boolean;
+}) {
   const id = useId();
   return (
-    <div>
+    <div data-invalid={error ? '' : undefined}>
       <label htmlFor={id} className="block text-sm font-medium text-slate-700 mb-1">
         {label}{required && <span className="text-rose-500"> *</span>}
       </label>
-      <input
-        id={id}
-        type={type}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-card"
-      />
+      <input id={id} type={type} value={value} autoComplete={autoComplete} onChange={(e) => onChange(e.target.value)}
+        className={fieldClass(error)} {...fieldState(id, error)} />
+      <FieldError id={id} error={error} />
     </div>
   );
 }

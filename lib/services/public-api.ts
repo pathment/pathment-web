@@ -38,7 +38,7 @@ export interface ApplyInfo {
   open: boolean;
   reasons: string[];
   cohort: { id: string; name: string; description?: string; slug: string; startDate?: string; endDate?: string; applyClosesAt?: string };
-  program: { id: string; name: string; pictureUrl?: string | null; description?: string; type: string } | null;
+  program: { id: string; name: string; pictureUrl?: string | null; description?: string; type: string; /** Listed in the public catalogue, so its page opens. */ isPublic?: boolean } | null;
   formSchema: IntakeFormField[];
   /** Applicant-selectable levels (empty = no level question). */
   levels: { key: string; label: string }[];

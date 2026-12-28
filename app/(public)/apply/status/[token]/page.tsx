@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, CheckCircle2, ChevronDown, ChevronUp, Copy, Loader2, Pencil, Check, Lock, MailCheck } from 'lucide-react';
@@ -8,9 +8,11 @@ import { toast } from 'sonner';
 
 import { publicApi } from '@/lib/services/public-api';
 import { AssessmentRunner, type RunnerAssessment, type RunnerSubmission } from '@/components/apply/AssessmentRunner';
-import { IntakeFormFields } from '@/components/shared/IntakeFormFields';
+import { FieldError, IntakeFormFields, fieldClass, fieldState, focusFirstError } from '@/components/shared/IntakeFormFields';
 import type { IntakeFormField } from '@/lib/config/intakeFields';
+import { applicationErrors } from '@/lib/config/applyForm';
 import { extractApiErrorMessage } from '@/lib/utils/api-error';
+import { isValidPhoneNumber } from 'react-phone-number-input';
 import { ProgramPicture } from '@/components/shared/ProgramPicture';
 
 interface StatusData {
@@ -98,6 +100,8 @@ export default function ApplicationStatusPage() {
   const [editingInfo, setEditingInfo] = useState(false);     // editing profile info
   const [form, setForm] = useState<Record<string, string>>({});
   const [savingInfo, setSavingInfo] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const infoRef = useRef<HTMLDivElement>(null);
   const [confirmWithdraw, setConfirmWithdraw] = useState(false);
   const [recoverEmail, setRecoverEmail] = useState('');
   const [recovering, setRecovering] = useState(false);
@@ -127,17 +131,29 @@ export default function ApplicationStatusPage() {
 
   useEffect(() => { if (token) load(); }, [token, load]);
 
-  const setField = (k: string, v: string) => setForm((p) => ({ ...p, [k]: v }));
+  const setField = (k: string, v: string) => {
+    setForm((p) => ({ ...p, [k]: v }));
+    setErrors((prev) => ({ ...prev, [k]: '' }));
+  };
   const startEditInfo = () => {
     if (!data) return;
     const a = data.application;
     setForm({ firstName: a.firstName || '', lastName: a.lastName || '', level: a.level || '', ...(a.responses as Record<string, string>) });
+    setErrors({});
     setEditingInfo(true);
   };
 
   const saveInfo = async () => {
     if (!data) return;
-    if (!form.firstName?.trim() || !form.lastName?.trim()) { toast.error('First and last name are required'); return; }
+    const problems = applicationErrors({ ...form, email: data.application.email }, {
+      level: form.level || '', needsLevel: !!data.canChangeLevel && (data.levels?.length ?? 0) > 0,
+      fields: data.formSchema || [], isPhone: isValidPhoneNumber,
+    });
+    setErrors(problems);
+    if (Object.keys(problems).length) {
+      requestAnimationFrame(() => infoRef.current && focusFirstError(infoRef.current));
+      return;
+    }
     setSavingInfo(true);
     try {
       const responses: Record<string, string> = {};
@@ -212,7 +228,9 @@ export default function ApplicationStatusPage() {
               value={recoverEmail}
               onChange={(e) => setRecoverEmail(e.target.value)}
               placeholder="you@example.com"
-              className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+              aria-label="The email you applied with"
+              autoComplete="email"
+              className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
             <button
               type="submit"
@@ -256,7 +274,8 @@ export default function ApplicationStatusPage() {
       <div className="rounded-2xl border border-slate-200 bg-card p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           {program && <ProgramPicture name={program.name} src={program.pictureUrl} size="md" />}
-          <div className="min-w-0 flex-1">
+          {/* The basis sends the status under the name on a phone, instead of squeezing it to a word a line. */}
+          <div className="min-w-0 flex-1 basis-48">
             <p className="text-xs font-semibold uppercase tracking-wider text-brand-600">{program?.name}{data.cohort ? ` · ${data.cohort.name}` : ''}</p>
             <h1 className="mt-1 text-2xl font-semibold text-slate-900">{firstName ? `Hi ${firstName}, here’s your application` : 'Your application'}</h1>
             <p className="mt-1 text-xs text-slate-500">Applied {fmt(application.createdAt)}</p>
@@ -387,23 +406,26 @@ export default function ApplicationStatusPage() {
               {details.length <= 3 && <div className="pb-3" />}
             </>
           ) : (
-            <div className="mt-4 space-y-4 px-6 pb-6">
-              <div className="grid grid-cols-2 gap-3">
-                <div><label htmlFor="apply-status-first-name" className="block text-sm font-medium text-slate-700 mb-1">First name <span className="text-rose-500">*</span></label>
-                  <input id="apply-status-first-name" value={form.firstName || ''} onChange={(e) => setField('firstName', e.target.value)} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" /></div>
-                <div><label htmlFor="apply-status-last-name" className="block text-sm font-medium text-slate-700 mb-1">Last name <span className="text-rose-500">*</span></label>
-                  <input id="apply-status-last-name" value={form.lastName || ''} onChange={(e) => setField('lastName', e.target.value)} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" /></div>
+            <div ref={infoRef} className="mt-4 space-y-4 px-6 pb-6">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div data-invalid={errors.firstName ? '' : undefined}><label htmlFor="apply-status-first-name" className="block text-sm font-medium text-slate-700 mb-1">First name <span className="text-rose-500">*</span></label>
+                  <input id="apply-status-first-name" value={form.firstName || ''} onChange={(e) => setField('firstName', e.target.value)} className={fieldClass(errors.firstName)} {...fieldState('apply-status-first-name', errors.firstName)} />
+                  <FieldError id="apply-status-first-name" error={errors.firstName} /></div>
+                <div data-invalid={errors.lastName ? '' : undefined}><label htmlFor="apply-status-last-name" className="block text-sm font-medium text-slate-700 mb-1">Last name <span className="text-rose-500">*</span></label>
+                  <input id="apply-status-last-name" value={form.lastName || ''} onChange={(e) => setField('lastName', e.target.value)} className={fieldClass(errors.lastName)} {...fieldState('apply-status-last-name', errors.lastName)} />
+                  <FieldError id="apply-status-last-name" error={errors.lastName} /></div>
               </div>
 
               {(data.levels?.length ?? 0) > 0 && (
-                <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Your level</label>
+                <div data-invalid={errors.level ? '' : undefined}>
+                  <label htmlFor="apply-status-level" className="block text-sm font-medium text-slate-700 mb-1">Your level</label>
                   {data.canChangeLevel ? (
                     <>
-                      <select value={form.level || ''} onChange={(e) => setField('level', e.target.value)} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500">
+                      <select id="apply-status-level" value={form.level || ''} onChange={(e) => setField('level', e.target.value)} className={fieldClass(errors.level)} {...fieldState('apply-status-level', errors.level)}>
                         <option value="">Select your level…</option>
                         {data.levels!.map((l) => <option key={l.key} value={l.key}>{l.label}</option>)}
                       </select>
+                      <FieldError id="apply-status-level" error={errors.level} />
                       <p className="mt-1 text-xs text-slate-400">Your level decides your assessment.</p>
                     </>
                   ) : (
@@ -415,7 +437,7 @@ export default function ApplicationStatusPage() {
                 </div>
               )}
 
-              <IntakeFormFields fields={data.formSchema || []} values={form} onChange={setField} />
+              <IntakeFormFields fields={data.formSchema || []} values={form} onChange={setField} errors={errors} />
 
               <div className="flex gap-2 pt-1">
                 <button onClick={saveInfo} disabled={savingInfo} className="px-4 h-10 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium disabled:opacity-50 inline-flex items-center gap-2">{savingInfo && <Loader2 className="w-4 h-4 animate-spin" />}Save changes</button>

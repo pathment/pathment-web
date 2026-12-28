@@ -66,7 +66,7 @@ function CountrySelect({ value, onChange, options, iconComponent: Icon }: any) {
 }
 
 export function PhoneField({
-  value, onChange, defaultCountry = 'PK', id, invalid = false,
+  value, onChange, defaultCountry = 'PK', id, invalid = false, describedBy,
 }: {
   value?: string;
   onChange: (v: string) => void;
@@ -74,6 +74,8 @@ export function PhoneField({
   defaultCountry?: string;
   id?: string;
   invalid?: boolean;
+  /** The id of the line that says what is wrong. */
+  describedBy?: string;
 }) {
   return (
     <div className={`pf-wrap ${invalid ? 'pf-invalid' : ''}`}>
@@ -85,6 +87,9 @@ export function PhoneField({
         value={value || undefined}
         onChange={(v) => onChange(v || '')}
         id={id}
+        aria-invalid={invalid || undefined}
+        aria-describedby={describedBy}
+        autoComplete="tel"
         placeholder="300 1234567"
       />
     </div>
