@@ -100,7 +100,7 @@ export function AttendanceModal({ isOpen, onClose, mentees, initialAttendance, o
                   </span>
                 </div>
 
-                <div className="flex items-center gap-1 bg-white p-1 rounded-lg border border-slate-200 shrink-0">
+                <div className="flex items-center gap-1 bg-card p-1 rounded-lg border border-slate-200 shrink-0">
                   {(['present', 'absent', 'excused'] as Attendance[]).map(status => {
                     const isActive = att === status;
                     let activeCls = 'bg-slate-100 text-slate-600';

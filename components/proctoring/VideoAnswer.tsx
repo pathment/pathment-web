@@ -14,7 +14,7 @@ const TONES = {
     other: 'border-slate-600 text-slate-200 hover:border-slate-400',
   },
   light: {
-    box: 'border-slate-200 bg-white', hint: 'text-slate-500', progress: 'text-slate-600', track: 'bg-slate-200',
+    box: 'border-slate-200 bg-card', hint: 'text-slate-500', progress: 'text-slate-600', track: 'bg-slate-200',
     saved: 'text-emerald-600', failed: 'text-amber-700', captionsBox: 'border-slate-200 bg-slate-50 text-slate-600',
     unsupported: 'border-amber-200 bg-amber-50 text-amber-900', unsupportedIcon: 'text-amber-500',
     other: 'border-slate-300 bg-card text-slate-800 hover:border-brand-400 hover:text-brand-700',

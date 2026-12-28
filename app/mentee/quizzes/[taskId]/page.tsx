@@ -480,7 +480,7 @@ export default function QuizRunnerPage({ params }: { params: Promise<{ taskId: s
       return (
         <Stage>
           <div className="max-w-md w-full">
-            <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+            <div className="rounded-2xl border border-slate-200 bg-card p-8 text-center shadow-sm">
               <div className="w-14 h-14 rounded-full bg-brand-50 flex items-center justify-center mx-auto mb-4">
                 <ClipboardCheck className="w-7 h-7 text-brand-600" />
               </div>
@@ -516,7 +516,7 @@ export default function QuizRunnerPage({ params }: { params: Promise<{ taskId: s
     return (
       <Stage>
         <div className="max-w-lg w-full">
-          <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 bg-card p-8 shadow-sm">
             <div className="w-14 h-14 rounded-2xl bg-brand-50 flex items-center justify-center mb-5">
               <ListChecks className="w-7 h-7 text-brand-600" />
             </div>
@@ -578,7 +578,7 @@ export default function QuizRunnerPage({ params }: { params: Promise<{ taskId: s
     const ready = camReady && (!screenRequired || screen.live);
     return (
       <Stage>
-        <div className="max-w-md w-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="max-w-md w-full rounded-2xl border border-slate-200 bg-card p-6 shadow-sm">
           <h1 className="text-lg font-semibold text-slate-900">Set up for this quiz</h1>
           <p className="text-sm text-slate-500 mt-1">
             {screenRequired ? 'Turn on your camera and share your entire screen.' : 'Turn on your camera. Some answers are recorded on video.'}
@@ -629,7 +629,7 @@ export default function QuizRunnerPage({ params }: { params: Promise<{ taskId: s
     return (
       <div className="min-h-screen bg-slate-50 flex flex-col">
         {/* Top bar */}
-        <div className="border-b border-slate-200 bg-white">
+        <div className="border-b border-slate-200 bg-card">
           <div className="max-w-3xl mx-auto px-6 py-4">
             <div className="flex items-center justify-between gap-4 mb-3">
               <div className="text-sm text-slate-500">
@@ -680,7 +680,7 @@ export default function QuizRunnerPage({ params }: { params: Promise<{ taskId: s
                     key={opt.id}
                     type="button"
                     onClick={() => toggleOption(opt.id)}
-                    className={`w-full flex items-center gap-3 text-left px-4 py-3 rounded-xl border transition-colors ${selected ? 'border-brand-500 bg-brand-50' : 'border-slate-200 bg-white hover:border-slate-300'}`}
+                    className={`w-full flex items-center gap-3 text-left px-4 py-3 rounded-xl border transition-colors ${selected ? 'border-brand-500 bg-brand-50' : 'border-slate-200 bg-card hover:border-slate-300'}`}
                   >
                     <span className={`w-5 h-5 shrink-0 flex items-center justify-center border-2 ${q.multiple ? 'rounded-md' : 'rounded-full'} ${selected ? 'border-brand-500 bg-brand-500' : 'border-slate-300'}`}>
                       {selected && (q.multiple
@@ -735,7 +735,7 @@ export default function QuizRunnerPage({ params }: { params: Promise<{ taskId: s
                   onChange={(e) => setAnswer(q.id, { answerText: e.target.value })}
                   rows={5}
                   placeholder="Type your answer…"
-                  className="w-full bg-white border border-slate-200 text-slate-900 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 placeholder:text-slate-400"
+                  className="w-full bg-card border border-slate-200 text-slate-900 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 placeholder:text-slate-400"
                 />
               )}
             </div>
@@ -743,7 +743,7 @@ export default function QuizRunnerPage({ params }: { params: Promise<{ taskId: s
         </div>
 
         {/* Footer */}
-        <div className="border-t border-slate-200 bg-white">
+        <div className="border-t border-slate-200 bg-card">
           <div className="max-w-3xl mx-auto px-6 py-4 flex items-center justify-between gap-3">
             <button
               onClick={() => goTo(idx - 1)}
@@ -803,7 +803,7 @@ function ResultScreen({ result, onBack, unsent = 0 }: { result: QuizSubmitResult
   return (
     <div className="min-h-screen bg-slate-50 py-10 px-6">
       <div className="max-w-2xl mx-auto">
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+        <div className="rounded-2xl border border-slate-200 bg-card p-8 text-center shadow-sm">
           {finalized ? (
             <>
               <div className="w-16 h-16 rounded-full bg-emerald-50 flex items-center justify-center mx-auto mb-4">
@@ -846,7 +846,7 @@ function ReviewItem({ item, n }: { item: QuizResultItem; n: number }) {
   if (item.kind === 'code') {
     const pending = item.isCorrect === null;
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-4">
+      <div className="rounded-xl border border-slate-200 bg-card p-4">
         <div className="flex items-start gap-3">
           <Code2 className="w-5 h-5 text-brand-500 shrink-0 mt-0.5" />
           <div className="min-w-0 flex-1">
@@ -868,7 +868,7 @@ function ReviewItem({ item, n }: { item: QuizResultItem; n: number }) {
   if (item.kind === 'video') {
     const pending = item.isCorrect === null;
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-4">
+      <div className="rounded-xl border border-slate-200 bg-card p-4">
         <div className="flex items-start gap-3">
           <Video className="w-5 h-5 text-brand-500 shrink-0 mt-0.5" />
           <div className="min-w-0 flex-1">
@@ -896,7 +896,7 @@ function ReviewItem({ item, n }: { item: QuizResultItem; n: number }) {
     : (item.selectedOptionIds.length ? item.selectedOptionIds.map(labelFor).join(', ') : '—');
 
   return (
-    <div className={`rounded-xl border bg-white p-4 ${item.isCorrect ? 'border-emerald-200' : 'border-red-200'}`}>
+    <div className={`rounded-xl border bg-card p-4 ${item.isCorrect ? 'border-emerald-200' : 'border-red-200'}`}>
       <div className="flex items-start gap-3">
         {item.isCorrect
           ? <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />

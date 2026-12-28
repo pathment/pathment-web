@@ -30,7 +30,7 @@ const T = {
     noticeIcon: 'text-amber-300',
   },
   light: {
-    card: 'border-slate-200 bg-white',
+    card: 'border-slate-200 bg-card',
     ok: 'border-emerald-200 bg-emerald-50/60',
     title: 'text-slate-900',
     body: 'text-slate-500',

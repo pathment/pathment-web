@@ -556,7 +556,7 @@ export default function MentorApprovals() {
                       key={chip.key}
                       onClick={() => setDecisionFilter(chip.key)}
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-sm transition-colors ${
-                        isActive ? chip.active : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300'
+                        isActive ? chip.active : 'bg-card border-slate-200 text-slate-600 hover:border-slate-300'
                       }`}
                     >
                       {chip.dot && <span className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-white/80' : chip.dot}`} />}
@@ -693,7 +693,7 @@ export default function MentorApprovals() {
                 const isActive = reviewedFilter === chip.key;
                 return (
                   <button key={chip.key} onClick={() => setReviewedFilter(chip.key)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-sm transition-colors ${isActive ? chip.active : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300'}`}>
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-sm transition-colors ${isActive ? chip.active : 'bg-card border-slate-200 text-slate-600 hover:border-slate-300'}`}>
                     {chip.label}
                     <span className={`text-xs ${isActive ? 'text-white/80' : 'text-slate-400'}`}>{chip.count}</span>
                   </button>

@@ -133,7 +133,7 @@ export function ProgramCompletionPanel({
 
       <Dialog open={dialogOpen} onOpenChange={(open) => { if (!closing) setDialogOpen(open); }}>
         {preview && (
-          <DialogContent className="block max-h-[calc(100vh-2rem)] w-full max-w-lg gap-0 overflow-y-auto rounded-3xl border-slate-200 bg-white p-0 shadow-2xl">
+          <DialogContent className="block max-h-[calc(100vh-2rem)] w-full max-w-lg gap-0 overflow-y-auto rounded-3xl border-slate-200 bg-card p-0 shadow-2xl">
             <div className="flex items-start justify-between border-b border-slate-100 p-6">
               <div className="flex gap-3">
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-amber-50 text-amber-700"><Archive className="h-5 w-5" aria-hidden="true" /></span>
@@ -147,7 +147,7 @@ export function ProgramCompletionPanel({
                 <p className="mt-1 text-xs leading-5 text-slate-500">Choose any date from the program start through today. The scheduled end date does not restrict you.</p>
                 <div className="relative mt-2">
                   <CalendarDays className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
-                  <input id="program-close-date" type="date" value={closeDate} min={preview.earliestCloseDate || undefined} max={preview.today} onChange={(event) => setCloseDate(event.target.value)} className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-3 text-sm font-medium text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100" />
+                  <input id="program-close-date" type="date" value={closeDate} min={preview.earliestCloseDate || undefined} max={preview.today} onChange={(event) => setCloseDate(event.target.value)} className="w-full rounded-xl border border-slate-300 bg-card py-3 pl-10 pr-3 text-sm font-medium text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100" />
                 </div>
                 <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
                   {preview.earliestCloseDate && <span>Earliest: <strong className="text-slate-700">{displayDate(preview.earliestCloseDate)}</strong></span>}
@@ -171,7 +171,7 @@ export function ProgramCompletionPanel({
             </div>
 
             <div className="flex flex-col-reverse gap-3 border-t border-slate-100 bg-slate-50/70 p-5 sm:flex-row sm:justify-end">
-              <button type="button" disabled={closing} onClick={() => setDialogOpen(false)} className="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50">Keep program open</button>
+              <button type="button" disabled={closing} onClick={() => setDialogOpen(false)} className="rounded-xl border border-slate-300 bg-card px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50">Keep program open</button>
               <button type="button" disabled={closing || !closeDate} onClick={() => void submitClose()} className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50">
                 {closing && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />} Close program on {displayDate(closeDate) || 'selected date'}
               </button>

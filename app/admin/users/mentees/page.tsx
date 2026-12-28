@@ -297,7 +297,7 @@ export default function AdminMenteesListPage() {
                   <div className="relative border-t border-slate-100 bg-slate-50/30 p-5 space-y-5 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-brand-600">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       {/* Sub-card 1: Programs */}
-                      <div className="bg-white p-4 rounded-xl border border-slate-100 shadow-xs">
+                      <div className="bg-card p-4 rounded-xl border border-slate-100 shadow-xs">
                         <div className="flex items-center gap-2 mb-3">
                           <BookOpen className="w-4 h-4 text-slate-400" />
                           <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Programs Overview</span>
@@ -315,7 +315,7 @@ export default function AdminMenteesListPage() {
                       </div>
 
                       {/* Sub-card 2: Progress */}
-                      <div className="bg-white p-4 rounded-xl border border-slate-100 shadow-xs">
+                      <div className="bg-card p-4 rounded-xl border border-slate-100 shadow-xs">
                         <div className="flex items-center gap-2 mb-3">
                           <Trophy className="w-4 h-4 text-slate-400" />
                           <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Milestones & Points</span>
@@ -337,7 +337,7 @@ export default function AdminMenteesListPage() {
                       </div>
 
                       {/* Sub-card 3: Streak & Timeline */}
-                      <div className="bg-white p-4 rounded-xl border border-slate-100 shadow-xs">
+                      <div className="bg-card p-4 rounded-xl border border-slate-100 shadow-xs">
                         <div className="flex items-center gap-2 mb-3">
                           <Flame className="w-4 h-4 text-slate-400" />
                           <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Activity Status</span>
@@ -380,7 +380,7 @@ export default function AdminMenteesListPage() {
                     <div className="flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-slate-100">
                       <Link
                         href={`/admin/mentees/${row.id}`}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-brand-600 bg-white border border-brand-200 hover:bg-brand-50 rounded-lg shadow-2xs transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-brand-600 bg-card border border-brand-200 hover:bg-brand-50 rounded-lg shadow-2xs transition-colors"
                         title={`View profile for ${name}`}
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
@@ -389,7 +389,7 @@ export default function AdminMenteesListPage() {
                       <button
                         onClick={() => setMovingMentee(row)}
                         title="Move to another clan"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg shadow-2xs transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-card border border-slate-200 hover:bg-slate-50 rounded-lg shadow-2xs transition-colors"
                       >
                         <ArrowRightLeft className="w-3.5 h-3.5" />
                         Move clan
@@ -398,7 +398,7 @@ export default function AdminMenteesListPage() {
                         onClick={() => toggleSuspended(row)}
                         disabled={suspendLoading === row.id}
                         title={isSuspended ? 'Reactivate workspace membership' : 'Suspend workspace membership'}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white border rounded-lg shadow-2xs transition-colors disabled:opacity-50 ${
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-card border rounded-lg shadow-2xs transition-colors disabled:opacity-50 ${
                           isSuspended
                             ? 'text-green-700 border-green-200 hover:bg-green-50'
                             : 'text-amber-700 border-amber-200 hover:bg-amber-50'
@@ -414,7 +414,7 @@ export default function AdminMenteesListPage() {
                       <button
                         onClick={() => setEditUser(row)}
                         title="View shared account details"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg shadow-2xs transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-card border border-slate-200 hover:bg-slate-50 rounded-lg shadow-2xs transition-colors"
                       >
                         <Pencil className="w-3.5 h-3.5" />
                         Account
@@ -424,7 +424,7 @@ export default function AdminMenteesListPage() {
                         disabled={deleteLoading === row.id}
                         title="Remove from workspace"
                         aria-label="Remove workspace membership"
-                        className="inline-flex items-center justify-center w-8 h-8 text-slate-400 bg-white border border-slate-200 hover:text-rose-600 hover:bg-rose-50 hover:border-rose-200 rounded-lg shadow-2xs transition-colors disabled:opacity-50"
+                        className="inline-flex items-center justify-center w-8 h-8 text-slate-400 bg-card border border-slate-200 hover:text-rose-600 hover:bg-rose-50 hover:border-rose-200 rounded-lg shadow-2xs transition-colors disabled:opacity-50"
                       >
                         {deleteLoading === row.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
                       </button>
