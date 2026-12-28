@@ -19,7 +19,7 @@ import type { CallSpec } from '@/lib/context/CallContext';
  * Switching between the two only changes this wrapper's geometry.
  */
 export function PersistentCall({
-  call, reloadKey, dockedTo, minimized, onMinimize, onEnd,
+  call, reloadKey, dockedTo, minimized, onMinimize, onEnd, onHungUp,
   onJoined, onParticipantJoined, onDominantSpeaker, onSelfDominantChange,
 }: {
   call: CallSpec;
@@ -28,6 +28,8 @@ export function PersistentCall({
   minimized: boolean;
   onMinimize: (v: boolean) => void;
   onEnd: () => void;
+  /** Hung up with the video's own button, which has already left the room. */
+  onHungUp: () => void;
   onJoined?: () => void;
   onParticipantJoined?: (p: JitsiParticipant) => void;
   onDominantSpeaker?: (id: string) => void;
@@ -67,7 +69,7 @@ export function PersistentCall({
 
   const isDocked = Boolean(dockedTo && rect);
   const isDiscussion = call.kind === 'discussion';
-  const floatSize = minimized ? 'w-[260px] h-[168px]' : 'w-[380px] h-[280px] sm:w-[440px] sm:h-[300px]';
+  const floatSize = minimized ? 'w-[260px] h-[168px]' : 'w-[min(380px,calc(100vw-2rem))] h-[280px] sm:w-[440px] sm:h-[300px]';
 
   return (
     <div
@@ -90,21 +92,24 @@ export function PersistentCall({
           <button
             onClick={() => router.push(call.returnHref)}
             title={isDiscussion ? 'Back to the discussion' : 'Back to the review'}
-            className="p-1 rounded text-slate-300 hover:text-white hover:bg-white/10"
+            aria-label={isDiscussion ? 'Back to the discussion' : 'Back to the review'}
+            className="p-1.5 rounded text-slate-300 hover:text-white hover:bg-white/10"
           >
             <ArrowUpLeft className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={() => onMinimize(!minimized)}
             title={minimized ? 'Expand' : 'Shrink'}
-            className="p-1 rounded text-slate-300 hover:text-white hover:bg-white/10"
+            aria-label={minimized ? 'Expand' : 'Shrink'}
+            className="p-1.5 rounded text-slate-300 hover:text-white hover:bg-white/10"
           >
             {minimized ? <Maximize2 className="w-3.5 h-3.5" /> : <Minimize2 className="w-3.5 h-3.5" />}
           </button>
           <button
             onClick={onEnd}
             title={call.role === 'host' ? (isDiscussion ? 'End meeting' : 'End & score') : 'Leave the call'}
-            className="p-1 rounded text-red-300 hover:text-white hover:bg-red-500/30"
+            aria-label={call.role === 'host' ? (isDiscussion ? 'End meeting' : 'End & score') : 'Leave the call'}
+            className="p-1.5 rounded text-red-300 hover:text-white hover:bg-red-500/30"
           >
             <PhoneOff className="w-3.5 h-3.5" />
           </button>
@@ -191,10 +196,10 @@ export function PersistentCall({
             onParticipantJoined={onParticipantJoined}
             onDominantSpeaker={onDominantSpeaker}
             onSelfDominantChange={onSelfDominantChange}
-            // The user hung up inside Jitsi's own toolbar — treat it exactly like
-            // pressing our End/Leave button. This is the ONLY path (besides those
-            // buttons) that may end a call; navigation no longer reaches it.
-            onReadyToClose={onEnd}
+            // The user hung up inside Jitsi's own toolbar. This is the ONLY path
+            // (besides our End/Leave buttons) that may end a call; navigation no
+            // longer reaches it.
+            onReadyToClose={onHungUp}
           />
         )}
       </div>

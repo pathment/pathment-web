@@ -291,11 +291,18 @@ export function DiscussionMeetingPanel({ groupId, groupName }: { groupId: string
           )}
           <button
             type="button"
-            onClick={() => (callUp
-              ? endHostCall()
-              : groupDiscussionsApi.endMeeting(groupId)
-                .then(() => { refetch(); setSummaryOpen(true); })
-                .catch((error) => toast.error((error as { message?: string })?.message || 'Could not end the meeting')))}
+            onClick={async () => {
+              // Asks for itself when the call is open here.
+              if (callUp) { await endHostCall(); return; }
+              if (!(await confirm({ title: 'End the meeting for everyone?', description: 'Everyone leaves the call.', confirmLabel: 'End meeting', cancelLabel: 'Keep it open', variant: 'danger' }))) return;
+              try {
+                await groupDiscussionsApi.endMeeting(groupId);
+                refetch();
+                setSummaryOpen(true);
+              } catch (error) {
+                toast.error((error as { message?: string })?.message || 'Could not end the meeting');
+              }
+            }}
             className="inline-flex items-center gap-1.5 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-700"
           >
             <VideoOff className="h-3.5 w-3.5" /> End meeting

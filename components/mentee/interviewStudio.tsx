@@ -69,7 +69,7 @@ export function RingTimer({ remaining, total, size = 56 }: { remaining: number; 
   const frac = total > 0 ? Math.max(0, Math.min(1, remaining / total)) : 0;
   const danger = remaining <= 10;
   const warn = remaining <= 30;
-  const stroke = danger ? '#f87171' : warn ? '#fbbf24' : '#5a8bff';
+  const stroke = danger ? '#f87171' : warn ? '#fbbf24' : 'var(--brand-400)';
   return (
     <div className="relative" style={{ width: size, height: size }} title="Time left">
       <svg width={size} height={size} className="-rotate-90">
