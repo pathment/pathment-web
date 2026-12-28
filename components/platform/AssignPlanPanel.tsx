@@ -95,7 +95,7 @@ export function AssignPlanPanel({ detail, organizationId, onChanged }: {
             >
               <p className="flex items-center justify-between text-sm font-semibold">
                 {plan.name}
-                {isCurrent ? <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium uppercase text-muted-foreground">current</span> : null}
+                {isCurrent ? <span className="rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium uppercase text-muted-foreground">current</span> : null}
               </p>
               <p className="mt-1 text-sm font-semibold tabular-nums">{money(price, plan.currency)}<span className="text-xs font-normal text-muted-foreground">/{interval === 'annual' ? 'yr' : 'mo'}</span></p>
             </button>

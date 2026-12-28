@@ -11,7 +11,7 @@
   --secondary: #f3f6f5;
   --secondary-foreground: #213d38;
   --muted: #edf2f0;
-  --muted-foreground: #60736e;
+  --muted-foreground: #5b6f68;
   --accent: #e8f2ef;
   --accent-foreground: #164a43;
   --border: #e3e9e8;
@@ -35,9 +35,11 @@
   --color-slate-100: #edf2f0;
   --color-slate-200: #dce5e1;
   --color-slate-300: #c2d0ca;
-  --color-slate-400: #81968e;
-  --color-slate-500: #60736e;
-  --color-slate-600: #485e56;
+  /* 400 and 500 carry captions and dates, so both read at 4.5:1 or better on
+     every surface above, slate-100 included. */
+  --color-slate-400: #5b6f68;
+  --color-slate-500: #4d615a;
+  --color-slate-600: #3f544c;
   --color-slate-700: #344b43;
   --color-slate-800: #21382f;
   --color-slate-900: #0e1b1a;
@@ -100,16 +102,35 @@
   --color-slate-950: #f3f7f5;
 }
 
+/* A panel that is dark in both themes (see .on-dark in globals.css), in this palette. */
+:root:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) .on-dark {
+  --color-slate-50: #f6f8f7;
+  --color-slate-100: #edf2f0;
+  --color-slate-200: #dce5e1;
+  --color-slate-300: #c2d0ca;
+  --color-slate-400: #a1b4ac;
+  --color-slate-500: #89a296;
+  --color-slate-600: #485e56;
+  --color-slate-700: #344b43;
+  --color-slate-800: #21382f;
+  --color-slate-900: #0e1b1a;
+  --color-slate-950: #07110e;
+}
+
 /* These older components explicitly specify dark variants. Unlike the plain
    inverted utilities above, they must retain dark surfaces and light ink. */
 :root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) .dark\:bg-slate-950,
-:root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) .dark\:bg-slate-900 {
+:root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) .dark\:bg-slate-900,
+:root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) [class*='dark:bg-slate-900/'] {
   background-color: var(--background);
 }
-:root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) .dark\:bg-slate-800 {
+:root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) .dark\:bg-slate-800,
+:root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) [class*='dark:bg-slate-800/'] {
   background-color: var(--card);
 }
-:root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) .dark\:bg-slate-700 {
+:root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) .dark\:bg-slate-700,
+:root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) [class*='dark:bg-slate-700/'],
+:root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) [class*='dark:hover:bg-slate-']:hover {
   background-color: var(--muted);
 }
 :root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) .dark\:text-slate-100,
@@ -232,6 +253,7 @@
 :root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) .border-brand-200,
 :root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) .border-brand-300 { border-color: #356658; }
 :root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) .bg-amber-50 { background-color: #302616; }
+:root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) .bg-amber-100 { background-color: #3d301b; }
 :root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) .text-amber-700,
 :root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) .text-amber-800 { color: #e9c181; }
 :root.dark:has(:is([data-mentor-appearance], [data-mentee-appearance], [data-admin-appearance])) .border-amber-200 { border-color: #665133; }

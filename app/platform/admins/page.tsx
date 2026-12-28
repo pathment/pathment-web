@@ -40,7 +40,7 @@ function AdminRow({ admin, selfId }: { admin: PlatformAdminRow; selfId: string }
       <div className="min-w-0">
         <p className="text-sm font-medium">
           {admin.user ? `${admin.user.firstName} ${admin.user.lastName}` : admin.userId}
-          {isSelf ? <span className="ml-2 rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium uppercase text-muted-foreground">you</span> : null}
+          {isSelf ? <span className="ml-2 rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium uppercase text-muted-foreground">you</span> : null}
         </p>
         <p className="text-xs text-muted-foreground">
           {admin.user?.email} · granted <RelativeTime date={admin.createdAt} />

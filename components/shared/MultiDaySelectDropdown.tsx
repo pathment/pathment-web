@@ -72,7 +72,7 @@ export function MultiDaySelectDropdown({
 
           <div className="absolute left-0 top-full mt-1.5 w-64 z-30 bg-card border border-border rounded-xl shadow-lg dark:shadow-black/50 p-3 space-y-3">
             <div>
-              <span className="block text-[10px] uppercase font-bold text-muted-foreground tracking-wider mb-1.5">Quick Presets</span>
+              <span className="block text-[11px] uppercase font-bold text-muted-foreground tracking-wider mb-1.5">Quick Presets</span>
               <div className="flex flex-wrap gap-1">
                 {([['weekdays', 'Weekdays'], ['mon-wed-fri', 'M-W-F'], ['weekends', 'Weekends'], ['all', 'Everyday']] as const).map(([preset, label]) => (
                   <button
@@ -88,7 +88,7 @@ export function MultiDaySelectDropdown({
             </div>
 
             <div className="border-t border-border pt-2.5">
-              <span className="block text-[10px] uppercase font-bold text-muted-foreground tracking-wider mb-1.5">Select Days</span>
+              <span className="block text-[11px] uppercase font-bold text-muted-foreground tracking-wider mb-1.5">Select Days</span>
               <div className="space-y-0.5 max-h-48 overflow-y-auto pr-1">
                 {DAYS_LIST.map((d) => {
                   const checked = selectedDays.includes(d.value);

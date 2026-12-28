@@ -76,7 +76,7 @@ export function FilterToggle({ open, active, onClick }: {
     >
       <Filter className="h-3.5 w-3.5" />
       {active > 0 && (
-        <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-600 px-1 text-[10px] font-semibold text-white">
+        <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-600 px-1 text-[11px] font-semibold text-white">
           {active}
         </span>
       )}
@@ -104,7 +104,7 @@ export function ChipRow<K extends string>({ label, options, value, onChange }: {
           >
             {o.label}
             {o.count != null && o.count > 0 && (
-              <span className={`rounded-full px-1.5 text-[10px] font-semibold tabular-nums ${
+              <span className={`rounded-full px-1.5 text-[11px] font-semibold tabular-nums ${
                 on ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}`}>
                 {o.count}
               </span>

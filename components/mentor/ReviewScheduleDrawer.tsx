@@ -94,7 +94,7 @@ function MonthCalendar({ value, min, onChange }: {
       </div>
       <div className="grid grid-cols-7 gap-0.5 text-center">
         {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => (
-          <span key={i} className="pb-1 text-[10px] font-medium uppercase text-slate-400">{d}</span>
+          <span key={i} className="pb-1 text-[11px] font-medium uppercase text-slate-400">{d}</span>
         ))}
         {cells.map((d, i) => {
           if (!d) return <span key={`pad-${i}`} />;

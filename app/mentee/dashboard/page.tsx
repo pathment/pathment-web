@@ -79,14 +79,14 @@ function WhatsAppGroupCard({
             <h4 className="text-xs font-semibold text-slate-900 dark:text-slate-100 leading-none mb-1">
               WhatsApp Group
             </h4>
-            <p className="text-[10px] text-slate-500 truncate max-w-[120px] sm:max-w-[180px] leading-none">
+            <p className="text-[11px] text-slate-500 truncate max-w-[120px] sm:max-w-[180px] leading-none">
               {enrollment.program?.name || "Program"}
             </p>
           </div>
         </div>
         <button
           onClick={handleJoin}
-          className={`px-3 py-1.5 rounded-lg text-[10px] font-semibold transition-all flex items-center justify-center gap-1 shrink-0 ${
+          className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-all flex items-center justify-center gap-1 shrink-0 ${
             hasJoined
               ? "bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
               : "bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs"

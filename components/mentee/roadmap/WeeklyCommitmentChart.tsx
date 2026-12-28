@@ -90,7 +90,7 @@ export function WeeklyCommitmentChart({ entries = [] }: WeeklyCommitmentChartPro
                 if (active && payload && payload.length) {
                   const data = payload[0].payload;
                   return (
-                    <div className="bg-slate-900 text-white px-2.5 py-1 rounded-lg text-xs shadow-lg font-medium">
+                    <div className="on-dark bg-slate-900 text-white px-2.5 py-1 rounded-lg text-xs shadow-lg font-medium">
                       {data.dateKey}: {data.count} items logged
                     </div>
                   );

@@ -136,7 +136,7 @@ Never share these codes with anyone.`;
                       </code>
                       <button
                         onClick={() => handleCopyCode(code, index)}
-                        className="p-1 text-slate-400 hover:text-slate-600 opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="p-1 text-slate-400 hover:text-slate-600 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 pointer-coarse:-my-3 pointer-coarse:p-4 transition-opacity"
                         title="Copy code"
                       >
                         {copied === index ? (

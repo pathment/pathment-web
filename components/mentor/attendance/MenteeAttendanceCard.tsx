@@ -97,7 +97,7 @@ export function MenteeAttendanceCard({ mentee, attendance, isActive, onClick, pl
 
         {/* Waiting for review: the one thing on the row that is the mentor's move. */}
         {!!mentee.pendingApprovals && (
-          <span className="absolute -right-1 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-card bg-brand-600 px-1 text-[10px] font-bold tabular-nums text-white"
+          <span className="absolute -right-1 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-card bg-brand-600 px-1 text-[11px] font-bold tabular-nums text-white"
             aria-label={`${mentee.pendingApprovals} waiting for review`}>
             {mentee.pendingApprovals}
           </span>

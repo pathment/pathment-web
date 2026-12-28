@@ -326,7 +326,7 @@ export function QuizReviewDrawer({
                           </span>
                           <span className="flex-1">{opt.label}</span>
                           {isSelected && (
-                            <span className={`text-[10px] font-medium uppercase tracking-wide ${wrongPick ? 'text-red-600' : 'text-emerald-600'}`}>
+                            <span className={`text-[11px] font-medium uppercase tracking-wide ${wrongPick ? 'text-red-600' : 'text-emerald-600'}`}>
                               Chosen
                             </span>
                           )}

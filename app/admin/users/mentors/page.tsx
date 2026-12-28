@@ -117,7 +117,7 @@ const columns: DataTableColumn<MentorListItem>[] = [
         <div className="flex flex-col gap-1">
           {visible.map((c) => (
             <span key={c.id} className="inline-flex items-center gap-1 text-xs text-slate-700">
-              <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${c.role === 'lead_mentor' ? 'bg-brand-50 text-brand-700' : 'bg-slate-100 text-slate-600'}`}>
+              <span className={`px-1.5 py-0.5 rounded text-[11px] font-medium ${c.role === 'lead_mentor' ? 'bg-brand-50 text-brand-700' : 'bg-slate-100 text-slate-600'}`}>
                 {c.role === 'lead_mentor' ? 'Lead' : 'Co'}
               </span>
               <span className="truncate max-w-[120px]">{c.name}</span>

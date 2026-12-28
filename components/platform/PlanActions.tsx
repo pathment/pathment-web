@@ -112,7 +112,7 @@ export function OverridesEditor({ detail, organizationId, onChanged }: {
             <div key={key} className="flex flex-wrap items-center gap-2">
               <span className="w-44 shrink-0 text-sm">
                 {entitlementLabel(key)}
-                {!isEnforcedLimit(key) ? <span className="ml-1.5 rounded bg-muted px-1 py-px text-[9px] uppercase text-muted-foreground" title={NOT_ENFORCED_HINT}>not enforced</span> : null}
+                {!isEnforcedLimit(key) ? <span className="ml-1.5 rounded bg-muted px-1 py-px text-[11px] uppercase text-muted-foreground" title={NOT_ENFORCED_HINT}>not enforced</span> : null}
               </span>
               <span className="w-20 text-xs text-muted-foreground tabular-nums" title="What the plan publishes">plan: {fmt(published[key])}</span>
               <div className="inline-flex rounded-lg border border-border p-0.5">
@@ -150,7 +150,7 @@ export function OverridesEditor({ detail, organizationId, onChanged }: {
             <div key={key} className="flex flex-wrap items-center gap-2">
               <span className="w-44 shrink-0 text-sm">
                 {entitlementLabel(key)}
-                {!isShippedFeature(key) ? <span className="ml-1.5 rounded bg-muted px-1 py-px text-[9px] uppercase text-muted-foreground" title={NOT_ENFORCED_HINT}>not enforced</span> : null}
+                {!isShippedFeature(key) ? <span className="ml-1.5 rounded bg-muted px-1 py-px text-[11px] uppercase text-muted-foreground" title={NOT_ENFORCED_HINT}>not enforced</span> : null}
               </span>
               <span className="w-20 text-xs text-muted-foreground" title="What the plan publishes">plan: {planFeatures[key] ? 'on' : 'off'}</span>
               <div className="inline-flex rounded-lg border border-border p-0.5">

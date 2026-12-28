@@ -76,7 +76,7 @@ export function PersistentCall({
       className={
         isDocked
           ? 'fixed z-30'
-          : `fixed bottom-4 right-4 z-40 ${floatSize} rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl overflow-hidden flex flex-col`
+          : `fixed bottom-4 right-4 z-40 ${floatSize} rounded-2xl border border-slate-700 on-dark bg-slate-900 shadow-2xl overflow-hidden flex flex-col`
       }
       style={isDocked && rect ? { top: rect.top, left: rect.left, width: rect.width, height: rect.height } : undefined}
     >

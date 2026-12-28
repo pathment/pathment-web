@@ -261,7 +261,7 @@ function ClanTeamCard({ clanId, myRole }: { clanId: string; myRole: string }) {
           <p className="text-sm font-medium text-slate-900 truncate">
             {name(m.user)}
             {dualRole.has(m.user.id) && (
-              <span className="ml-2 align-middle rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-500">
+              <span className="ml-2 align-middle rounded-full bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-500">
                 also {m.role === 'mentee' ? 'on the team' : 'a mentee here'}
               </span>
             )}
@@ -1333,7 +1333,7 @@ function AddMenteesDrawer({ clanId, clanName, standing = false, onClose, onChang
                         {p.status && p.status !== 'active' && (
                           // Shown rather than hidden: the mentor decides, but
                           // they should know what they are picking.
-                          <span className="ml-2 align-middle rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 capitalize">
+                          <span className="ml-2 align-middle rounded-full bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-600 capitalize">
                             {p.status}
                           </span>
                         )}
@@ -1348,10 +1348,10 @@ function AddMenteesDrawer({ clanId, clanName, standing = false, onClose, onChang
                       <p className="text-sm font-medium text-slate-900 truncate">
                         {p.name}
                         {p.role === 'mentor' && (
-                          <span className="ml-2 align-middle rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-700">Mentor (will also learn here)</span>
+                          <span className="ml-2 align-middle rounded-full bg-amber-100 px-1.5 py-0.5 text-[11px] font-medium text-amber-700">Mentor (will also learn here)</span>
                         )}
                         {p.placedClanId && (
-                          <span className="ml-2 align-middle rounded-full bg-brand-50 px-1.5 py-0.5 text-[10px] font-medium text-brand-700">Also in {p.placedClanName}</span>
+                          <span className="ml-2 align-middle rounded-full bg-brand-50 px-1.5 py-0.5 text-[11px] font-medium text-brand-700">Also in {p.placedClanName}</span>
                         )}
                       </p>
                       <p className="text-xs text-slate-500 truncate">{p.email}</p>
@@ -1396,11 +1396,11 @@ function PriorRecordLine({ record }: {
   }
 
   return (
-    <div className="mt-1.5 rounded-lg border border-slate-100 bg-slate-50/80 px-2 py-1.5 text-[10px] dark:border-slate-800 dark:bg-slate-900/50">
+    <div className="mt-1.5 rounded-lg border border-slate-100 bg-slate-50/80 px-2 py-1.5 text-[11px] dark:border-slate-800 dark:bg-slate-900/50">
       <div className="flex flex-wrap items-center gap-1.5 text-slate-500 dark:text-slate-400">
         <History className="h-3 w-3 shrink-0 text-slate-400" aria-hidden />
         <span className="font-semibold text-slate-700 dark:text-slate-300">Previous program</span>
-        <span className="rounded-full border border-slate-200 bg-card px-1.5 py-px text-[9px] font-medium uppercase tracking-wide text-slate-400 dark:border-slate-700">Read only</span>
+        <span className="rounded-full border border-slate-200 bg-card px-1.5 py-px text-[11px] font-medium uppercase tracking-wide text-slate-400 dark:border-slate-700">Read only</span>
         {prior?.clanName && <span className="truncate">{prior.clanName}</span>}
       </div>
       <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-slate-500 dark:text-slate-400">

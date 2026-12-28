@@ -180,8 +180,8 @@ export function SessionsPanel({ sessions, onOpen }: SessionsPanelProps) {
                       <td className="px-5 py-2.5 whitespace-nowrap">
                         <div className="flex items-center gap-1.5">
                           <span className="font-medium text-slate-800">{fmtDate(s.sessionDate)}</span>
-                          {s.status === 'in_progress' && <span className="text-[10px] text-amber-700 bg-amber-50 rounded px-1 py-0.5">in progress</span>}
-                          {s.recurring && <span className="text-[10px] text-brand-600 bg-brand-50 rounded px-1 py-0.5">recurring</span>}
+                          {s.status === 'in_progress' && <span className="text-[11px] text-amber-700 bg-amber-50 rounded px-1 py-0.5">in progress</span>}
+                          {s.recurring && <span className="text-[11px] text-brand-600 bg-brand-50 rounded px-1 py-0.5">recurring</span>}
                         </div>
                         {s.title && <div className="text-xs text-slate-400 truncate max-w-[220px]">{s.title}</div>}
                       </td>
@@ -189,7 +189,7 @@ export function SessionsPanel({ sessions, onOpen }: SessionsPanelProps) {
                       <td className="px-3 py-2.5 whitespace-nowrap">
                         {s.mentorName
                           ? <span className="flex items-center gap-2 text-slate-600"><Avatar name={s.mentorName} size="xs" />{s.mentorName}</span>
-                          : <span className="text-slate-300">—</span>}
+                          : <span className="text-slate-400">—</span>}
                       </td>
                       <td className="px-3 py-2.5">
                         {marked > 0 ? (

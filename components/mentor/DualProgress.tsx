@@ -55,7 +55,7 @@ function ValueBar({ label, value, fill, hint, delta }: {
       <div className="mb-1 flex items-baseline gap-1.5">
         <span className="truncate text-[11px] text-slate-500">{label}</span>
         {!!delta && delta > 0 && (
-          <span className="shrink-0 text-[10px] font-medium text-emerald-600">+{Math.round(delta)}</span>
+          <span className="shrink-0 text-[11px] font-medium text-emerald-600">+{Math.round(delta)}</span>
         )}
       </div>
       <div className="relative h-5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">

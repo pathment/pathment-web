@@ -162,7 +162,7 @@ export function RoadmapLinearStepCard({
         >
           <div className="min-w-0 flex-1 flex flex-col sm:flex-row items-start sm:items-center gap-1.5 sm:gap-2.5">
             <span
-              className={`px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold tracking-wide shrink-0 ${statusBadge.style}`}
+              className={`px-2 py-0.5 rounded-full text-[11px] font-semibold tracking-wide shrink-0 ${statusBadge.style}`}
             >
               {statusBadge.text}
             </span>

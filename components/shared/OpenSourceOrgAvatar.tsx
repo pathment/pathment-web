@@ -41,7 +41,7 @@ export function OpenSourceOrgAvatar({
   url,
   avatar,
   className = 'w-5 h-5 rounded-full object-cover shrink-0 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800',
-  fallbackSize = 'text-[10px]',
+  fallbackSize = 'text-[11px]',
 }: OpenSourceOrgAvatarProps) {
   const [error, setError] = useState(false);
   const src = !error ? getOrgAvatarUrl(name, url, avatar) : null;

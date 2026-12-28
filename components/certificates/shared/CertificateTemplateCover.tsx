@@ -35,7 +35,7 @@ export function CertificateTemplateCover({ template }: { template: CertificateTe
       <div className={`grid h-[calc(100%-1.75rem)] gap-2 ${layout}`}>
         {visible.map((design, index) => <DesignThumbnail key={design.id} design={design} featured={visible.length === 3 && index === 0} />)}
       </div>
-      {remaining > 0 ? <span className="absolute bottom-5 right-5 rounded-full bg-slate-950 px-2 py-1 text-[11px] font-bold text-white shadow-lg">+{remaining} more</span> : null}
+      {remaining > 0 ? <span className="absolute bottom-5 right-5 rounded-full on-dark bg-slate-950 px-2 py-1 text-[11px] font-bold text-white shadow-lg">+{remaining} more</span> : null}
     </div>
   );
 }

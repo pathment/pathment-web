@@ -203,7 +203,7 @@ export function ReviewDrawer({
     <label className="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 cursor-pointer">
       <input type="checkbox" checked={checked.has(c)} onChange={() => toggle(c)}
         className="mt-0.5 w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
-      <span className="text-sm text-slate-700">{c}{req && <span className="ml-1.5 text-[10px] uppercase tracking-wide text-rose-500 font-semibold">required</span>}</span>
+      <span className="text-sm text-slate-700">{c}{req && <span className="ml-1.5 text-[11px] uppercase tracking-wide text-rose-500 font-semibold">required</span>}</span>
     </label>
   );
 
@@ -480,7 +480,7 @@ export function ReviewDrawer({
         <div>
           <h3 className="text-sm font-medium text-slate-700 mb-2">
             Notes to the mentee
-            {isLate && <span className="ml-1.5 text-[10px] uppercase tracking-wide text-rose-500 font-semibold">reason required</span>}
+            {isLate && <span className="ml-1.5 text-[11px] uppercase tracking-wide text-rose-500 font-semibold">reason required</span>}
           </h3>
           <FeedbackAssist
             key={item.submissionId}

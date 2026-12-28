@@ -899,11 +899,11 @@ export default function MessageCenter({ role }: MessageCenterProps) {
                             Replying to: <span className="text-foreground italic">"{draft.originalMessage?.messageText}"</span>
                           </span>
                           <div className="flex gap-1.5 items-center shrink-0">
-                            <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium border ${confidenceColor}`}>
+                            <span className={`text-[11px] px-2 py-0.5 rounded-full font-medium border ${confidenceColor}`}>
                               {Math.round(draft.confidenceScore * 100)}% Confidence
                             </span>
                             {draft.groundingScore !== undefined && (
-                              <span className="text-[10px] px-2 py-0.5 rounded-full font-medium bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                              <span className="text-[11px] px-2 py-0.5 rounded-full font-medium bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
                                 {Math.round(draft.groundingScore * 100)}% Grounded
                               </span>
                             )}

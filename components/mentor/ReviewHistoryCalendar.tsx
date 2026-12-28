@@ -111,7 +111,7 @@ export function ReviewHistoryCalendar({
             >
               {i + 1}
               {count > 0 && (
-                <span className="block text-[9px] leading-3">
+                <span className="block text-[11px] leading-3">
                   {count} {unit}
                   {count === 1 ? '' : 's'}
                 </span>

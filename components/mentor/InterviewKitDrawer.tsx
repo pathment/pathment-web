@@ -556,7 +556,7 @@ export function InterviewKitDrawer({
                     </ul>
                   </div>
                 )}
-                <button type="button" onClick={loadFromJson} disabled={!jsonText.trim()} className="w-full rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium py-2 disabled:opacity-50">Load into editor</button>
+                <button type="button" onClick={loadFromJson} disabled={!jsonText.trim()} className="w-full rounded-lg on-dark bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium py-2 disabled:opacity-50">Load into editor</button>
                 <p className="text-[11px] text-slate-400">Loading replaces the questions (and kit settings) above. Review, then Save. Recorded-voice prompts can&apos;t come from JSON; record those in the editor after loading.</p>
               </div>
             )}

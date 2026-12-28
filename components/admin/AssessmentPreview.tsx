@@ -247,7 +247,7 @@ export function AssessmentPreview({
                               )}
                               {q.type === 'code' && (
                                 <div className="rounded-xl border border-slate-200 overflow-hidden">
-                                  <div className="flex items-center justify-between px-4 py-2 bg-slate-900 text-slate-300 text-xs">
+                                  <div className="flex items-center justify-between px-4 py-2 on-dark bg-slate-900 text-slate-300 text-xs">
                                     <span className="inline-flex items-center gap-1.5"><Code2 className="w-3.5 h-3.5" />{String(q.config?.codeLanguage || 'code')}</span>
                                     <span className="text-slate-500">{a.proctored ? 'Paste disabled · ' : ''}reviewed by the team</span>
                                   </div>

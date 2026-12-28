@@ -221,12 +221,12 @@ export function DayTemplates({
                     <p className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-foreground">
                       <span className="truncate">{t.name}</span>
                       {mentorSide && (
-                        <span className="rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground dark:bg-slate-800">
+                        <span className="rounded-full bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground dark:bg-slate-800">
                           {t.source === 'mine' ? 'Yours' : 'Workspace'}
                         </span>
                       )}
                       {applied && (
-                        <span className="inline-flex items-center gap-0.5 rounded-full bg-brand-50 px-1.5 py-0.5 text-[10px] font-medium text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">
+                        <span className="inline-flex items-center gap-0.5 rounded-full bg-brand-50 px-1.5 py-0.5 text-[11px] font-medium text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">
                           <Check className="h-3 w-3" aria-hidden /> On this day
                         </span>
                       )}

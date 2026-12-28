@@ -127,7 +127,7 @@ export function MenteeCard({ m, onOpen, showClan = false, onAssign, writeDisable
             <ListPlus className="w-3.5 h-3.5" />Assign work
           </button>
         ) : <span />}
-        <span className="inline-flex items-center text-xs font-medium text-brand-600 opacity-0 group-hover:opacity-100 transition-opacity">
+        <span className="inline-flex items-center text-xs font-medium text-brand-600 opacity-0 group-hover:opacity-100 pointer-coarse:opacity-100 transition-opacity">
           Open full story <ArrowUpRight className="ml-0.5 w-3.5 h-3.5" />
         </span>
       </div>

@@ -10,7 +10,7 @@ const COLLAPSED_ROWS = 5;
 
 /** Attendance rate of each of a mentor's sessions, oldest → newest. */
 function Sparkline({ rates }: { rates: number[] }) {
-  if (rates.length < 2) return <span className="text-xs text-slate-300">—</span>;
+  if (rates.length < 2) return <span className="text-xs text-slate-400">—</span>;
   const w = 72, h = 24, pad = 2;
   const points = rates.map((r, i) => `${pad + (i / (rates.length - 1)) * (w - pad * 2)},${h - pad - (r / 100) * (h - pad * 2)}`).join(' ');
   const first = rates[0], last = rates[rates.length - 1];
@@ -86,7 +86,7 @@ export function MentorPerformanceTable({ rows, sessions }: MentorPerformanceTabl
                   <td className="px-3 py-2.5">
                     {g.marked > 0
                       ? <ProgressBar value={g.attendanceRate} color={rateBarClass(g.attendanceRate)} sub={`${g.present}/${g.marked} present`} />
-                      : <span className="text-xs text-slate-300">Not marked</span>}
+                      : <span className="text-xs text-slate-400">Not marked</span>}
                   </td>
                   <td className="px-5 py-2.5"><Sparkline rates={trendByMentor.get(g.key) || []} /></td>
                 </tr>

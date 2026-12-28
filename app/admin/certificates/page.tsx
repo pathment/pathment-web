@@ -148,7 +148,7 @@ export default function AdminCertificatesPage() {
                       {template.name}
                     </h3>
                     
-                    <div className="flex items-center gap-3.5 text-[10px] text-muted-foreground/80 font-semibold border-t border-border/40 pt-2.5 mt-1">
+                    <div className="flex items-center gap-3.5 text-[11px] text-muted-foreground/80 font-semibold border-t border-border/40 pt-2.5 mt-1">
                       <span className="flex items-center gap-1.5">
                         <Calendar className="w-3.5 h-3.5 text-brand-500/80" />
                         {dateStr}

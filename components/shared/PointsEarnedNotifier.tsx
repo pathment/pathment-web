@@ -282,7 +282,7 @@ export function PointsEarnedNotifier() {
           </div>
 
           <div className="min-w-0 flex-1">
-            <p className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.14em] text-amber-600 dark:text-amber-300">
+            <p className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.14em] text-amber-600 dark:text-amber-300">
               {dailyLogin ? <Flame className="h-3 w-3" aria-hidden="true" /> : null}
               {dailyLogin ? "Daily streak" : "Progress unlocked"}
             </p>

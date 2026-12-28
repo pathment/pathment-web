@@ -130,7 +130,7 @@ export default function UserSearchCombobox({ onSelect }: UserSearchComboboxProps
                           className="flex-1"
                           meta={(
                             <span
-                              className={`text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded ${
+                              className={`text-[11px] font-semibold uppercase px-1.5 py-0.5 rounded ${
                                 ROLE_COLORS[user.role] || 'bg-slate-100 text-slate-600'
                               }`}
                             >

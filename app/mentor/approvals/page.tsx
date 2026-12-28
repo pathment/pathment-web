@@ -546,7 +546,7 @@ export default function MentorApprovals() {
               {/* Decision filter chips */}
               <div className="flex flex-wrap items-center gap-2">
                 {([
-                  { key: 'all' as const, label: 'All', count: changesCounts.all, active: 'bg-slate-900 text-white border-slate-900', dot: '' },
+                  { key: 'all' as const, label: 'All', count: changesCounts.all, active: 'on-dark bg-slate-900 text-white border-slate-900', dot: '' },
                   { key: 'changes' as const, label: 'Changes requested', count: changesCounts.changes, active: 'bg-orange-600 text-white border-orange-600', dot: 'bg-orange-500' },
                   { key: 'rejected' as const, label: 'Rejected', count: changesCounts.rejected, active: 'bg-red-600 text-white border-red-600', dot: 'bg-red-500' },
                 ]).map((chip) => {
@@ -684,7 +684,7 @@ export default function MentorApprovals() {
             {/* Filter chips */}
             <div className="flex flex-wrap items-center gap-2">
               {([
-                { key: 'all' as const, label: 'All', count: reviewedCounts.all, active: 'bg-slate-900 text-white border-slate-900' },
+                { key: 'all' as const, label: 'All', count: reviewedCounts.all, active: 'on-dark bg-slate-900 text-white border-slate-900' },
                 { key: 'on_time' as const, label: 'On time', count: reviewedCounts.on_time, active: 'bg-emerald-600 text-white border-emerald-600' },
                 { key: 'late' as const, label: 'Late', count: reviewedCounts.late, active: 'bg-red-600 text-white border-red-600' },
                 { key: 'top' as const, label: 'Top rated (5★)', count: reviewedCounts.top, active: 'bg-amber-500 text-white border-amber-500' },
@@ -845,7 +845,7 @@ export default function MentorApprovals() {
                         className="border border-slate-200 rounded-lg px-2 py-1 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-50"
                       />
                     </label>
-                    <span className="text-[10px] text-slate-400">Ends 11:59 PM {item.menteeTimezone ? `(${zoneLabel(item.menteeTimezone)})` : ''} in the mentee&apos;s timezone</span>
+                    <span className="text-[11px] text-slate-400">Ends 11:59 PM {item.menteeTimezone ? `(${zoneLabel(item.menteeTimezone)})` : ''} in the mentee&apos;s timezone</span>
                     <div className="flex items-center gap-2 mt-0.5">
                       <button
                         onClick={() => decideExtension(item, false)}

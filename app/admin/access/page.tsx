@@ -222,7 +222,7 @@ function PeopleTab() {
                   <span className="hidden sm:inline-flex rounded-full bg-muted px-3 py-1 text-xs capitalize">{u.role}</span>
                   <span className="text-xs font-medium text-brand-700">Manage access →</span>
                   {isBlocked && (
-                    <span className="shrink-0 px-2 py-0.5 rounded text-[10px] font-semibold tracking-wide uppercase bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-400 border border-rose-200 dark:border-rose-800/50">
+                    <span className="shrink-0 px-2 py-0.5 rounded text-[11px] font-semibold tracking-wide uppercase bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-400 border border-rose-200 dark:border-rose-800/50">
                       Blocked
                     </span>
                   )}

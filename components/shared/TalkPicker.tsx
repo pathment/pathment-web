@@ -481,7 +481,7 @@ export function TalkPicker({ value, onChange, multiple = false, hideSelected = f
                       e.stopPropagation();
                       setPreviewVideo({ title: talk.title, url: talk.url, speaker: talk.speaker });
                     }}
-                    className="absolute inset-0 bg-black/40 hover:bg-black/60 opacity-0 group-hover/thumb:opacity-100 transition-opacity flex items-center justify-center text-white"
+                    className="absolute inset-0 bg-black/40 hover:bg-black/60 opacity-0 group-hover/thumb:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 transition-opacity flex items-center justify-center text-white"
                     title="Preview video"
                   >
                     <Play className="w-3.5 h-3.5 fill-white" />

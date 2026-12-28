@@ -351,7 +351,7 @@ export function ReviewMeetingPanel({ sessionId, isDraft, ensureSession, onAttend
           {/* Placeholder only — the call itself is rendered by CallProvider and
               positioned over this box. That's what lets it keep running when you
               open a mentee's profile: there is no iframe here to unmount. */}
-          <div ref={dockCb} className="h-[68vh] min-h-[520px] rounded-xl bg-slate-900" />
+          <div ref={dockCb} className="h-[68vh] min-h-[520px] rounded-xl on-dark bg-slate-900" />
           <div className="min-w-0">
             <div className="mb-2 flex items-center justify-between gap-2 rounded-lg border border-slate-200 px-2.5 py-1.5">
               <span className="text-xs font-medium text-slate-700" title="When on, mentees who join are marked present. Off = a general call.">Track attendance</span>

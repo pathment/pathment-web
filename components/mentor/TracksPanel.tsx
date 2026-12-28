@@ -158,7 +158,7 @@ function TrackRow({
           {track.tasks.map((t) => (
             <div key={t.id} className="flex items-center gap-2">
               <span className="min-w-0 flex-1 truncate text-xs text-slate-600">{t.title}</span>
-              <span className={`px-2 py-0.5 rounded-full text-[10px] font-medium ${STATUS_TONE[t.status] || 'bg-slate-100 text-slate-600'}`}>
+              <span className={`px-2 py-0.5 rounded-full text-[11px] font-medium ${STATUS_TONE[t.status] || 'bg-slate-100 text-slate-600'}`}>
                 {statusLabel(t.status)}
               </span>
             </div>

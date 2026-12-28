@@ -58,7 +58,7 @@ export default function WorkspaceDetailPage({ params }: { params: Promise<{ id: 
           <div className="flex flex-wrap items-center gap-2.5">
             <h1 className="text-xl font-semibold tracking-tight">{organization.name}</h1>
             <StatusPill status={organization.status} />
-            {organization.isDemo ? <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-semibold uppercase text-muted-foreground">demo</span> : null}
+            {organization.isDemo ? <span className="rounded bg-muted px-1.5 py-0.5 text-[11px] font-semibold uppercase text-muted-foreground">demo</span> : null}
           </div>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
             <span className="font-mono">/w/{organization.slug}</span>

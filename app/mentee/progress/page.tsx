@@ -92,7 +92,7 @@ function ShowingUp({ consistency, logs }: {
       <ol className="mt-4 flex gap-2" aria-label="The last seven days">
         {days.map((d) => (
           <li key={d.key} className="flex flex-col items-center gap-1">
-            <span aria-hidden className="text-[10px] uppercase leading-none text-slate-300">{d.label}</span>
+            <span aria-hidden className="text-[11px] uppercase leading-none text-slate-400">{d.label}</span>
             <span
               title={`${d.key}: ${d.filled ? 'logged' : 'nothing logged'}`}
               className={`h-6 w-6 rounded-lg ${

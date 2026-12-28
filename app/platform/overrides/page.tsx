@@ -46,7 +46,7 @@ function OverrideLine({ label, unenforced, plan, value }: {
       <span className="flex min-w-0 items-center gap-2 text-sm">
         <span className="truncate">{label}</span>
         {unenforced ? (
-          <span title={NOT_ENFORCED_HINT} className="shrink-0 rounded-full border border-dashed border-border px-1.5 py-0.5 text-[10px] text-muted-foreground">
+          <span title={NOT_ENFORCED_HINT} className="shrink-0 rounded-full border border-dashed border-border px-1.5 py-0.5 text-[11px] text-muted-foreground">
             not enforced
           </span>
         ) : null}

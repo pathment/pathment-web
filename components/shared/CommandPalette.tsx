@@ -116,7 +116,7 @@ export function CommandPalette({ role }: { role: UserRole }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-start justify-center p-4 sm:pt-[12vh] bg-slate-900/40 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex items-start justify-center p-4 sm:pt-[12vh] bg-black/40 backdrop-blur-sm"
       onClick={close}
       role="dialog"
       aria-modal="true"

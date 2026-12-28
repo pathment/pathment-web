@@ -108,7 +108,7 @@ export function IntakeFormBuilder({
                 <p className="text-[11px] text-slate-400">Options</p>
                 {(f.options && f.options.length ? f.options : ['']).map((opt, oi) => (
                   <div key={oi} className="flex items-center gap-2">
-                    <span className="w-4 text-center text-[11px] text-slate-300">{oi + 1}</span>
+                    <span className="w-4 text-center text-[11px] text-slate-400">{oi + 1}</span>
                     <input
                       value={opt}
                       onChange={(e) => { const next = [...(f.options || [''])]; next[oi] = e.target.value; patch(idx, { options: next }); }}

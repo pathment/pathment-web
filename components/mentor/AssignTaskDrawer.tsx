@@ -1436,11 +1436,11 @@ export function AssignTaskDrawer({
                                   <input type="checkbox" disabled={isActive} checked={checked} onChange={() => toggleStep(s.index)}
                                     className="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
                                   <span className="flex-1 truncate text-slate-700">{s.index + 1}. {s.title}</span>
-                                  <span className="text-[10px] text-slate-400 shrink-0">{pointsForDifficulty(selectedRoadmap.steps[s.index]?.difficulty)} pts</span>
+                                  <span className="text-[11px] text-slate-400 shrink-0">{pointsForDifficulty(selectedRoadmap.steps[s.index]?.difficulty)} pts</span>
 
-                                  {!!stepOverrides[s.stepId] && <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-700 shrink-0">customized</span>}
-                                  {isActive && <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-700 shrink-0">assigned</span>}
-                                  {isDone && <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 shrink-0">done</span>}
+                                  {!!stepOverrides[s.stepId] && <span className="text-[11px] px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-700 shrink-0">customized</span>}
+                                  {isActive && <span className="text-[11px] px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-700 shrink-0">assigned</span>}
+                                  {isDone && <span className="text-[11px] px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 shrink-0">done</span>}
                                   {/* ADVISORY. Only shown when this clan has no
                                       status of its own, dashed so it reads as
                                       context rather than state. It deliberately
@@ -1449,7 +1449,7 @@ export function AssignTaskDrawer({
                                   {!s.status && s.otherClanStatus && (
                                     <span
                                       title={`Already ${s.otherClanStatus.status.replace(/_/g, ' ')} in ${s.otherClanStatus.clanName ?? 'another clan'}. You can still assign it here`}
-                                      className={`text-[10px] px-1.5 py-0.5 rounded-full border border-dashed shrink-0 ${
+                                      className={`text-[11px] px-1.5 py-0.5 rounded-full border border-dashed shrink-0 ${
                                         s.otherClanStatus.status === 'completed'
                                           ? 'border-emerald-300 text-emerald-700'
                                           : 'border-sky-300 bg-sky-50/60 text-sky-700 dark:border-sky-700 dark:bg-sky-500/10 dark:text-sky-300'

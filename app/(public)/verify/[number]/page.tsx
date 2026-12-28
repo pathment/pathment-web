@@ -100,7 +100,7 @@ function VerifiedCard({ result }: { result: VerifiedCertificate }) {
         {issued && <Field label="Issued" value={issued} />}
 
         <div className="border-t border-border pt-4">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Certificate number</p>
+          <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Certificate number</p>
           <p className="mt-1 font-mono text-base font-bold tracking-widest text-foreground break-all">
             {result.certificateNumber}
           </p>
@@ -135,7 +135,7 @@ function Field({
 }) {
   return (
     <div>
-      <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{label}</p>
+      <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">{label}</p>
       <p className={emphasis ? 'mt-0.5 text-lg font-bold text-foreground' : 'mt-0.5 text-sm text-foreground'}>
         {value}
       </p>

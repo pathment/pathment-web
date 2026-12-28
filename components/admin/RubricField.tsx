@@ -111,7 +111,7 @@ export function RubricField({
                 <p className="text-xs font-medium text-slate-800 truncate">{s.title}</p>
                 <p className="text-[11px] text-slate-500 line-clamp-2">{s.body}</p>
               </button>
-              <button type="button" onClick={() => remove(s)} aria-label="Delete snippet" className="p-1 text-slate-300 hover:text-rose-500 opacity-0 group-hover:opacity-100">
+              <button type="button" onClick={() => remove(s)} aria-label="Delete snippet" className="p-1 text-slate-400 hover:text-rose-500 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 pointer-coarse:-my-3 pointer-coarse:p-4">
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
             </div>

@@ -81,7 +81,7 @@ function TemplatesTab() {
                       <ol className="mt-3 space-y-1.5">
                         {t.blocks.slice(0, 5).map((b) => (
                           <li key={b.id} className="text-xs text-slate-600 dark:text-slate-400 flex items-center gap-2 truncate">
-                            <span className="px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-mono text-slate-700 dark:text-slate-300 font-semibold shrink-0">
+                            <span className="px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-700 dark:text-slate-300 font-semibold shrink-0">
                               {b.time || 'Flex'}
                             </span>
                             <span className="truncate">{b.label}</span>

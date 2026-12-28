@@ -75,6 +75,10 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  /* Tailwind's own slate-400 and 500 are too faint for the captions they are used
+     for (2.6:1 and 4.3:1). These read at 4.5:1 or better on white, slate-50 and
+     slate-100, and stay lighter than slate-600. */
+  --color-slate-400:#5f708a; --color-slate-500:#4f5f78;
 }
 
 .dark {
@@ -120,7 +124,7 @@
      bg-slate-50 box inside a card must read as a faint inset, not as the page
      showing through. Hierarchy: canvas(#0b1120) < card(#1e293b) < these. */
   --color-slate-50:#273345; --color-slate-100:#2f3b4e; --color-slate-200:#3a4659;
-  --color-slate-300:#475569; --color-slate-400:#64748b; --color-slate-500:#94a3b8;
+  --color-slate-300:#475569; --color-slate-400:#93a2b7; --color-slate-500:#a9b6c8;
   --color-slate-600:#cbd5e1; --color-slate-700:#dde3ea; --color-slate-800:#e2e8f0;
   --color-slate-900:#f1f5f9; --color-slate-950:#f8fafc;
   /* Slate-based dark surfaces (cards lift above the canvas). */
@@ -135,6 +139,17 @@
   --muted-foreground:#94a3b8;
   --border:#334155;
   --input:#334155;
+}
+
+/* A panel that is dark in both themes: a video player, a call, a code pane, the
+   interview studio. It keeps one set of neutrals, so its grey text stays light and
+   dark mode does not turn its bg-slate-900 near-white under white text. Put it on
+   the element that has the dark background. */
+.on-dark {
+  --color-slate-50:#f8fafc; --color-slate-100:#f1f5f9; --color-slate-200:#e2e8f0;
+  --color-slate-300:#cad5e2; --color-slate-400:#90a1b9; --color-slate-500:#8595ac;
+  --color-slate-600:#45556c; --color-slate-700:#314158; --color-slate-800:#1d293d;
+  --color-slate-900:#0f172b; --color-slate-950:#020618;
 }
 
 /* ── Per-user accent presets ("vibes") ───────────────────────────────────────

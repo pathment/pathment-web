@@ -308,7 +308,7 @@ function ResourceCard({
             They are the same three actions, behind the overflow menu the rest
             of the product uses, shown on hover or keyboard focus. */}
         {canCurate && (
-          <div className="opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100">
+          <div className="opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100">
             <Dropdown
               align="end"
               width="w-44"
@@ -318,7 +318,7 @@ function ResourceCard({
                   onClick={toggle}
                   disabled={busy}
                   aria-label={`Manage ${d.title}`}
-                  className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800"
+                  className="rounded-lg p-1.5 pointer-coarse:p-3.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800"
                 >
                   <MoreHorizontal className="h-4 w-4" />
                 </button>

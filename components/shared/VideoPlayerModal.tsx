@@ -77,7 +77,7 @@ export function VideoPlayerModal({ open, onClose, title, url, speaker, downloadU
       aria-label={title}
     >
       <div
-        className={`relative w-full ${aside ? 'max-w-6xl max-h-full' : 'max-w-4xl'} bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col`}
+        className={`relative w-full ${aside ? 'max-w-6xl max-h-full' : 'max-w-4xl'} on-dark bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -216,7 +216,7 @@ export function VideoCard({ title, url, subtitle, downloadUrl, direct = false, o
       <button
         type="button"
         onClick={onPlay}
-        className="group relative block aspect-video w-full bg-slate-900"
+        className="group relative block aspect-video w-full on-dark bg-slate-900"
         title="Play video"
         aria-label={`Play ${title}`}
       >
