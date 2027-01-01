@@ -450,7 +450,7 @@ export function InterviewKitDrawer({
                   </button>
                 ))}
               </div>
-              <p className="text-[11px] text-slate-400 mt-1">
+              <p className="text-2xs text-slate-400 mt-1">
                 Only <span className="font-medium">Published</span> kits can be assigned. Draft = still building; Archived = retired (kept for interviews already assigned).
               </p>
             </div>
@@ -523,7 +523,7 @@ export function InterviewKitDrawer({
               <button type="button" onClick={previewVoice} className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100">
                 <Volume2 className="w-3.5 h-3.5" /> Preview voice
               </button>
-              <p className="text-[11px] text-slate-400">Applies to every question. Voice choice is best-effort on the candidate&apos;s device; name, pitch and speed always apply. Record a question below to use your <span className="font-medium">real</span> voice for it.</p>
+              <p className="text-2xs text-slate-400">Applies to every question. Voice choice is best-effort on the candidate&apos;s device; name, pitch and speed always apply. Record a question below to use your <span className="font-medium">real</span> voice for it.</p>
             </div>
           </div>
 
@@ -550,14 +550,14 @@ export function InterviewKitDrawer({
                 {jsonError && <p className="text-xs text-red-500">{jsonError}</p>}
                 {jsonWarnings.length > 0 && (
                   <div className="rounded-lg border border-amber-200 bg-amber-50/60 px-3 py-2">
-                    <p className="text-[11px] font-medium text-amber-700 mb-1">Loaded, but check these:</p>
-                    <ul className="text-[11px] text-amber-700 space-y-0.5 list-disc list-inside">
+                    <p className="text-2xs font-medium text-amber-700 mb-1">Loaded, but check these:</p>
+                    <ul className="text-2xs text-amber-700 space-y-0.5 list-disc list-inside">
                       {jsonWarnings.map((w, i) => <li key={i}>{w}</li>)}
                     </ul>
                   </div>
                 )}
                 <button type="button" onClick={loadFromJson} disabled={!jsonText.trim()} className="w-full rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium py-2 disabled:opacity-50">Load into editor</button>
-                <p className="text-[11px] text-slate-400">Loading replaces the questions (and kit settings) above. Review, then Save. Recorded-voice prompts can&apos;t come from JSON; record those in the editor after loading.</p>
+                <p className="text-2xs text-slate-400">Loading replaces the questions (and kit settings) above. Review, then Save. Recorded-voice prompts can&apos;t come from JSON; record those in the editor after loading.</p>
               </div>
             )}
           </div>
@@ -710,7 +710,7 @@ function PromptRecorder({ url, onChange }: { url: string | null; onChange: (url:
         <>
           <button type="button" onClick={play} className="inline-flex items-center gap-1 text-xs px-2 py-1 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100"><Play className="w-3.5 h-3.5" />Play</button>
           <button type="button" onClick={() => onChange(null, null)} className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-red-600"><Trash2 className="w-3.5 h-3.5" />Remove</button>
-          <span className="text-[11px] text-emerald-600">Your voice will play for this question</span>
+          <span className="text-2xs text-emerald-600">Your voice will play for this question</span>
         </>
       )}
     </div>

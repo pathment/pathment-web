@@ -14,7 +14,7 @@ import { programInitials, programPictureSrc, programShade } from '@/lib/utils/pr
 
 const SIZES = {
   /** Inside a line of text: tables, filters, labels. */
-  xs: { px: 24, tile: 'size-6 rounded-md text-[10px]', icon: 'size-3.5' },
+  xs: { px: 24, tile: 'size-6 rounded-md text-2xs', icon: 'size-3.5' },
   /** List rows. */
   sm: { px: 40, tile: 'size-10 rounded-lg text-sm', icon: 'size-5' },
   /** Cards. */

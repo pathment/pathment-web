@@ -53,15 +53,15 @@ function ValueBar({ label, value, fill, hint, delta }: {
   return (
     <div title={hint}>
       <div className="mb-1 flex items-baseline gap-1.5">
-        <span className="truncate text-[11px] text-slate-500">{label}</span>
+        <span className="truncate text-2xs text-slate-500">{label}</span>
         {!!delta && delta > 0 && (
-          <span className="shrink-0 text-[10px] font-medium text-emerald-600">+{Math.round(delta)}</span>
+          <span className="shrink-0 text-2xs font-medium text-emerald-600">+{Math.round(delta)}</span>
         )}
       </div>
       <div className="relative h-5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
         <div className={`h-full rounded-full ${fill} animate-pm-bar`} style={{ width: `${pct}%` }} />
         <span
-          className={`absolute inset-y-0 flex items-center text-[11px] font-semibold tabular-nums ${
+          className={`absolute inset-y-0 flex items-center text-2xs font-semibold tabular-nums ${
             inside ? 'text-white' : 'text-slate-600 dark:text-slate-300'
           }`}
           style={inside ? { right: 'auto', left: `calc(${pct}% - 2.25rem)` } : { left: `calc(${pct}% + 0.4rem)` }}

@@ -80,7 +80,7 @@ function TemplatesTab() {
                       <ol className="mt-3 space-y-1.5">
                         {t.blocks.slice(0, 5).map((b) => (
                           <li key={b.id} className="text-xs text-slate-600 dark:text-slate-400 flex items-center gap-2 truncate">
-                            <span className="px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-mono text-slate-700 dark:text-slate-300 font-semibold shrink-0">
+                            <span className="px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-2xs font-mono text-slate-700 dark:text-slate-300 font-semibold shrink-0">
                               {b.time || 'Flex'}
                             </span>
                             <span className="truncate">{b.label}</span>
@@ -1052,7 +1052,7 @@ function AvailabilityTab() {
                   Add a time on {new Date(`${calendarDate}T00:00:00`).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}
                 </p>
                 <div className="mt-2.5 flex flex-wrap items-end gap-2">
-                  <label className="text-[11px] font-medium text-muted-foreground">
+                  <label className="text-2xs font-medium text-muted-foreground">
                     Time
                     <input
                       value={time}
@@ -1061,7 +1061,7 @@ function AvailabilityTab() {
                       className="mt-1 block w-28 rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-brand-500"
                     />
                   </label>
-                  <label className="text-[11px] font-medium text-muted-foreground">
+                  <label className="text-2xs font-medium text-muted-foreground">
                     Length
                     <select
                       value={duration}
@@ -1093,7 +1093,7 @@ function AvailabilityTab() {
                   </button>
                 </div>
                 {availabilityOnSelectedDay.length > 0 && (
-                  <p className="mt-2 text-[11px] text-muted-foreground">
+                  <p className="mt-2 text-2xs text-muted-foreground">
                     {availabilityOnSelectedDay.length} bookable {availabilityOnSelectedDay.length === 1 ? 'slot' : 'slots'} already open on this day.
                   </p>
                 )}
@@ -1120,10 +1120,10 @@ function AvailabilityTab() {
                   </div>
                   <div className="min-w-40 flex-1">
                     <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">{m.mentee?.firstName} {m.mentee?.lastName}</p>
-                    <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                    <div className="flex items-center gap-2 text-2xs text-slate-500 dark:text-slate-400 mt-0.5">
                       <Clock className="w-3 h-3 text-slate-400" />{formatMeeting(m.startsAt, m.day, m.time)} · {m.durationMins}m
                     </div>
-                    {m.agenda && <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{m.agenda}</p>}
+                    {m.agenda && <p className="text-2xs text-slate-500 dark:text-slate-400 mt-0.5">{m.agenda}</p>}
                   </div>
                   <div className="flex flex-wrap items-center gap-2 w-full">
                     <button onClick={() => markDone(m.id)} disabled={busyId === m.id || historical} title={historical ? HISTORICAL_TITLE : undefined} className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-semibold hover:bg-emerald-100 transition-colors disabled:opacity-50">
@@ -1163,7 +1163,7 @@ function AvailabilityTab() {
               <div key={s.id} className="flex items-center justify-between gap-2 p-3 rounded-xl border border-border bg-muted/40">
                 <div>
                   <p className="text-xs font-semibold text-foreground">{formatMeeting(s.startsAt, s.day, s.time)}</p>
-                  <p className="text-[11px] text-muted-foreground">{s.durationMins} min</p>
+                  <p className="text-2xs text-muted-foreground">{s.durationMins} min</p>
                 </div>
                 {s.taken ? (
                   <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
@@ -1223,7 +1223,7 @@ export default function MentorSchedules() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight mb-1">Schedules</h1>
+        <h1 className="text-title text-slate-900 dark:text-slate-100 mb-1">Schedules</h1>
         <p className="text-sm text-slate-600 dark:text-slate-400">Shape the day with reusable templates, fill each mentee&apos;s slots, and publish your 1:1 times.</p>
       </div>
 

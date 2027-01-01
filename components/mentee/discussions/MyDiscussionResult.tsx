@@ -26,7 +26,7 @@ function Cell({ icon: Icon, value, label }: { icon: typeof Clock; value: React.R
       <Icon className="h-4 w-4 shrink-0 text-brand-600" aria-hidden />
       <div className="min-w-0">
         <p className="text-sm font-semibold tabular-nums text-slate-900">{value}</p>
-        <p className="text-[11px] text-muted-foreground">{label}</p>
+        <p className="text-2xs text-muted-foreground">{label}</p>
       </div>
     </div>
   );

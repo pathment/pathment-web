@@ -65,7 +65,7 @@ function StepShell({
               {index}. {step.title}
             </h3>
             {!step.blocking && (
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+              <span className="rounded-full bg-muted px-2 py-0.5 text-2xs font-medium text-muted-foreground">
                 Optional
               </span>
             )}
@@ -80,7 +80,7 @@ function StepShell({
                   style={{ width: `${pct}%` }}
                 />
               </div>
-              <p className="mt-1 text-[11px] tabular-nums text-muted-foreground">
+              <p className="mt-1 text-2xs tabular-nums text-muted-foreground">
                 {step.progress!.current} of {step.progress!.needed}
               </p>
             </div>
@@ -264,12 +264,12 @@ function KeyStep({ step, index, onConnected }: { step: SetupStep; index: number;
               href="https://aistudio.google.com/apikey"
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex items-center gap-1 text-[11px] font-medium text-brand-600 hover:underline"
+              className="inline-flex items-center gap-1 text-2xs font-medium text-brand-600 hover:underline"
             >
               Get a free key <ExternalLink className="h-3 w-3" />
             </a>
           </div>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-2xs text-muted-foreground">
             Stored encrypted and only ever shown masked. The usage is billed to you, not to Pathment.
           </p>
         </div>
@@ -324,7 +324,7 @@ function DocumentsStep({
         >
           {uploading ? 'Uploading…' : 'Choose a PDF'}
         </button>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">or drop one here</p>
+        <p className="mt-0.5 text-2xs text-muted-foreground">or drop one here</p>
       </div>
 
       {documents.length > 0 && (
@@ -341,11 +341,11 @@ function DocumentsStep({
               ) : (
                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
               )}
-              <span className="min-w-0 flex-1 truncate text-[11px] text-foreground" title={document.fileName}>
+              <span className="min-w-0 flex-1 truncate text-2xs text-foreground" title={document.fileName}>
                 {document.fileName}
               </span>
               {document.status === 'failed' && document.errorMessage && (
-                <span className="truncate text-[10px] text-red-500" title={document.errorMessage}>
+                <span className="truncate text-2xs text-red-500" title={document.errorMessage}>
                   {document.errorMessage}
                 </span>
               )}
@@ -428,12 +428,12 @@ export function ReplyAssistantDrawer({
         ? 'The workspace key for admin-side AI. Mentors each bring their own for reply assistance.'
         : 'Drafts in your own words, grounded in your own material. Nothing is sent without you.'}
       footer={role === 'admin' ? (
-        <p className="text-[11px] text-muted-foreground">
+        <p className="text-2xs text-muted-foreground">
           Each mentor connects their own key, adds their own material and turns it on for themselves.
         </p>
       ) : (
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-2xs text-muted-foreground">
             {canEnable
               ? 'Ready. Drafts appear in the conversation as mentees write to you.'
               : 'Finish the steps above to switch this on.'}
@@ -497,7 +497,7 @@ export function ReplyAssistantDrawer({
         )}
 
         {status?.usage && role !== 'admin' ? (
-          <p className="px-1 text-[11px] text-muted-foreground tabular-nums">
+          <p className="px-1 text-2xs text-muted-foreground tabular-nums">
             {status.usage.sent} of {status.usage.limit} assisted replies used this month.
           </p>
         ) : null}

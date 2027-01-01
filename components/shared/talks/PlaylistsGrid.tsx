@@ -40,7 +40,7 @@ export function PlaylistsGrid({ playlists, loading, error, filtered, canAdd, onO
             {p.thumbnailUrl
               ? <img src={p.thumbnailUrl} alt="" className="h-full w-full object-cover" />
               : <span className="flex h-full items-center justify-center text-muted-foreground"><ListVideo className="h-10 w-10" /></span>}
-            <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-md bg-black/75 px-2 py-0.5 text-[11px] font-semibold text-white">
+            <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-md bg-black/75 px-2 py-0.5 text-2xs font-semibold text-white">
               <ListVideo className="h-3 w-3" /> {p.talkCount}
             </span>
           </span>

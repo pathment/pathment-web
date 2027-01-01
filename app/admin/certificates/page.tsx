@@ -120,7 +120,7 @@ export default function AdminCertificatesPage() {
       ) : templates.length === 0 ? (
         <div className="flex flex-col items-center justify-center min-h-[300px] border border-dashed border-border rounded-2xl p-8 bg-card text-center">
           <Award className="w-12 h-12 text-brand-500 mb-3 opacity-80" />
-          <h3 className="text-sm font-bold text-foreground mb-1">No Templates Found</h3>
+          <h3 className="text-sm font-semibold text-foreground mb-1">No Templates Found</h3>
           <p className="text-xs text-muted-foreground max-w-sm mb-4">
             Create certificate templates using background images, logos, and dynamic placeholders to issue to mentees.
           </p>
@@ -156,11 +156,11 @@ export default function AdminCertificatesPage() {
                       <span className="min-w-0 truncate">{template.program?.name || 'No Program'}</span>
                     </span>
                     
-                    <h3 className="text-sm font-bold text-foreground line-clamp-2 leading-snug">
+                    <h3 className="text-sm font-semibold text-foreground line-clamp-2 leading-snug">
                       {template.name}
                     </h3>
                     
-                    <div className="flex items-center gap-3.5 text-[10px] text-muted-foreground/80 font-semibold border-t border-border/40 pt-2.5 mt-1">
+                    <div className="flex items-center gap-3.5 text-2xs text-muted-foreground/80 font-semibold border-t border-border/40 pt-2.5 mt-1">
                       <span className="flex items-center gap-1.5">
                         <Calendar className="w-3.5 h-3.5 text-brand-500/80" />
                         {dateStr}

@@ -168,7 +168,7 @@ export function UsageMeter({ used, limit, label }: { used: number; limit: number
       <div className="mt-1 h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800">
         <div className={cn('h-full rounded-full transition-all', tone)} style={{ width: `${unlimited ? (used > 0 ? 6 : 0) : Math.max(pct, used > 0 ? 3 : 0)}%` }} />
       </div>
-      {label ? <p className="mt-0.5 text-[11px] text-muted-foreground">{label}</p> : null}
+      {label ? <p className="mt-0.5 text-2xs text-muted-foreground">{label}</p> : null}
     </div>
   );
 }

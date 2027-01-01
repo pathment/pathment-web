@@ -42,15 +42,15 @@ function ClanDetail({ line, lead }: { line: ClanLine; lead?: boolean }) {
     <li className="flex items-start gap-2.5">
       <span className={`mt-1.5 size-1.5 shrink-0 rounded-full ${TONE_DOT[line.tone]}`} aria-hidden />
       <div className="min-w-0">
-        <p className="text-[13px] font-semibold leading-snug text-foreground">
+        <p className="text-xs font-semibold leading-snug text-foreground">
           {line.name}
           {lead && (
-            <span className="ml-1.5 rounded-full bg-brand-500/15 px-1.5 py-px text-[10px] font-semibold text-brand-700 dark:text-brand-300">
+            <span className="ml-1.5 rounded-full bg-brand-500/15 px-1.5 py-px text-2xs font-semibold text-brand-700 dark:text-brand-300">
               Shown first
             </span>
           )}
         </p>
-        <p className="text-[11.5px] leading-snug text-muted-foreground">
+        <p className="text-2xs leading-snug text-muted-foreground">
           {[line.seat, line.kind, line.programName, line.paused ? 'Paused' : null].filter(Boolean).join(' · ')}
         </p>
       </div>
@@ -85,7 +85,7 @@ export default function ConversationContextLabel({
   const line = (
     <span
       className={`inline-flex min-w-0 max-w-full items-center gap-1.5 ${
-        variant === 'header' ? 'text-xs' : 'text-[11px]'
+        variant === 'header' ? 'text-xs' : 'text-2xs'
       } ${TONE_TEXT[primary.tone]}`}
     >
       {variant === 'header' && primary.programName ? (
@@ -95,7 +95,7 @@ export default function ConversationContextLabel({
       )}
       <span className="truncate font-medium">{text}</span>
       {variant === 'header' && !isNone && (
-        <span className="hidden sm:inline shrink-0 rounded-full border border-border bg-muted/60 px-1.5 py-px text-[10px] font-medium text-muted-foreground">
+        <span className="hidden sm:inline shrink-0 rounded-full border border-border bg-muted/60 px-1.5 py-px text-2xs font-medium text-muted-foreground">
           {primary.paused ? `${primary.kind}, paused` : primary.kind}
         </span>
       )}
@@ -103,7 +103,7 @@ export default function ConversationContextLabel({
         <span className="shrink-0 text-muted-foreground">· Paused</span>
       )}
       {others.length > 0 && (
-        <span className="shrink-0 rounded-full bg-brand-500/10 px-1.5 py-px text-[10px] font-semibold text-brand-700 dark:text-brand-300">
+        <span className="shrink-0 rounded-full bg-brand-500/10 px-1.5 py-px text-2xs font-semibold text-brand-700 dark:text-brand-300">
           +{others.length}
         </span>
       )}
@@ -130,7 +130,7 @@ export default function ConversationContextLabel({
         // a card, so the arrow would point out of nowhere.
         className="[&_.fill-primary]:hidden! max-w-72 rounded-xl border border-border bg-popover p-3 text-popover-foreground shadow-lg"
       >
-        <p className="mb-2 text-[10.5px] font-semibold uppercase tracking-wide text-muted-foreground">
+        <p className="mb-2 text-2xs font-semibold uppercase tracking-wide text-muted-foreground">
           {isNone ? 'Clan' : others.length ? 'Clans you can see' : 'Clan'}
         </p>
         <ul className="space-y-2">
@@ -140,7 +140,7 @@ export default function ConversationContextLabel({
           ))}
         </ul>
         {fallback && (
-          <p className="mt-2.5 border-t border-border pt-2 text-[11px] text-muted-foreground truncate">{fallback}</p>
+          <p className="mt-2.5 border-t border-border pt-2 text-2xs text-muted-foreground truncate">{fallback}</p>
         )}
       </TooltipContent>
     </Tooltip>

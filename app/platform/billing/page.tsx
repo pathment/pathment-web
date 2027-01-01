@@ -100,7 +100,7 @@ function RequestRow({ request }: { request: PendingPlanRequest }) {
             <BadgeCheck className="h-3.5 w-3.5" aria-hidden />
             {activate.isPending ? 'Activating…' : 'Confirm invoice & activate'}
           </button>
-          <p className="w-full text-[11px] text-muted-foreground">
+          <p className="w-full text-2xs text-muted-foreground">
             No email or payment is triggered. The reference is the idempotency key: reusing it for anything different is refused.
           </p>
         </form>

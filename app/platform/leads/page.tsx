@@ -109,7 +109,7 @@ function LeadCard({ lead }: { lead: BuyerLeadRow }) {
       {facts.length ? (
         <div className="mt-2.5 flex flex-wrap gap-1.5">
           {facts.map((fact) => (
-            <span key={fact as string} className="rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">{fact}</span>
+            <span key={fact as string} className="rounded-full bg-muted px-2 py-0.5 text-2xs text-muted-foreground">{fact}</span>
           ))}
         </div>
       ) : null}
@@ -124,7 +124,7 @@ function LeadCard({ lead }: { lead: BuyerLeadRow }) {
               disabled={update.isPending || lead.status === status}
               onClick={() => update.mutate({ status })}
               className={cn(
-                'rounded-lg px-2.5 py-1 text-[11px] font-medium capitalize',
+                'rounded-lg px-2.5 py-1 text-2xs font-medium capitalize',
                 lead.status === status ? 'bg-brand-600 text-white' : 'border border-border text-muted-foreground hover:bg-muted',
               )}
             >
@@ -155,7 +155,7 @@ function LeadCard({ lead }: { lead: BuyerLeadRow }) {
           </div>
         </div>
       ) : lead.notes ? (
-        <p className="mt-2.5 flex items-start gap-1.5 text-[11px] text-muted-foreground"><StickyNote className="mt-0.5 h-3 w-3 shrink-0" aria-hidden />{lead.notes}</p>
+        <p className="mt-2.5 flex items-start gap-1.5 text-2xs text-muted-foreground"><StickyNote className="mt-0.5 h-3 w-3 shrink-0" aria-hidden />{lead.notes}</p>
       ) : null}
     </li>
   );

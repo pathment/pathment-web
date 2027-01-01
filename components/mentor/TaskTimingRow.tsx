@@ -141,7 +141,7 @@ export function TaskTimingRow({
         >
           {(close) => (
             <div className="p-1.5">
-              <p className="px-3 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400">Due</p>
+              <p className="px-3 pb-1 pt-1.5 text-2xs font-semibold uppercase tracking-wide text-slate-400">Due</p>
               {[
                 { label: 'Today', days: 0 },
                 { label: 'Tomorrow', days: 1 },
@@ -185,7 +185,7 @@ export function TaskTimingRow({
         >
           {(close) => (
             <div className="p-1.5">
-              <p className="px-3 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400">Repeat</p>
+              <p className="px-3 pb-1 pt-1.5 text-2xs font-semibold uppercase tracking-wide text-slate-400">Repeat</p>
               {[
                 { label: 'Does not repeat', days: [] as number[] },
                 { label: 'Daily', days: EVERY_DAY },

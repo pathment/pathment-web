@@ -89,7 +89,7 @@ export default function MenteeOnboardingPage() {
           <div className="inline-flex items-center justify-center w-14 h-14 bg-brand-600 rounded-2xl mb-4 shadow-sm shadow-brand-600/20">
             <GraduationCap className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl font-bold text-foreground mb-2">Set up your learner profile</h1>
+          <h1 className="text-title text-foreground mb-2">Set up your learner profile</h1>
           <p className="text-muted-foreground">Share what you want to learn so your mentor can guide you well.</p>
           <div className="flex items-center justify-center gap-2 mt-4">
             <div className="w-8 h-1.5 bg-brand-600 rounded-full"></div>

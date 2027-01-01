@@ -64,7 +64,7 @@ export function IncomingTransfers() {
         <ArrowRightLeft className="w-4 h-4 text-brand-600" />
         <h2 className="text-sm font-semibold text-slate-900">
           Mentees waiting to join your clan
-          <span className="ml-2 rounded-full bg-brand-600 px-2 py-0.5 text-[11px] font-semibold text-white">{rows.length}</span>
+          <span className="ml-2 rounded-full bg-brand-600 px-2 py-0.5 text-2xs font-semibold text-white">{rows.length}</span>
         </h2>
       </div>
 
@@ -79,7 +79,7 @@ export function IncomingTransfers() {
               </p>
               {r.reason && <p className="mt-1 text-xs text-slate-600 line-clamp-2">“{r.reason}”</p>}
             </div>
-            <span className="hidden sm:inline-flex items-center gap-1 text-[11px] text-slate-400 shrink-0">
+            <span className="hidden sm:inline-flex items-center gap-1 text-2xs text-slate-400 shrink-0">
               <Clock className="w-3 h-3" /> {when(r.createdAt)}
             </span>
             <button
@@ -172,7 +172,7 @@ function RespondDrawer({ request, onClose, onDone }: {
           <div className="flex items-center gap-2">
             <Avatar name={request.requester?.name} src={request.requester?.avatarUrl} size="sm" />
             <p className="text-sm text-slate-700"><span className="font-medium">{request.requester?.name}</span> asked</p>
-            <span className="ml-auto text-[11px] text-slate-400">{when(request.createdAt)}</span>
+            <span className="ml-auto text-2xs text-slate-400">{when(request.createdAt)}</span>
           </div>
           <p className="mt-2 text-sm text-slate-600">
             {request.reason ? `“${request.reason}”` : <span className="text-slate-400">No reason given.</span>}
@@ -284,5 +284,5 @@ function StatusPill({ status }: { status: TransferRequest['status'] }) {
     cancelled: { label: 'Withdrawn', cls: 'bg-slate-100 text-slate-500' },
   };
   const s = map[status];
-  return <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium ${s.cls}`}>{s.label}</span>;
+  return <span className={`shrink-0 rounded-full px-2 py-0.5 text-2xs font-medium ${s.cls}`}>{s.label}</span>;
 }

@@ -41,8 +41,8 @@ function MiniBar({ label, value }: { label: string; value: number }) {
   return (
     <div>
       <div className="flex items-center justify-between mb-0.5">
-        <span className="text-[11px] text-slate-500">{label}</span>
-        <span className="text-[11px] font-semibold text-slate-700 tabular-nums">{value}</span>
+        <span className="text-2xs text-slate-500">{label}</span>
+        <span className="text-2xs font-semibold text-slate-700 tabular-nums">{value}</span>
       </div>
       <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden"><div className="h-full rounded-full bg-brand-500" style={{ width: `${value}%` }} /></div>
     </div>
@@ -133,7 +133,7 @@ function InterviewModal({ candidate, onClose, onSaved }: { candidate: PromotionC
             {(candidate.openBlockers ?? 0) > 0 && <span className="inline-flex items-center gap-1 text-amber-600"><AlertTriangle className="w-3.5 h-3.5" />{candidate.openBlockers} roadblock{candidate.openBlockers === 1 ? '' : 's'}</span>}
           </div>
           {driverChips.length > 0 && (
-            <p className="text-[11px] text-slate-400">Why they&apos;re a candidate: {driverChips.join(' · ')}</p>
+            <p className="text-2xs text-slate-400">Why they&apos;re a candidate: {driverChips.join(' · ')}</p>
           )}
         </div>
 
@@ -158,7 +158,7 @@ function InterviewModal({ candidate, onClose, onSaved }: { candidate: PromotionC
             <div className="flex flex-wrap gap-1.5 mt-2">
               {remaining.map((s) => (
                 <button key={s} type="button" onClick={() => addStrength(s)}
-                  className="inline-flex items-center gap-1 rounded-full border border-slate-200 px-2 py-0.5 text-[11px] text-slate-600 hover:border-brand-300 hover:text-brand-700">
+                  className="inline-flex items-center gap-1 rounded-full border border-slate-200 px-2 py-0.5 text-2xs text-slate-600 hover:border-brand-300 hover:text-brand-700">
                   <Plus className="w-3 h-3" />{s}
                 </button>
               ))}

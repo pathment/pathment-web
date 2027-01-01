@@ -21,8 +21,8 @@ export function AttendanceTrendChart({ sessions }: { sessions: SessionRow[] }) {
       <ChartContainer config={{}} className="aspect-auto h-64 w-full">
         <AreaChart data={points} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
           <CartesianGrid vertical={false} />
-          <XAxis dataKey="date" tickLine={false} axisLine={false} tickFormatter={fmtShortDate} minTickGap={24} tick={{ fontSize: 11 }} />
-          <YAxis tickLine={false} axisLine={false} domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tick={{ fontSize: 11 }} tickFormatter={(v: number) => `${v}%`} />
+          <XAxis dataKey="date" tickLine={false} axisLine={false} tickFormatter={fmtShortDate} minTickGap={24} tick={{ fontSize: 12 }} />
+          <YAxis tickLine={false} axisLine={false} domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tick={{ fontSize: 12 }} tickFormatter={(v: number) => `${v}%`} />
           <ChartTooltip
             content={({ active, payload }) => {
               if (!active || !payload?.length) return null;

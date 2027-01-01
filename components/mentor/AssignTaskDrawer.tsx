@@ -893,7 +893,7 @@ export function AssignTaskDrawer({
                           ))}
                         </select>
                         {selectedKit && (
-                          <p className="text-[11px] text-slate-400">
+                          <p className="text-2xs text-slate-400">
                             {selectedKit.questionCount} question{selectedKit.questionCount === 1 ? '' : 's'} · scored out of {selectedKit.totalPoints} ·{' '}
                             {selectedKit.timingMode === 'total' ? 'one total timer' : 'per-question timing'}
                             <span className="block">Awards up to {pointsBase} XP &amp; Coins (task value), pro-rated by their score.</span>
@@ -908,7 +908,7 @@ export function AssignTaskDrawer({
                             <label key={label} className="flex items-start gap-2.5 cursor-pointer">
                               <input type="checkbox" checked={val} onChange={(e) => setter(e.target.checked)}
                                 className="mt-0.5 w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
-                              <span className="text-sm text-slate-700">{label}<span className="block text-[11px] text-slate-400">{hint}</span></span>
+                              <span className="text-sm text-slate-700">{label}<span className="block text-2xs text-slate-400">{hint}</span></span>
                             </label>
                           ))}
                         </div>
@@ -1008,7 +1008,7 @@ export function AssignTaskDrawer({
                           ))}
                         </select>
                         {selectedQuizKit && (
-                          <p className="text-[11px] text-slate-400">
+                          <p className="text-2xs text-slate-400">
                             {selectedQuizKit.questionCount} question{selectedQuizKit.questionCount === 1 ? '' : 's'} · scored out of {selectedQuizKit.totalPoints}
                             {selectedQuizKit.passScore != null ? ` · pass ${selectedQuizKit.passScore}%` : ''}
                             <span className="block">Awards up to {pointsBase} XP &amp; Coins (task value), pro-rated by their score.</span>
@@ -1025,23 +1025,23 @@ export function AssignTaskDrawer({
                               <button key={val} type="button" onClick={() => setQuizEvalMode(val)} disabled={quizMentorGraded}
                                 className={`text-left rounded-lg border p-2.5 disabled:cursor-not-allowed ${(quizMentorGraded ? val === 'review' : quizEvalMode === val) ? 'border-brand-400 bg-brand-50 dark:bg-brand-500/10' : 'border-slate-200 hover:border-slate-300 disabled:opacity-50'}`}>
                                 <span className="block text-sm font-medium text-slate-800">{label}</span>
-                                <span className="block text-[11px] text-slate-500 mt-0.5">{hint}</span>
+                                <span className="block text-2xs text-slate-500 mt-0.5">{hint}</span>
                               </button>
                             ))}
                           </div>
                           {quizMentorGraded && (
-                            <p className="mt-1.5 text-[11px] text-slate-500">This quiz has video or code answers, so you review it: you score those, the rest is graded automatically.</p>
+                            <p className="mt-1.5 text-2xs text-slate-500">This quiz has video or code answers, so you review it: you score those, the rest is graded automatically.</p>
                           )}
                         </div>
                         <label className="flex items-start gap-2.5 cursor-pointer pt-1">
                           <input type="checkbox" checked={quizProctored} onChange={(e) => setQuizProctored(e.target.checked)}
                             className="mt-0.5 w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
-                          <span className="text-sm text-slate-700">Full proctoring<span className="block text-[11px] text-slate-400">Camera on and entire screen shared the whole time; random snapshots of both. Needs a computer.</span></span>
+                          <span className="text-sm text-slate-700">Full proctoring<span className="block text-2xs text-slate-400">Camera on and entire screen shared the whole time; random snapshots of both. Needs a computer.</span></span>
                         </label>
                         <label className="flex items-start gap-2.5 cursor-pointer pt-1">
                           <input type="checkbox" checked={quizAllowRetake} onChange={(e) => setQuizAllowRetake(e.target.checked)}
                             className="mt-0.5 w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
-                          <span className="text-sm text-slate-700">Allow re-attempt<span className="block text-[11px] text-slate-400">Off = strict one-take</span></span>
+                          <span className="text-sm text-slate-700">Allow re-attempt<span className="block text-2xs text-slate-400">Off = strict one-take</span></span>
                         </label>
                         <Link href="/mentor/quizzes" className="inline-block text-xs text-brand-600 hover:text-brand-700">Manage quizzes →</Link>
                       </>
@@ -1237,7 +1237,7 @@ export function AssignTaskDrawer({
                       <input aria-label="Exact due date" type="date" value={dueExact} onChange={(e) => setDueExact(e.target.value)}
                         min={earliestDue || new Date().toISOString().split('T')[0]}
                         className="mt-1.5 w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500" />
-                      <p className={`text-[11px] mt-1 ${dueTooEarly ? 'text-red-500' : 'text-slate-400'}`}>
+                      <p className={`text-2xs mt-1 ${dueTooEarly ? 'text-red-500' : 'text-slate-400'}`}>
                         {earliestDue
                           ? `${!linkedDiscussion?.closesAt ? 'Discussion opens' : linkedDiscussion.repeat === 'weekly' ? 'Session closes' : 'Discussion closes'} ${niceDate(earliestDue)}. The task can't be due before this.`
                           : 'Pick a preset or an exact date.'}
@@ -1444,11 +1444,11 @@ export function AssignTaskDrawer({
                                   <input type="checkbox" disabled={isActive} checked={checked} onChange={() => toggleStep(s.index)}
                                     className="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
                                   <span className="flex-1 truncate text-slate-700">{s.index + 1}. {s.title}</span>
-                                  <span className="text-[10px] text-slate-400 shrink-0">{pointsForDifficulty(selectedRoadmap.steps[s.index]?.difficulty)} pts</span>
+                                  <span className="text-2xs text-slate-400 shrink-0">{pointsForDifficulty(selectedRoadmap.steps[s.index]?.difficulty)} pts</span>
 
-                                  {!!stepOverrides[s.stepId] && <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-700 shrink-0">customized</span>}
-                                  {isActive && <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-700 shrink-0">assigned</span>}
-                                  {isDone && <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 shrink-0">done</span>}
+                                  {!!stepOverrides[s.stepId] && <span className="text-2xs px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-700 shrink-0">customized</span>}
+                                  {isActive && <span className="text-2xs px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-700 shrink-0">assigned</span>}
+                                  {isDone && <span className="text-2xs px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 shrink-0">done</span>}
                                   {/* ADVISORY. Only shown when this clan has no
                                       status of its own, dashed so it reads as
                                       context rather than state. It deliberately
@@ -1457,7 +1457,7 @@ export function AssignTaskDrawer({
                                   {!s.status && s.otherClanStatus && (
                                     <span
                                       title={`Already ${s.otherClanStatus.status.replace(/_/g, ' ')} in ${s.otherClanStatus.clanName ?? 'another clan'}. You can still assign it here`}
-                                      className={`text-[10px] px-1.5 py-0.5 rounded-full border border-dashed shrink-0 ${
+                                      className={`text-2xs px-1.5 py-0.5 rounded-full border border-dashed shrink-0 ${
                                         s.otherClanStatus.status === 'completed'
                                           ? 'border-emerald-300 text-emerald-700'
                                           : 'border-sky-300 bg-sky-50/60 text-sky-700 dark:border-sky-700 dark:bg-sky-500/10 dark:text-sky-300'
@@ -1538,21 +1538,21 @@ export function AssignTaskDrawer({
                             <span className="min-w-0 flex-1">
                               <span className="block truncate text-sm text-slate-700">{m.name}</span>
                               {facts.length > 0 && (
-                                <span className="block truncate text-[11px] text-slate-400">{facts.join(' · ')}</span>
+                                <span className="block truncate text-2xs text-slate-400">{facts.join(' · ')}</span>
                               )}
                             </span>
                             {blocked && (
-                              <span className="text-[11px] font-medium text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded-md shrink-0">Assigned</span>
+                              <span className="text-2xs font-medium text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded-md shrink-0">Assigned</span>
                             )}
                             {!blocked && isCourse && courseId && (() => {
                               const chip = standingLabel(standing[m.id]);
-                              return chip ? <span title={chip.label} className={`max-w-[11rem] truncate text-[11px] font-medium px-1.5 py-0.5 rounded-md shrink-0 ${STANDING_TONE[chip.tone]}`}>{chip.label}</span> : null;
+                              return chip ? <span title={chip.label} className={`max-w-[11rem] truncate text-2xs font-medium px-1.5 py-0.5 rounded-md shrink-0 ${STANDING_TONE[chip.tone]}`}>{chip.label}</span> : null;
                             })()}
                             {!blocked && m.risk === 'high' && (
-                              <span title="At risk" className="text-[11px] font-medium text-red-600 bg-red-50 px-1.5 py-0.5 rounded-md shrink-0">At risk</span>
+                              <span title="At risk" className="text-2xs font-medium text-red-600 bg-red-50 px-1.5 py-0.5 rounded-md shrink-0">At risk</span>
                             )}
                             {!blocked && m.risk === 'watch' && (
-                              <span title="Worth watching" className="text-[11px] font-medium text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded-md shrink-0">Watch</span>
+                              <span title="Worth watching" className="text-2xs font-medium text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded-md shrink-0">Watch</span>
                             )}
                           </label>
                         );

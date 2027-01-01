@@ -253,7 +253,7 @@ export default function NotificationDrawer({
             <span className="text-sm font-medium">Notifications</span>
             {/* The count as a pill at the end of the row, like the nav's unread badges. */}
             {unreadCount > 0 && (
-              <span className="ml-auto inline-flex items-center justify-center min-w-5 h-5 px-1.5 bg-red-500 text-white text-[11px] font-bold rounded-full">
+              <span className="ml-auto inline-flex items-center justify-center min-w-5 h-5 px-1.5 bg-red-500 text-white text-2xs font-bold rounded-full">
                 {unreadCount > 99 ? "99+" : unreadCount}
               </span>
             )}

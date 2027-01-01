@@ -213,7 +213,7 @@ export function PlanSummary({ detail }: { detail: WorkspaceDetail }) {
               <tr key={key} className={`border-t border-border/60 ${enforced ? '' : 'opacity-60'}`}>
                 <td className="py-1.5">
                   {entitlementLabel(key)}
-                  {!enforced ? <span className="ml-1.5 rounded bg-muted px-1 py-px text-[9px] uppercase text-muted-foreground" title={NOT_ENFORCED_HINT}>not enforced</span> : null}
+                  {!enforced ? <span className="ml-1.5 rounded bg-muted px-1 py-px text-2xs uppercase text-muted-foreground" title={NOT_ENFORCED_HINT}>not enforced</span> : null}
                 </td>
                 <td className="py-1.5 text-right tabular-nums">{fmt(published[key])}</td>
                 <td className={`py-1.5 text-right tabular-nums font-medium ${isOverridden ? 'text-violet-600 dark:text-violet-400' : ''}`}>
@@ -231,7 +231,7 @@ export function PlanSummary({ detail }: { detail: WorkspaceDetail }) {
           <span
             key={key}
             title={isShippedFeature(key) ? undefined : NOT_ENFORCED_HINT}
-            className={`rounded-full px-2 py-0.5 text-[11px] ring-1 ring-inset ${!isShippedFeature(key) ? 'border-dashed bg-muted/50 text-muted-foreground ring-border' : enabled ? 'bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-400' : 'bg-slate-100 text-slate-500 ring-slate-500/20 dark:bg-slate-500/10 dark:text-slate-400 line-through'}`}
+            className={`rounded-full px-2 py-0.5 text-2xs ring-1 ring-inset ${!isShippedFeature(key) ? 'border-dashed bg-muted/50 text-muted-foreground ring-border' : enabled ? 'bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-400' : 'bg-slate-100 text-slate-500 ring-slate-500/20 dark:bg-slate-500/10 dark:text-slate-400 line-through'}`}
           >
             {entitlementLabel(key)}{!isShippedFeature(key) ? ' · not enforced' : ''}
           </span>
@@ -284,7 +284,7 @@ export function PeopleTab({ organizationId }: { organizationId: string }) {
                     <td>
                       <p className="font-medium">
                         {member.user ? `${member.user.firstName} ${member.user.lastName}` : 'Deleted account'}
-                        {member.user?.deletedAt ? <span className="ml-2 rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-medium text-rose-600 dark:bg-rose-500/10 dark:text-rose-400">deleted</span> : null}
+                        {member.user?.deletedAt ? <span className="ml-2 rounded-full bg-rose-50 px-2 py-0.5 text-2xs font-medium text-rose-600 dark:bg-rose-500/10 dark:text-rose-400">deleted</span> : null}
                       </p>
                       <p className="text-xs text-muted-foreground">{member.user?.email || '—'}</p>
                     </td>

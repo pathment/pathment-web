@@ -260,7 +260,7 @@ function ClanTeamCard({ clanId, myRole }: { clanId: string; myRole: string }) {
           <p className="text-sm font-medium text-slate-900 truncate">
             {name(m.user)}
             {dualRole.has(m.user.id) && (
-              <span className="ml-2 align-middle rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-500">
+              <span className="ml-2 align-middle rounded-full bg-slate-100 px-1.5 py-0.5 text-2xs font-medium text-slate-500">
                 also {m.role === 'mentee' ? 'on the team' : 'a mentee here'}
               </span>
             )}
@@ -313,7 +313,7 @@ function ClanTeamCard({ clanId, myRole }: { clanId: string; myRole: string }) {
             <p className="text-sm text-slate-500">{clan.program?.name} · {menteeCount} mentee{menteeCount === 1 ? '' : 's'}</p>
           </div>
         </div>
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2">
           {canManageTeam && (
             <>
               <button onClick={() => setAddingMentees(true)} disabled={historical} title={historical ? HISTORICAL_TITLE : undefined} className="inline-flex items-center gap-1.5 rounded-lg border border-brand-200 bg-brand-50 dark:bg-brand-500/15 px-3 py-2 text-sm font-medium text-brand-700 hover:bg-brand-100 disabled:opacity-50">
@@ -554,7 +554,7 @@ function PublicJoinLeadPanel({ clanId, onChanged }: { clanId: string; onChanged?
           >
             <Inbox className="w-4 h-4 text-brand-600" />
             Join requests
-            <span className={`min-w-5 h-5 px-1.5 rounded-full text-[11px] font-semibold inline-flex items-center justify-center ${
+            <span className={`min-w-5 h-5 px-1.5 rounded-full text-2xs font-semibold inline-flex items-center justify-center ${
               pendingCount > 0 ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-500'
             }`}>
               {pendingCount}
@@ -702,14 +702,14 @@ function PublicJoinLeadPanel({ clanId, onChanged }: { clanId: string; onChanged?
                       </p>
                       {meta ? <p className="text-xs text-slate-600 mt-1 truncate">{meta}</p> : null}
                       {u?.emailVerified === false ? (
-                        <p className="text-[11px] text-amber-700 mt-1">Email not verified</p>
+                        <p className="text-2xs text-amber-700 mt-1">Email not verified</p>
                       ) : null}
                     </div>
                   </div>
 
                   {req.message ? (
                     <div className="rounded-lg bg-slate-50 px-3 py-2">
-                      <p className="text-[11px] font-medium text-slate-400 mb-0.5">Applicant&apos;s message</p>
+                      <p className="text-2xs font-medium text-slate-400 mb-0.5">Applicant&apos;s message</p>
                       <p className="text-xs text-slate-700 whitespace-pre-wrap">“{req.message}”</p>
                     </div>
                   ) : null}
@@ -869,7 +869,7 @@ function PendingCoverInvites() {
           <p className="text-sm text-slate-700">
             You’re currently providing {(KIND_LABEL[r.kind] || r.kind).toLowerCase()} for <span className="font-medium">{r.toClan || 'a clan'}</span>
           </p>
-          <span className="text-[11px] rounded-full bg-emerald-100 text-emerald-700 px-2 py-0.5 shrink-0">Active</span>
+          <span className="text-2xs rounded-full bg-emerald-100 text-emerald-700 px-2 py-0.5 shrink-0">Active</span>
         </div>
       ))}
     </div>
@@ -929,9 +929,9 @@ function CrossClanSection({ clanId, clanName }: { clanId: string; clanName: stri
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <p className="text-sm font-medium text-slate-900 truncate">{c.user || 'Someone'}</p>
-                    <span className="text-[11px] rounded-full bg-slate-100 text-slate-600 px-1.5 py-0.5">{KIND_LABEL[c.kind] || c.kind}</span>
+                    <span className="text-2xs rounded-full bg-slate-100 text-slate-600 px-1.5 py-0.5">{KIND_LABEL[c.kind] || c.kind}</span>
                     {c.status && c.status !== 'active' && (
-                      <span className={`text-[11px] rounded-full px-1.5 py-0.5 ${STATUS_BADGE[c.status] || 'bg-slate-100 text-slate-500'}`}>{STATUS_LABEL[c.status] || c.status}</span>
+                      <span className={`text-2xs rounded-full px-1.5 py-0.5 ${STATUS_BADGE[c.status] || 'bg-slate-100 text-slate-500'}`}>{STATUS_LABEL[c.status] || c.status}</span>
                     )}
                   </div>
                   <p className="text-xs text-slate-500 truncate">
@@ -1344,7 +1344,7 @@ function AddMenteesDrawer({ clanId, clanName, standing = false, onClose, onChang
                         {p.status && p.status !== 'active' && (
                           // Shown rather than hidden: the mentor decides, but
                           // they should know what they are picking.
-                          <span className="ml-2 align-middle rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 capitalize">
+                          <span className="ml-2 align-middle rounded-full bg-slate-100 px-1.5 py-0.5 text-2xs font-medium text-slate-600 capitalize">
                             {p.status}
                           </span>
                         )}
@@ -1359,10 +1359,10 @@ function AddMenteesDrawer({ clanId, clanName, standing = false, onClose, onChang
                       <p className="text-sm font-medium text-slate-900 truncate">
                         {p.name}
                         {p.role === 'mentor' && (
-                          <span className="ml-2 align-middle rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-700">Mentor (will also learn here)</span>
+                          <span className="ml-2 align-middle rounded-full bg-amber-100 px-1.5 py-0.5 text-2xs font-medium text-amber-700">Mentor (will also learn here)</span>
                         )}
                         {p.placedClanId && (
-                          <span className="ml-2 align-middle rounded-full bg-brand-50 px-1.5 py-0.5 text-[10px] font-medium text-brand-700">Also in {p.placedClanName}</span>
+                          <span className="ml-2 align-middle rounded-full bg-brand-50 px-1.5 py-0.5 text-2xs font-medium text-brand-700">Also in {p.placedClanName}</span>
                         )}
                       </p>
                       <p className="text-xs text-slate-500 truncate">{p.email}</p>
@@ -1407,11 +1407,11 @@ function PriorRecordLine({ record }: {
   }
 
   return (
-    <div className="mt-1.5 rounded-lg border border-slate-100 bg-slate-50/80 px-2 py-1.5 text-[10px] dark:border-slate-800 dark:bg-slate-900/50">
+    <div className="mt-1.5 rounded-lg border border-slate-100 bg-slate-50/80 px-2 py-1.5 text-2xs dark:border-slate-800 dark:bg-slate-900/50">
       <div className="flex flex-wrap items-center gap-1.5 text-slate-500 dark:text-slate-400">
         <History className="h-3 w-3 shrink-0 text-slate-400" aria-hidden />
         <span className="font-semibold text-slate-700 dark:text-slate-300">Previous program</span>
-        <span className="rounded-full border border-slate-200 bg-card px-1.5 py-px text-[9px] font-medium uppercase tracking-wide text-slate-400 dark:border-slate-700">Read only</span>
+        <span className="rounded-full border border-slate-200 bg-card px-1.5 py-px text-2xs font-medium uppercase tracking-wide text-slate-400 dark:border-slate-700">Read only</span>
         {prior?.clanName && <span className="truncate">{prior.clanName}</span>}
       </div>
       <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-slate-500 dark:text-slate-400">

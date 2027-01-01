@@ -202,7 +202,7 @@ export function AssessmentPreview({
                           {sectionStarts && (
                             <div className={`border-b border-slate-200 pb-2 ${idx > 0 ? 'pt-4' : ''}`}>
                               <p className="text-xs font-semibold uppercase tracking-wide text-brand-600">Section</p>
-                              <h3 className="text-base font-semibold text-slate-900">{section}</h3>
+                              <h3 className="text-card-title text-slate-900">{section}</h3>
                             </div>
                           )}
                           <div id={`pq-${q.id}`} className="scroll-mt-20">

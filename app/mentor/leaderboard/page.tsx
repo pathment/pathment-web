@@ -139,7 +139,7 @@ function LiveLeaderboard({
                 </span>
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-amber-600">
+                <p className="text-2xs font-semibold uppercase tracking-wide text-amber-600">
                   Leading the clan
                 </p>
                 <p className="text-lg font-semibold text-slate-900 truncate">{leader.name}</p>
@@ -178,7 +178,7 @@ function LiveLeaderboard({
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
                       <p className="text-sm font-medium text-slate-900 truncate">{m.name}</p>
-                      <span className="text-[11px] text-slate-400">{m.band}</span>
+                      <span className="text-2xs text-slate-400">{m.band}</span>
                     </div>
 
                     <div className="mt-1.5 flex items-center gap-2">
@@ -191,7 +191,7 @@ function LiveLeaderboard({
                     </div>
 
                     {/* The parts, so a rank is arguable rather than asserted. */}
-                    <div className="flex flex-wrap gap-x-2.5 gap-y-0.5 mt-1 text-[11px] text-slate-400">
+                    <div className="flex flex-wrap gap-x-2.5 gap-y-0.5 mt-1 text-2xs text-slate-400">
                       {m.parts.map((p) => (
                         <span key={p.key}>
                           <span className="text-slate-600 font-medium">{p.score}</span> {p.label.toLowerCase()}
@@ -204,7 +204,7 @@ function LiveLeaderboard({
                         {badgesOf(m).map((b) => (
                           <span
                             key={b}
-                            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[11px]"
+                            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-700 text-2xs"
                           >
                             <Award className="w-2.5 h-2.5" />
                             {b}
@@ -238,7 +238,7 @@ function LiveLeaderboard({
                   </div>
                 ))}
               </div>
-              <p className="text-[11px] text-slate-400 mt-3">
+              <p className="text-2xs text-slate-400 mt-3">
                 Ranking needs enough reviewed work to compare fairly. This is about evidence, not
                 about how well somebody is doing.
               </p>

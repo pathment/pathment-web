@@ -114,7 +114,7 @@ export function RoadmapGamificationCard({
       {/* Real Roadmap & Gamification Stats Grid */}
       <div className="grid grid-cols-2 gap-2.5">
         <div className="bg-slate-50 border border-slate-200/80 p-3 rounded-xl">
-          <div className="text-[11px] font-medium text-slate-500 flex items-center gap-1">
+          <div className="text-2xs font-medium text-slate-500 flex items-center gap-1">
             <Trophy className="w-3.5 h-3.5 text-amber-500" />
             Total Points
           </div>
@@ -124,7 +124,7 @@ export function RoadmapGamificationCard({
         </div>
 
         <div className="bg-slate-50 border border-slate-200/80 p-3 rounded-xl">
-          <div className="text-[11px] font-medium text-slate-500 flex items-center gap-1">
+          <div className="text-2xs font-medium text-slate-500 flex items-center gap-1">
             <Award className="w-3.5 h-3.5 text-brand-500" />
             Roadmap XP
           </div>
@@ -137,7 +137,7 @@ export function RoadmapGamificationCard({
         </div>
 
         <div className="bg-slate-50 border border-slate-200/80 p-3 rounded-xl">
-          <div className="text-[11px] font-medium text-slate-500 flex items-center gap-1">
+          <div className="text-2xs font-medium text-slate-500 flex items-center gap-1">
             <Flame className="w-3.5 h-3.5 text-rose-500" />
             Streak
           </div>
@@ -147,7 +147,7 @@ export function RoadmapGamificationCard({
         </div>
 
         <div className="bg-slate-50 border border-slate-200/80 p-3 rounded-xl">
-          <div className="text-[11px] font-medium text-slate-500 flex items-center gap-1">
+          <div className="text-2xs font-medium text-slate-500 flex items-center gap-1">
             <Target className="w-3.5 h-3.5 text-emerald-500" />
             Rank & Level
           </div>
@@ -164,7 +164,7 @@ export function RoadmapGamificationCard({
             <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
               Recent Badges
             </span>
-            <span className="text-[11px] font-semibold text-slate-500">
+            <span className="text-2xs font-semibold text-slate-500">
               {recentBadges.length} unlocked
             </span>
           </div>
@@ -180,11 +180,11 @@ export function RoadmapGamificationCard({
                 <div className="min-w-0 flex-1">
                   <div className="text-xs font-bold text-slate-900 truncate">{badge.name}</div>
                   {badge.description && (
-                    <div className="text-[11px] font-medium text-slate-600 truncate">{badge.description}</div>
+                    <div className="text-2xs font-medium text-slate-600 truncate">{badge.description}</div>
                   )}
                 </div>
                 {badge.pointsReward ? (
-                  <span className="text-[11px] font-bold text-amber-500 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-md shrink-0">
+                  <span className="text-2xs font-bold text-amber-500 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-md shrink-0">
                     +{badge.pointsReward} pts
                   </span>
                 ) : null}

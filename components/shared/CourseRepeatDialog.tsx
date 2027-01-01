@@ -67,7 +67,7 @@ export function CourseRepeatDialog({ courseTitle, repeat, blocked, clearCount, b
             <GraduationCap className="h-5 w-5" />
           </span>
           <div className="min-w-0">
-            <h2 id="course-repeat-title" className="text-base font-semibold text-slate-900">
+            <h2 id="course-repeat-title" className="text-card-title text-slate-900">
               {total === 1 ? 'This mentee already has this course' : `${total} mentees already have this course`}
             </h2>
             <p className="mt-0.5 truncate text-sm text-slate-500">{courseTitle}</p>

@@ -28,7 +28,7 @@ const TONE: Record<ChipTone, string> = {
 
 export function Chip({ className, title, children }: { className: string; title?: string; children: ReactNode }) {
   return (
-    <span title={title} className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${className}`}>
+    <span title={title} className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-2xs font-medium ${className}`}>
       {children}
     </span>
   );
@@ -149,9 +149,9 @@ export function ClanCard({
       : clan.activity === 'none' ? 'text-rose-600 dark:text-rose-400' : 'text-foreground';
   const tile = (label: string, value: ReactNode, sub?: ReactNode, tone = 'text-foreground', title?: string) => (
     <span className="min-w-0 rounded-lg bg-muted/50 px-2 py-1.5" title={title}>
-      <span className="block truncate text-[10px] font-medium uppercase tracking-wide text-muted-foreground">{label}</span>
+      <span className="block truncate text-2xs font-medium uppercase tracking-wide text-muted-foreground">{label}</span>
       <span className={`block truncate text-sm font-semibold tabular-nums ${tone}`}>
-        {value}{sub ? <span className="ml-1 text-[11px] font-normal text-muted-foreground">{sub}</span> : null}
+        {value}{sub ? <span className="ml-1 text-2xs font-normal text-muted-foreground">{sub}</span> : null}
       </span>
     </span>
   );
@@ -206,7 +206,7 @@ export function ClanCard({
       {clan.cap ? (
         <span className="mt-2 block">
           <SeatsBar clan={clan} planned={planned} />
-          <span className="mt-1 block text-[11px] tabular-nums text-muted-foreground">{seatsText(clan, planned)}{planned ? ` (+${planned} now)` : ''}</span>
+          <span className="mt-1 block text-2xs tabular-nums text-muted-foreground">{seatsText(clan, planned)}{planned ? ` (+${planned} now)` : ''}</span>
         </span>
       ) : null}
 

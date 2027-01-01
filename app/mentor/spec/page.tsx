@@ -47,7 +47,7 @@ export default function MentorSpec() {
           <Compass className="w-4 h-4" />
           Your mentoring field guide
         </span>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900 mb-2">Mentor handbook</h1>
+        <h1 className="text-title text-slate-900 mb-2">Mentor handbook</h1>
         <p className="text-slate-600">{spec.intro}</p>
       </div>
 

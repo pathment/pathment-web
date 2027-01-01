@@ -22,7 +22,7 @@ export function ClanStatusBadge({ status, className = '' }: { status?: string | 
   return (
     <span
       title={CLAN_STATUS_HINT[status] || status}
-      className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${
+      className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-2xs font-medium ${
         inactive
           ? 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300'
           : 'bg-muted text-muted-foreground'

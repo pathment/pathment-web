@@ -316,7 +316,7 @@ export function TaskEditDrawer({
   const source = task.isCustomTask
     ? "Custom task"
     : `Roadmap${task.roadmapName || rt.roadmap?.name ? ` · ${task.roadmapName || rt.roadmap?.name}` : ""}`;
-  const chip = "px-2 py-0.5 rounded-full text-[11px] font-medium";
+  const chip = "px-2 py-0.5 rounded-full text-2xs font-medium";
 
   const submissions: any[] = detail?.submissions || []; // eslint-disable-line @typescript-eslint/no-explicit-any
   const [showSubmissions, setShowSubmissions] = useState(false);

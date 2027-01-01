@@ -79,7 +79,7 @@ function MenteeRow({ mentee, clanName, offeredEntry, selected, selectable, onTog
       </div>
       {offeredEntry ? (
         <div className="flex shrink-0 items-center gap-2">
-          <span className="rounded-full bg-muted px-2 py-1 text-[11px] font-medium text-muted-foreground">
+          <span className="rounded-full bg-muted px-2 py-1 text-2xs font-medium text-muted-foreground">
             Offered
           </span>
           <button
@@ -93,7 +93,7 @@ function MenteeRow({ mentee, clanName, offeredEntry, selected, selectable, onTog
         </div>
       ) : (
         mentee.risk && (
-          <span className={`shrink-0 rounded-full px-2 py-1 text-[11px] font-medium ${RISK_CHIP[mentee.risk] || RISK_CHIP.low}`}>
+          <span className={`shrink-0 rounded-full px-2 py-1 text-2xs font-medium ${RISK_CHIP[mentee.risk] || RISK_CHIP.low}`}>
             {mentee.risk === 'high' ? 'Needs attention' : mentee.risk === 'watch' ? 'Watch' : 'On track'}
           </span>
         )
@@ -287,7 +287,7 @@ export default function MentorPoolPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-foreground">Handover pool</h1>
+        <h1 className="text-title text-foreground">Handover pool</h1>
         <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
           Take on a mentee whose mentor cannot carry on, or hand your own on. Their work travels
           with them either way: every task as it stands, with what they submitted and the feedback

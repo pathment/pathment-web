@@ -171,12 +171,12 @@ export function MemberProgress({ members, action, onRemove }: {
                   </div>
 
                   <div className="flex flex-wrap items-center justify-end gap-1.5 md:min-w-44">
-                    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${activity.tone}`}>
+                    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-2xs font-semibold ${activity.tone}`}>
                       <ActivityIcon className="h-3 w-3" aria-hidden />
                       {activity.label}
                     </span>
                     {hasTasks && member.task && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium capitalize text-muted-foreground">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-2xs font-medium capitalize text-muted-foreground">
                         <ClipboardList className="h-3 w-3" aria-hidden />
                         {member.task.status.replace(/_/g, ' ')}
                       </span>

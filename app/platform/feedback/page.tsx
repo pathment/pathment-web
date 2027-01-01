@@ -81,7 +81,7 @@ function ReportCard({ report }: { report: FeedbackReport }) {
           </span>
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-foreground">{report.title}</p>
-            <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-muted-foreground">
+            <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-2xs text-muted-foreground">
               <span>{report.reporter?.name || 'Someone'}</span>
               {report.reporter?.email ? <span className="opacity-70">{report.reporter.email}</span> : null}
               <span aria-hidden>·</span>
@@ -91,7 +91,7 @@ function ReportCard({ report }: { report: FeedbackReport }) {
         </div>
         <div className="flex items-center gap-2">
           {report.lane === 'workspace' ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+            <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-2xs font-medium text-muted-foreground">
               <Building2 className="h-3 w-3" aria-hidden /> Workspace
             </span>
           ) : null}
@@ -104,7 +104,7 @@ function ReportCard({ report }: { report: FeedbackReport }) {
       ) : null}
 
       {facts.length ? (
-        <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted-foreground">
+        <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-2xs text-muted-foreground">
           <Monitor className="h-3 w-3" aria-hidden />
           {facts.map((fact, index) => (
             <span key={`${fact}-${index}`} className="rounded bg-muted px-1.5 py-0.5">{fact}</span>
@@ -112,7 +112,7 @@ function ReportCard({ report }: { report: FeedbackReport }) {
         </p>
       ) : null}
 
-      <div className="mt-2 flex flex-wrap items-center gap-3 text-[11px]">
+      <div className="mt-2 flex flex-wrap items-center gap-3 text-2xs">
         {report.pageUrl ? (
           <span className="truncate text-muted-foreground" title={report.pageUrl}>Where: {report.pageUrl}</span>
         ) : null}
@@ -131,7 +131,7 @@ function ReportCard({ report }: { report: FeedbackReport }) {
       </div>
 
       {report.resolutionNote && !open ? (
-        <p className="mt-2.5 rounded-xl bg-muted/50 px-3 py-2 text-[11px] text-muted-foreground">
+        <p className="mt-2.5 rounded-xl bg-muted/50 px-3 py-2 text-2xs text-muted-foreground">
           Replied: {report.resolutionNote}
         </p>
       ) : null}
@@ -140,7 +140,7 @@ function ReportCard({ report }: { report: FeedbackReport }) {
         <div className="mt-3 border-t border-border pt-3">
           {open ? (
             <div className="space-y-2">
-              <label htmlFor={`note-${report.id}`} className="text-[11px] font-medium text-foreground">
+              <label htmlFor={`note-${report.id}`} className="text-2xs font-medium text-foreground">
                 What should the reporter be told?
               </label>
               <textarea
@@ -163,11 +163,11 @@ function ReportCard({ report }: { report: FeedbackReport }) {
                     {status.replace(/_/g, ' ')}
                   </button>
                 ))}
-                <button type="button" onClick={() => setOpen(false)} className="text-[11px] text-muted-foreground hover:underline">
+                <button type="button" onClick={() => setOpen(false)} className="text-2xs text-muted-foreground hover:underline">
                   Cancel
                 </button>
               </div>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-2xs text-muted-foreground">
                 Setting a status notifies the reporter, so write the note first.
               </p>
             </div>
@@ -223,7 +223,7 @@ export default function PlatformFeedbackPage() {
           </button>
         ))}
         {data ? (
-          <span className="ml-1 text-[11px] text-muted-foreground tabular-nums">
+          <span className="ml-1 text-2xs text-muted-foreground tabular-nums">
             {data.openCount} open in product
           </span>
         ) : null}

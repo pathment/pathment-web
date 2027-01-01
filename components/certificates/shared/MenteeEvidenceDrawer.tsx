@@ -379,12 +379,12 @@ export function MenteeEvidenceDrawer({
             <div className="sticky top-0 z-10 -mx-1 rounded-2xl border border-border bg-card/95 p-3 shadow-sm backdrop-blur">
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between text-[11px] font-semibold text-muted-foreground">
+                  <div className="flex items-center justify-between text-2xs font-semibold text-muted-foreground">
                     <span className="inline-flex items-center gap-1.5">
                       Review progress
                       <span className="hidden items-center gap-1 font-normal sm:inline-flex">
-                        <kbd className="rounded border border-border bg-muted px-1 font-mono text-[10px] leading-4">←</kbd>
-                        <kbd className="rounded border border-border bg-muted px-1 font-mono text-[10px] leading-4">→</kbd>
+                        <kbd className="rounded border border-border bg-muted px-1 font-mono text-2xs leading-4">←</kbd>
+                        <kbd className="rounded border border-border bg-muted px-1 font-mono text-2xs leading-4">→</kbd>
                         to move
                       </span>
                     </span>
@@ -406,7 +406,7 @@ export function MenteeEvidenceDrawer({
             <Avatar src={evidence.mentee.profilePictureUrl ?? undefined} name={name} size="sm" />
             <div className="min-w-0">
               <p className="text-sm font-semibold text-foreground truncate">{name}</p>
-              <p className="text-[11px] text-muted-foreground truncate">
+              <p className="text-2xs text-muted-foreground truncate">
                 {evidence.clan ? `${evidence.clan.name} · ` : ''}{evidence.mentee.email}
               </p>
             </div>
@@ -442,7 +442,7 @@ export function MenteeEvidenceDrawer({
                 {/* The sum, not just the result: a percentage nobody can check
                     is a number people argue with. */}
                 {basis && (
-                  <p className="text-[11px] text-muted-foreground leading-relaxed">
+                  <p className="text-2xs text-muted-foreground leading-relaxed">
                     <span className="font-medium text-foreground">
                       {basis.counted_completed} of {basis.counted_total}
                     </span>{' '}
@@ -500,7 +500,7 @@ export function MenteeEvidenceDrawer({
             <section className="space-y-2.5">
               <SectionLabel>What the AI made of it</SectionLabel>
               <div className="rounded-2xl border border-violet-500/20 bg-violet-500/5 p-4 space-y-2">
-                <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">
+                <div className="flex items-center gap-1.5 text-2xs font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">
                   <Sparkles className="w-3.5 h-3.5" />
                   Proposed {tierName(aiSelection(evidence.ai))}
                   {evidence.ai.match_score != null && ` · ${Math.round(evidence.ai.match_score)}% match`}
@@ -510,7 +510,7 @@ export function MenteeEvidenceDrawer({
                 </p>
                 {evidence.ai.evaluation_summary && (
                   <div className="rounded-xl border border-violet-500/15 bg-background/70 px-3 py-2">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">
+                    <p className="text-2xs font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">
                       Evaluation summary
                     </p>
                     <p className="mt-1 text-xs leading-relaxed text-foreground">
@@ -523,12 +523,12 @@ export function MenteeEvidenceDrawer({
               {(evidence.ai.matched_keywords?.length > 0 || evidence.ai.missing_keywords?.length > 0) && (
                 <div className="flex flex-wrap gap-1.5">
                   {(evidence.ai.matched_keywords || []).map((kw) => (
-                    <span key={`m-${kw}`} className="inline-flex items-center gap-1 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+                    <span key={`m-${kw}`} className="inline-flex items-center gap-1 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-2xs font-medium text-emerald-700 dark:text-emerald-400">
                       <CheckCircle2 className="w-3 h-3" /> {kw}
                     </span>
                   ))}
                   {(evidence.ai.missing_keywords || []).map((kw) => (
-                    <span key={`x-${kw}`} className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/40 px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
+                    <span key={`x-${kw}`} className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/40 px-2.5 py-1 text-2xs font-medium text-muted-foreground">
                       <XCircle className="w-3 h-3" /> {kw}
                     </span>
                   ))}
@@ -545,7 +545,7 @@ export function MenteeEvidenceDrawer({
                       <div className="min-w-0">
                         <p className="text-xs font-medium text-foreground">{rule.rule}</p>
                         {rule.evidence && (
-                          <p className="text-[11px] text-muted-foreground leading-snug mt-0.5">{rule.evidence}</p>
+                          <p className="text-2xs text-muted-foreground leading-snug mt-0.5">{rule.evidence}</p>
                         )}
                       </div>
                     </div>
@@ -555,7 +555,7 @@ export function MenteeEvidenceDrawer({
 
               {(evidence.ai.criteria_checks || []).length > 0 && (
                 <div className="space-y-1.5">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">AI checklist evidence</p>
+                  <p className="text-2xs font-semibold uppercase tracking-wider text-muted-foreground">AI checklist evidence</p>
                   {evidence.ai.criteria_checks!.map((check, index) => (
                     <div key={`${check.item}-${index}`} className="flex items-start gap-2 rounded-xl border border-border bg-card p-2.5">
                       {check.passed && check.evidence
@@ -563,7 +563,7 @@ export function MenteeEvidenceDrawer({
                         : <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-500" />}
                       <div className="min-w-0">
                         <p className="text-xs font-medium text-foreground">{check.item}</p>
-                        <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">{check.evidence || 'No supporting evidence was found.'}</p>
+                        <p className="mt-0.5 text-2xs leading-snug text-muted-foreground">{check.evidence || 'No supporting evidence was found.'}</p>
                       </div>
                     </div>
                   ))}
@@ -596,7 +596,7 @@ export function MenteeEvidenceDrawer({
                     }`}
                   >
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+                      <span className={`rounded-full px-2 py-0.5 text-2xs font-bold uppercase tracking-wide ${
                         q.status === 'open' ? 'bg-amber-500/15 text-amber-700 dark:text-amber-400'
                           : q.status === 'answered' ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
                             : 'bg-muted text-muted-foreground'
@@ -608,7 +608,7 @@ export function MenteeEvidenceDrawer({
                             : q.resolution === 'approved' ? 'Approved'
                               : q.resolution === 'declined' ? 'Declined' : 'Answered'}
                       </span>
-                      <span className="text-[11px] text-muted-foreground">
+                      <span className="text-2xs text-muted-foreground">
                         {q.kind === 'change_request'
                           ? `${q.askedBy || 'A mentor'} asked the admins`
                           : `${q.askedBy || 'An admin'} asked ${q.addressedToName || 'the mentor'}`}
@@ -617,7 +617,7 @@ export function MenteeEvidenceDrawer({
                     </div>
 
                     {q.kind === 'change_request' && (
-                      <p className="text-[11px] font-bold text-foreground">
+                      <p className="text-2xs font-bold text-foreground">
                         Requested: {q.requestedDecision === 'no_certificate'
                           ? 'No certificate'
                           : tierName(q.requestedTier || '')}
@@ -629,13 +629,13 @@ export function MenteeEvidenceDrawer({
                     {q.answer ? (
                       <div className="rounded-lg border-l-2 border-emerald-500/40 bg-emerald-500/5 py-2 pl-3 pr-2">
                         <p className="whitespace-pre-wrap text-xs text-foreground">{q.answer}</p>
-                        <p className="mt-1 text-[10px] text-muted-foreground">
+                        <p className="mt-1 text-2xs text-muted-foreground">
                           {q.answeredBy || 'The mentor'}
                           {q.answeredAt ? ` · ${new Date(q.answeredAt).toLocaleDateString()}` : ''}
                         </p>
                       </div>
                     ) : q.status === 'open' && (
-                      <p className="text-[11px] italic text-muted-foreground">
+                      <p className="text-2xs italic text-muted-foreground">
                         {/* The grade is untouched meanwhile — saying so stops an
                             admin assuming a question blocks the certificate. */}
                         No answer yet. The grade stands until it is changed.
@@ -646,7 +646,7 @@ export function MenteeEvidenceDrawer({
 
                 {actingAsAdmin && openChangeRequest && (
                   <div className="space-y-2 rounded-xl border border-brand-500/30 bg-brand-500/5 p-3">
-                    <p className="text-[11px] font-semibold text-foreground">Decide this request</p>
+                    <p className="text-2xs font-semibold text-foreground">Decide this request</p>
                     <textarea
                       value={draftAnswer}
                       onChange={e => setDraftAnswer(e.target.value)}
@@ -698,7 +698,7 @@ export function MenteeEvidenceDrawer({
                         {questionBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <MessageCircleQuestion className="h-3.5 w-3.5" />}
                         Ask the mentor
                       </button>
-                      <span className="text-[11px] text-muted-foreground">
+                      <span className="text-2xs text-muted-foreground">
                         They are notified and can answer without the grade changing.
                       </span>
                     </div>
@@ -732,7 +732,7 @@ export function MenteeEvidenceDrawer({
                     type="button"
                     onClick={withdraw}
                     disabled={questionBusy}
-                    className="text-[11px] font-semibold text-muted-foreground underline hover:text-foreground disabled:opacity-50"
+                    className="text-2xs font-semibold text-muted-foreground underline hover:text-foreground disabled:opacity-50"
                   >
                     Withdraw this question
                   </button>
@@ -755,7 +755,7 @@ export function MenteeEvidenceDrawer({
                   {notifying ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Bell className="h-3.5 w-3.5" />}
                   Notify this mentee&apos;s mentor
                 </button>
-                <span className="text-[11px] text-muted-foreground">
+                <span className="text-2xs text-muted-foreground">
                   {/* The round-wide reminder mails every unfinished clan; this
                       is the one person in front of you. */}
                   Writes only to the mentors of {evidence.clan?.name || 'this clan'}.
@@ -769,7 +769,7 @@ export function MenteeEvidenceDrawer({
             <section className="space-y-2.5">
               <SectionLabel>Certificate approved: request a change</SectionLabel>
               <div className="space-y-3 rounded-2xl border border-border bg-muted/20 p-4">
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-2xs text-muted-foreground">
                   This certificate has been approved and can no longer be edited directly.
                   Choose the requested grade and explain why. An admin will decide; if already sent, the existing certificate will be revoked.
                 </p>
@@ -828,12 +828,12 @@ export function MenteeEvidenceDrawer({
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <legend className="text-xs font-semibold text-foreground">Required certificate checks</legend>
-                        <p className="mt-0.5 text-[11px] leading-relaxed text-muted-foreground">Confirm each item from your review of this mentee. These attestations are visible to the admin.</p>
+                        <p className="mt-0.5 text-2xs leading-relaxed text-muted-foreground">Confirm each item from your review of this mentee. These attestations are visible to the admin.</p>
                       </div>
                       <button
                         type="button"
                         onClick={() => setCriteriaChecks(missingChecklist.length ? [...activeChecklist] : [])}
-                        className="shrink-0 rounded-lg border border-border px-2.5 py-1.5 text-[11px] font-semibold text-brand-600 hover:bg-brand-500/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500"
+                        className="shrink-0 rounded-lg border border-border px-2.5 py-1.5 text-2xs font-semibold text-brand-600 hover:bg-brand-500/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500"
                       >
                         {missingChecklist.length ? 'Select all' : 'Clear all'}
                       </button>
@@ -856,7 +856,7 @@ export function MenteeEvidenceDrawer({
                         );
                       })}
                     </div>
-                    {missingChecklist.length > 0 && <p role="status" className="text-[11px] font-medium text-amber-600">Confirm all {activeChecklist.length} checks to sign off this certificate.</p>}
+                    {missingChecklist.length > 0 && <p role="status" className="text-2xs font-medium text-amber-600">Confirm all {activeChecklist.length} checks to sign off this certificate.</p>}
                   </fieldset>
                 )}
 
@@ -865,7 +865,7 @@ export function MenteeEvidenceDrawer({
                     overruled. The server rejects an override without one. */}
                 {needsReason && (
                   <div className="space-y-1.5">
-                    <label className="block text-[11px] font-medium text-foreground">
+                    <label className="block text-2xs font-medium text-foreground">
                       Explain this decision ({tierName(draftTier)}). <span className="text-amber-600">Required</span>
                     </label>
                     <textarea
@@ -890,7 +890,7 @@ export function MenteeEvidenceDrawer({
                     : 'Set badge'}
                 </button>
                 {reasonMissing && (
-                  <p className="text-[11px] font-medium text-amber-600">A reason is needed to change a grade.</p>
+                  <p className="text-2xs font-medium text-amber-600">A reason is needed to change a grade.</p>
                 )}
               </div>
             </section>
@@ -903,7 +903,7 @@ export function MenteeEvidenceDrawer({
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{children}</p>
+    <p className="text-2xs font-semibold uppercase tracking-wider text-muted-foreground">{children}</p>
   );
 }
 
@@ -922,9 +922,9 @@ function Metric({
       : 'text-foreground';
   return (
     <div className="rounded-2xl border border-border bg-card p-3">
-      <p className="text-[11px] text-muted-foreground">{label}</p>
+      <p className="text-2xs text-muted-foreground">{label}</p>
       <p className={`text-base font-semibold tabular-nums ${valueTone}`}>{value}</p>
-      {sub && <p className="text-[11px] text-muted-foreground leading-snug mt-0.5">{sub}</p>}
+      {sub && <p className="text-2xs text-muted-foreground leading-snug mt-0.5">{sub}</p>}
     </div>
   );
 }
@@ -948,12 +948,12 @@ function DecisionBlock({
         <div className="flex flex-wrap items-center gap-2">
           <Award className="w-4 h-4 shrink-0 text-emerald-500" />
           <span className="text-sm font-semibold text-foreground">Issued {tierName(issued.tier)}</span>
-          <span className="text-[11px] text-muted-foreground">
+          <span className="text-2xs text-muted-foreground">
             {new Date(issued.issuedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
           </span>
         </div>
         {issued.certificateNumber && (
-          <p className="font-mono text-[11px] text-muted-foreground">{issued.certificateNumber}</p>
+          <p className="font-mono text-2xs text-muted-foreground">{issued.certificateNumber}</p>
         )}
         {v?.overridden && <OverrideNote v={v} tierName={tierName} />}
       </div>
@@ -990,11 +990,11 @@ function DecisionBlock({
         <span className="text-sm font-semibold text-foreground">
           {v.stage === 'admin_approved' ? 'Admin approved' : 'Signed off as'} {tierName(reviewSelection(v))}
         </span>
-        <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${getTierBadgeColor(v.finalTier || '')}`}>
+        <span className={`rounded-full px-2 py-0.5 text-2xs font-semibold uppercase tracking-wider ${getTierBadgeColor(v.finalTier || '')}`}>
           {tierName(reviewSelection(v))}
         </span>
       </div>
-      <p className="text-[11px] text-muted-foreground">
+      <p className="text-2xs text-muted-foreground">
         {v.stage === 'admin_approved'
           ? 'This is the finalized grade. A mentor must request an admin-approved change.'
           : (v.verifiedBy ? `by ${v.verifiedBy}` : 'by a mentor')}
@@ -1013,7 +1013,7 @@ function OverrideNote({
 }) {
   return (
     <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 space-y-1">
-      <p className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+      <p className="flex flex-wrap items-center gap-1.5 text-2xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">
         <AlertTriangle className="w-3.5 h-3.5" />
         {v.overridden ? 'Changed by a mentor' : 'Review reason'}
         <span className="font-normal normal-case text-muted-foreground">
@@ -1102,7 +1102,7 @@ function ThresholdBlock({
         )}
       </div>
       {eligible !== tier && (
-        <p className="text-[11px] text-muted-foreground">
+        <p className="text-2xs text-muted-foreground">
           {eligible ? <>On the thresholds alone this mentee clears <span className="font-medium text-foreground">{tierName(eligible)}</span>.</> : 'This mentee does not meet the numeric requirements for any configured certificate type.'}
         </p>
       )}
@@ -1119,7 +1119,7 @@ function ThresholdRow({ label, ok, detail }: { label: string; ok: boolean; detai
           : <XCircle className="w-4 h-4 shrink-0 text-red-500" />}
         {label}
       </span>
-      <span className={`text-[11px] tabular-nums ${ok ? 'text-muted-foreground' : 'text-red-600 dark:text-red-400 font-medium'}`}>
+      <span className={`text-2xs tabular-nums ${ok ? 'text-muted-foreground' : 'text-red-600 dark:text-red-400 font-medium'}`}>
         {detail}
       </span>
     </div>
@@ -1167,7 +1167,7 @@ function WorkBlock({ roadmaps }: { roadmaps: EvidenceRoadmap[] }) {
             >
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-foreground truncate">{roadmap.name}</p>
-                <p className="text-[11px] text-muted-foreground mt-0.5">
+                <p className="text-2xs text-muted-foreground mt-0.5">
                   <span className="font-medium text-foreground">{roadmap.completed} of {roadmap.total}</span> done
                   {roadmap.remaining > 0 && ` · ${roadmap.remaining} outstanding`}
                   {roadmap.late > 0 && ` · ${roadmap.late} late`}
@@ -1197,7 +1197,7 @@ function WorkBlock({ roadmaps }: { roadmaps: EvidenceRoadmap[] }) {
                       <p className={`text-xs ${task.status === 'completed' ? 'text-foreground' : 'text-muted-foreground'}`}>
                         {task.title}
                       </p>
-                      <p className="text-[11px] text-muted-foreground mt-0.5">
+                      <p className="text-2xs text-muted-foreground mt-0.5">
                         {task.status === 'completed' ? 'Completed' : task.status.replace(/_/g, ' ')}
                         {task.rating != null && ` · rated ${task.rating}/5`}
                         {task.isLate && ' · late'}

@@ -44,7 +44,7 @@ export function WorkspaceSwitcher({ compact = false, onNavigate }: WorkspaceSwit
           <WorkspaceLogo name={current?.name || 'Workspace'} src={current?.logoUrl} size="sm" />
           <span className="min-w-0 flex-1">
             <span className="block truncate text-sm font-semibold">{current?.name || 'Loading workspace…'}</span>
-            {!compact && <span className="block truncate text-[11px] capitalize text-slate-500">{current?.membershipRole || 'member'} workspace</span>}
+            {!compact && <span className="block truncate text-2xs capitalize text-slate-500">{current?.membershipRole || 'member'} workspace</span>}
           </span>
           <ChevronDown className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
         </button>

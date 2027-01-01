@@ -78,14 +78,14 @@ function WhatsAppGroupCard({
             <h4 className="text-xs font-semibold text-slate-900 dark:text-slate-100 leading-none mb-1">
               WhatsApp Group
             </h4>
-            <p className="text-[10px] text-slate-500 truncate max-w-[120px] sm:max-w-[180px] leading-none">
+            <p className="text-2xs text-slate-500 truncate max-w-[120px] sm:max-w-[180px] leading-none">
               {enrollment.program?.name || "Program"}
             </p>
           </div>
         </div>
         <button
           onClick={handleJoin}
-          className={`px-3 py-1.5 rounded-lg text-[10px] font-semibold transition-all flex items-center justify-center gap-1 shrink-0 ${
+          className={`px-3 py-1.5 rounded-lg text-2xs font-semibold transition-all flex items-center justify-center gap-1 shrink-0 ${
             hasJoined
               ? "bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
               : "bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs"
@@ -266,7 +266,7 @@ function MenteeDashboardInner() {
       {/* Header */}
       <div className="mentee-welcome flex flex-col md:flex-row md:items-start md:justify-between gap-4">
         <div>
-          <h1 className="text-slate-900 mb-2 font-bold">
+          <h1 className="text-slate-900 mb-2">
             Keep moving forward{firstName ? `, ${firstName}` : ""}
           </h1>
           <p className="text-slate-600">
@@ -548,7 +548,7 @@ function MenteeDashboardInner() {
               <div className="w-16 h-16 bg-brand-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
                 <BookOpen className="w-8 h-8 text-white" />
               </div>
-              <h2 className="text-2xl font-bold text-brand-900 mb-3">
+              <h2 className="text-2xl font-semibold text-brand-900 mb-3">
                 You're all set up
               </h2>
               <p className="text-brand-700">

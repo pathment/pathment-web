@@ -386,11 +386,11 @@ export function ReviewMeetingPanel({ sessionId, isDraft, ensureSession, onAttend
                     ? <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                     : <Circle className="w-3.5 h-3.5 text-slate-300 shrink-0" />}
                   <span className="text-sm text-slate-700 truncate flex-1">{r.name}</span>
-                  {r.talkSeconds > 0 && <span className="text-[11px] text-slate-400 tabular-nums">{fmtTalk(r.talkSeconds)}</span>}
+                  {r.talkSeconds > 0 && <span className="text-2xs text-slate-400 tabular-nums">{fmtTalk(r.talkSeconds)}</span>}
                 </button>
               ))}
             </div>
-            <p className="mt-2 text-[11px] text-slate-400">
+            <p className="mt-2 text-2xs text-slate-400">
               {attendanceTracking
                 ? 'Anyone who joins from Pathment is marked present. Click a name to override.'
                 : 'Attendance isn’t tracked for this call. Turn on “Track attendance”, or click a name to mark manually.'}

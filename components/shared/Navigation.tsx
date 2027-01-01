@@ -416,7 +416,7 @@ export default function Navigation({ role }: NavigationProps) {
             <span
               aria-label={label}
               title={label}
-              className={`absolute right-3 inline-flex items-center justify-center min-w-5 h-5 px-1.5 ${tone} text-white text-[11px] font-bold rounded-full`}
+              className={`absolute right-3 inline-flex items-center justify-center min-w-5 h-5 px-1.5 ${tone} text-white text-2xs font-bold rounded-full`}
             >
               {count > 99 ? '99+' : count}
             </span>
@@ -512,10 +512,10 @@ export default function Navigation({ role }: NavigationProps) {
   // Small header above the nav list to enter/exit customize mode + reset.
   const renderNavHeader = () => (
     <div className="flex items-center justify-between px-2 mb-1">
-      <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">{isEditing ? 'Customize menu' : 'Menu'}</span>
+      <span className="text-2xs font-semibold uppercase tracking-wide text-slate-400">{isEditing ? 'Customize menu' : 'Menu'}</span>
       <div className="flex items-center gap-1">
         {isEditing && (
-          <><label className="flex items-center gap-1 text-[10px] text-muted-foreground"><input type="checkbox" checked={adaptive} onChange={toggleAdaptive} />Auto-sort</label><button onClick={reset} className="text-[11px] text-slate-400 hover:text-slate-600">Reset</button></>
+          <><label className="flex items-center gap-1 text-2xs text-muted-foreground"><input type="checkbox" checked={adaptive} onChange={toggleAdaptive} />Auto-sort</label><button onClick={reset} className="text-2xs text-slate-400 hover:text-slate-600">Reset</button></>
         )}
         <button onClick={toggleEdit} title={isEditing ? 'Done' : 'Customize'}
           className={`p-1 rounded-lg ${isEditing ? 'text-brand-600 bg-brand-50' : 'text-slate-400 hover:text-slate-600 hover:bg-slate-100'}`}>
@@ -607,7 +607,7 @@ export default function Navigation({ role }: NavigationProps) {
             >
               <Search className="w-4 h-4 shrink-0" />
               <span className="text-sm flex-1 text-left">Search…</span>
-              <kbd className="text-[11px] border border-slate-200 rounded px-1.5 py-0.5">⌘K</kbd>
+              <kbd className="text-2xs border border-slate-200 rounded px-1.5 py-0.5">⌘K</kbd>
             </button>
           </div>
 

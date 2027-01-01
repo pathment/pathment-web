@@ -66,7 +66,7 @@ export default function PublicProgramDetailPage() {
               </span>
             ) : null}
           </div>
-          <h1 className="mt-2 text-3xl font-semibold text-slate-900">{program.name}</h1>
+          <h1 className="text-section mt-2 text-slate-900">{program.name}</h1>
         </div>
       </div>
       {program.description && (/<[a-z][\s\S]*>/i.test(program.description)

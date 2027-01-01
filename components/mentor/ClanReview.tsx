@@ -730,7 +730,7 @@ export function ClanReview({
           <button type="button" onClick={() => setTaskDetail(t)} className="min-w-0 flex-1 text-left group">
             <p className="text-sm font-medium text-slate-900 truncate group-hover:text-brand-600 group-hover:underline">
               {t.roadmapTask?.title || t.title || 'Task'}
-              {t.hasOverrides && <span className="ml-1.5 align-middle text-[10px] font-medium text-amber-600">• customized</span>}
+              {t.hasOverrides && <span className="ml-1.5 align-middle text-2xs font-medium text-amber-600">• customized</span>}
             </p>
             <p className="mt-0.5 text-xs text-slate-500 truncate">
               {[
@@ -752,7 +752,7 @@ export function ClanReview({
           <div className="hidden sm:flex items-start gap-5 shrink-0 text-right">
             {dueLabel && (
               <div className="min-w-14">
-                <p className="text-[10px] leading-none text-slate-400">Due</p>
+                <p className="text-2xs leading-none text-slate-400">Due</p>
                 <p className={`mt-1 text-xs leading-none tabular-nums ${overdue ? 'text-red-600' : 'text-slate-700'}`}>
                   {overdue && <Clock className="inline-block w-2.5 h-2.5 mr-0.5 align-[-1px]" aria-hidden />}
                   {dueLabel}
@@ -762,11 +762,11 @@ export function ClanReview({
             {showTimeline && (
               <>
                 <div className="min-w-14">
-                  <p className="text-[10px] leading-none text-slate-400">Submitted</p>
+                  <p className="text-2xs leading-none text-slate-400">Submitted</p>
                   <p className="mt-1 text-xs leading-none text-slate-700 tabular-nums">{submitted || '—'}</p>
                 </div>
                 <div className="min-w-14">
-                  <p className="text-[10px] leading-none text-slate-400">Reviewed</p>
+                  <p className="text-2xs leading-none text-slate-400">Reviewed</p>
                   <p className="mt-1 text-xs leading-none text-slate-700 tabular-nums">{reviewed || '—'}</p>
                 </div>
               </>
@@ -841,7 +841,7 @@ export function ClanReview({
                   className={`w-full text-left px-3 py-2 text-sm hover:bg-slate-50 flex items-center justify-between gap-2 ${i === idx ? 'text-brand-700 font-medium' : 'text-slate-700'}`}
                 >
                   <span className="truncate">{m.name}</span>
-                  {attendance[m.id] && <span className="text-[11px] text-slate-400 capitalize shrink-0">{attendance[m.id]}</span>}
+                  {attendance[m.id] && <span className="text-2xs text-slate-400 capitalize shrink-0">{attendance[m.id]}</span>}
                 </button>
               ))}
             </div>
@@ -1201,7 +1201,7 @@ export function ClanReview({
             <li key={label} className="rounded-2xl border border-slate-200 bg-slate-50/60 p-3 dark:border-slate-800 dark:bg-slate-900/40">
               <Icon className="h-4 w-4 text-brand-600 dark:text-brand-400" aria-hidden />
               <p className="mt-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100">{label}</p>
-              <p className="mt-0.5 text-[11px] leading-snug text-slate-500 dark:text-slate-400">{note}</p>
+              <p className="mt-0.5 text-2xs leading-snug text-slate-500 dark:text-slate-400">{note}</p>
             </li>
           ))}
         </ul>
@@ -1255,7 +1255,7 @@ export function ClanReview({
         <div className="min-w-0">
           {!onRound && (
           <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="text-slate-900 text-xl sm:text-2xl font-bold">Clan review</h1>
+            <h1 className="text-title text-slate-900">Clan review</h1>
             {sessionDateLabel && (
               <span className="inline-flex items-center gap-1 text-xs text-slate-500 bg-slate-100 rounded-full px-2.5 py-0.5"><CalendarDays className="w-3 h-3" />{sessionDateLabel}</span>
             )}
@@ -1374,7 +1374,7 @@ export function ClanReview({
 
       <div className="grid lg:grid-cols-3 gap-6">
         {/* Main */}
-        <div className="lg:col-span-2 space-y-5">
+        <div className="min-w-0 lg:col-span-2 space-y-5">
           {/* Mentee card */}
           <div className="bg-card rounded-2xl border border-slate-200 p-4 sm:p-5">
             <div className="flex flex-col sm:flex-row items-start justify-between gap-3">
@@ -1424,7 +1424,7 @@ export function ClanReview({
                   {summaryOpen && !!profile?.aiSignals?.length && (
                     <ul className="mt-1.5 flex flex-wrap gap-1.5 pl-5">
                       {profile.aiSignals.map((sig: string, i: number) => (
-                        <li key={i} className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600 dark:bg-slate-800 dark:text-slate-300">{sig}</li>
+                        <li key={i} className="rounded-full bg-slate-100 px-2 py-0.5 text-2xs text-slate-600 dark:bg-slate-800 dark:text-slate-300">{sig}</li>
                       ))}
                     </ul>
                   )}
@@ -1631,7 +1631,7 @@ export function ClanReview({
                 size="sm"
               />
               <div className="min-w-0 flex-1">
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Up next</p>
+                <p className="text-2xs font-semibold uppercase tracking-wide text-muted-foreground">Up next</p>
                 <button
                   type="button"
                   onClick={() => selectMentee(idx + 1)}
@@ -1674,7 +1674,7 @@ export function ClanReview({
               ))}
             </div>
             {lastMeeting?.status && (
-              <button onClick={() => setAttOpen(true)} className="text-[11px] text-slate-500 mt-2.5 inline-flex items-center gap-1.5 hover:text-slate-700">
+              <button onClick={() => setAttOpen(true)} className="text-2xs text-slate-500 mt-2.5 inline-flex items-center gap-1.5 hover:text-slate-700">
                 <span className={`w-1.5 h-1.5 rounded-full ${lastMeeting.status === 'present' ? 'bg-emerald-500' : lastMeeting.status === 'excused' ? 'bg-amber-500' : 'bg-rose-500'}`} />
                 Last meeting: <span className="font-medium capitalize text-slate-700">{lastMeeting.status}</span>
                 {lastMeeting.date && (
@@ -1682,8 +1682,8 @@ export function ClanReview({
                 )}
               </button>
             )}
-            {session?.status === 'finished' && <p className="text-[11px] text-slate-400 mt-2">This review is finished. Reopen it to make changes.</p>}
-            {!session && !sessionLoading && <p className="text-[11px] text-amber-600 mt-2">Couldn&apos;t load today&apos;s review session. Marks won&apos;t save until it loads.</p>}
+            {session?.status === 'finished' && <p className="text-2xs text-slate-400 mt-2">This review is finished. Reopen it to make changes.</p>}
+            {!session && !sessionLoading && <p className="text-2xs text-amber-600 mt-2">Couldn&apos;t load today&apos;s review session. Marks won&apos;t save until it loads.</p>}
           </div>
           )}
 
@@ -1742,7 +1742,7 @@ export function ClanReview({
                 actions are and where it is actually visible. This card keeps
                 the tallies that tell you whether you are ready to. */}
             {session?.status === 'finished' && session?.finishedAt && (
-              <p className="mt-3 text-[11px] text-slate-500 text-center">Finished {new Date(session.finishedAt).toLocaleString()}</p>
+              <p className="mt-3 text-2xs text-slate-500 text-center">Finished {new Date(session.finishedAt).toLocaleString()}</p>
             )}
           </div>
           )}
@@ -1955,7 +1955,7 @@ export function ClanReview({
                     <span className="text-sm font-medium text-slate-900 inline-flex flex-wrap items-center gap-1.5"><CalendarDays className="w-3.5 h-3.5 text-slate-400" />{dateLabel}
                     </span>
                     {s.title && <p className="text-xs text-slate-500 mt-0.5">{s.title}</p>}
-                    <div className="flex flex-wrap gap-x-3 gap-y-0.5 mt-1.5 text-[11px] text-slate-500">
+                    <div className="flex flex-wrap gap-x-3 gap-y-0.5 mt-1.5 text-2xs text-slate-500">
                       <span>{s.counts.reviewed}/{s.counts.total} reviewed</span>
                       <span className="text-emerald-600">{s.counts.present} present</span>
                       <span className="text-red-500">{s.counts.absent} absent</span>
@@ -1964,7 +1964,7 @@ export function ClanReview({
                     </div>
                   </button>
                   <div className="flex items-center gap-1.5 shrink-0">
-                    <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full ${s.status === 'finished' ? 'bg-emerald-100 text-emerald-700' : 'bg-sky-100 text-sky-700'}`}>{s.status === 'finished' ? 'Finished' : 'In progress'}</span>
+                    <span className={`text-2xs font-medium px-2 py-0.5 rounded-full ${s.status === 'finished' ? 'bg-emerald-100 text-emerald-700' : 'bg-sky-100 text-sky-700'}`}>{s.status === 'finished' ? 'Finished' : 'In progress'}</span>
                   </div>
                 </div>
                 <div className="flex items-center justify-end gap-1 mt-2 pt-2 border-t border-slate-100 dark:border-slate-700/60">
@@ -2015,16 +2015,16 @@ export function ClanReview({
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <h3 className="text-xs font-semibold text-slate-900 dark:text-slate-100">Open right now in other clans</h3>
-                      <span className="rounded-full border border-slate-200 bg-card px-2 py-0.5 text-[10px] font-medium text-slate-500 dark:border-slate-700 dark:text-slate-400">Context only</span>
+                      <span className="rounded-full border border-slate-200 bg-card px-2 py-0.5 text-2xs font-medium text-slate-500 dark:border-slate-700 dark:text-slate-400">Context only</span>
                     </div>
-                    <p className="mt-0.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+                    <p className="mt-0.5 text-2xs leading-relaxed text-slate-500 dark:text-slate-400">
                       {elsewhere.length} active item{elsewhere.length === 1 ? '' : 's'}, so you do not assign the same thing twice.
                     </p>
                   </div>
                 </div>
                 <ul className="mt-3 space-y-1.5">
                   {elsewhere.map((t) => (
-                    <li key={t.id} className="flex flex-wrap items-center gap-1.5 rounded-lg border border-slate-200/80 bg-card px-2.5 py-2 text-[11px] dark:border-slate-800">
+                    <li key={t.id} className="flex flex-wrap items-center gap-1.5 rounded-lg border border-slate-200/80 bg-card px-2.5 py-2 text-2xs dark:border-slate-800">
                       <span className="min-w-0 flex-1 font-medium text-slate-800 dark:text-slate-200">{t.title}</span>
                       <span className="rounded-full bg-sky-50 px-1.5 py-0.5 font-medium capitalize text-sky-700 dark:bg-sky-500/10 dark:text-sky-300">{t.status.replace(/_/g, ' ')}</span>
                       <span className="text-slate-500 dark:text-slate-400">{t.clanName}</span>

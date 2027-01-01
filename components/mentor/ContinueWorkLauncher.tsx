@@ -59,7 +59,7 @@ export function ContinueWorkLauncher({
         type="button"
         onClick={() => setOpen(true)}
         className={variant === 'link'
-          ? 'inline-flex items-center gap-1 text-[11px] font-semibold text-brand-700 hover:text-brand-800 dark:text-brand-300'
+          ? 'inline-flex items-center gap-1 text-2xs font-semibold text-brand-700 hover:text-brand-800 dark:text-brand-300'
           : 'inline-flex items-center gap-1.5 rounded-lg border border-brand-200 bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-700 hover:bg-brand-100 dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-brand-300'}
       >
         <RotateCcw className="h-3.5 w-3.5" aria-hidden />
@@ -181,7 +181,7 @@ function ContinueWorkDrawer({
                       </div>
                       <p className="mt-1 text-xs text-slate-500">{roadmap.completedSteps} of {roadmap.totalSteps} steps completed previously</p>
                       <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-300">
-                        <span className="flex h-4 w-4 items-center justify-center rounded-full bg-brand-100 text-[9px] text-brand-700 dark:bg-brand-500/20 dark:text-brand-300">{roadmap.resumeIndex + 1}</span>
+                        <span className="flex h-4 w-4 items-center justify-center rounded-full bg-brand-100 text-2xs text-brand-700 dark:bg-brand-500/20 dark:text-brand-300">{roadmap.resumeIndex + 1}</span>
                         Resume with {roadmap.resumeStep.title}
                       </p>
                     </div>
@@ -204,12 +204,12 @@ function ContinueWorkDrawer({
                     <input type="checkbox" disabled={!task.supported} checked={selected} onChange={() => toggle(setTaskIds, task.sourceTaskId)} className="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-medium text-slate-900 dark:text-slate-100">{task.title}</p>
-                      <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
+                      <div className="mt-1 flex flex-wrap items-center gap-1.5 text-2xs text-slate-500">
                         <span className="capitalize">{task.type.replace(/_/g, ' ')}</span>
                         <span>·</span>
                         <span className="capitalize">Previously {task.status.replace(/_/g, ' ')}</span>
                       </div>
-                      {!task.supported && <p className="mt-1 text-[11px] text-slate-500">{task.unavailableReason}</p>}
+                      {!task.supported && <p className="mt-1 text-2xs text-slate-500">{task.unavailableReason}</p>}
                     </div>
                     {selected && <Check className="h-4 w-4 shrink-0 text-brand-600" aria-hidden />}
                   </label>

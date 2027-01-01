@@ -176,7 +176,7 @@ export default function MentorScores() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
                         <p className="text-sm font-medium text-slate-900 truncate">{m.name}</p>
-                        <span className="text-[11px] text-slate-400">{m.band}</span>
+                        <span className="text-2xs text-slate-400">{m.band}</span>
                       </div>
                       <div className="mt-1 h-1.5 w-full max-w-xs rounded-full bg-slate-100 overflow-hidden">
                         <div
@@ -185,7 +185,7 @@ export default function MentorScores() {
                         />
                       </div>
                       {/* The parts, so the number is arguable rather than asserted. */}
-                      <div className="flex flex-wrap gap-x-2.5 mt-1 text-[11px] text-slate-400">
+                      <div className="flex flex-wrap gap-x-2.5 mt-1 text-2xs text-slate-400">
                         {m.parts.map((p) => (
                           <span key={p.key}>
                             <span className="text-slate-600 font-medium">{p.score}</span>{' '}

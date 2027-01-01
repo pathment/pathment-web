@@ -276,7 +276,7 @@ export function InterviewReviewDrawer({
           <div className="flex items-center gap-4 rounded-xl bg-slate-50 border border-slate-200 p-4">
             <div className="text-center">
               <div className="text-2xl font-semibold text-slate-900 tabular-nums">{totalAwarded}<span className="text-slate-400 text-lg">/{totalPossible}</span></div>
-              <div className="text-[11px] text-slate-500">points</div>
+              <div className="text-2xs text-slate-500">points</div>
             </div>
             <div className="text-sm text-slate-600">
               {review.totals.questionCount} question{review.totals.questionCount === 1 ? '' : 's'}
@@ -315,7 +315,7 @@ export function InterviewReviewDrawer({
                       <p className="flex-1 min-w-0 truncate text-xs text-slate-500">{preview}</p>
                       {a?.aiDraft && (
                         <span title={a.aiDraft.note || 'AI suggestion'}
-                          className="shrink-0 inline-flex items-center gap-0.5 text-[10px] text-brand-600">
+                          className="shrink-0 inline-flex items-center gap-0.5 text-2xs text-brand-600">
                           <Sparkles className="w-3 h-3" />{a.aiDraft.suggestedPoints}
                         </span>
                       )}
@@ -366,7 +366,7 @@ export function InterviewReviewDrawer({
               {Object.keys(review.proctor.flagCounts).length > 0 ? (
                 <div className="flex flex-wrap gap-1.5 mb-3">
                   {Object.entries(review.proctor.flagCounts).map(([type, count]) => (
-                    <span key={type} className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-amber-50 text-amber-700">
+                    <span key={type} className="inline-flex items-center gap-1 text-2xs px-2 py-0.5 rounded-full bg-amber-50 text-amber-700">
                       <AlertTriangle className="w-3 h-3" />{FLAG_LABEL[type] || type} · {count}
                     </span>
                   ))}
@@ -381,7 +381,7 @@ export function InterviewReviewDrawer({
               )}
               {review.proctor.snapshots.length > 0 && (
                 <>
-                  <p className="mb-1 text-[11px] text-slate-400">
+                  <p className="mb-1 text-2xs text-slate-400">
                     {review.proctor.snapshots.filter((s) => s.source !== 'screen').length} webcam · {review.proctor.snapshots.filter((s) => s.source === 'screen').length} screen
                   </p>
                   <div className="flex gap-2 overflow-x-auto pb-1">
@@ -460,7 +460,7 @@ export function InterviewReviewDrawer({
                         </video>
                       )}
                       {it.kind === 'video' && !a.videoUrl && a.transcript && (
-                        <p className="text-[11px] text-amber-600 inline-flex items-center gap-1"><AlertTriangle className="w-3 h-3" />Video didn’t upload. Live captions only.</p>
+                        <p className="text-2xs text-amber-600 inline-flex items-center gap-1"><AlertTriangle className="w-3 h-3" />Video didn’t upload. Live captions only.</p>
                       )}
                       {a.audioUrl && (
                         <audio controls src={a.audioUrl} className="w-full h-9">
@@ -468,7 +468,7 @@ export function InterviewReviewDrawer({
                         </audio>
                       )}
                       {it.kind === 'voice' && !a.audioUrl && a.transcript && (
-                        <p className="text-[11px] text-amber-600 inline-flex items-center gap-1"><AlertTriangle className="w-3 h-3" />Audio didn’t upload. Transcript only.</p>
+                        <p className="text-2xs text-amber-600 inline-flex items-center gap-1"><AlertTriangle className="w-3 h-3" />Audio didn’t upload. Transcript only.</p>
                       )}
                       {a.transcript && (
                         <div className="text-sm text-slate-700 bg-slate-50 rounded-lg p-3 whitespace-pre-wrap">{a.transcript}</div>
@@ -499,7 +499,7 @@ export function InterviewReviewDrawer({
                 {/* Webcam snapshots taken while this question was on screen. */}
                 {canReview && it.snapshots && it.snapshots.length > 0 && (
                   <div className="mt-3">
-                    <p className="text-[11px] text-slate-400 mb-1 inline-flex items-center gap-1">
+                    <p className="text-2xs text-slate-400 mb-1 inline-flex items-center gap-1">
                       <Eye className="w-3 h-3" /> Snapshots during this question · {it.snapshots.length}
                     </p>
                     <div className="flex gap-1.5 overflow-x-auto pb-1">

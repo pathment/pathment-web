@@ -128,7 +128,7 @@ function SingleTalkCard({
             </span>
           </button>
           {talk.durationMins && (
-            <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/75 text-white text-[11px] font-semibold">
+            <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/75 text-white text-2xs font-semibold">
               {talk.durationMins}m
             </span>
           )}

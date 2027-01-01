@@ -35,7 +35,7 @@ export default function MentorCoursesPage() {
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6">
       <div className="flex items-start justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900 flex items-center gap-2">
+          <h1 className="text-title text-slate-900 flex items-center gap-2">
             <GraduationCap className="w-6 h-6 text-brand-600" /> Courses
           </h1>
           <p className="text-sm text-slate-500 mt-1 max-w-2xl">
@@ -74,7 +74,7 @@ export default function MentorCoursesPage() {
                 <div key={c.courseId} className="rounded-2xl border border-slate-200 bg-card p-4">
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="font-medium text-slate-900 min-w-0 truncate">{c.title}</h3>
-                    <span className={`shrink-0 text-[11px] px-2 py-0.5 rounded-full ${c.pricingType === 'PAID' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}`}>
+                    <span className={`shrink-0 text-2xs px-2 py-0.5 rounded-full ${c.pricingType === 'PAID' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}`}>
                       {formatCoursePrice(c)}
                     </span>
                   </div>

@@ -53,7 +53,7 @@ export function AutoReplyQuotaCard() {
           <span className="text-slate-700">
             <span className="font-bold text-slate-900">{quota.count.toLocaleString()}</span> of <span className="font-bold text-slate-900">{quota.limit.toLocaleString()}</span> messages used this month
           </span>
-          <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+          <span className={`text-2xs font-semibold px-2 py-0.5 rounded-full ${
             isExceeded 
               ? 'bg-red-50 text-red-700 dark:bg-red-950/30 dark:text-red-400 border border-red-200' 
               : usagePercentage > 80

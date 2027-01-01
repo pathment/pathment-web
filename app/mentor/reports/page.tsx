@@ -348,7 +348,7 @@ export default function MentorReports() {
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
                     <span className="text-xl font-bold text-slate-900 tabular-nums leading-none">{report.health ?? '—'}</span>
-                    <span className="text-[10px] text-slate-400">/ 100</span>
+                    <span className="text-2xs text-slate-400">/ 100</span>
                   </div>
                 </div>
                 <div>
@@ -533,13 +533,13 @@ export default function MentorReports() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
                         <p className="text-sm font-medium text-slate-900 truncate">{m.name}</p>
-                        <span className={`px-1.5 py-0.5 rounded-md text-[11px] font-medium ${m.risk === 'high' ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-700'}`}>
+                        <span className={`px-1.5 py-0.5 rounded-md text-2xs font-medium ${m.risk === 'high' ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-700'}`}>
                           {m.risk === 'high' ? 'At risk' : 'Watch'}
                         </span>
                         <MomentumPill momentum={m.momentum} />
                       </div>
                       {m.riskReason && <p className="text-xs text-slate-500 mt-0.5">{m.riskReason}</p>}
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 text-[11px] text-slate-400">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 text-2xs text-slate-400">
                         <span>{pct(m.absoluteProgress)} progress</span>
                         {m.pendingApprovals > 0 && <span className="text-brand-600">{m.pendingApprovals} to review</span>}
                         {m.openBlockers > 0 && <span className="text-orange-600">{m.openBlockers} roadblock{m.openBlockers > 1 ? 's' : ''}</span>}

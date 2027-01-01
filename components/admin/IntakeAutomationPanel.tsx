@@ -187,7 +187,7 @@ export function IntakeAutomationPanel({ cohortId, programId, hasLevels }: { coho
               <li key={p.id} className="flex items-center gap-3 rounded-lg border border-slate-100 px-2.5 py-2">
                 <span className="min-w-0 flex-1">
                   <Link href={`/admin/pools/${p.id}`} className="block truncate text-sm text-slate-800 hover:text-brand-700">{p.name}</Link>
-                  <span className="text-[11px] capitalize text-slate-400">{p.status}</span>
+                  <span className="text-2xs capitalize text-slate-400">{p.status}</span>
                 </span>
                 <button
                   type="button"
@@ -207,7 +207,7 @@ export function IntakeAutomationPanel({ cohortId, programId, hasLevels }: { coho
       </div>
 
       {/* The pipeline, said plainly, so an admin knows what one applicant will go through. */}
-      <p className="rounded-lg bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-500">
+      <p className="rounded-lg bg-slate-50 px-3 py-2 text-2xs leading-relaxed text-slate-500">
         {autoReview && hasLevels ? 'Apply → AI review sets their level' : 'Apply → you review them'}
         {round || attached.length
           ? ` → joins ${[...(round ? [round.name] : []), ...attached.map((p) => p.name)].join(', ')} at ${autoReview && hasLevels ? 'that level' : 'the level they picked (or you set)'} → gets that level’s work.`

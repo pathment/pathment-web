@@ -72,7 +72,7 @@ export function MentorAbsenceButton({ clanId, readOnly, onExcused }: { clanId: s
     >
       {busy ? <Loader2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-spin" /> : <HandCoins className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
       <span>{label}</span>
-      {waiting > 0 && <span className="rounded-full bg-brand-600 px-1.5 text-[10px] font-semibold text-white" aria-label={`${waiting} waiting for you`}>{waiting}</span>}
+      {waiting > 0 && <span className="rounded-full bg-brand-600 px-1.5 text-2xs font-semibold text-white" aria-label={`${waiting} waiting for you`}>{waiting}</span>}
     </button>
   );
 

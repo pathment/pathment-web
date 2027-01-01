@@ -395,7 +395,7 @@ export function TalkPicker({ value, onChange, multiple = false, hideSelected = f
                           active ? prev.filter((id) => id !== c.id) : [...prev, c.id]
                         )
                       }
-                      className={`px-2 py-1 rounded-md border text-[11px] transition-colors ${
+                      className={`px-2 py-1 rounded-md border text-2xs transition-colors ${
                         active
                           ? 'border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-500/20 dark:text-brand-300'
                           : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
@@ -498,7 +498,7 @@ export function TalkPicker({ value, onChange, multiple = false, hideSelected = f
                       </span>
                     )}
                   </div>
-                  <div className="flex items-center gap-3 mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                  <div className="flex items-center gap-3 mt-1 text-2xs text-slate-500 dark:text-slate-400">
                     {talk.speaker && <span className="truncate max-w-[120px]">{talk.speaker}</span>}
                     {talk.durationMins ? (
                       <span className="inline-flex items-center gap-0.5">

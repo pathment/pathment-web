@@ -43,11 +43,11 @@ export function ClanWorkspaceNotice({ role }: { role: 'mentor' | 'mentee' }) {
 
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-card/90 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-brand-700 dark:border-brand-800 dark:text-brand-300">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-card/90 px-2.5 py-1 text-2xs font-semibold uppercase tracking-wide text-brand-700 dark:border-brand-800 dark:text-brand-300">
                 <CheckCircle2 className="h-3.5 w-3.5" aria-hidden />
                 Program completed
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-foreground/5 px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-foreground/5 px-2.5 py-1 text-2xs font-medium text-muted-foreground">
                 <LockKeyhole className="h-3.5 w-3.5" aria-hidden />
                 Read-only history
               </span>

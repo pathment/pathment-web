@@ -137,7 +137,7 @@ export function FeedbackAssist({
             <div className="py-1.5 text-sm">
               {templates.length > 0 && (
                 <>
-                  <p className="px-3 pt-1 pb-1.5 text-[10px] font-semibold uppercase tracking-wide text-slate-400">Quick templates</p>
+                  <p className="px-3 pt-1 pb-1.5 text-2xs font-semibold uppercase tracking-wide text-slate-400">Quick templates</p>
                   {templates.map((t) => (
                     <button
                       key={t}
@@ -151,7 +151,7 @@ export function FeedbackAssist({
                 </>
               )}
 
-              <p className="px-3 pt-2 pb-1.5 text-[10px] font-semibold uppercase tracking-wide text-slate-400">Saved snippets</p>
+              <p className="px-3 pt-2 pb-1.5 text-2xs font-semibold uppercase tracking-wide text-slate-400">Saved snippets</p>
               {loading ? (
                 <p className="px-3 py-1.5 text-xs text-slate-400">Loading…</p>
               ) : snippets.length === 0 ? (

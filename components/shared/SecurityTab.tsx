@@ -690,12 +690,12 @@ export default function SecurityTab({ showAuditLogs = false }: SecurityTabProps)
                       {/* A request that did not succeed is the single most
                           useful thing in an access log and was invisible. */}
                       {log.failed && (
-                        <span className="ml-2 rounded-full bg-red-50 px-1.5 py-0.5 text-[10px] font-semibold text-red-600 dark:bg-red-500/15 dark:text-red-300">
+                        <span className="ml-2 rounded-full bg-red-50 px-1.5 py-0.5 text-2xs font-semibold text-red-600 dark:bg-red-500/15 dark:text-red-300">
                           failed{log.status ? ` · ${log.status}` : ''}
                         </span>
                       )}
                       {log.noise && (
-                        <span className="ml-2 rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                        <span className="ml-2 rounded-full bg-slate-100 px-1.5 py-0.5 text-2xs font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400">
                           background
                         </span>
                       )}

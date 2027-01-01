@@ -116,7 +116,7 @@ export function TaskProgressTimeline({ taskId }: { taskId: string }) {
           const late = !!d.entry?.addedLate;
           return (
             <li key={d.dateKey} className="flex w-5 flex-col items-center gap-0.5">
-              <span aria-hidden className="text-[9px] uppercase leading-none text-slate-300 dark:text-slate-600">
+              <span aria-hidden className="text-2xs uppercase leading-none text-slate-300 dark:text-slate-600">
                 {weekdayInitial(d.dateKey)}
               </span>
               <span
@@ -139,7 +139,7 @@ export function TaskProgressTimeline({ taskId }: { taskId: string }) {
                   {shortDate(d.dateKey)}: {filled ? 'logged' : 'nothing logged'}
                 </span>
               </span>
-              <span aria-hidden className="text-[9px] leading-none tabular-nums text-slate-300 dark:text-slate-600">
+              <span aria-hidden className="text-2xs leading-none tabular-nums text-slate-300 dark:text-slate-600">
                 {dayNumber(d.dateKey)}
               </span>
             </li>
@@ -164,12 +164,12 @@ export function TaskProgressTimeline({ taskId }: { taskId: string }) {
                   <span className="ml-1.5 text-slate-400">· {d.entry!.minutesSpent}m</span>
                 )}
                 {d.entry!.source === 'safestream' && (
-                  <span className="ml-1.5 rounded-full bg-brand-50 px-1.5 py-px text-[10px] font-medium text-brand-700 dark:bg-brand-500/20 dark:text-brand-300">
+                  <span className="ml-1.5 rounded-full bg-brand-50 px-1.5 py-px text-2xs font-medium text-brand-700 dark:bg-brand-500/20 dark:text-brand-300">
                     from SafeStream
                   </span>
                 )}
                 {d.entry!.addedLate && (
-                  <span className="ml-1.5 rounded-full bg-slate-100 px-1.5 py-px text-[10px] font-medium text-slate-500 dark:bg-slate-700 dark:text-slate-400">
+                  <span className="ml-1.5 rounded-full bg-slate-100 px-1.5 py-px text-2xs font-medium text-slate-500 dark:bg-slate-700 dark:text-slate-400">
                     added later
                   </span>
                 )}

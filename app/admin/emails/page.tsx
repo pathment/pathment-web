@@ -141,12 +141,12 @@ export default function AdminEmailQueue() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <p className="text-sm font-medium text-slate-900 truncate">{e.recipientEmail}</p>
-                    <span className="text-[11px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">{e.emailType}</span>
-                    {e.errorCategory && <span className={`text-[11px] px-1.5 py-0.5 rounded ${e.errorCategory === 'permanent' ? 'bg-red-50 text-red-600' : 'bg-amber-50 text-amber-700'}`}>{e.errorCategory}</span>}
+                    <span className="text-2xs px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">{e.emailType}</span>
+                    {e.errorCategory && <span className={`text-2xs px-1.5 py-0.5 rounded ${e.errorCategory === 'permanent' ? 'bg-red-50 text-red-600' : 'bg-amber-50 text-amber-700'}`}>{e.errorCategory}</span>}
                   </div>
                   <p className="text-xs text-slate-500 truncate">{e.subject}</p>
                   {e.lastError && <p className="mt-0.5 text-xs text-red-500 flex items-center gap-1"><AlertTriangle className="w-3 h-3 shrink-0" />{e.lastError}</p>}
-                  <p className="mt-0.5 text-[11px] text-slate-400">attempt {e.attemptCount}/{e.maxAttempts} · {formatDateTime(e.failedAt || e.createdAt)}</p>
+                  <p className="mt-0.5 text-2xs text-slate-400">attempt {e.attemptCount}/{e.maxAttempts} · {formatDateTime(e.failedAt || e.createdAt)}</p>
                 </div>
                 {(tab === 'dead' || tab === 'pending') && (
                   <button onClick={() => retry(e.id)} disabled={busy === e.id} className="shrink-0 inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:border-brand-300 disabled:opacity-50">

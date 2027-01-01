@@ -25,13 +25,13 @@ export function QuestionText({ prompt, size = 'sm', number, required }: {
 }) {
   const parts = promptParts(prompt);
   const lg = size === 'lg';
-  const body = lg ? 'text-base leading-7 text-slate-700 sm:text-[17px]' : 'text-sm leading-relaxed text-slate-600';
+  const body = lg ? 'text-base leading-7 text-slate-700' : 'text-sm leading-relaxed text-slate-600';
   const lead = lg ? 'text-lg font-medium leading-8 text-slate-900 sm:text-xl' : 'text-sm font-medium leading-relaxed text-slate-800';
   return (
     <div className={`min-w-0 break-words ${lg ? 'space-y-4' : 'space-y-2'}`}>
       {parts.map((part, i) => {
         if (part.kind === 'code') {
-          return <pre key={i} className={`overflow-x-auto rounded-xl bg-slate-900 font-mono text-slate-100 [font-variant-ligatures:none] ${lg ? 'px-5 py-4 text-[15px] leading-7' : 'px-3 py-2 text-xs leading-relaxed'}`}>{part.text}</pre>;
+          return <pre key={i} className={`overflow-x-auto rounded-xl bg-slate-900 font-mono text-slate-100 [font-variant-ligatures:none] ${lg ? 'px-5 py-4 text-base leading-7' : 'px-3 py-2 text-xs leading-relaxed'}`}>{part.text}</pre>;
         }
         if (part.kind === 'list') {
           const List = part.ordered ? 'ol' : 'ul';

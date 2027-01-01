@@ -108,7 +108,7 @@ export function RecipientRosterTable({
   return (
     <div className="border border-border rounded-2xl overflow-hidden flex flex-col bg-card shadow-xs">
       {}
-      <div className="grid grid-cols-12 gap-2 px-4 py-3 bg-muted/50 dark:bg-muted/20 text-[10px] font-semibold text-muted-foreground uppercase tracking-wider items-center border-b border-border select-none">
+      <div className="grid grid-cols-12 gap-2 px-4 py-3 bg-muted/50 dark:bg-muted/20 text-2xs font-semibold text-muted-foreground uppercase tracking-wider items-center border-b border-border select-none">
         <div className="col-span-1 flex items-center justify-center">
           <input
             type="checkbox"
@@ -164,17 +164,17 @@ export function RecipientRosterTable({
                   <div className="font-bold text-foreground truncate flex items-center gap-1.5">
                     <span className="truncate">{m.firstName} {m.lastName}</span>
                     {m.isPaused && (
-                      <span className="px-1.5 py-0.2 rounded text-[10px] font-semibold uppercase tracking-wider bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 shrink-0">
+                      <span className="px-1.5 py-0.2 rounded text-2xs font-semibold uppercase tracking-wider bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 shrink-0">
                         PAUSED
                       </span>
                     )}
                     {m.role && m.role !== 'mentee' && !m.isPaused && (
-                      <span className="px-1.5 py-0.2 rounded text-[10px] font-semibold uppercase tracking-wider bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 shrink-0">
+                      <span className="px-1.5 py-0.2 rounded text-2xs font-semibold uppercase tracking-wider bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 shrink-0">
                         {m.role}
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-muted-foreground truncate">
+                  <p className="text-2xs text-muted-foreground truncate">
                     {m.clanName && <span className="font-medium text-foreground/70">{m.clanName} · </span>}
                     {m.email}
                   </p>
@@ -184,16 +184,16 @@ export function RecipientRosterTable({
               {}
               <div className="col-span-3 flex items-center justify-center gap-1.5 flex-wrap">
                 {m.isPaused ? (
-                  <span className="text-[10px] font-bold text-amber-600/80 dark:text-amber-400/80 flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-500/10 border border-amber-500/20">
+                  <span className="text-2xs font-bold text-amber-600/80 dark:text-amber-400/80 flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-500/10 border border-amber-500/20">
                     <PauseCircle className="w-3 h-3" /> Paused (No Auto Cert)
                   </span>
                 ) : recommendation ? (
                   <div className="flex items-center gap-1.5 bg-violet-500/10 dark:bg-violet-500/20 border border-violet-500/20 px-2.5 py-1 rounded-xl">
-                    <span className="text-[10px] font-bold text-violet-700 dark:text-violet-300 flex items-center gap-1">
+                    <span className="text-2xs font-bold text-violet-700 dark:text-violet-300 flex items-center gap-1">
                       <Sparkles className="w-3 h-3 text-violet-500" /> {getTierName(aiSelection(recommendation))}
                     </span>
                     <span
-                      className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
+                      className={`px-1.5 py-0.2 rounded-full text-2xs font-bold ${
                         (recommendation.match_score ?? 0) >= 75
                           ? 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/20'
                           : 'text-amber-600 dark:text-amber-400 bg-amber-500/20'
@@ -203,7 +203,7 @@ export function RecipientRosterTable({
                     </span>
                   </div>
                 ) : (
-                  <span className="text-[10px] text-muted-foreground/50 font-semibold select-none">—</span>
+                  <span className="text-2xs text-muted-foreground/50 font-semibold select-none">—</span>
                 )}
                 {!m.isPaused && (
                   <button
@@ -224,7 +224,7 @@ export function RecipientRosterTable({
                     value={selectedTier}
                     onChange={e => handleTierChange(m.id, e.target.value)}
                     disabled={rowLocked}
-                    className="w-full appearance-none pr-8 pl-3 py-1.5 bg-transparent text-[11px] font-semibold text-foreground cursor-pointer focus:outline-none disabled:cursor-not-allowed disabled:text-muted-foreground"
+                    className="w-full appearance-none pr-8 pl-3 py-1.5 bg-transparent text-2xs font-semibold text-foreground cursor-pointer focus:outline-none disabled:cursor-not-allowed disabled:text-muted-foreground"
                   >
                     <option value="">Select decision</option>
                     <option value={NO_CERTIFICATE}>No certificate</option>
@@ -238,7 +238,7 @@ export function RecipientRosterTable({
                     ? <Lock className="absolute right-2.5 w-3 h-3 pointer-events-none text-muted-foreground/60" />
                     : <ChevronDown className="absolute right-2.5 w-3 h-3 pointer-events-none text-muted-foreground/60" />}
                 </div>
-                {isRecipientLocked?.(m.id) && <span className="mt-1 text-[10px] text-brand-700">Admin approved · request a change</span>}
+                {isRecipientLocked?.(m.id) && <span className="mt-1 text-2xs text-brand-700">Admin approved · request a change</span>}
                 <ReviewNote
                   review={reviewRows?.[m.id]}
                   aiTier={aiSelection(recommendation) || null}
@@ -251,7 +251,7 @@ export function RecipientRosterTable({
                   <button
                     type="button"
                     onClick={() => onInspectRecipient({ mentee_id: m.id })}
-                    className="mt-1 text-[10px] font-semibold text-brand-600 underline-offset-2 hover:underline"
+                    className="mt-1 text-2xs font-semibold text-brand-600 underline-offset-2 hover:underline"
                   >
                     View review details
                   </button>
@@ -261,12 +261,12 @@ export function RecipientRosterTable({
               {}
               <div className="col-span-2 flex flex-wrap justify-center gap-1">
                 {issuedTiersList.length === 0 ? (
-                  <span className="text-[10px] text-muted-foreground/40 font-semibold select-none">—</span>
+                  <span className="text-2xs text-muted-foreground/40 font-semibold select-none">—</span>
                 ) : (
                   issuedTiersList.map((tier, idx) => (
                     <span
                       key={`${tier}-${idx}`}
-                      className={`px-1.5 py-0.5 rounded border text-[10px] font-semibold uppercase tracking-wide ${getTierBadgeColor(tier)}`}
+                      className={`px-1.5 py-0.5 rounded border text-2xs font-semibold uppercase tracking-wide ${getTierBadgeColor(tier)}`}
                     >
                       {getTierName(tier)}
                     </span>
@@ -307,7 +307,7 @@ function ReviewNote({
     // mentor needs to know it has not been recorded yet.
     if (reviewSelection(review) !== selectedTier) {
       return (
-        <span className="flex items-center gap-1 text-[10px] font-bold text-amber-600 dark:text-amber-400 mt-0.5">
+        <span className="flex items-center gap-1 text-2xs font-bold text-amber-600 dark:text-amber-400 mt-0.5">
           <Edit3 className="w-2.5 h-2.5" /> Changed, verify to save
         </span>
       );
@@ -315,7 +315,7 @@ function ReviewNote({
     if (review.hasChangeRequest) {
       // The grade stands; a mentor has asked an admin to move it.
       return (
-        <span className="flex items-center gap-1 text-[10px] font-bold text-amber-600 dark:text-amber-400 mt-0.5">
+        <span className="flex items-center gap-1 text-2xs font-bold text-amber-600 dark:text-amber-400 mt-0.5">
           <MessageCircleQuestion className="w-2.5 h-2.5" />
           {reviewStage(review).label} · change requested
         </span>
@@ -325,7 +325,7 @@ function ReviewNote({
       // The grade stands; what is outstanding is the mentor's explanation. Said
       // on the row so an admin can see at a glance which ones they have queried.
       return (
-        <span className="flex items-center gap-1 text-[10px] font-bold text-amber-600 dark:text-amber-400 mt-0.5">
+        <span className="flex items-center gap-1 text-2xs font-bold text-amber-600 dark:text-amber-400 mt-0.5">
           <MessageCircleQuestion className="w-2.5 h-2.5" />
           {reviewStage(review).label} · question sent
         </span>
@@ -333,7 +333,7 @@ function ReviewNote({
     }
     return (
       <span
-        className="flex items-center gap-1 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 mt-0.5"
+        className="flex items-center gap-1 text-2xs font-bold text-emerald-600 dark:text-emerald-400 mt-0.5"
         title={review.overrideReason || undefined}
       >
         <CheckCircle2 className="w-2.5 h-2.5" />
@@ -348,7 +348,7 @@ function ReviewNote({
 
   if (review?.status === 'pending') {
     return (
-      <span className="flex items-center gap-1 text-[10px] font-bold text-amber-600 dark:text-amber-400 mt-0.5">
+      <span className="flex items-center gap-1 text-2xs font-bold text-amber-600 dark:text-amber-400 mt-0.5">
         <Clock className="w-2.5 h-2.5" /> {edited ? 'Changed, awaiting verify' : 'Awaiting your review'}
       </span>
     );
@@ -356,7 +356,7 @@ function ReviewNote({
 
   if (edited) {
     return (
-      <span className="flex items-center gap-1 text-[10px] font-bold text-amber-600 dark:text-amber-400 mt-0.5">
+      <span className="flex items-center gap-1 text-2xs font-bold text-amber-600 dark:text-amber-400 mt-0.5">
         <Edit3 className="w-2.5 h-2.5" /> Overridden by {userRole === 'admin' ? 'Admin' : 'Mentor'}
       </span>
     );
@@ -364,7 +364,7 @@ function ReviewNote({
 
   if (reviewRoundOpen) {
     return (
-      <span className="flex items-center gap-1 text-[10px] font-semibold text-muted-foreground mt-0.5">
+      <span className="flex items-center gap-1 text-2xs font-semibold text-muted-foreground mt-0.5">
         <Clock className="w-2.5 h-2.5" /> Not sent for review
       </span>
     );

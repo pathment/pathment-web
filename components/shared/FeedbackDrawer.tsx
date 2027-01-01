@@ -160,7 +160,7 @@ export function FeedbackDrawer({ open, onClose, startOn = 'send' }: { open: bool
                 <div key={r.id} className="rounded-xl border border-slate-200 px-3.5 py-3">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-sm font-medium text-slate-900 truncate">{r.title}</span>
-                    <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full shrink-0 ${STATUS_CLS[r.status] || 'bg-slate-100 text-slate-600'}`}>{r.statusLabel}</span>
+                    <span className={`text-2xs font-medium px-2 py-0.5 rounded-full shrink-0 ${STATUS_CLS[r.status] || 'bg-slate-100 text-slate-600'}`}>{r.statusLabel}</span>
                   </div>
                   <p className="text-xs text-slate-400 mt-0.5">{r.typeLabel} · {new Date(r.createdAt).toLocaleDateString()}</p>
                   {r.resolutionNote && (

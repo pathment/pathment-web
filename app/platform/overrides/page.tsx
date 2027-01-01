@@ -28,7 +28,7 @@ function FeatureValue({ value }: { value: boolean | null }) {
   if (value == null) return <span className="text-muted-foreground">—</span>;
   return (
     <span className={cn(
-      'rounded-full px-2 py-0.5 text-[11px] font-semibold',
+      'rounded-full px-2 py-0.5 text-2xs font-semibold',
       value
         ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400'
         : 'bg-slate-100 text-slate-500 dark:bg-slate-500/10 dark:text-slate-400',
@@ -46,7 +46,7 @@ function OverrideLine({ label, unenforced, plan, value }: {
       <span className="flex min-w-0 items-center gap-2 text-sm">
         <span className="truncate">{label}</span>
         {unenforced ? (
-          <span title={NOT_ENFORCED_HINT} className="shrink-0 rounded-full border border-dashed border-border px-1.5 py-0.5 text-[10px] text-muted-foreground">
+          <span title={NOT_ENFORCED_HINT} className="shrink-0 rounded-full border border-dashed border-border px-1.5 py-0.5 text-2xs text-muted-foreground">
             not enforced
           </span>
         ) : null}
@@ -92,7 +92,7 @@ function WorkspaceCard({ row }: { row: OverrideReportRow }) {
       <div className="grid gap-x-10 px-6 py-3 sm:grid-cols-2">
         {row.limits.length ? (
           <div className="divide-y divide-border/60">
-            <p className="pb-1.5 pt-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Limits</p>
+            <p className="pb-1.5 pt-2 text-2xs font-semibold uppercase tracking-wide text-muted-foreground">Limits</p>
             {row.limits.map((limit) => (
               <OverrideLine
                 key={limit.key}
@@ -106,7 +106,7 @@ function WorkspaceCard({ row }: { row: OverrideReportRow }) {
         ) : null}
         {row.features.length ? (
           <div className="divide-y divide-border/60">
-            <p className="pb-1.5 pt-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Features</p>
+            <p className="pb-1.5 pt-2 text-2xs font-semibold uppercase tracking-wide text-muted-foreground">Features</p>
             {row.features.map((feature) => (
               <OverrideLine
                 key={feature.key}

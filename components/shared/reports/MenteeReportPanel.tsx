@@ -94,7 +94,7 @@ function RoadmapBlock({ roadmap }: { roadmap: MenteeReport['roadmaps'][number] }
           <span className="block text-sm font-semibold tabular-nums text-foreground">
             {roadmap.percentOfRoadmap}%
           </span>
-          <span className="block text-[11px] tabular-nums text-muted-foreground">
+          <span className="block text-2xs tabular-nums text-muted-foreground">
             {roadmap.completed} of {roadmap.steps} steps
           </span>
         </span>
@@ -111,19 +111,19 @@ function RoadmapBlock({ roadmap }: { roadmap: MenteeReport['roadmaps'][number] }
           const faded = step.state === 'not_assigned' || step.state === 'cancelled';
           return (
             <li key={step.id} className="flex items-start gap-2.5 py-1 text-sm">
-              <span className="w-5 shrink-0 pt-0.5 text-right text-[11px] tabular-nums text-muted-foreground">
+              <span className="w-5 shrink-0 pt-0.5 text-right text-2xs tabular-nums text-muted-foreground">
                 {index + 1}
               </span>
               <look.Icon className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${look.cls}`} aria-hidden />
               <span className={`min-w-0 flex-1 ${faded ? 'text-muted-foreground' : 'text-foreground'}`}>
                 {step.title}
                 {step.type && (
-                  <span className="ml-1.5 text-[11px] uppercase tracking-wide text-muted-foreground">
+                  <span className="ml-1.5 text-2xs uppercase tracking-wide text-muted-foreground">
                     {step.type.replace(/_/g, ' ')}
                   </span>
                 )}
               </span>
-              <span className="shrink-0 text-[11px] text-muted-foreground">
+              <span className="shrink-0 text-2xs text-muted-foreground">
                 {step.state === 'completed' && step.completedAt
                   ? shortDate(step.completedAt)
                   : step.state === 'overdue' && step.dueDate
@@ -131,7 +131,7 @@ function RoadmapBlock({ roadmap }: { roadmap: MenteeReport['roadmaps'][number] }
                     : look.label}
               </span>
               {step.rating != null && (
-                <span className="inline-flex shrink-0 items-center gap-0.5 text-[11px] text-muted-foreground">
+                <span className="inline-flex shrink-0 items-center gap-0.5 text-2xs text-muted-foreground">
                   <Star className="h-3 w-3 fill-current text-amber-400" aria-hidden />
                   {step.rating}
                 </span>
@@ -258,7 +258,7 @@ function ReportCard({ report, selected, onToggle, note, onNote }: {
         </div>
         <div className="flex items-center gap-2">
           {note && (
-            <span className="no-print inline-flex items-center gap-1 rounded-full bg-muted px-2 py-1 text-[11px] font-medium text-muted-foreground">
+            <span className="no-print inline-flex items-center gap-1 rounded-full bg-muted px-2 py-1 text-2xs font-medium text-muted-foreground">
               <StickyNote className="h-3 w-3" /> Note
             </span>
           )}
@@ -279,9 +279,9 @@ function ReportCard({ report, selected, onToggle, note, onNote }: {
           },
         ].map((stat) => (
           <div key={stat.label} className="rounded-xl bg-muted/50 p-3">
-            <p className="text-[11px] uppercase tracking-wide text-muted-foreground">{stat.label}</p>
+            <p className="text-2xs uppercase tracking-wide text-muted-foreground">{stat.label}</p>
             <p className="mt-0.5 text-xl font-semibold tabular-nums text-foreground">{stat.value}</p>
-            <p className="text-[11px] text-muted-foreground">{stat.hint}</p>
+            <p className="text-2xs text-muted-foreground">{stat.hint}</p>
           </div>
         ))}
       </div>
@@ -308,7 +308,7 @@ function ReportCard({ report, selected, onToggle, note, onNote }: {
                   <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" aria-hidden />
                   <span className="min-w-0 flex-1">
                     <span className="text-foreground">{task.title}</span>
-                    {task.late && <span className="ml-1 text-[11px] text-amber-600">late</span>}
+                    {task.late && <span className="ml-1 text-2xs text-amber-600">late</span>}
                   </span>
                   {task.rating != null && (
                     <span className="shrink-0 text-xs text-muted-foreground">{task.rating}/5</span>

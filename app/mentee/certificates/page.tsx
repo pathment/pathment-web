@@ -145,7 +145,7 @@ export default function MenteeCertificatesPage() {
     <div className="space-y-6">
       {/* Header */}
       <div className="mentee-page-heading">
-        <h1 className="text-2xl font-semibold text-foreground mb-2 inline-flex items-center gap-2">
+        <h1 className="text-title text-foreground mb-2 inline-flex items-center gap-2">
           <Award className="w-6 h-6 text-brand-600" />
           My certificates
         </h1>
@@ -165,7 +165,7 @@ export default function MenteeCertificatesPage() {
       ) : certificates.length === 0 ? (
         <div className="flex flex-col items-center justify-center min-h-[300px] border border-dashed border-border rounded-2xl p-8 bg-card text-center">
           <Award className="w-12 h-12 text-brand-500 mb-3 opacity-60" />
-          <h3 className="text-sm font-bold text-foreground mb-1">
+          <h3 className="text-sm font-semibold text-foreground mb-1">
             Your achievements belong here
           </h3>
           <p className="text-sm leading-relaxed text-muted-foreground max-w-sm">
@@ -277,7 +277,7 @@ export default function MenteeCertificatesPage() {
                   <div className="flex gap-2">
                     <button
                       onClick={() => setPreviewCert(cert)}
-                      className="flex-1 flex items-center justify-center gap-1 py-1.5 px-3 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold transition-colors"
+                      className="flex-1 flex items-center justify-center gap-1 py-1.5 px-3 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition-colors"
                     >
                       <Eye className="w-3.5 h-3.5" /> View
                     </button>
@@ -368,10 +368,10 @@ export default function MenteeCertificatesPage() {
             {/* Combined Title & Action Bar */}
             <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-3 bg-white/10 border border-white/15 p-4 rounded-2xl backdrop-blur-md shadow-xl select-none">
               <div className="text-center sm:text-left space-y-0.5">
-                <h2 className="text-white text-sm md:text-base font-bold">
+                <h2 className="text-white text-sm md:text-base font-semibold">
                   {previewCert.template?.name || "Certificate of Mastery"}
                 </h2>
-                <p className="text-white/70 text-[11px] font-medium">
+                <p className="text-white/70 text-2xs font-medium">
                   Issued by{" "}
                   {previewCert.mentor
                     ? `${previewCert.mentor.firstName} ${previewCert.mentor.lastName}`
@@ -383,7 +383,7 @@ export default function MenteeCertificatesPage() {
                 <button
                   onClick={() => handleDownload(previewCert)}
                   disabled={!!downloading}
-                  className="flex items-center gap-1.5 px-4 py-2 bg-white hover:bg-white/90 text-black rounded-xl text-xs font-bold transition-all shadow-md active:scale-95 disabled:opacity-60 cursor-pointer"
+                  className="flex items-center gap-1.5 px-4 py-2 bg-white hover:bg-white/90 text-black rounded-xl text-xs font-semibold transition-all shadow-md active:scale-95 disabled:opacity-60 cursor-pointer"
                 >
                   {downloading === previewCert.id ? (
                     <Loader2 className="w-4 h-4 animate-spin" />

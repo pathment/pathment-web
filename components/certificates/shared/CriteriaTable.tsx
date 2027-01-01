@@ -77,7 +77,7 @@ export function CriteriaTable({ criteria, onAdd, onEdit, onDelete, onReorder }: 
             2
           </div>
           <div>
-            <h2 className="text-sm font-bold text-foreground">Certificate Criteria</h2>
+            <h2 className="text-sm font-semibold text-foreground">Certificate Criteria</h2>
             <p className="text-xs text-muted-foreground mt-0.5">
               Drag to reorder tiers. Top row is the <strong>best</strong> certificate. Define AI evaluation keywords and hard-constraint rules per tier.
             </p>
@@ -87,7 +87,7 @@ export function CriteriaTable({ criteria, onAdd, onEdit, onDelete, onReorder }: 
         <button
           type="button"
           onClick={onAdd}
-          className="flex items-center gap-1 text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline bg-brand-500/5 hover:bg-brand-500/10 px-3.5 py-2 rounded-xl transition-all"
+          className="flex items-center gap-1 text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline bg-brand-500/5 hover:bg-brand-500/10 px-3.5 py-2 rounded-xl transition-all"
         >
           <Plus className="w-4 h-4" /> Add Certificate Type
         </button>
@@ -96,7 +96,7 @@ export function CriteriaTable({ criteria, onAdd, onEdit, onDelete, onReorder }: 
       {}
       <div className="border border-border rounded-2xl overflow-hidden bg-muted/10 divide-y divide-border">
         {}
-        <div className="grid grid-cols-12 gap-4 px-6 py-3.5 bg-muted/40 text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
+        <div className="grid grid-cols-12 gap-4 px-6 py-3.5 bg-muted/40 text-2xs font-semibold text-muted-foreground uppercase tracking-wider">
           <div className="col-span-1" />
           <div className="col-span-4">Certificate Type</div>
           <div className="col-span-5">Criteria Summary</div>
@@ -142,7 +142,7 @@ export function CriteriaTable({ criteria, onAdd, onEdit, onDelete, onReorder }: 
                 {}
                 <div className="col-span-1 flex items-center gap-1.5">
                   <GripVertical className="w-3.5 h-3.5 text-muted-foreground cursor-grab active:cursor-grabbing shrink-0" />
-                  <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md border ${rankColor}`}>
+                  <span className={`text-2xs font-bold px-1.5 py-0.5 rounded-md border ${rankColor}`}>
                     {rankLabel}
                   </span>
                 </div>
@@ -158,7 +158,7 @@ export function CriteriaTable({ criteria, onAdd, onEdit, onDelete, onReorder }: 
                       alt={tier.name}
                     />
                   ) : (
-                    <div className="w-10 h-7 rounded-md bg-brand-500/10 flex items-center justify-center font-bold text-brand-500 text-[10px]">
+                    <div className="w-10 h-7 rounded-md bg-brand-500/10 flex items-center justify-center font-bold text-brand-500 text-2xs">
                       {tier.name.slice(0, 2).toUpperCase()}
                     </div>
                   )}
@@ -167,13 +167,13 @@ export function CriteriaTable({ criteria, onAdd, onEdit, onDelete, onReorder }: 
                     {/* A type with no artwork cannot produce a certificate. Flag
                         it in the list, not at download time. */}
                     {!tier.artworkUrl && (
-                      <span className="text-[10px] font-semibold text-amber-600 uppercase tracking-wider">No artwork</span>
+                      <span className="text-2xs font-semibold text-amber-600 uppercase tracking-wider">No artwork</span>
                     )}
                   </div>
                 </div>
 
                 {}
-                <div className="col-span-5 text-muted-foreground text-[11px] font-medium leading-relaxed">
+                <div className="col-span-5 text-muted-foreground text-2xs font-medium leading-relaxed">
                   {summaryText}
                 </div>
 

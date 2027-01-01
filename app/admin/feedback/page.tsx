@@ -172,12 +172,12 @@ export default function AdminFeedbackPage() {
                   {r.lane === 'product' && (
                     <span
                       title="A bug or suggestion about the software. The Pathment team owns it"
-                      className="hidden sm:inline-flex text-[11px] font-medium px-2 py-0.5 rounded-full shrink-0 bg-slate-100 text-slate-500"
+                      className="hidden sm:inline-flex text-2xs font-medium px-2 py-0.5 rounded-full shrink-0 bg-slate-100 text-slate-500"
                     >
                       With Pathment
                     </span>
                   )}
-                  <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full shrink-0 ${STATUS_CLS[r.status] || ''}`}>{r.statusLabel}</span>
+                  <span className={`text-2xs font-medium px-2 py-0.5 rounded-full shrink-0 ${STATUS_CLS[r.status] || ''}`}>{r.statusLabel}</span>
                 </button>
               );
             })}
@@ -241,7 +241,7 @@ function FeedbackDetail({ report, onClose, onSaved }: { report: FeedbackReport; 
         {/* Attachment */}
         {report.attachmentUrl && (
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-wide text-slate-400 mb-1.5">Attachment</p>
+            <p className="text-2xs font-medium uppercase tracking-wide text-slate-400 mb-1.5">Attachment</p>
             {report.attachmentType === 'image' ? (
               <a href={report.attachmentUrl} target="_blank" rel="noopener noreferrer">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -284,7 +284,7 @@ function FeedbackDetail({ report, onClose, onSaved }: { report: FeedbackReport; 
             </p>
             <p className="mt-2 text-xs">
               <span className="font-medium text-slate-600">Status:</span>{' '}
-              <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full ${STATUS_CLS[report.status] || ''}`}>
+              <span className={`text-2xs font-medium px-2 py-0.5 rounded-full ${STATUS_CLS[report.status] || ''}`}>
                 {report.statusLabel}
               </span>
             </p>

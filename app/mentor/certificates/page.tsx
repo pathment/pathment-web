@@ -54,20 +54,20 @@ type QualifiedData = Record<string, MenteeRow[]>;
 function EligibilityBadge({ match }: { match: number }) {
   if (match === 100) {
     return (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold text-emerald-600 bg-emerald-500/10">
+      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-2xs font-bold text-emerald-600 bg-emerald-500/10">
         <CheckCircle2 className="w-3 h-3" /> Qualifies
       </span>
     );
   }
   if (match >= 50) {
     return (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold text-amber-600 bg-amber-500/10">
+      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-2xs font-bold text-amber-600 bg-amber-500/10">
         <AlertCircle className="w-3.5 h-3.5" /> {match}% match
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold text-red-500 bg-red-500/10">
+    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-2xs font-bold text-red-500 bg-red-500/10">
       <XCircle className="w-3.5 h-3.5" /> {match}% match
     </span>
   );
@@ -816,7 +816,7 @@ export default function MentorCertificatesPage() {
           ) : myCertificates.length === 0 ? (
             <div className="flex flex-col items-center justify-center min-h-[300px] border border-dashed border-border rounded-2xl p-8 bg-card text-center">
               <Award className="w-12 h-12 text-brand-500 mb-3 opacity-60" />
-              <h3 className="text-sm font-bold text-foreground mb-1">No Certificates Yet</h3>
+              <h3 className="text-sm font-semibold text-foreground mb-1">No Certificates Yet</h3>
               <p className="text-xs text-muted-foreground max-w-sm">
                 Your accomplishments will appear here as certificates are issued by admins.
               </p>
@@ -858,16 +858,16 @@ export default function MentorCertificatesPage() {
                     <div className="p-4 flex-1 flex flex-col justify-between space-y-4" onClick={e => e.stopPropagation()}>
                       <div className="space-y-1">
                         <h3
-                          className="text-xs font-bold text-foreground line-clamp-1 hover:text-brand-500 transition-colors cursor-pointer"
+                          className="text-xs font-semibold text-foreground line-clamp-1 hover:text-brand-500 transition-colors cursor-pointer"
                           onClick={() => setPreviewCert(cert)}
                         >
                           {cert.template?.name || 'Certificate of Completion'}
                         </h3>
                         <div className="space-y-1 pt-1">
-                          <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground font-semibold">
+                          <div className="flex items-center gap-1.5 text-2xs text-muted-foreground font-semibold">
                             <Calendar className="w-3 h-3 text-brand-500" /> Issued: {dateStr}
                           </div>
-                          <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground font-semibold">
+                          <div className="flex items-center gap-1.5 text-2xs text-muted-foreground font-semibold">
                             <ShieldCheck className="w-3 h-3 text-brand-500" />
                             Verified by: {cert.mentor ? `${cert.mentor.firstName} ${cert.mentor.lastName}` : 'Pathment Admin'}
                           </div>
@@ -877,7 +877,7 @@ export default function MentorCertificatesPage() {
                       <div className="flex gap-2">
                         <button
                           onClick={() => setPreviewCert(cert)}
-                          className="flex-1 flex items-center justify-center gap-1 py-1.5 px-3 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-[10px] font-bold transition-colors"
+                          className="flex-1 flex items-center justify-center gap-1 py-1.5 px-3 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-2xs font-semibold transition-colors"
                         >
                           <Eye className="w-3.5 h-3.5" /> View
                         </button>
@@ -891,7 +891,7 @@ export default function MentorCertificatesPage() {
                           {isDownloading
                             ? <Loader2 className="w-3.5 h-3.5 animate-spin" />
                             : <Download className="w-3.5 h-3.5" />}
-                          <span className="text-[10px] font-bold">PNG</span>
+                          <span className="text-2xs font-bold">PNG</span>
                         </button>
 
                         <a
@@ -935,7 +935,7 @@ export default function MentorCertificatesPage() {
                   <div className="p-4 flex flex-col gap-3 flex-1">
                     <div>
                       <p className="text-sm font-bold text-foreground line-clamp-1">{t.name}</p>
-                      <span className="flex items-center gap-1 text-[10px] text-muted-foreground font-medium mt-0.5">
+                      <span className="flex items-center gap-1 text-2xs text-muted-foreground font-medium mt-0.5">
                         <Calendar className="w-3 h-3" />{new Date(t.createdAt).toLocaleDateString()}
                       </span>
                     </div>
@@ -985,8 +985,8 @@ export default function MentorCertificatesPage() {
               {/* Combined Title & Action Bar */}
               <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-3 bg-white/10 border border-white/15 p-4 rounded-2xl backdrop-blur-md shadow-xl select-none">
                 <div className="text-center sm:text-left space-y-0.5">
-                  <h2 className="text-white text-sm md:text-base font-bold">{previewCert.template?.name || 'Certificate of Mastery'}</h2>
-                  <p className="text-white/70 text-[11px] font-medium font-semibold">
+                  <h2 className="text-white text-sm md:text-base font-semibold">{previewCert.template?.name || 'Certificate of Mastery'}</h2>
+                  <p className="text-white/70 text-2xs font-medium font-semibold">
                     Issued by {previewCert.mentor ? `${previewCert.mentor.firstName} ${previewCert.mentor.lastName}` : 'Pathment Admin'}
                   </p>
                 </div>
@@ -995,7 +995,7 @@ export default function MentorCertificatesPage() {
                   <button
                     onClick={() => handleDownload(previewCert)}
                     disabled={!!downloadingId}
-                    className="flex items-center gap-1.5 px-4 py-2 bg-white hover:bg-white/90 text-black rounded-xl text-xs font-bold transition-all shadow-md active:scale-95 disabled:opacity-60 cursor-pointer"
+                    className="flex items-center gap-1.5 px-4 py-2 bg-white hover:bg-white/90 text-black rounded-xl text-xs font-semibold transition-all shadow-md active:scale-95 disabled:opacity-60 cursor-pointer"
                   >
                     {downloadingId === previewCert.id
                       ? <Loader2 className="w-4 h-4 animate-spin" />
@@ -1044,7 +1044,7 @@ export default function MentorCertificatesPage() {
             <button
               type="button"
               onClick={() => setIsRulesDrawerOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 border border-border bg-card hover:bg-muted text-foreground rounded-xl text-xs font-bold transition-all shadow-2xs"
+              className="flex items-center gap-1.5 px-3 py-1.5 border border-border bg-card hover:bg-muted text-foreground rounded-xl text-xs font-semibold transition-all shadow-2xs"
             >
               <Info className="w-3.5 h-3.5 text-brand-500" />
               View Rules
@@ -1086,7 +1086,7 @@ export default function MentorCertificatesPage() {
         {}
         <div className="md:col-span-5 bg-card border border-border/80 rounded-2xl p-5 shadow-2xs flex flex-col justify-between">
           <div>
-            <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider mb-2">Selected Summary</p>
+            <p className="text-2xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Selected Summary</p>
             <p className="text-xs text-muted-foreground mb-2">No certificate: {selectedSummary.counts[NO_CERTIFICATE] ?? 0} · excluded from sending</p>
             <div className="flex items-center justify-between p-3 rounded-2xl bg-brand-500/5 border border-brand-500/15 mb-3">
               <span className="text-xs font-bold text-foreground">Total Selected Mentees</span>
@@ -1097,7 +1097,7 @@ export default function MentorCertificatesPage() {
                 const iconColor = getTierIconColor(c.id);
                 return (
                   <div key={c.id} className="p-2.5 rounded-xl border border-border/60 bg-muted/20 flex items-center justify-between text-xs">
-                    <span className="flex items-center gap-1.5 text-[11px] font-semibold text-muted-foreground">
+                    <span className="flex items-center gap-1.5 text-2xs font-semibold text-muted-foreground">
                       <Award className={`w-3.5 h-3.5 ${iconColor}`} />
                       {getTierName(c.id).replace(/\s*certificate\s*/i, '')}
                     </span>
@@ -1115,7 +1115,7 @@ export default function MentorCertificatesPage() {
         {workspaceTab === 'history' ? (
           <div className="bg-card border border-border/80 rounded-2xl p-6 shadow-2xs flex flex-col min-h-[560px]">
             <div className="flex items-center justify-between mb-4 border-b border-border pb-3">
-              <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Template History Logs</p>
+              <p className="text-2xs font-semibold text-muted-foreground uppercase tracking-wider">Template History Logs</p>
             </div>
             <CertificateHistoryLog templateId={activeTemplateId!} userRole="mentor" />
           </div>
@@ -1126,12 +1126,12 @@ export default function MentorCertificatesPage() {
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="text-xs font-semibold text-foreground uppercase tracking-wider">Review & issue certificates</h3>
-                  <span className="flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400">
+                  <span className="flex items-center gap-1 text-2xs font-bold px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400">
                     <TrendingUp className="w-3 h-3" />
                     {activeMentees.length} Active
                   </span>
                 </div>
-                <p className="text-[10px] text-muted-foreground mt-0.5">Review your mentees’ grades and sign off. Send certificates after admin approval.</p>
+                <p className="text-2xs text-muted-foreground mt-0.5">Review your mentees’ grades and sign off. Send certificates after admin approval.</p>
               </div>
 
               {/* Reports are an admin surface; a mentor who wants one had no way
@@ -1154,7 +1154,7 @@ export default function MentorCertificatesPage() {
                     }
                   }}
                   disabled={requestingReport}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-[11px] font-bold text-foreground hover:border-brand-500/40 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-2xs font-semibold text-foreground hover:border-brand-500/40 disabled:opacity-50"
                   title="Ask an admin to send you the certificate report for your clan"
                 >
                   {requestingReport ? <Loader2 className="w-3 h-3 animate-spin" /> : <FileText className="w-3 h-3" />}
@@ -1220,7 +1220,7 @@ export default function MentorCertificatesPage() {
                     </span>
                   </div>
                   <div className="flex items-center gap-2 flex-wrap sm:justify-end">
-                    <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Set Selected to:</span>
+                    <span className="text-2xs font-semibold text-muted-foreground uppercase tracking-wider">Set Selected to:</span>
                     {criteria.map((c: any) => {
                       const badgeColor = getTierButtonColor(c.id);
                       return (
@@ -1228,7 +1228,7 @@ export default function MentorCertificatesPage() {
                           key={c.id}
                           type="button"
                           onClick={() => bulkSetBadge(c.id)}
-                          className={`px-2.5 py-1 rounded-lg text-[10px] font-semibold transition-all border shadow-3xs uppercase tracking-wider ${badgeColor}`}
+                          className={`px-2.5 py-1 rounded-lg text-2xs font-semibold transition-all border shadow-3xs uppercase tracking-wider ${badgeColor}`}
                         >
                           {getTierName(c.id).replace(/\s*certificate\s*/i, '')}
                         </button>
@@ -1238,7 +1238,7 @@ export default function MentorCertificatesPage() {
                       <button
                         type="button"
                         onClick={resetToAIRecommendations}
-                        className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-3xs uppercase tracking-wider transition-colors border border-transparent"
+                        className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-2xs font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-3xs uppercase tracking-wider transition-colors border border-transparent"
                       >
                         <Sparkles className="w-2.5 h-2.5 text-white animate-pulse" /> Reset to AI
                       </button>
@@ -1343,7 +1343,7 @@ export default function MentorCertificatesPage() {
                   ) : (
                     <div className="flex items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/5 px-3.5 py-2.5">
                       <Clock className="w-3.5 h-3.5 shrink-0 text-amber-500" />
-                      <span className="text-[11px] font-semibold text-foreground">
+                      <span className="text-2xs font-semibold text-foreground">
                         {pendingReviewCount > 0
                           ? `${pendingReviewCount} grade${pendingReviewCount === 1 ? '' : 's'} still need your sign-off.`
                           : 'Signed off. Waiting for an admin to approve.'}
@@ -1391,46 +1391,46 @@ export default function MentorCertificatesPage() {
                     ) : (
                       <>
                         <div className="space-y-1">
-                          <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Keywords / Tech Stack</p>
+                          <p className="text-2xs font-semibold text-muted-foreground uppercase tracking-wider">Keywords / Tech Stack</p>
                           {kws.length === 0 ? (
-                            <p className="text-[11px] text-amber-600 font-semibold italic">No keywords. AI uses hard constraints only.</p>
+                            <p className="text-2xs text-amber-600 font-semibold italic">No keywords. AI uses hard constraints only.</p>
                           ) : (
                             <div className="flex flex-wrap gap-1">
                               {kws.map((kw: string) => (
-                                <span key={kw} className="px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-600 text-[10px] font-bold border border-brand-500/20">{kw}</span>
+                                <span key={kw} className="px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-600 text-2xs font-bold border border-brand-500/20">{kw}</span>
                               ))}
                             </div>
                           )}
                         </div>
                         <div className="space-y-1">
-                          <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Hard Constraints (AI cannot bypass)</p>
+                          <p className="text-2xs font-semibold text-muted-foreground uppercase tracking-wider">Hard Constraints (AI cannot bypass)</p>
                           <div className="grid grid-cols-3 gap-2">
                             <div className="p-2 rounded-xl bg-muted/30 text-center">
-                              <p className="text-[10px] text-muted-foreground font-semibold">Min Score</p>
+                              <p className="text-2xs text-muted-foreground font-semibold">Min Score</p>
                               <p className="text-xs font-bold text-foreground">{minScore > 0 ? `${minScore}%` : '—'}</p>
                             </div>
                             <div className="p-2 rounded-xl bg-muted/30 text-center">
-                              <p className="text-[10px] text-muted-foreground font-semibold">Max Blockers</p>
+                              <p className="text-2xs text-muted-foreground font-semibold">Max Blockers</p>
                               <p className="text-xs font-bold text-foreground">{maxB}</p>
                             </div>
                             <div className="p-2 rounded-xl bg-muted/30 text-center">
-                              <p className="text-[10px] text-muted-foreground font-semibold">Min Completion</p>
+                              <p className="text-2xs text-muted-foreground font-semibold">Min Completion</p>
                               <p className="text-xs font-bold text-foreground">{minCompletion > 0 ? `${minCompletion}%` : '—'}</p>
                             </div>
                             <div className="p-2 rounded-xl bg-muted/30 text-center">
-                              <p className="text-[10px] text-muted-foreground font-semibold">Min On-Time</p>
+                              <p className="text-2xs text-muted-foreground font-semibold">Min On-Time</p>
                               <p className="text-xs font-bold text-foreground">{minOnTime > 0 ? `${minOnTime}%` : '—'}</p>
                             </div>
                             <div className="p-2 rounded-xl bg-muted/30 text-center col-span-2">
-                              <p className="text-[10px] text-muted-foreground font-semibold">Min Avg Rating</p>
+                              <p className="text-2xs text-muted-foreground font-semibold">Min Avg Rating</p>
                               <p className="text-xs font-bold text-foreground">{minRating > 0 ? `${minRating} / 5` : '—'}</p>
                             </div>
                           </div>
                         </div>
                         {customRule && (
                           <div className="space-y-1">
-                            <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Custom AI Rule</p>
-                            <p className="text-[11px] text-foreground italic bg-muted/30 rounded-xl px-3 py-2 leading-relaxed">"{customRule}"</p>
+                            <p className="text-2xs font-semibold text-muted-foreground uppercase tracking-wider">Custom AI Rule</p>
+                            <p className="text-2xs text-foreground italic bg-muted/30 rounded-xl px-3 py-2 leading-relaxed">"{customRule}"</p>
                           </div>
                         )}
                       </>
@@ -1465,11 +1465,11 @@ export default function MentorCertificatesPage() {
                     <span className="text-xs font-bold text-foreground">
                       {mentee ? `${mentee.firstName} ${mentee.lastName}` : 'Mentee'}
                     </span>
-                    <span className="text-[10px] font-semibold text-muted-foreground line-through">
+                    <span className="text-2xs font-semibold text-muted-foreground line-through">
                       {getTierName(row?.aiDecision === 'no_certificate' ? NO_CERTIFICATE : row?.aiTier || '')}
                     </span>
-                    <span aria-hidden className="text-[10px] font-bold text-amber-500">&rarr;</span>
-                    <span className="rounded-full border border-amber-500/20 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-600">
+                    <span aria-hidden className="text-2xs font-bold text-amber-500">&rarr;</span>
+                    <span className="rounded-full border border-amber-500/20 bg-amber-500/10 px-2 py-0.5 text-2xs font-semibold uppercase tracking-wider text-amber-600">
                       {getTierName(finalTier)}
                     </span>
                   </div>
@@ -1505,7 +1505,7 @@ export default function MentorCertificatesPage() {
                 Cancel
               </button>
               {Object.values(reasonDraft.reasons).some(r => !r.trim()) && (
-                <span className="text-[10px] font-semibold text-amber-600">Every change needs a reason.</span>
+                <span className="text-2xs font-semibold text-amber-600">Every change needs a reason.</span>
               )}
             </div>
           </div>
@@ -1580,12 +1580,12 @@ function ReviewRoundBanner({
               : `${pending} of ${total} grades need your review`}
         </span>
         {!reviewing && !done && (
-          <span className="text-[11px] text-muted-foreground">
+          <span className="text-2xs text-muted-foreground">
             · badges locked until you open them for review
           </span>
         )}
         {daysLeft !== null && !done && (
-          <span className={`inline-flex items-center gap-1 text-[11px] font-semibold ${
+          <span className={`inline-flex items-center gap-1 text-2xs font-semibold ${
             daysLeft < 0 ? 'text-red-600' : daysLeft <= 2 ? 'text-amber-600' : 'text-muted-foreground'
           }`}>
             <Clock className="w-3 h-3" />
@@ -1599,7 +1599,7 @@ function ReviewRoundBanner({
       <div className="h-2 overflow-hidden rounded-full bg-muted">
         <div className="h-full rounded-full bg-brand-500 transition-[width]" style={{ width: `${percent}%` }} />
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-2xs text-muted-foreground">
         <span>{verified} complete · {pending} remaining · {percent}%</span>
         {!done && (
           <div className="flex flex-wrap gap-2">
@@ -1618,7 +1618,7 @@ function ReviewRoundBanner({
 
       <ul className="grid gap-2 pt-1 sm:grid-cols-2">
         {clans.map(clan => (
-          <li key={clan.clanId} className="rounded-xl border border-border/70 bg-card p-3 text-[11px]">
+          <li key={clan.clanId} className="rounded-xl border border-border/70 bg-card p-3 text-2xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-semibold text-foreground">{clan.clanName || 'Your clan'}</span>
               <span className="text-muted-foreground">

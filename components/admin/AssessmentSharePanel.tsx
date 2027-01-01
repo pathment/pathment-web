@@ -104,7 +104,7 @@ export function AssessmentSharePanel({ assessmentId, share, onChange, onClose }:
                   {busy === 'regenerate' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5" />}New link
                 </button>
               </div>
-              <p className="text-[11px] text-slate-400">Unsaved edits don&apos;t show until you press Save. Turning this off stops the link at once; turning it on again brings the same link back.</p>
+              <p className="text-2xs text-slate-400">Unsaved edits don&apos;t show until you press Save. Turning this off stops the link at once; turning it on again brings the same link back.</p>
             </div>
           )}
         </>

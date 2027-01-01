@@ -24,7 +24,7 @@ const fmtDate = (iso?: string | null) => (iso ? new Date(iso).toLocaleString(und
 function Fact({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
   return (
     <div className="rounded-xl border border-slate-200 bg-card px-3.5 py-3">
-      <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-slate-400">{icon}{label}</div>
+      <div className="flex items-center gap-1.5 text-2xs font-medium uppercase tracking-wide text-slate-400">{icon}{label}</div>
       <p className="mt-1 text-sm font-semibold text-slate-900">{value}</p>
     </div>
   );
@@ -169,7 +169,7 @@ export function LaunchShell({ title, steps, current, onExit, children, footer, b
         <ol className="mx-auto flex max-w-3xl items-center gap-2 px-4 pb-3">
           {steps.map((s, i) => (
             <li key={s} className="flex flex-1 items-center gap-2">
-              <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-[11px] font-semibold ${i < at ? 'bg-emerald-500 text-white' : i === at ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-400'}`}>
+              <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-2xs font-semibold ${i < at ? 'bg-emerald-500 text-white' : i === at ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-400'}`}>
                 {i < at ? <Check className="h-3.5 w-3.5" /> : i + 1}
               </span>
               <span className={`truncate text-xs ${i === at ? 'font-semibold text-slate-900' : 'text-slate-500'}`}>{STEP_LABEL[s]}</span>

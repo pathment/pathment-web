@@ -47,7 +47,7 @@ export function ProgressBar({
           />
         </div>
       )}
-      {sub && <p className="text-[11px] text-slate-400 mt-0.5">{sub}</p>}
+      {sub && <p className="text-2xs text-slate-400 mt-0.5">{sub}</p>}
     </div>
   );
 }

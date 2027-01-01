@@ -154,7 +154,7 @@ export function ErrorView({
           <button
             type="button"
             onClick={copyReference}
-            className="mx-auto mt-5 inline-flex items-center gap-1.5 rounded-lg border border-dashed border-border px-2.5 py-1.5 text-[11px] text-muted-foreground hover:border-brand-300 hover:text-brand-700"
+            className="mx-auto mt-5 inline-flex items-center gap-1.5 rounded-lg border border-dashed border-border px-2.5 py-1.5 text-2xs text-muted-foreground hover:border-brand-300 hover:text-brand-700"
             title="Copy this reference"
           >
             {copied ? <Check className="h-3 w-3" aria-hidden /> : <Copy className="h-3 w-3" aria-hidden />}
@@ -163,7 +163,7 @@ export function ErrorView({
         )}
 
         {kind === 'crash' && (
-          <p className="mt-3 inline-flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground">
+          <p className="mt-3 inline-flex items-center justify-center gap-1.5 text-2xs text-muted-foreground">
             <LifeBuoy className="h-3 w-3" aria-hidden />
             Keeps happening? Send it to us with the feedback button in the sidebar.
           </p>

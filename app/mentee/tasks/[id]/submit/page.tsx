@@ -262,7 +262,7 @@ export default function TaskSubmission({ params }: PageProps) {
         <div className="flex items-start justify-between mb-4">
           <div>
             <div className="flex items-center gap-3 mb-2">
-              <h1 className="text-2xl text-slate-900">{taskTitle}</h1>
+              <h1 className="text-title text-slate-900">{taskTitle}</h1>
               {task.isCustomTask && (
                 <span className="px-2 py-1 bg-purple-100 text-purple-700 text-xs rounded">Custom</span>
               )}
@@ -309,7 +309,7 @@ export default function TaskSubmission({ params }: PageProps) {
                 {required.map((criterion: string, index: number) => (
                   <li key={`r-${index}`} className="flex items-start gap-2 text-slate-700">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span className="text-sm">{criterion}<span className="ml-1.5 text-[10px] uppercase tracking-wide text-rose-500 font-semibold">required</span></span>
+                    <span className="text-sm">{criterion}<span className="ml-1.5 text-2xs uppercase tracking-wide text-rose-500 font-semibold">required</span></span>
                   </li>
                 ))}
               </ul>
@@ -318,7 +318,7 @@ export default function TaskSubmission({ params }: PageProps) {
                   {optional.map((criterion: string, index: number) => (
                     <li key={`o-${index}`} className="flex items-start gap-2 text-slate-500">
                       <CheckCircle2 className="w-4 h-4 text-slate-300 shrink-0 mt-0.5" />
-                      <span className="text-sm">{criterion}<span className="ml-1.5 text-[10px] uppercase tracking-wide text-slate-400 font-medium">nice to have</span></span>
+                      <span className="text-sm">{criterion}<span className="ml-1.5 text-2xs uppercase tracking-wide text-slate-400 font-medium">nice to have</span></span>
                     </li>
                   ))}
                 </ul>

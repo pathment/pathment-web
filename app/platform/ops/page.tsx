@@ -62,7 +62,7 @@ export default function OpsPage() {
           <dl className="flex flex-wrap gap-x-5 gap-y-1">
             {Object.entries(counts).length ? Object.entries(counts).map(([status, count]) => (
               <div key={status}>
-                <dt className="text-[11px] capitalize text-muted-foreground">{status}</dt>
+                <dt className="text-2xs capitalize text-muted-foreground">{status}</dt>
                 <dd className={cn('text-lg font-semibold tabular-nums', QUEUE_TONES[status])}>{count.toLocaleString()}</dd>
               </div>
             )) : <p className="text-sm text-muted-foreground">Queue is empty.</p>}
@@ -134,7 +134,7 @@ export default function OpsPage() {
                   disabled={!isOwner || toggleJob.isPending}
                   onClick={() => toggleJob.mutate({ id: job.id, isActive: !job.isActive })}
                   className={cn(
-                    'rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset disabled:cursor-not-allowed',
+                    'rounded-full px-2.5 py-1 text-2xs font-semibold ring-1 ring-inset disabled:cursor-not-allowed',
                     job.isActive
                       ? 'bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-400'
                       : 'bg-slate-100 text-slate-600 ring-slate-500/20 dark:bg-slate-500/10 dark:text-slate-400',
@@ -155,10 +155,10 @@ export default function OpsPage() {
               <li key={flag.key} className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="flex items-center gap-1.5 font-mono text-xs">{flag.key}</p>
-                  <p className="text-[11px] text-muted-foreground">{flag.description}</p>
+                  <p className="text-2xs text-muted-foreground">{flag.description}</p>
                 </div>
                 <span className={cn(
-                  'shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset',
+                  'shrink-0 rounded-full px-2 py-0.5 text-2xs font-semibold ring-1 ring-inset',
                   flag.value
                     ? 'bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-400'
                     : 'bg-slate-100 text-slate-600 ring-slate-500/20 dark:bg-slate-500/10 dark:text-slate-400',
@@ -168,7 +168,7 @@ export default function OpsPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-3 flex items-center gap-1.5 border-t border-border pt-3 text-[11px] text-muted-foreground">
+          <p className="mt-3 flex items-center gap-1.5 border-t border-border pt-3 text-2xs text-muted-foreground">
             <Flag className="h-3 w-3" aria-hidden /> Values are read from this API process; workers may run with different environments.
           </p>
         </SectionCard>

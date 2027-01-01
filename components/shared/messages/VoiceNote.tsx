@@ -142,13 +142,13 @@ export function VoiceNote({ src, onBrand, meta }: { src: string; onBrand: boolea
           type="button"
           onClick={cycleSpeed}
           aria-label={`Playback speed ${speed}x`}
-          className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums transition-colors ${tone.chip}`}
+          className={`shrink-0 rounded-full px-2 py-0.5 text-2xs font-semibold tabular-nums transition-colors ${tone.chip}`}
         >
           {speed}×
         </button>
       </div>
       {/* Under the start of the bar: the button's width plus the gap. */}
-      <div className={`-mt-1 flex items-center gap-1 pl-13 text-[11px] tabular-nums ${tone.text}`}>
+      <div className={`-mt-1 flex items-center gap-1 pl-13 text-2xs tabular-nums ${tone.text}`}>
         <Mic className="h-3 w-3" aria-hidden />
         {/* The length until it plays, then how far in, as WhatsApp does. */}
         <span>{clock(isPlaying || current > 0 ? current : duration)}</span>

@@ -165,7 +165,7 @@ function LeaveFacts({ rows }: { rows: TimelineRow[] }) {
             ['Longest time away', fmtDuration(t.longestMs)],
           ].map(([label, value]) => (
             <div key={label} className="rounded-lg border border-slate-200 px-3 py-2">
-              <dt className="text-[11px] text-slate-500">{label}</dt>
+              <dt className="text-2xs text-slate-500">{label}</dt>
               <dd className="mt-0.5 text-base font-semibold tabular-nums text-slate-900">{value}</dd>
             </div>
           ))}
@@ -197,7 +197,7 @@ export function ProctorTimeline({ events, snapshots }: { events: LogEvent[]; sna
       <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${RISK_STYLE[risk].badge}`}>
         <span className={`h-1.5 w-1.5 rounded-full ${RISK_STYLE[risk].dot}`} />{RISK_STYLE[risk].label}
       </span>
-      <p className="mt-1.5 text-[11px] text-slate-400">{RISK_RULE} This only helps you decide what to look at first.</p>
+      <p className="mt-1.5 text-2xs text-slate-400">{RISK_RULE} This only helps you decide what to look at first.</p>
       <LeaveFacts rows={rows} />
       {shown.length > 0 && (
         <ol className="mt-3 space-y-2.5">
@@ -259,7 +259,7 @@ export function ProctorSummary({ proctor, screenRequired, submitted, canDelete, 
       {flags.length > 0 ? (
         <div className="flex flex-wrap gap-1.5 mb-3">
           {flags.map(([type, count]) => (
-            <span key={type} className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-amber-50 text-amber-700">
+            <span key={type} className="inline-flex items-center gap-1 text-2xs px-2 py-0.5 rounded-full bg-amber-50 text-amber-700">
               <AlertTriangle className="w-3 h-3" />{FLAG_LABEL[type] || type} · {count}
             </span>
           ))}
@@ -273,7 +273,7 @@ export function ProctorSummary({ proctor, screenRequired, submitted, canDelete, 
       )}
       {proctor.snapshots.length > 0 && (
         <>
-          <p className="mb-1 text-[11px] text-slate-400">{cams} webcam · {screens} screen</p>
+          <p className="mb-1 text-2xs text-slate-400">{cams} webcam · {screens} screen</p>
           <SnapshotStrip snapshots={proctor.snapshots} />
         </>
       )}

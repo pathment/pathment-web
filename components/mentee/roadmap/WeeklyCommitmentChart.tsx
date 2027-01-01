@@ -81,7 +81,7 @@ export function WeeklyCommitmentChart({ entries = [] }: WeeklyCommitmentChartPro
               dataKey="day"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: '#64748b', fontSize: 11, fontWeight: 500 }}
+              tick={{ fill: '#64748b', fontSize: 12, fontWeight: 500 }}
             />
             <YAxis hide domain={[0, 'auto']} />
             <Tooltip

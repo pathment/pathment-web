@@ -64,7 +64,7 @@ export function TabBar({
                 </span>
               )}
               {tab.isNew && (
-                <span className={`px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wide ${active ? 'bg-card/20 text-white' : 'bg-brand-100 text-brand-700'}`}>
+                <span className={`px-1.5 py-0.5 rounded text-2xs font-semibold uppercase tracking-wide ${active ? 'bg-card/20 text-white' : 'bg-brand-100 text-brand-700'}`}>
                   New
                 </span>
               )}
@@ -99,7 +99,7 @@ export function TabBar({
               </span>
             )}
             {tab.isNew && (
-              <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wide bg-brand-100 text-brand-700">
+              <span className="px-1.5 py-0.5 rounded text-2xs font-semibold uppercase tracking-wide bg-brand-100 text-brand-700">
                 New
               </span>
             )}

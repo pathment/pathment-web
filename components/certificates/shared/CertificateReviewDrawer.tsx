@@ -84,7 +84,7 @@ export function CertificateReviewDrawer({
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="min-w-0">
                           <p className="truncate text-sm font-semibold text-foreground">{name}</p>
-                          <p className="truncate text-[11px] text-muted-foreground">{person?.email || 'Email unavailable'}</p>
+                          <p className="truncate text-2xs text-muted-foreground">{person?.email || 'Email unavailable'}</p>
                         </div>
                         <ReviewStatus row={row} />
                       </div>
@@ -100,14 +100,14 @@ export function CertificateReviewDrawer({
                       </div>
 
                       {row.status === 'verified' && (
-                        <p className="mt-2 text-[11px] text-muted-foreground">
+                        <p className="mt-2 text-2xs text-muted-foreground">
                           {row.verifiedBy ? `Reviewed by ${row.verifiedBy}` : 'Reviewed by a mentor'}
                           {row.verifiedAt ? ` · ${new Date(row.verifiedAt).toLocaleString()}` : ''}
                         </p>
                       )}
 
                       {(row.criteriaChecks?.length ?? 0) > 0 && (
-                        <div className="mt-2 flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+                        <div className="mt-2 flex items-center gap-1.5 text-2xs font-medium text-emerald-700 dark:text-emerald-400">
                           <CheckCircle2 className="h-3.5 w-3.5" />
                           {row.criteriaChecks.length} certificate check{row.criteriaChecks.length === 1 ? '' : 's'} confirmed
                         </div>
@@ -115,7 +115,7 @@ export function CertificateReviewDrawer({
 
                       {row.overridden && (
                         <div className="mt-3 rounded-xl border border-amber-500/25 bg-amber-500/5 p-3">
-                          <p className="text-[10px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">Mentor reasoning</p>
+                          <p className="text-2xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">Mentor reasoning</p>
                           <p className="mt-1 text-xs leading-relaxed text-foreground">{row.overrideReason || 'No reason was recorded.'}</p>
                         </div>
                       )}
@@ -156,13 +156,13 @@ function ReviewStatus({ row }: { row: CertificateVerification }) {
   // A changed grade is worth flagging over the stage: it is the one thing on
   // this row somebody may need to argue with.
   if (row.status === 'verified' && row.overridden) {
-    return <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2 py-1 text-[10px] font-semibold text-amber-700 dark:text-amber-400"><AlertTriangle className="h-3 w-3" /> Changed</span>;
+    return <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2 py-1 text-2xs font-semibold text-amber-700 dark:text-amber-400"><AlertTriangle className="h-3 w-3" /> Changed</span>;
   }
   const Icon = stage.tone === 'done' ? CheckCircle2 : Clock;
   return (
     <span
       title={stage.description}
-      className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-semibold ${STAGE_BADGE[stage.tone]}`}
+      className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-2xs font-semibold ${STAGE_BADGE[stage.tone]}`}
     >
       <Icon className="h-3 w-3" /> {stage.label}
     </span>

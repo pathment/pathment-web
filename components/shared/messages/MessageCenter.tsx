@@ -846,7 +846,7 @@ export default function MessageCenter({ role }: MessageCenterProps) {
                     <div className="p-1.5 bg-brand-500/15 text-brand-600 dark:text-brand-400 rounded-lg border border-brand-500/20">
                       <Wand2 className="w-4 h-4" />
                     </div>
-                    <h3 className="text-sm font-bold text-foreground">AI Drafts</h3>
+                    <h3 className="text-sm font-semibold text-foreground">AI Drafts</h3>
                     <span className="text-xs px-2 py-0.5 rounded-full bg-brand-500/15 text-brand-600 dark:text-brand-400 font-semibold border border-brand-500/20">
                       {draftCount}
                     </span>
@@ -864,7 +864,7 @@ export default function MessageCenter({ role }: MessageCenterProps) {
                             ? 'Reply assistance is ready, but switched off.'
                             : 'Reply assistance is not set up yet.'}
                         </p>
-                        <p className="mt-1 text-[11px] leading-5 text-muted-foreground">
+                        <p className="mt-1 text-2xs leading-5 text-muted-foreground">
                           {assistantStatus.canEnable
                             ? 'Turn it on and drafts will appear here as mentees write to you.'
                             : 'It writes drafts in your own words, grounded in your own material. Three short steps, right here.'}
@@ -882,7 +882,7 @@ export default function MessageCenter({ role }: MessageCenterProps) {
                         <p className="text-xs text-muted-foreground">No pending drafts for this conversation.</p>
                         <button
                           onClick={() => setIsAssistantSetupOpen(true)}
-                          className="mt-1.5 text-[11px] font-medium text-brand-600 hover:underline"
+                          className="mt-1.5 text-2xs font-medium text-brand-600 hover:underline"
                         >
                           Reply assistance settings
                         </button>
@@ -899,11 +899,11 @@ export default function MessageCenter({ role }: MessageCenterProps) {
                             Replying to: <span className="text-foreground italic">"{draft.originalMessage?.messageText}"</span>
                           </span>
                           <div className="flex gap-1.5 items-center shrink-0">
-                            <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium border ${confidenceColor}`}>
+                            <span className={`text-2xs px-2 py-0.5 rounded-full font-medium border ${confidenceColor}`}>
                               {Math.round(draft.confidenceScore * 100)}% Confidence
                             </span>
                             {draft.groundingScore !== undefined && (
-                              <span className="text-[10px] px-2 py-0.5 rounded-full font-medium bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                              <span className="text-2xs px-2 py-0.5 rounded-full font-medium bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
                                 {Math.round(draft.groundingScore * 100)}% Grounded
                               </span>
                             )}

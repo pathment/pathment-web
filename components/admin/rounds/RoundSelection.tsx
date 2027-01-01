@@ -191,7 +191,7 @@ export function RoundSelection({ data, onChange, canSelect, onManage }: {
       <section className={`${panel} p-5 sm:px-6`}>
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
-            <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
+            <h2 className="flex items-center gap-2 text-card-title text-slate-900">
               <Target className="h-4 w-4 text-brand-600" aria-hidden="true" /> Selection criteria
             </h2>
             <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">

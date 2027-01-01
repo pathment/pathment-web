@@ -66,7 +66,7 @@ function ClanCard({ clan }: { clan: ProgramClanDetail }) {
       <div className="p-5 space-y-4">
         {clan.coMentors.length > 0 && (
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400 mb-2">Mentor team</p>
+            <p className="text-2xs font-semibold uppercase tracking-wide text-slate-400 mb-2">Mentor team</p>
             <div className="flex flex-wrap gap-2">
               {clan.coMentors.map((c) => (
                 <span key={c.id} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">
@@ -78,7 +78,7 @@ function ClanCard({ clan }: { clan: ProgramClanDetail }) {
         )}
 
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400 mb-2">Mentees</p>
+          <p className="text-2xs font-semibold uppercase tracking-wide text-slate-400 mb-2">Mentees</p>
           {clan.mentees.length === 0 ? (
             <p className="text-sm text-slate-500 py-2">No mentees in this clan yet. They appear here once they are enrolled.</p>
           ) : (

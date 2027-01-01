@@ -78,7 +78,7 @@ export default function ConfirmModal({
           {getIcon()}
           
           <div className="space-y-1.5 px-2">
-            <h3 className="text-sm font-bold text-foreground">{title}</h3>
+            <h3 className="text-sm font-semibold text-foreground">{title}</h3>
             <p className="text-xs text-muted-foreground leading-relaxed">{message}</p>
           </div>
         </div>
@@ -88,7 +88,7 @@ export default function ConfirmModal({
           <button
             type="button"
             onClick={onCancel}
-            className="px-4 py-2 border border-border bg-background hover:bg-muted text-foreground rounded-xl text-xs font-bold transition-all"
+            className="px-4 py-2 border border-border bg-background hover:bg-muted text-foreground rounded-xl text-xs font-semibold transition-all"
           >
             {cancelLabel}
           </button>

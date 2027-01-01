@@ -104,7 +104,7 @@ export default function HomePage() {
               <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-brand-50">
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> Signed in{cachedUser?.email ? ` as ${cachedUser.email}` : ''}
               </span>
-              <h1 className="mt-5 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+              <h1 className="text-hero mt-5 text-white">
                 {organizations.length === 0
                   ? 'You’re signed in. Now join a workspace'
                   : cachedUser?.firstName ? `Welcome back, ${cachedUser.firstName}` : 'Choose a workspace'}
@@ -131,7 +131,7 @@ export default function HomePage() {
         {state === 'error' && (
           <section role="alert" className="mx-auto mt-20 max-w-lg rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-lg shadow-slate-200/50">
             <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-amber-50 text-amber-700"><RefreshCw className="h-5 w-5" aria-hidden="true" /></span>
-            <h1 className="mt-5 text-2xl font-semibold text-slate-950">We couldn’t load your workspaces</h1>
+            <h1 className="text-title mt-5 text-slate-950">We couldn’t load your workspaces</h1>
             <p className="mt-2 text-sm leading-6 text-slate-600">Your session is still safe. Check your connection and try again.</p>
             <button type="button" onClick={() => { setState('checking'); setAttempt((value) => value + 1); }} className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white hover:bg-brand-700">
               <RefreshCw className="h-4 w-4" aria-hidden="true" /> Try again

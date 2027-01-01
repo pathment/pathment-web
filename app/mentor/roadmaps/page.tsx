@@ -155,7 +155,7 @@ function AssignDrawer({ roadmap, onClose, onAssigned }: { roadmap: LinearRoadmap
                     <CheckCheck className="w-3.5 h-3.5" />
                     {allFilteredSelected ? 'Clear' : `Select all${q ? ' matching' : ''}`} ({filtered.length})
                   </button>
-                  {q && <span className="text-[11px] text-slate-400">{filtered.length} of {cohort.length}</span>}
+                  {q && <span className="text-2xs text-slate-400">{filtered.length} of {cohort.length}</span>}
                 </div>
                 <div className="space-y-1 max-h-72 overflow-y-auto pr-1">
                   {filtered.length === 0 ? (
@@ -290,7 +290,7 @@ function RoadmapCard({ r, action }: { r: LinearRoadmap; action: React.ReactNode 
         <div className="flex items-center gap-2 min-w-0">
           <h3 className="font-medium text-slate-900 truncate">{r.name}</h3>
           {r.isOwner === false && (
-            <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-slate-100 text-slate-500 text-[10px] font-medium px-1.5 py-0.5" title="Owned by a clan teammate. You can assign it.">
+            <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-slate-100 text-slate-500 text-2xs font-medium px-1.5 py-0.5" title="Owned by a clan teammate. You can assign it.">
               <Users className="w-2.5 h-2.5" />Shared
             </span>
           )}
@@ -324,7 +324,7 @@ function RoadmapCard({ r, action }: { r: LinearRoadmap; action: React.ReactNode 
               <button onClick={() => setViewing(true)} title="View step details"
                 className="w-full text-left text-xs text-slate-500 hover:text-brand-600 hover:underline py-0.5 flex items-center gap-2">
                 <span className="truncate">{i + 1}. {s.title}</span>
-                {s.pointsBase != null && <span className="text-[10px] text-slate-400 shrink-0">{s.pointsBase} pts</span>}
+                {s.pointsBase != null && <span className="text-2xs text-slate-400 shrink-0">{s.pointsBase} pts</span>}
               </button>
             </li>
           ))}

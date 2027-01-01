@@ -63,10 +63,10 @@ export function LiveMeetingOverlay({ meetingId, onClose }: { meetingId: string; 
 
               {/* Eyebrow & Title */}
               <div className="text-left pr-8">
-                <span className="text-[11px] font-bold tracking-wider text-primary uppercase">
+                <span className="text-2xs font-bold tracking-wider text-primary uppercase">
                   JOIN REVIEW
                 </span>
-                <h2 className="text-xl font-bold text-foreground mt-1 tracking-tight">
+                <h2 className="text-xl font-semibold text-foreground mt-1 tracking-tight">
                   How would you like to join?
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground mt-1.5 leading-relaxed">
@@ -100,7 +100,7 @@ export function LiveMeetingOverlay({ meetingId, onClose }: { meetingId: string; 
               </div>
 
               {/* Footer Reassurance */}
-              <p className="text-[11.5px] text-muted-foreground text-center leading-relaxed px-2">
+              <p className="text-2xs text-muted-foreground text-center leading-relaxed px-2">
                 If your browser blocks camera access, you can still join and enable it later from the toolbar.
               </p>
             </div>

@@ -56,13 +56,13 @@ function AppRow({ app, integrationLabel, canWrite, onEdit }: {
       <div className="min-w-0 flex-1">
         <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
           {app.name}
-          <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium capitalize text-muted-foreground">{app.type}</span>
+          <span className="rounded-full bg-muted px-2 py-0.5 text-2xs font-medium capitalize text-muted-foreground">{app.type}</span>
           {app.integrationKey ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-brand-500/10 px-2 py-0.5 text-[11px] font-medium text-brand-700 dark:text-brand-400">
+            <span className="inline-flex items-center gap-1 rounded-full bg-brand-500/10 px-2 py-0.5 text-2xs font-medium text-brand-700 dark:text-brand-400">
               <Plug className="h-3 w-3" aria-hidden /> {integrationLabel || app.integrationKey}
             </span>
           ) : (
-            <span className="rounded-full border border-dashed border-border px-2 py-0.5 text-[11px] text-muted-foreground">listing only</span>
+            <span className="rounded-full border border-dashed border-border px-2 py-0.5 text-2xs text-muted-foreground">listing only</span>
           )}
           <StatusPill status={app.isActive ? 'active' : 'disabled'} />
         </p>
@@ -200,7 +200,7 @@ function AppForm({ editing, integrations, onDone }: {
             ariaLabel="Server-side integration"
             className="mt-1.5 w-full"
           />
-          <p className="mt-1.5 text-[11px] text-muted-foreground">
+          <p className="mt-1.5 text-2xs text-muted-foreground">
             An integration makes the app connectable: admins enter the provider&apos;s keys, which are verified and stored encrypted. New keys ship with a server release.
           </p>
         </div>
@@ -216,7 +216,7 @@ function AppForm({ editing, integrations, onDone }: {
             className={inputClass}
             placeholder="https://api.example.com"
           />
-          <span className="mt-1 block text-[11px] text-muted-foreground">The app&apos;s server Pathment calls. Changing it applies to every connected workspace.</span>
+          <span className="mt-1 block text-2xs text-muted-foreground">The app&apos;s server Pathment calls. Changing it applies to every connected workspace.</span>
         </label>
         <label className="mt-3 block">
           <span className="text-xs font-medium">Frontend URL <span className="font-normal text-muted-foreground">(optional)</span></span>
@@ -227,10 +227,10 @@ function AppForm({ editing, integrations, onDone }: {
             className={inputClass}
             placeholder="https://app.example.com"
           />
-          <span className="mt-1 block text-[11px] text-muted-foreground">Where users open the app. Leave empty to use the Backend URL.</span>
+          <span className="mt-1 block text-2xs text-muted-foreground">Where users open the app. Leave empty to use the Backend URL.</span>
         </label>
         {urlError && (backendUrl || frontendUrl) ? (
-          <p className="mt-1.5 text-[11px] text-red-600 dark:text-red-400">{urlError}</p>
+          <p className="mt-1.5 text-2xs text-red-600 dark:text-red-400">{urlError}</p>
         ) : null}
         <label className="mt-3 flex cursor-pointer items-center gap-2">
           <input

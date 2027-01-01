@@ -112,14 +112,14 @@ export function ScenarioGroupsDrawer({ open, onClose, scenario, stats, dates, on
                     <span className="truncate">{discussionTimeLabel(group)}</span>
                   </p>
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium tabular-nums text-slate-600">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-2xs font-medium tabular-nums text-slate-600">
                       <Users className="h-3 w-3" aria-hidden />{plural(group.memberCount, 'mentee')}
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium tabular-nums text-slate-600">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-2xs font-medium tabular-nums text-slate-600">
                       <MessageCircle className="h-3 w-3" aria-hidden />{plural(group.messageCount, 'message')}
                     </span>
                     {group.meeting && (group.meeting.state === 'live' || group.meeting.state === 'scheduled') && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-slate-600">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-2xs font-medium text-slate-600">
                         <MeetingChip meeting={group.meeting} />
                       </span>
                     )}

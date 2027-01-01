@@ -90,7 +90,7 @@ export function MentorSettingsNav({
     >
       {groups.map((group) => (
         <div key={group.label}>
-          <p className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+          <p className="px-3 mb-2 text-2xs font-semibold uppercase tracking-widest text-muted-foreground">
             {group.label}
           </p>
           <div className="flex gap-1 overflow-x-auto lg:flex-col">

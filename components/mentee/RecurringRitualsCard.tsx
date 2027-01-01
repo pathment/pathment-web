@@ -49,7 +49,7 @@ export function RecurringRitualsCard() {
                 </div>
               </div>
               {s.recurring?.recurrence && RECUR_LABEL[s.recurring.recurrence] && (
-                <span className="shrink-0 px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 text-[11px] font-medium">
+                <span className="shrink-0 px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 text-2xs font-medium">
                   {RECUR_LABEL[s.recurring.recurrence]}
                 </span>
               )}

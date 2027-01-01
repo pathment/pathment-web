@@ -794,7 +794,7 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
           <div className="flex items-center gap-3 mb-4">
             <InterviewerOrb speaking={speaking} level={0} size={56} name={interviewerName} />
             <div>
-              <h1 className="text-slate-100 font-semibold">Let’s check your setup</h1>
+              <h1 className="text-slate-100">Let’s check your setup</h1>
               <p className="text-slate-400 text-sm">{interviewerName} will meet you on the other side.</p>
             </div>
           </div>
@@ -904,7 +904,7 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
           <div className="flex items-start gap-4 mb-7">
             <InterviewerOrb speaking={speaking} level={recording ? level : 0} name={interviewerName} />
             <div className="min-w-0">
-              <div className="text-[11px] uppercase tracking-wide font-medium text-brand-300 mb-1">
+              <div className="text-2xs uppercase tracking-wide font-medium text-brand-300 mb-1">
                 {speaking ? `${interviewerName} is asking…` : 'Your turn'}
               </div>
               <h1 className="text-lg sm:text-xl font-medium text-slate-50 leading-relaxed">{q?.prompt}</h1>
@@ -1016,7 +1016,7 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
       {cameraRequired && (
         <div className="fixed bottom-24 right-6 z-10">
           <video ref={videoRef} muted playsInline className="w-40 h-28 rounded-xl object-cover bg-slate-950 border border-slate-700 shadow-xl" />
-          <span className="absolute top-1.5 left-1.5 inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-black/50 text-white">
+          <span className="absolute top-1.5 left-1.5 inline-flex items-center gap-1 text-2xs px-1.5 py-0.5 rounded bg-black/50 text-white">
             <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />REC
           </span>
         </div>

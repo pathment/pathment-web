@@ -7,7 +7,7 @@ import { RichTextReader } from '@/components/shared/RichTextReader';
 import { OpenSourceOrgAvatar } from '@/components/shared/OpenSourceOrgAvatar';
 import { pointsForDifficulty } from '@/lib/config/points';
 
-const TYPE_CLS = 'px-2 py-0.5 rounded bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300 text-[11px] font-medium capitalize';
+const TYPE_CLS = 'px-2 py-0.5 rounded bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300 text-2xs font-medium capitalize';
 const DIFF_CLS: Record<string, string> = {
   easy: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300',
   medium: 'bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300',
@@ -52,7 +52,7 @@ export function RoadmapStepsDrawer({ roadmap, onClose }: { roadmap: ViewableRoad
                 <span className="text-sm font-semibold text-slate-400 tabular-nums">{i + 1}.</span>
                 <h3 className="text-sm font-semibold text-slate-900 flex-1 min-w-0">{s.title}</h3>
                 {s.type && <span className={TYPE_CLS}>{s.type.replace(/_/g, ' ')}</span>}
-                {s.difficulty && <span className={`px-2 py-0.5 rounded text-[11px] font-medium capitalize ${DIFF_CLS[s.difficulty] || 'bg-slate-100 text-slate-600'}`}>{s.difficulty}</span>}
+                {s.difficulty && <span className={`px-2 py-0.5 rounded text-2xs font-medium capitalize ${DIFF_CLS[s.difficulty] || 'bg-slate-100 text-slate-600'}`}>{s.difficulty}</span>}
               </div>
 
               {s.description && <RichTextReader content={s.description} className="mt-2 text-sm text-slate-600" />}
@@ -65,14 +65,14 @@ export function RoadmapStepsDrawer({ roadmap, onClose }: { roadmap: ViewableRoad
 
               {s.deliverable && (
                 <div className="mt-3 rounded-lg bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/30 px-3 py-2">
-                  <p className="text-[11px] font-medium text-blue-900 dark:text-blue-300">Deliverable</p>
+                  <p className="text-2xs font-medium text-blue-900 dark:text-blue-300">Deliverable</p>
                   <p className="text-sm text-blue-800 dark:text-blue-200">{s.deliverable}</p>
                 </div>
               )}
 
               {!!s.acceptanceCriteria?.length && (
                 <div className="mt-3">
-                  <p className="text-[11px] font-medium uppercase tracking-wide text-slate-400 mb-1">Acceptance criteria</p>
+                  <p className="text-2xs font-medium uppercase tracking-wide text-slate-400 mb-1">Acceptance criteria</p>
                   <ul className="space-y-1">
                     {s.acceptanceCriteria.map((c, idx) => (
                       <li key={idx} className="flex items-start gap-2 text-sm text-slate-700"><CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />{c}</li>
@@ -83,7 +83,7 @@ export function RoadmapStepsDrawer({ roadmap, onClose }: { roadmap: ViewableRoad
 
               {!!s.resources?.length && (
                 <div className="mt-3">
-                  <p className="text-[11px] font-medium uppercase tracking-wide text-slate-400 mb-1">Resources</p>
+                  <p className="text-2xs font-medium uppercase tracking-wide text-slate-400 mb-1">Resources</p>
                   <ul className="space-y-1">
                     {s.resources.map((r, idx) => (
                       <ResourceLink key={idx} url={r.url} title={r.title} />
@@ -94,7 +94,7 @@ export function RoadmapStepsDrawer({ roadmap, onClose }: { roadmap: ViewableRoad
 
               {!!s.openSourceOrgs?.length && (
                 <div className="mt-3">
-                  <p className="text-[11px] font-medium uppercase tracking-wide text-slate-400 mb-1">Open source organizations</p>
+                  <p className="text-2xs font-medium uppercase tracking-wide text-slate-400 mb-1">Open source organizations</p>
                   <div className="flex flex-wrap gap-1.5">
                     {s.openSourceOrgs.map((org) => (
                       <a key={org.id} href={org.url} target="_blank" rel="noopener noreferrer"
@@ -108,7 +108,7 @@ export function RoadmapStepsDrawer({ roadmap, onClose }: { roadmap: ViewableRoad
 
               {!!s.talks?.length && (
                 <div className="mt-3">
-                  <p className="text-[11px] font-medium uppercase tracking-wide text-slate-400 mb-1">Talks</p>
+                  <p className="text-2xs font-medium uppercase tracking-wide text-slate-400 mb-1">Talks</p>
                   <ul className="space-y-1">
                     {s.talks.map((talk) => <ResourceLink key={talk.id} url={talk.url} title={talk.title} />)}
                   </ul>

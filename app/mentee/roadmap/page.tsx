@@ -72,7 +72,7 @@ export default function MenteeRoadmapPage() {
         <div className="w-16 h-16 rounded-full bg-brand-50 border border-brand-100 flex items-center justify-center mx-auto mb-4">
           <Route className="w-8 h-8 text-brand-600" />
         </div>
-        <h2 className="text-xl font-bold text-slate-900 mb-2">No Active Roadmap Assigned Yet</h2>
+        <h2 className="text-xl font-semibold text-slate-900 mb-2">No Active Roadmap Assigned Yet</h2>
         <p className="text-sm text-slate-500 max-w-md mx-auto mb-6 leading-relaxed">
           Your mentor will assign your fellowship roadmap soon. Once assigned, your complete step-by-step learning path will appear here.
         </p>
@@ -125,7 +125,7 @@ export default function MenteeRoadmapPage() {
       {/* Top Title & Multi-roadmap Switcher Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-title text-slate-900">
             My Fellowship Roadmap
           </h1>
           <p className="text-sm text-slate-500 mt-1">
@@ -168,7 +168,7 @@ export default function MenteeRoadmapPage() {
         <div className="lg:col-span-2 space-y-4">
           <div className="flex items-center justify-between mb-2">
             <div>
-              <h2 className="text-base font-bold text-slate-900">{activeRoadmap.name}</h2>
+              <h2 className="text-card-title text-slate-900">{activeRoadmap.name}</h2>
               {activeRoadmap.description && (
                 <p className="text-xs text-slate-500 mt-0.5">{stripHtml(activeRoadmap.description)}</p>
               )}
@@ -184,7 +184,7 @@ export default function MenteeRoadmapPage() {
               {activeRoadmap.skillTags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-brand-50 text-brand-700 border border-brand-200"
+                  className="px-2.5 py-0.5 rounded-full text-2xs font-medium bg-brand-50 text-brand-700 border border-brand-200"
                 >
                   {tag}
                 </span>
@@ -221,7 +221,7 @@ export default function MenteeRoadmapPage() {
                 {remainingStepsCount > 0 && (
                   <button
                     onClick={() => setVisibleCount((prev) => Math.min(steps.length, prev + STEP_PAGE_SIZE))}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-brand-700 bg-brand-50 border border-brand-200 hover:bg-brand-100 hover:border-brand-300 transition-all shadow-2xs cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-brand-700 bg-brand-50 border border-brand-200 hover:bg-brand-100 hover:border-brand-300 transition-all shadow-2xs cursor-pointer"
                   >
                     <ChevronDown className="w-4 h-4" />
                     Show More Steps ({remainingStepsCount} remaining)
@@ -231,7 +231,7 @@ export default function MenteeRoadmapPage() {
                 {canShowLess && (
                   <button
                     onClick={() => setVisibleCount(initialVisibleCount)}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 border border-slate-200 hover:bg-slate-200 transition-all shadow-2xs cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 border border-slate-200 hover:bg-slate-200 transition-all shadow-2xs cursor-pointer"
                   >
                     <ChevronUp className="w-4 h-4" />
                     Show Less

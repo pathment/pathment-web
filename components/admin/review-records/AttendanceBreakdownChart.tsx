@@ -46,7 +46,7 @@ export function AttendanceBreakdownChart({ summary, unmarked }: AttendanceBreakd
             </ChartContainer>
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
               <span className="text-2xl font-bold text-slate-900">{summary.marked.toLocaleString()}</span>
-              <span className="text-[11px] text-slate-500">Marked</span>
+              <span className="text-2xs text-slate-500">Marked</span>
             </div>
           </div>
           <ul className="min-w-[10rem] flex-1 divide-y divide-slate-100 text-sm">

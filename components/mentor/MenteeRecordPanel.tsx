@@ -80,7 +80,7 @@ export function MenteeRecordPanel({ menteeId }: { menteeId: string }) {
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-sm font-semibold text-foreground">Work history</h3>
-              <span className="rounded-full border border-slate-200 bg-card px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-slate-500 dark:border-slate-700 dark:text-slate-400">Read only</span>
+              <span className="rounded-full border border-slate-200 bg-card px-2 py-0.5 text-2xs font-medium uppercase tracking-wide text-slate-500 dark:border-slate-700 dark:text-slate-400">Read only</span>
               {activeClan?.kind === 'standing' && (
                 <span className="ml-auto">
                   <ContinueWorkLauncher clanId={activeClan.id} menteeId={menteeId} />
@@ -144,17 +144,17 @@ function ClanCard({ clan, expanded, onToggle }: { clan: RecordClan; expanded: bo
             {/* A clan they LEFT is the history this panel exists for — label it
                 rather than letting it look like a clan they are still in. */}
             {!clan.current && !clan.unattributed && (
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+              <span className="rounded-full bg-muted px-2 py-0.5 text-2xs font-medium text-muted-foreground">
                 {clan.leftAt ? `left ${new Date(clan.leftAt).toLocaleDateString()}` : 'past'}
               </span>
             )}
             {clan.membershipStatus === 'paused' && (
-              <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-medium text-amber-700 dark:bg-amber-500/15 dark:text-amber-400">
+              <span className="rounded-full bg-amber-100 px-2 py-0.5 text-2xs font-medium text-amber-700 dark:bg-amber-500/15 dark:text-amber-400">
                 paused
               </span>
             )}
             {clan.clanKind === 'standing' && (
-              <span className="rounded-full bg-brand-500/10 px-2 py-0.5 text-[10px] font-medium text-brand-600 dark:text-brand-400">
+              <span className="rounded-full bg-brand-500/10 px-2 py-0.5 text-2xs font-medium text-brand-600 dark:text-brand-400">
                 standing
               </span>
             )}
@@ -178,7 +178,7 @@ function ClanCard({ clan, expanded, onToggle }: { clan: RecordClan; expanded: bo
       {expanded && (
         <div className="border-t border-border px-4 py-3">
           {clan.visibility === 'summary' && (
-            <p className="mb-3 inline-flex items-center gap-1.5 rounded-lg bg-muted/60 px-2.5 py-1.5 text-[11px] text-muted-foreground">
+            <p className="mb-3 inline-flex items-center gap-1.5 rounded-lg bg-muted/60 px-2.5 py-1.5 text-2xs text-muted-foreground">
               <Lock className="h-3 w-3 shrink-0" aria-hidden />
               {clan.unattributed
                 ? 'Summary only. Detail on work with no clan is an admin read.'
@@ -204,24 +204,24 @@ function TaskRow({ task }: { task: RecordTask }) {
   return (
     <li className="flex flex-wrap items-center gap-2 text-xs">
       <span className="font-medium text-foreground">{task.title}</span>
-      <span className="rounded-full bg-muted px-1.5 py-0.5 text-[10px] capitalize text-muted-foreground">
+      <span className="rounded-full bg-muted px-1.5 py-0.5 text-2xs capitalize text-muted-foreground">
         {task.status.replace(/_/g, ' ')}
       </span>
       {task.assignedByViewer && (
         // Tier 3: work the viewer set stays theirs wherever the mentee moved.
-        <span className="rounded-full bg-brand-500/10 px-1.5 py-0.5 text-[10px] font-medium text-brand-600 dark:text-brand-400">
+        <span className="rounded-full bg-brand-500/10 px-1.5 py-0.5 text-2xs font-medium text-brand-600 dark:text-brand-400">
           you assigned this
         </span>
       )}
       {/* TypeScript narrows on `detail`, so this cannot be read on a
           title-only task — the tier is a compile-time fact, not a convention. */}
       {task.detail === 'full' && task.submissions.length > 0 && (
-        <span className="text-[10px] text-muted-foreground">
+        <span className="text-2xs text-muted-foreground">
           {task.submissions.length} submission{task.submissions.length === 1 ? '' : 's'}
         </span>
       )}
       {task.detail === 'full' && task.finalRating != null && (
-        <span className="text-[10px] text-muted-foreground">rated {task.finalRating}/5</span>
+        <span className="text-2xs text-muted-foreground">rated {task.finalRating}/5</span>
       )}
     </li>
   );

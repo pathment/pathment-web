@@ -169,7 +169,7 @@ export function RoundAwaitingSignUp({ data, canInvite, onChange }: {
                       <CalendarClock className="size-3.5" aria-hidden />
                       {countdownLabel(p.invitation.state, p.invitation.daysLeft)}
                     </span>
-                    <span className="text-[11px] text-muted-foreground">
+                    <span className="text-2xs text-muted-foreground">
                       {p.invitation.sentAt ? `Sent ${fmtDate(p.invitation.sentAt)}` : 'Never sent'}
                       {p.invitation.expiresAt && !needsResend(p.invitation.state) ? ` · until ${fmtDate(p.invitation.expiresAt)}` : ''}
                     </span>

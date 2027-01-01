@@ -96,7 +96,7 @@ function RoleCard({ label, rows, active, eligible }: { label: string; rows: Row[
                       {row.label}
                       {row.group ? <span className="ml-1.5 text-xs font-normal text-muted-foreground">{row.group}</span> : null}
                     </p>
-                    <p className="font-mono text-[11px] text-muted-foreground">{row.path}</p>
+                    <p className="font-mono text-2xs text-muted-foreground">{row.path}</p>
                   </td>
                   <td><PeopleBar value={row.people} outOf={eligible} /></td>
                   <td className="hidden sm:table-cell tabular-nums text-muted-foreground">{row.views}</td>
@@ -165,7 +165,7 @@ function DailyViews({ daily }: { daily: { day: string; views: number; people: nu
           />
         ))}
       </div>
-      <div className="mt-1.5 flex justify-between text-[10px] text-muted-foreground">
+      <div className="mt-1.5 flex justify-between text-2xs text-muted-foreground">
         <span>{daily[0].day}</span>
         <span>{daily[daily.length - 1].day}</span>
       </div>

@@ -50,7 +50,7 @@ export function ComingSoon({
     <div
       className={`relative overflow-hidden rounded-xl border border-brand-200 bg-gradient-to-br from-brand-50 via-card to-card ${compact ? 'p-4' : 'p-5'}`}
     >
-      <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-brand-600 px-2.5 py-1 text-[11px] font-semibold text-white shadow-sm">
+      <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-brand-600 px-2.5 py-1 text-2xs font-semibold text-white shadow-sm">
         <Sparkles className="h-3 w-3" /> Coming soon
       </span>
 
@@ -66,7 +66,7 @@ export function ComingSoon({
               {features.map((f, i) => (
                 <span
                   key={i}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-medium text-slate-600"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-2xs font-medium text-slate-600"
                 >
                   {f.icon}
                   {f.label}

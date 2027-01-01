@@ -27,7 +27,7 @@ export function PanelHeader({ icon: Icon, title, subtitle, actions, count }: {
           </span>
         )}
         <div className="min-w-0">
-          <h2 className="flex items-center gap-2 text-base text-slate-900">
+          <h2 className="flex items-center gap-2 text-card-title text-slate-900">
             {title}
             {count !== undefined && <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground tabular-nums">{count}</span>}
           </h2>

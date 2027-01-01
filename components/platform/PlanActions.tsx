@@ -112,7 +112,7 @@ export function OverridesEditor({ detail, organizationId, onChanged }: {
             <div key={key} className="flex flex-wrap items-center gap-2">
               <span className="w-44 shrink-0 text-sm">
                 {entitlementLabel(key)}
-                {!isEnforcedLimit(key) ? <span className="ml-1.5 rounded bg-muted px-1 py-px text-[9px] uppercase text-muted-foreground" title={NOT_ENFORCED_HINT}>not enforced</span> : null}
+                {!isEnforcedLimit(key) ? <span className="ml-1.5 rounded bg-muted px-1 py-px text-2xs uppercase text-muted-foreground" title={NOT_ENFORCED_HINT}>not enforced</span> : null}
               </span>
               <span className="w-20 text-xs text-muted-foreground tabular-nums" title="What the plan publishes">plan: {fmt(published[key])}</span>
               <div className="inline-flex rounded-lg border border-border p-0.5">
@@ -121,7 +121,7 @@ export function OverridesEditor({ detail, organizationId, onChanged }: {
                     key={mode}
                     type="button"
                     onClick={() => setLimits((current) => ({ ...current, [key]: { mode, value: mode === 'custom' ? (current[key]?.value || '') : '' } }))}
-                    className={cn('rounded-md px-2 py-1 text-[11px] font-medium capitalize', draft.mode === mode ? 'bg-brand-600 text-white' : 'text-muted-foreground hover:text-foreground')}
+                    className={cn('rounded-md px-2 py-1 text-2xs font-medium capitalize', draft.mode === mode ? 'bg-brand-600 text-white' : 'text-muted-foreground hover:text-foreground')}
                   >
                     {mode === 'unlimited' ? <InfinityIcon className="h-3 w-3" aria-label="Unlimited" /> : mode}
                   </button>
@@ -150,7 +150,7 @@ export function OverridesEditor({ detail, organizationId, onChanged }: {
             <div key={key} className="flex flex-wrap items-center gap-2">
               <span className="w-44 shrink-0 text-sm">
                 {entitlementLabel(key)}
-                {!isShippedFeature(key) ? <span className="ml-1.5 rounded bg-muted px-1 py-px text-[9px] uppercase text-muted-foreground" title={NOT_ENFORCED_HINT}>not enforced</span> : null}
+                {!isShippedFeature(key) ? <span className="ml-1.5 rounded bg-muted px-1 py-px text-2xs uppercase text-muted-foreground" title={NOT_ENFORCED_HINT}>not enforced</span> : null}
               </span>
               <span className="w-20 text-xs text-muted-foreground" title="What the plan publishes">plan: {planFeatures[key] ? 'on' : 'off'}</span>
               <div className="inline-flex rounded-lg border border-border p-0.5">
@@ -159,7 +159,7 @@ export function OverridesEditor({ detail, organizationId, onChanged }: {
                     key={mode}
                     type="button"
                     onClick={() => setFeatures((current) => ({ ...current, [key]: mode }))}
-                    className={cn('rounded-md px-2.5 py-1 text-[11px] font-medium capitalize', draft === mode ? 'bg-brand-600 text-white' : 'text-muted-foreground hover:text-foreground')}
+                    className={cn('rounded-md px-2.5 py-1 text-2xs font-medium capitalize', draft === mode ? 'bg-brand-600 text-white' : 'text-muted-foreground hover:text-foreground')}
                   >
                     {mode}
                   </button>
@@ -171,7 +171,7 @@ export function OverridesEditor({ detail, organizationId, onChanged }: {
       </div>
 
       {subscription.overrides?.meta?.updatedBy ? (
-        <p className="mt-4 text-[11px] text-muted-foreground">
+        <p className="mt-4 text-2xs text-muted-foreground">
           Last changed by {String(subscription.overrides.meta.updatedBy)}
           {subscription.overrides.meta.reason ? <>: “{String(subscription.overrides.meta.reason)}”</> : null}
         </p>

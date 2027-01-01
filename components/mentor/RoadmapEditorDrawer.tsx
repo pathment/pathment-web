@@ -435,7 +435,7 @@ export function RoadmapEditorDrawer({
               <button type="button" onClick={generate} disabled={generating} className="w-full rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium py-2 inline-flex items-center justify-center gap-2 disabled:opacity-50">
                 {generating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}{generating ? 'Generating…' : 'Generate'}
               </button>
-              <p className="text-[11px] text-slate-400">Generating replaces the steps below. Review &amp; tweak before saving.</p>
+              <p className="text-2xs text-slate-400">Generating replaces the steps below. Review &amp; tweak before saving.</p>
             </div>
           )}
         </div>
@@ -462,7 +462,7 @@ export function RoadmapEditorDrawer({
                 className="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-mono resize-y focus:outline-none focus:ring-2 focus:ring-brand-500" />
               {jsonError && <p className="text-xs text-red-500">{jsonError}</p>}
               <button type="button" onClick={loadFromJson} disabled={!jsonText.trim()} className="w-full rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium py-2 disabled:opacity-50">Load into editor</button>
-              <p className="text-[11px] text-slate-400">Loading replaces the fields above. Review, then Save to create the roadmap.</p>
+              <p className="text-2xs text-slate-400">Loading replaces the fields above. Review, then Save to create the roadmap.</p>
             </div>
           )}
         </div>
@@ -490,7 +490,7 @@ export function RoadmapEditorDrawer({
                   </div>
                   <input value={s.title} maxLength={TITLE_MAX + 50} onChange={(e) => setStep(s.key, { title: e.target.value })} placeholder="Step title (keep it short)"
                     className={`w-full border rounded-lg px-3 py-1.5 text-sm mb-1 focus:outline-none focus:ring-2 ${over ? 'border-red-400 focus:ring-red-400' : 'border-slate-300 focus:ring-brand-500'}`} />
-                  {over && <p className="text-[11px] text-red-500 mb-1">Title is too long ({s.title.trim().length}/{TITLE_MAX}). Move the detail into the description below.</p>}
+                  {over && <p className="text-2xs text-red-500 mb-1">Title is too long ({s.title.trim().length}/{TITLE_MAX}). Move the detail into the description below.</p>}
                   <div className="flex flex-wrap gap-2">
                     <select value={s.type} onChange={(e) => setStep(s.key, { type: e.target.value, openSourceOrgs: [] })} title="Type" className="border border-slate-300 rounded-lg px-2 py-1.5 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500">
                       {STEP_TYPES.map((t) => <option key={t} value={t}>{STEP_TYPE_LABELS[t] ?? t}</option>)}
@@ -560,7 +560,7 @@ export function RoadmapEditorDrawer({
                     )}
                   </div>
 
-                  <button type="button" onClick={() => insertAfter(s.key)} className="mt-2 text-[11px] font-medium text-slate-400 hover:text-brand-600 inline-flex items-center gap-1"><CornerDownRight className="w-3 h-3" /> Insert step below</button>
+                  <button type="button" onClick={() => insertAfter(s.key)} className="mt-2 text-2xs font-medium text-slate-400 hover:text-brand-600 inline-flex items-center gap-1"><CornerDownRight className="w-3 h-3" /> Insert step below</button>
                 </div>
               );
             })}

@@ -143,7 +143,7 @@ export function AiScoringPreflight({
                     <span className="text-xs text-slate-500">{a.applicantCount} applicant{a.applicantCount === 1 ? '' : 's'}</span>
                   </div>
                   {a.autoGradedCount > 0 && (
-                    <p className="mt-0.5 text-[11px] text-slate-400">
+                    <p className="mt-0.5 text-2xs text-slate-400">
                       + {a.autoGradedCount} multiple-choice question{a.autoGradedCount === 1 ? '' : 's'} already auto-scored (not sent to AI)
                     </p>
                   )}
@@ -170,7 +170,7 @@ export function AiScoringPreflight({
                         <div key={q.id}>
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0 flex-1"><QuestionText prompt={q.prompt} number={i + 1} /></div>
-                            <span className="shrink-0 text-[11px] text-slate-400">{q.points} pts</span>
+                            <span className="shrink-0 text-2xs text-slate-400">{q.points} pts</span>
                           </div>
                           <div className="mt-1">
                             <RubricField
@@ -180,7 +180,7 @@ export function AiScoringPreflight({
                               rows={2}
                             />
                           </div>
-                          {!v.trim() && <p className="mt-0.5 text-[11px] text-amber-600">No rubric. Judged on general relevance only.</p>}
+                          {!v.trim() && <p className="mt-0.5 text-2xs text-amber-600">No rubric. Judged on general relevance only.</p>}
                         </div>
                       );
                     })}
@@ -204,7 +204,7 @@ export function AiScoringPreflight({
             </div>
 
             <div className="px-5 py-4 border-t border-slate-200 flex items-center justify-between gap-2">
-              <p className="text-[11px] text-slate-400">
+              <p className="text-2xs text-slate-400">
                 Rubric edits are saved to the assessment, so every applicant is scored to the same standard.
               </p>
               <div className="flex gap-2 shrink-0">

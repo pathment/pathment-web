@@ -474,7 +474,7 @@ function SpaceSwitcher({ hub }: { hub: ReturnType<typeof useCommunityHub> }) {
         <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-brand-600' : 'text-slate-400'}`} />
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-medium truncate">{s.name}</span>
-          <span className="block text-[11px] text-slate-400 truncate">{s.subtitle}</span>
+          <span className="block text-2xs text-slate-400 truncate">{s.subtitle}</span>
         </span>
         {s.isModerator && <Shield className="w-3.5 h-3.5 text-slate-300 shrink-0" />}
       </button>
@@ -524,12 +524,12 @@ function SpaceSwitcher({ hub }: { hub: ReturnType<typeof useCommunityHub> }) {
           >
             {finishedOpen ? <ChevronDown className="w-4 h-4 shrink-0" /> : <ChevronRight className="w-4 h-4 shrink-0" />}
             <span className="text-xs font-semibold uppercase tracking-wide">Finished</span>
-            <span className="ml-auto text-[11px] tabular-nums text-slate-400">{finished.length}</span>
+            <span className="ml-auto text-2xs tabular-nums text-slate-400">{finished.length}</span>
           </button>
           {finishedOpen && (
             <div className="mt-1 space-y-1">
               {finished.map(row)}
-              <p className="px-2.5 pt-1 pb-0.5 text-[11px] leading-relaxed text-slate-400">
+              <p className="px-2.5 pt-1 pb-0.5 text-2xs leading-relaxed text-slate-400">
                 The programme is closed, the conversation is not. You can still post here.
               </p>
             </div>
@@ -594,7 +594,7 @@ function SpaceRail({ hub, showMembers, onToggleMembers }: {
             ].map((s) => (
               <div key={s.label} className="rounded-xl border border-border/70 px-3 py-2.5">
                 <p className={`text-lg font-semibold tabular-nums ${s.warn ? 'text-amber-600 dark:text-amber-400' : 'text-slate-900 dark:text-slate-100'}`}>{s.value}</p>
-                <p className="text-[11px] leading-tight text-muted-foreground">{s.label}</p>
+                <p className="text-2xs leading-tight text-muted-foreground">{s.label}</p>
               </div>
             ))}
           </div>
@@ -625,7 +625,7 @@ function SpaceRail({ hub, showMembers, onToggleMembers }: {
                 <Avatar name={r.name} src={r.avatarUrl} initials={r.avatar} size="sm" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm text-slate-800 dark:text-slate-200">{r.name}{r.mine && <span className="text-brand-500"> · you</span>}</p>
-                  <p className="text-[11px] text-slate-400">{r.tier}</p>
+                  <p className="text-2xs text-slate-400">{r.tier}</p>
                 </div>
                 <span className="shrink-0 text-sm font-semibold tabular-nums text-slate-900 dark:text-slate-100">{r.points}</span>
               </li>
@@ -664,7 +664,7 @@ function SpaceRail({ hub, showMembers, onToggleMembers }: {
                   <Avatar name={m.name} initials={m.avatar} src={m.avatarUrl} size="sm" />
                   <div className="min-w-0">
                     <p className="truncate text-sm text-slate-800 dark:text-slate-200">{m.name}</p>
-                    <p className="text-[11px] capitalize text-slate-400">{m.role.replace('_', ' ')}</p>
+                    <p className="text-2xs capitalize text-slate-400">{m.role.replace('_', ' ')}</p>
                   </div>
                 </li>
               ))}
@@ -766,7 +766,7 @@ function Hub() {
           </span>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="truncate text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-2xl">
+              <h1 className="text-title truncate text-slate-900 dark:text-slate-100">
                 {space?.name ?? 'Community'}
               </h1>
               {space?.subtitle && (

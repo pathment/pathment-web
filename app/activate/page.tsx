@@ -107,7 +107,7 @@ function ActivateInner() {
                     {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </span>
-                <span className="mt-1 block text-[11px] text-muted-foreground">At least 8 characters.</span>
+                <span className="mt-1 block text-2xs text-muted-foreground">At least 8 characters.</span>
               </label>
 
               <label className="mt-3 block">
@@ -119,7 +119,7 @@ function ActivateInner() {
                   autoComplete="new-password"
                   className="mt-1.5 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brand-500/40"
                 />
-                {mismatch ? <span className="mt-1 block text-[11px] text-red-500">Passwords don&apos;t match.</span> : null}
+                {mismatch ? <span className="mt-1 block text-2xs text-red-500">Passwords don&apos;t match.</span> : null}
               </label>
 
               {mutation.isError ? (
@@ -135,7 +135,7 @@ function ActivateInner() {
               >
                 {mutation.isPending ? 'Activating…' : 'Set password & activate'}
               </button>
-              <p className="mt-3 text-center text-[11px] text-muted-foreground">This link works once. You&apos;ll sign in normally right after.</p>
+              <p className="mt-3 text-center text-2xs text-muted-foreground">This link works once. You&apos;ll sign in normally right after.</p>
             </form>
           )}
         </div>

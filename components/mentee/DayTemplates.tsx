@@ -135,7 +135,7 @@ export function DayTemplates({
       <LayoutTemplate className="h-4 w-4" aria-hidden />
       {mentorSide ? 'Day templates' : 'Start from a template'}
       {mentorSide && templates.length > 0 && (
-        <span className="rounded-full bg-slate-100 px-1.5 text-[11px] tabular-nums text-muted-foreground dark:bg-slate-800">
+        <span className="rounded-full bg-slate-100 px-1.5 text-2xs tabular-nums text-muted-foreground dark:bg-slate-800">
           {templates.length}
         </span>
       )}
@@ -156,7 +156,7 @@ export function DayTemplates({
         {mentorSide && (
           <div className="mb-3 flex flex-wrap items-start gap-2">
             <div className="min-w-0 flex-1">
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-2xs text-muted-foreground">
                 Apply one to set up this day in one go. Applying again after a change retimes your blocks; theirs stay put.
               </p>
             </div>
@@ -221,18 +221,18 @@ export function DayTemplates({
                     <p className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-foreground">
                       <span className="truncate">{t.name}</span>
                       {mentorSide && (
-                        <span className="rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground dark:bg-slate-800">
+                        <span className="rounded-full bg-slate-100 px-1.5 py-0.5 text-2xs font-medium text-muted-foreground dark:bg-slate-800">
                           {t.source === 'mine' ? 'Yours' : 'Workspace'}
                         </span>
                       )}
                       {applied && (
-                        <span className="inline-flex items-center gap-0.5 rounded-full bg-brand-50 px-1.5 py-0.5 text-[10px] font-medium text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">
+                        <span className="inline-flex items-center gap-0.5 rounded-full bg-brand-50 px-1.5 py-0.5 text-2xs font-medium text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">
                           <Check className="h-3 w-3" aria-hidden /> On this day
                         </span>
                       )}
                     </p>
                     {t.description && <p className="mt-0.5 text-xs text-muted-foreground">{t.description}</p>}
-                    <p className="mt-1 font-mono text-[11px] tabular-nums text-muted-foreground">
+                    <p className="mt-1 font-mono text-2xs tabular-nums text-muted-foreground">
                       {templateSummary(t.blocks)}
                     </p>
                   </div>
@@ -293,7 +293,7 @@ export function DayTemplates({
         )}
 
         {/* "Apply template" reads like it might replace the day. It never does. */}
-        <p className="mt-2.5 text-[11px] text-muted-foreground">
+        <p className="mt-2.5 text-2xs text-muted-foreground">
           {mentorSide
             ? 'Blocks are added to their day, never removed. Work already in a block stays in it.'
             : 'Blocks are added to your day. Nothing you or your mentor already set is changed.'}

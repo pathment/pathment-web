@@ -45,7 +45,7 @@ function RolePermissionList({ role }: { role?: RoleCatalogEntry }) {
   const perms = role.permissions;
   return (
     <div className="mt-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40 p-2.5">
-      <p className="text-[11px] font-medium uppercase tracking-wide text-slate-400 mb-1.5">What this role can do</p>
+      <p className="text-2xs font-medium uppercase tracking-wide text-slate-400 mb-1.5">What this role can do</p>
       {perms === '*' ? (
         <span className="inline-flex items-center gap-1 text-xs font-medium text-brand-700 dark:text-brand-300"><ShieldCheck className="w-3.5 h-3.5" /> Full access: every permission</span>
       ) : perms.length === 0 ? (
@@ -53,7 +53,7 @@ function RolePermissionList({ role }: { role?: RoleCatalogEntry }) {
       ) : (
         <div className="flex flex-wrap gap-1">
           {perms.map((p) => (
-            <span key={p} className="px-1.5 py-0.5 rounded bg-card border border-slate-200 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300 capitalize">{prettyPerm(p)}</span>
+            <span key={p} className="px-1.5 py-0.5 rounded bg-card border border-slate-200 dark:border-slate-700 text-2xs text-slate-600 dark:text-slate-300 capitalize">{prettyPerm(p)}</span>
           ))}
         </div>
       )}
@@ -224,7 +224,7 @@ function PeopleTab() {
                   <span className="hidden sm:inline-flex rounded-full bg-muted px-3 py-1 text-xs capitalize">{u.role}</span>
                   <span className="text-xs font-medium text-brand-700">Manage access →</span>
                   {isBlocked && (
-                    <span className="shrink-0 px-2 py-0.5 rounded text-[10px] font-semibold tracking-wide uppercase bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-400 border border-rose-200 dark:border-rose-800/50">
+                    <span className="shrink-0 px-2 py-0.5 rounded text-2xs font-semibold tracking-wide uppercase bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-400 border border-rose-200 dark:border-rose-800/50">
                       Blocked
                     </span>
                   )}
@@ -409,7 +409,7 @@ function AccessPanel({ user, onUpdated }: { user: DirectoryUser; onUpdated?: () 
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <h2 className="font-semibold text-slate-900 text-base">{userName}</h2>
+            <h2 className="text-slate-900 text-card-title">{userName}</h2>
             {isBlocked ? (
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-400 border border-rose-200 dark:border-rose-800/50">
                 <Ban className="w-3.5 h-3.5" /> Blocked

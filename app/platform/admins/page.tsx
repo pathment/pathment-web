@@ -40,7 +40,7 @@ function AdminRow({ admin, selfId }: { admin: PlatformAdminRow; selfId: string }
       <div className="min-w-0">
         <p className="text-sm font-medium">
           {admin.user ? `${admin.user.firstName} ${admin.user.lastName}` : admin.userId}
-          {isSelf ? <span className="ml-2 rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium uppercase text-muted-foreground">you</span> : null}
+          {isSelf ? <span className="ml-2 rounded bg-muted px-1.5 py-0.5 text-2xs font-medium uppercase text-muted-foreground">you</span> : null}
         </p>
         <p className="text-xs text-muted-foreground">
           {admin.user?.email} · granted <RelativeTime date={admin.createdAt} />
@@ -114,7 +114,7 @@ export default function PlatformAdminsPage() {
             </ul>
           )}
           {me.via === 'env' ? (
-            <p className="mt-3 flex items-center gap-1.5 border-t border-border pt-3 text-[11px] text-muted-foreground">
+            <p className="mt-3 flex items-center gap-1.5 border-t border-border pt-3 text-2xs text-muted-foreground">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
               You are here via the PLATFORM_ADMIN_EMAILS bootstrap. Grant yourself a real row so access survives an env change.
             </p>
@@ -147,7 +147,7 @@ export default function PlatformAdminsPage() {
                     />
                     <span>
                       <span className="block text-xs font-semibold">{option.label}</span>
-                      <span className="block text-[11px] text-muted-foreground">{option.description}</span>
+                      <span className="block text-2xs text-muted-foreground">{option.description}</span>
                     </span>
                   </label>
                 ))}

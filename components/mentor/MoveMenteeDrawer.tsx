@@ -117,8 +117,8 @@ export function MoveMenteeDrawer({
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 flex-wrap">
               <p className="text-sm font-semibold text-slate-900 truncate">{c.name}</p>
-              {c.kind === 'standing' && <span className="rounded-full bg-sky-50 px-2 py-0.5 text-[11px] font-medium text-sky-700">Standing</span>}
-              {c.status === 'inactive' && <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600"><Moon className="w-3 h-3" />Inactive</span>}
+              {c.kind === 'standing' && <span className="rounded-full bg-sky-50 px-2 py-0.5 text-2xs font-medium text-sky-700">Standing</span>}
+              {c.status === 'inactive' && <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-2xs font-medium text-slate-600"><Moon className="w-3 h-3" />Inactive</span>}
               {selected && <Check className="w-4 h-4 text-brand-600 shrink-0" />}
             </div>
             <p className="text-xs text-slate-600 truncate">
@@ -128,7 +128,7 @@ export function MoveMenteeDrawer({
 
             <div className="mt-2 flex items-center gap-3 flex-wrap">
               {c.activity && <ReviewActivity clan={c} />}
-              <span className="inline-flex items-center gap-1 text-[11px] text-slate-500">
+              <span className="inline-flex items-center gap-1 text-2xs text-slate-500">
                 <Users className="w-3 h-3" /> {c.menteeCount} mentee{c.menteeCount === 1 ? '' : 's'}
               </span>
               {c.coMentors.length > 0 && (
@@ -138,13 +138,13 @@ export function MoveMenteeDrawer({
                       <Avatar key={m.id} name={m.name} src={m.avatarUrl} size="xs" ring title={m.name} />
                     ))}
                   </span>
-                  <span className="text-[11px] text-slate-500">
+                  <span className="text-2xs text-slate-500">
                     +{c.coMentorCount} co-mentor{c.coMentorCount === 1 ? '' : 's'}
                   </span>
                 </span>
               )}
               {c.crossProgram && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700">
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-2xs font-medium text-amber-700">
                   <AlertTriangle className="w-3 h-3" /> Different program
                 </span>
               )}
@@ -189,12 +189,12 @@ export function MoveMenteeDrawer({
           {/* Where they are now → where they'd go. Orientation before choice. */}
           <div className="flex items-center gap-3 rounded-xl border border-slate-200 px-3.5 py-3">
             <div className="min-w-0">
-              <p className="text-[11px] uppercase tracking-wide text-slate-400">Currently in</p>
+              <p className="text-2xs uppercase tracking-wide text-slate-400">Currently in</p>
               <p className="text-sm font-medium text-slate-900 truncate">{data?.currentClan.name}</p>
             </div>
             <ArrowRight className="w-4 h-4 text-slate-300 shrink-0" />
             <div className="min-w-0 flex-1">
-              <p className="text-[11px] uppercase tracking-wide text-slate-400">Moving to</p>
+              <p className="text-2xs uppercase tracking-wide text-slate-400">Moving to</p>
               <p className={`text-sm font-medium truncate ${picked ? 'text-brand-700' : 'text-slate-400'}`}>
                 {picked ? picked.name : 'Choose below'}
               </p>
@@ -244,7 +244,7 @@ export function MoveMenteeDrawer({
             <div className="space-y-4">
               {suggested.length > 0 && (
                 <div className="space-y-2">
-                  <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                  <p className="flex items-center gap-1.5 text-2xs font-semibold uppercase tracking-wide text-slate-500">
                     <Sparkles className="w-3.5 h-3.5 text-brand-600" /> Suggested · mentors meeting most weeks
                   </p>
                   {suggested.map(card)}
@@ -253,7 +253,7 @@ export function MoveMenteeDrawer({
               {rest.length > 0 && (
                 <div className="space-y-2">
                   {suggested.length > 0 && (
-                    <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">All clans taking people</p>
+                    <p className="text-2xs font-semibold uppercase tracking-wide text-slate-500">All clans taking people</p>
                   )}
                   {rest.map(card)}
                 </div>
@@ -302,13 +302,13 @@ function ReviewActivity({ clan: c }: { clan: TransferClanOption }) {
   const weeks = c.reviewWeeks ?? 0;
   if (c.activity === 'none') {
     return (
-      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-rose-600">
+      <span className="inline-flex items-center gap-1 text-2xs font-medium text-rose-600">
         <CalendarCheck className="w-3 h-3" /> No reviews in 4 weeks
       </span>
     );
   }
   return (
-    <span className={`inline-flex items-center gap-1 text-[11px] font-medium ${c.activity === 'regular' ? 'text-emerald-700' : 'text-amber-700'}`}>
+    <span className={`inline-flex items-center gap-1 text-2xs font-medium ${c.activity === 'regular' ? 'text-emerald-700' : 'text-amber-700'}`}>
       <CalendarCheck className="w-3 h-3" /> Reviews {weeks} of last 4 weeks
     </span>
   );

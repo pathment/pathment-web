@@ -144,7 +144,7 @@ export function StandingClanRequestCta({
           <Clock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           <span>
             <span className="block text-xs font-semibold">Standing clan requested</span>
-            <span className="mt-0.5 block text-[11px] leading-relaxed opacity-80">An admin is reviewing your new mentoring space.</span>
+            <span className="mt-0.5 block text-2xs leading-relaxed opacity-80">An admin is reviewing your new mentoring space.</span>
           </span>
         </div>
       ) : (

@@ -157,7 +157,7 @@ export function SkillsTab({ heading = 'Your skills', blurb = 'Type to add skills
               <span key={p.skillId} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-card pl-2.5 pr-1.5 py-1">
                 <span className="text-sm font-medium text-slate-800">{p.name}</span>
                 <button type="button" onClick={() => cycleLevel(p.skillId)} title="Tap to change level"
-                  className={`px-1.5 py-0.5 rounded-md text-[11px] font-medium hover:opacity-80 transition-opacity ${lvl.cls}`}>
+                  className={`px-1.5 py-0.5 rounded-md text-2xs font-medium hover:opacity-80 transition-opacity ${lvl.cls}`}>
                   {lvl.label}
                 </button>
                 <button type="button" onClick={() => remove(p.skillId)} aria-label={`Remove ${p.name}`} className="p-0.5 text-slate-300 hover:text-red-500"><X className="w-3.5 h-3.5" /></button>

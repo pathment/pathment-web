@@ -78,7 +78,7 @@ function AccountActions({ user, onChanged }: { user: PlatformUserDetail; onChang
           )
         ) : null}
       </div>
-      <p className="mt-2 text-[11px] text-muted-foreground">
+      <p className="mt-2 text-2xs text-muted-foreground">
         Account actions, not workspace ones: suspension locks this person out of every workspace at once.
       </p>
     </div>
@@ -102,7 +102,7 @@ function AccountCard({ userId }: { userId: string }) {
       description={user.email}
       actions={(
         <div className="flex items-center gap-2">
-          {user.platformRole ? <span className="rounded-full bg-brand-500/10 px-2 py-0.5 text-[11px] font-medium text-brand-600 ring-1 ring-inset ring-brand-500/30">platform {user.platformRole}</span> : null}
+          {user.platformRole ? <span className="rounded-full bg-brand-500/10 px-2 py-0.5 text-2xs font-medium text-brand-600 ring-1 ring-inset ring-brand-500/30">platform {user.platformRole}</span> : null}
           <StatusPill status={user.status} />
         </div>
       )}

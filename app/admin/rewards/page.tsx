@@ -220,7 +220,7 @@ function BadgesPanel() {
                   <div className="flex items-center gap-2 min-w-0">
                     <h3 className="font-semibold text-slate-900 truncate">{b.name}</h3>
                     {inactive && (
-                      <span className="shrink-0 text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 font-medium">
+                      <span className="shrink-0 text-2xs uppercase tracking-wide px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 font-medium">
                         Inactive
                       </span>
                     )}

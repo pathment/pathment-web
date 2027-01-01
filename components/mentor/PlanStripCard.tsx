@@ -174,7 +174,7 @@ export function PlanStripCard({
             type="button"
             onClick={() => !readOnly && setOpen(true)}
             disabled={readOnly}
-            className="mt-2 text-[11px] text-muted-foreground underline-offset-4 hover:text-brand-700 hover:underline disabled:no-underline"
+            className="mt-2 text-2xs text-muted-foreground underline-offset-4 hover:text-brand-700 hover:underline disabled:no-underline"
           >
             {strip.unplanned} item{strip.unplanned === 1 ? '' : 's'} not in a block yet
           </button>

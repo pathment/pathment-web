@@ -994,7 +994,7 @@ export function AssessmentRunner({
                   const checked = (a?.optionIds || []).includes(opt.id);
                   const multi = q.type === 'multi_select';
                   return (
-                    <label key={opt.id} className={`flex items-start gap-3 rounded-xl border-2 px-4 py-3.5 cursor-pointer text-[15px] transition focus-within:ring-2 focus-within:ring-brand-400 ${checked ? 'border-brand-500 bg-brand-50 dark:bg-brand-500/15' : 'border-slate-200 bg-card hover:border-slate-300 hover:bg-slate-50 dark:hover:bg-white/5'}`}>
+                    <label key={opt.id} className={`flex items-start gap-3 rounded-xl border-2 px-4 py-3.5 cursor-pointer text-base transition focus-within:ring-2 focus-within:ring-brand-400 ${checked ? 'border-brand-500 bg-brand-50 dark:bg-brand-500/15' : 'border-slate-200 bg-card hover:border-slate-300 hover:bg-slate-50 dark:hover:bg-white/5'}`}>
                       <input type={multi ? 'checkbox' : 'radio'} name={q.id} checked={checked} onChange={() => toggleOption(q, opt.id)} className="sr-only" />
                       <span className={`grid h-7 w-7 shrink-0 place-items-center text-xs font-semibold ${multi ? 'rounded-md' : 'rounded-full'} ${checked ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300'}`}>
                         {checked && multi ? <Check className="h-4 w-4" /> : String.fromCharCode(65 + oi)}
@@ -1120,7 +1120,7 @@ export function AssessmentRunner({
         <header className="border-b border-slate-200 bg-card">
           <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2.5 sm:py-3">
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[11px] font-semibold uppercase tracking-wider text-brand-600">{reviewing ? 'Review' : sectionOf(q!) || 'Assessment'}</p>
+              <p className="truncate text-2xs font-semibold uppercase tracking-wider text-brand-600">{reviewing ? 'Review' : sectionOf(q!) || 'Assessment'}</p>
               <p className="truncate font-semibold text-slate-900">
                 <span className="hidden sm:inline">{assessment.title}</span>
                 <span className="sm:hidden">{reviewing ? 'Review your answers' : `Question ${index + 1} of ${total}`}</span>
@@ -1172,7 +1172,7 @@ export function AssessmentRunner({
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="text-sm font-medium text-slate-500">
                       <span className="hidden sm:inline">Question <span className="text-slate-900">{index + 1}</span> of {total}</span>
-                      {!q.required && <span className="ml-1.5 rounded bg-slate-100 px-1.5 py-0.5 text-[11px] dark:bg-white/10">Optional</span>}
+                      {!q.required && <span className="ml-1.5 rounded bg-slate-100 px-1.5 py-0.5 text-2xs dark:bg-white/10">Optional</span>}
                     </p>
                     <FlagButton flagged={!!flagged[q.id]} onToggle={() => setFlagged((f) => ({ ...f, [q.id]: !f[q.id] }))} />
                   </div>
@@ -1271,7 +1271,7 @@ export function AssessmentRunner({
         {sessionCamera && (
           <div className="fixed bottom-20 right-4 z-[42] sm:right-6 lg:left-[max(1.5rem,calc((100vw-72rem)/2+1rem))] lg:right-auto">
             <video ref={videoRef} muted playsInline className="h-20 w-28 rounded-xl border border-slate-200 bg-slate-900 object-cover shadow-lg -scale-x-100 sm:h-24 sm:w-36" />
-            <span className="absolute left-1.5 top-1.5 inline-flex items-center gap-1 rounded bg-black/50 px-1.5 py-0.5 text-[10px] text-white">
+            <span className="absolute left-1.5 top-1.5 inline-flex items-center gap-1 rounded bg-black/50 px-1.5 py-0.5 text-2xs text-white">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-500" />{proctored ? 'PROCTORED' : 'CAMERA'}
             </span>
           </div>
@@ -1279,7 +1279,7 @@ export function AssessmentRunner({
 
         {previewing && proctored && (
           <div aria-hidden className="fixed bottom-20 right-4 z-[42] grid h-20 w-28 place-items-center rounded-xl border border-slate-200 bg-slate-900 text-slate-400 shadow-lg sm:right-6 sm:h-24 sm:w-36 lg:left-[max(1.5rem,calc((100vw-72rem)/2+1rem))] lg:right-auto">
-            <span className="px-2 text-center text-[10px] leading-tight">The applicant&apos;s camera shows here</span>
+            <span className="px-2 text-center text-2xs leading-tight">The applicant&apos;s camera shows here</span>
           </div>
         )}
 

@@ -49,7 +49,7 @@ export default function MentorQuizzesPage() {
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6">
       <div className="flex items-start justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900 flex items-center gap-2">
+          <h1 className="text-title text-slate-900 flex items-center gap-2">
             <ListChecks className="w-6 h-6 text-brand-600" /> Quizzes
           </h1>
           <p className="text-sm text-slate-500 mt-1 max-w-2xl">
@@ -85,7 +85,7 @@ export default function MentorQuizzesPage() {
                   <h3 className="font-medium text-slate-900 truncate">{k.title}</h3>
                   {k.description && <p className="text-sm text-slate-500 mt-0.5 line-clamp-2">{k.description}</p>}
                 </div>
-                <span className={`shrink-0 text-[11px] px-2 py-0.5 rounded-full capitalize ${
+                <span className={`shrink-0 text-2xs px-2 py-0.5 rounded-full capitalize ${
                   k.status === 'published' ? 'bg-emerald-100 text-emerald-700' : k.status === 'archived' ? 'bg-slate-100 text-slate-500' : 'bg-amber-100 text-amber-700'
                 }`}>{k.status}</span>
               </div>
@@ -97,12 +97,12 @@ export default function MentorQuizzesPage() {
               {(k.timeLimitSeconds || k.passScore != null) && (
                 <div className="flex items-center gap-2 mt-2">
                   {k.timeLimitSeconds ? (
-                    <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                    <span className="inline-flex items-center gap-1 text-2xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
                       <Timer className="w-3 h-3" /> Timed
                     </span>
                   ) : null}
                   {k.passScore != null ? (
-                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 tabular-nums">Pass {k.passScore}%</span>
+                    <span className="text-2xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 tabular-nums">Pass {k.passScore}%</span>
                   ) : null}
                 </div>
               )}

@@ -401,14 +401,14 @@ function DayRow({
           {/* Written afterwards, and said so. A filled-in gap is still worth
               more than an empty one; it is just not the same thing. */}
           {day.entry?.addedLate && !isMeasured(day) && (
-            <span className="rounded-full bg-slate-100 px-1.5 py-px text-[10px] font-medium text-slate-500">
+            <span className="rounded-full bg-slate-100 px-1.5 py-px text-2xs font-medium text-slate-500">
               added later
             </span>
           )}
           {/* Measured, not written. A mentor reading "48 minutes" should know
               whether it was counted or claimed. */}
           {isMeasured(day) && (
-            <span className="rounded-full bg-brand-50 px-1.5 py-px text-[10px] font-medium text-brand-700">
+            <span className="rounded-full bg-brand-50 px-1.5 py-px text-2xs font-medium text-brand-700">
               from {day.entry?.source === 'edorax' ? 'Edorax' : 'SafeStream'}
             </span>
           )}

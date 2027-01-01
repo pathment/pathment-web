@@ -138,7 +138,7 @@ export function PoolQualification({ poolId }: { poolId?: string | null }) {
   return (
     <div className="space-y-6">
       <div className="mentee-welcome">
-        <h1 className="mb-2 font-bold text-slate-900">Welcome{user?.firstName ? `, ${user.firstName}` : ''}</h1>
+        <h1 className="mb-2 text-slate-900">Welcome{user?.firstName ? `, ${user.firstName}` : ''}</h1>
         <p className="text-slate-600">
           Your selection round: the work to complete, the deadlines, and your outcome. Hand each piece in before it is
           due. A reviewer will look at it and may ask for changes.
@@ -268,7 +268,7 @@ export function PoolWorkList({ poolId }: { poolId?: string | null }) {
   return (
     <div className="space-y-6">
       <div className="mentee-welcome">
-        <h1 className="mb-2 font-bold text-slate-900">Your qualifying work</h1>
+        <h1 className="mb-2 text-slate-900">Your qualifying work</h1>
         <p className="text-slate-600">
           Everything this round has given you. Hand each piece in before it is due. A reviewer looks at it and may ask
           for changes, and only approved work counts.

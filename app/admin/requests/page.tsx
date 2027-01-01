@@ -262,7 +262,7 @@ function AdminClanRequestsInner() {
                 <button key={key} role="tab" aria-selected={queue === key} onClick={() => setQueue(key)}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${queue === key ? 'bg-card text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}>
                   {label}
-                  <span className={`rounded-full px-1.5 py-0.5 text-[11px] ${key === 'pending' && n ? 'bg-amber-100 text-amber-700' : 'bg-slate-200/70 text-slate-600'}`}>{n}</span>
+                  <span className={`rounded-full px-1.5 py-0.5 text-2xs ${key === 'pending' && n ? 'bg-amber-100 text-amber-700' : 'bg-slate-200/70 text-slate-600'}`}>{n}</span>
                 </button>
               ))}
             </div>
@@ -291,7 +291,7 @@ function AdminClanRequestsInner() {
                         {/* A mentor's ask is already with the receiving clan — say
                             so, so an admin doesn't think it's stuck on them. */}
                         {r.origin === 'mentor' && (
-                          <span className="inline-flex items-center rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-medium text-brand-700">
+                          <span className="inline-flex items-center rounded-full bg-brand-50 px-2 py-0.5 text-2xs font-medium text-brand-700">
                             Mentor request{r.requestedBy ? ` · ${r.requestedBy}` : ''}
                           </span>
                         )}
@@ -299,7 +299,7 @@ function AdminClanRequestsInner() {
                             admin can answer it - no mentor can approve a move
                             out of their own clan. */}
                         {r.origin === 'mentee' && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-violet-100 px-2 py-0.5 text-[11px] font-medium text-violet-700">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-violet-100 px-2 py-0.5 text-2xs font-medium text-violet-700">
                             <UserRound className="w-3 h-3" />Asked by the mentee
                           </span>
                         )}
@@ -319,12 +319,12 @@ function AdminClanRequestsInner() {
                         </p>
                       )}
                       {r.status === 'pending' && r.toClanOpen === false && (
-                        <p className="mt-1 text-[11px] text-amber-700">
+                        <p className="mt-1 text-2xs text-amber-700">
                           {r.toClan} has closed since this was asked. Approve to choose where they go instead. Its standing clan is suggested.
                         </p>
                       )}
                       {r.origin === 'mentor' && r.status === 'pending' && r.toClanOpen !== false && (
-                        <p className="mt-1 text-[11px] text-slate-400">
+                        <p className="mt-1 text-2xs text-slate-400">
                           Waiting on {r.toClan}&apos;s mentors. Approve here only if you want to decide it for them.
                         </p>
                       )}
@@ -520,7 +520,7 @@ function AdminClanRequestsInner() {
                       {[0, 1, 2].map((i) => <div key={i} className="h-14 animate-pulse rounded-xl bg-slate-100" />)}
                     </div>
                   ) : destinations.length === 0 ? (
-                    <p className="text-[11px] text-amber-700 mt-1">
+                    <p className="text-2xs text-amber-700 mt-1">
                       No clan is currently taking people. Open one, or deny with a note saying when
                       to ask again.
                     </p>
@@ -532,16 +532,16 @@ function AdminClanRequestsInner() {
                     />
                   )}
                   {deciding.request.toClanId && destinations && !destinations.some((c) => c.id === deciding.request.toClanId) ? (
-                    <p className="text-[11px] text-amber-700 mt-1">
+                    <p className="text-2xs text-amber-700 mt-1">
                       {deciding.request.toClan} was asked for, but it has closed and is not taking people.
                       Choose where they go instead. Its standing clan, if it has one, is at the top.
                     </p>
                   ) : deciding.request.toClanId ? (
-                    <p className="text-[11px] text-slate-400 mt-1">
+                    <p className="text-2xs text-slate-400 mt-1">
                       They asked for {deciding.request.toClan}. You can place them elsewhere.
                     </p>
                   ) : (
-                    <p className="text-[11px] text-slate-400 mt-1">
+                    <p className="text-2xs text-slate-400 mt-1">
                       They left the choice to you.
                     </p>
                   )}
@@ -566,7 +566,7 @@ function AdminClanRequestsInner() {
                   : 'e.g. we are moving your review slot instead - speak to your mentor this week'}
                 className={`${field} w-full`}
               />
-              <p className="text-[11px] text-slate-400 mt-1">They see this on their My clan page.</p>
+              <p className="text-2xs text-slate-400 mt-1">They see this on their My clan page.</p>
             </div>
 
             <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">

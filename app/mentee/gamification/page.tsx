@@ -209,7 +209,7 @@ export default function MenteeGamificationPage() {
                   ? `#${stats.leaderboardRank}`
                   : "Unranked"}
               </div>
-              <div className="text-[11px] text-slate-400">
+              <div className="text-2xs text-slate-400">
                 program progress score
               </div>
             </div>
@@ -218,7 +218,7 @@ export default function MenteeGamificationPage() {
               <div className="text-lg font-semibold text-slate-900">
                 {community ? community.tier : "Newcomer"}
               </div>
-              <div className="text-[11px] text-slate-400">
+              <div className="text-2xs text-slate-400">
                 {community && community.points > 0
                   ? `${community.points} pts${community.rank ? ` · #${community.rank}` : ""}`
                   : "helping others"}

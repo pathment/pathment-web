@@ -1017,7 +1017,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 border-b border-border/60 pb-5">
         {}
         <div className="space-y-2 flex-1 max-w-2xl">
-          <div className="flex items-center gap-1.5 text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
+          <div className="flex items-center gap-1.5 text-2xs font-semibold text-muted-foreground uppercase tracking-wider">
             <span>Certificates</span>
             <span className="text-muted-foreground/45">&gt;</span>
             <span className="text-brand-600">{templateId ? 'Edit Certificate Cycle' : 'Create Certificate Cycle'}</span>
@@ -1057,7 +1057,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
 
           <Link
             href="/admin/certificates"
-            className="flex items-center gap-1.5 px-4 py-2 border border-border/80 hover:bg-muted text-foreground rounded-xl text-xs font-bold transition-all shadow-3xs"
+            className="flex items-center gap-1.5 px-4 py-2 border border-border/80 hover:bg-muted text-foreground rounded-xl text-xs font-semibold transition-all shadow-3xs"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> Back
           </Link>
@@ -1082,7 +1082,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
             1
           </div>
           <div>
-            <h2 className="text-sm font-bold text-foreground">Certificate Template</h2>
+            <h2 className="text-sm font-semibold text-foreground">Certificate Template</h2>
             <p className="text-xs text-muted-foreground mt-0.5">Upload your certificate background and design placement layers.</p>
           </div>
         </div>
@@ -1091,7 +1091,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
           {}
           <div className="xl:col-span-8 flex flex-col items-center gap-4">
             {}
-            <div className="flex items-center gap-2 bg-muted/40 border border-border px-3 py-1.5 rounded-2xl text-[10px] font-semibold text-muted-foreground">
+            <div className="flex items-center gap-2 bg-muted/40 border border-border px-3 py-1.5 rounded-2xl text-2xs font-semibold text-muted-foreground">
               <button type="button" onClick={() => setZoom(z => Math.max(0.5, z - 0.1))} className="p-1 hover:bg-muted text-foreground rounded-lg transition-colors">
                 <ZoomOut className="w-3.5 h-3.5" />
               </button>
@@ -1100,7 +1100,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                 <ZoomIn className="w-3.5 h-3.5" />
               </button>
               <div className="h-3 w-px bg-border mx-1" />
-              <button type="button" onClick={() => setZoom(1.0)} className="px-1.5 py-0.5 hover:bg-muted text-foreground rounded-lg transition-colors text-[10px]">
+              <button type="button" onClick={() => setZoom(1.0)} className="px-1.5 py-0.5 hover:bg-muted text-foreground rounded-lg transition-colors text-2xs">
                 Reset
               </button>
             </div>
@@ -1116,7 +1116,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                 <button
                   type="button"
                   onClick={() => setIsPreviewGalleryOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 py-1 text-[10px] font-semibold text-muted-foreground transition-colors hover:border-brand-500/40 hover:text-foreground"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 py-1 text-2xs font-semibold text-muted-foreground transition-colors hover:border-brand-500/40 hover:text-foreground"
                 >
                   <Eye className="h-3 w-3" /> Preview all types
                 </button>
@@ -1178,7 +1178,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                           } ${offThisTier ? 'opacity-25' : ''}`}
                       >
                         <img src={badgePreview} className="w-full h-auto pointer-events-none" alt="Badge Preview" />
-                        <div className="hidden group-hover:flex absolute -top-5 left-1/2 -translate-x-1/2 bg-brand-600 text-[10px] text-white px-1 py-0.5 rounded shadow-sm gap-1 items-center font-bold whitespace-nowrap">
+                        <div className="hidden group-hover:flex absolute -top-5 left-1/2 -translate-x-1/2 bg-brand-600 text-2xs text-white px-1 py-0.5 rounded shadow-sm gap-1 items-center font-bold whitespace-nowrap">
                           <Move className="w-3 h-3" /> Badge Component
                         </div>
                       </div>
@@ -1208,7 +1208,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                           } ${offThisTier ? 'opacity-25' : ''}`}
                       >
                         <img src={el.imageUrl} className="w-full h-auto pointer-events-none" alt={el.text} />
-                        <div className="hidden group-hover:flex absolute -top-5 left-1/2 -translate-x-1/2 bg-brand-600 text-[10px] text-white px-1 py-0.5 rounded shadow-sm gap-1 items-center font-bold whitespace-nowrap">
+                        <div className="hidden group-hover:flex absolute -top-5 left-1/2 -translate-x-1/2 bg-brand-600 text-2xs text-white px-1 py-0.5 rounded shadow-sm gap-1 items-center font-bold whitespace-nowrap">
                           <Move className="w-3 h-3" /> {el.text}
                         </div>
                       </div>
@@ -1260,10 +1260,10 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
             {}
             <div className="space-y-3 w-full animate-fade-in">
               <div className="flex items-center justify-between border-b border-border pb-2">
-                <label className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
+                <label className="text-2xs font-semibold text-muted-foreground uppercase tracking-wider">
                   Certificate artwork{activeTierName ? `: ${activeTierName}` : ''}
                 </label>
-                <span className="text-[10px] font-semibold text-brand-600 bg-brand-500/10 px-2 py-0.5 rounded-full uppercase tracking-wider select-none">Design Setup</span>
+                <span className="text-2xs font-semibold text-brand-600 bg-brand-500/10 px-2 py-0.5 rounded-full uppercase tracking-wider select-none">Design Setup</span>
               </div>
 
               {/* Each certificate type IS a certificate: you upload its artwork
@@ -1271,7 +1271,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                   certificate number on top of it. There is no shared background
                   with badges stuck on — that was the old model and it forced
                   every type to look the same. */}
-              <p className="text-[10px] text-muted-foreground leading-relaxed -mt-1">
+              <p className="text-2xs text-muted-foreground leading-relaxed -mt-1">
                 Upload the full certificate image for <span className="font-semibold text-foreground">{activeTierName || 'this type'}</span>,
                 then drop Member Name, Date and Certificate No. onto it. Switch types above to design the others.
               </p>
@@ -1283,7 +1283,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                       type="button"
                       onClick={openFilePicker}
                       disabled={uploadingBg || !activeTierId}
-                      className="px-3 py-2.5 rounded-xl border border-brand-500/40 bg-brand-500/10 text-brand-700 hover:bg-brand-500/20 text-xs font-bold transition-all flex items-center justify-center gap-1.5 disabled:opacity-50"
+                      className="px-3 py-2.5 rounded-xl border border-brand-500/40 bg-brand-500/10 text-brand-700 hover:bg-brand-500/20 text-xs font-semibold transition-all flex items-center justify-center gap-1.5 disabled:opacity-50"
                     >
                       {uploadingBg
                         ? <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1296,7 +1296,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                 <button
                   type="button"
                   onClick={() => setIsPresetsDrawerOpen(true)}
-                  className="px-3 py-2.5 rounded-xl border border-border bg-background hover:bg-muted/40 text-foreground text-xs font-bold transition-all flex items-center justify-center gap-1.5"
+                  className="px-3 py-2.5 rounded-xl border border-border bg-background hover:bg-muted/40 text-foreground text-xs font-semibold transition-all flex items-center justify-center gap-1.5"
                 >
                   <Award className="w-3.5 h-3.5 text-brand-500" /> Browse presets
                 </button>
@@ -1308,7 +1308,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                 <button
                   type="button"
                   onClick={copyLayoutToAllTiers}
-                  className="w-full px-3 py-2 rounded-xl border border-dashed border-border hover:border-brand-500/40 hover:bg-brand-500/5 text-[11px] font-semibold text-muted-foreground hover:text-foreground transition-all flex items-center justify-center gap-1.5"
+                  className="w-full px-3 py-2 rounded-xl border border-dashed border-border hover:border-brand-500/40 hover:bg-brand-500/5 text-2xs font-semibold text-muted-foreground hover:text-foreground transition-all flex items-center justify-center gap-1.5"
                 >
                   <Layers className="w-3.5 h-3.5" /> Copy these placements to all other types
                 </button>
@@ -1317,7 +1317,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
               {/* An artwork-less type has no certificate to issue. Say it here,
                   where it can still be fixed, not at download time. */}
               {!bgImageUrl && activeTierId && (
-                <p className="text-[10px] font-semibold text-amber-600 flex items-center gap-1.5">
+                <p className="text-2xs font-semibold text-amber-600 flex items-center gap-1.5">
                   <Info className="w-3.5 h-3.5 shrink-0" />
                   No artwork yet. Certificates of this type will render blank.
                 </p>
@@ -1331,12 +1331,12 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
             <div className="bg-card border border-border rounded-2xl p-5 space-y-3.5 shadow-2xs">
               <div>
                 <h3 className="text-xs font-semibold text-foreground uppercase tracking-wide">Variables</h3>
-                <p className="text-[10px] text-muted-foreground mt-0.5">Click variables tags below to add them to certificate.</p>
+                <p className="text-2xs text-muted-foreground mt-0.5">Click variables tags below to add them to certificate.</p>
                 {/* This card is where people look for "dynamic text", so it has
                     to point at the other half of it: {{tier_name}} prints the
                     type's name, but wording that differs per type is authored on
                     the layer itself, which is a panel away and easy to miss. */}
-                <p className="text-[10px] text-muted-foreground mt-1.5 leading-relaxed">
+                <p className="text-2xs text-muted-foreground mt-1.5 leading-relaxed">
                   Need the text to differ per certificate type? Select a text layer, then use
                   <span className="font-semibold text-foreground"> Different wording per type</span> in Layer Settings.
                 </p>
@@ -1350,13 +1350,13 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                       key={shortcut.key}
                       type="button"
                       onClick={() => addVariableElement(shortcut.key, shortcut.label)}
-                      className={`flex items-center justify-between px-3 py-2.5 rounded-xl border text-[11px] font-bold transition-all text-left ${alreadyAdded
+                      className={`flex items-center justify-between px-3 py-2.5 rounded-xl border text-2xs font-bold transition-all text-left ${alreadyAdded
                         ? 'border-brand-500 bg-brand-500/5 text-brand-600'
                         : 'border-border bg-background hover:bg-muted/50 text-foreground'
                         }`}
                     >
                       <span>{shortcut.label}</span>
-                      <span className="font-mono text-[10px] bg-muted px-1.5 py-0.5 rounded border border-border/40">{shortcut.tag}</span>
+                      <span className="font-mono text-2xs bg-muted px-1.5 py-0.5 rounded border border-border/40">{shortcut.tag}</span>
                     </button>
                   );
                 })}
@@ -1366,7 +1366,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                 <button
                   type="button"
                   onClick={addStaticTextElement}
-                  className="flex items-center justify-center gap-1.5 py-2 px-3 bg-muted hover:bg-muted/70 text-foreground rounded-xl text-[10px] font-bold border border-border"
+                  className="flex items-center justify-center gap-1.5 py-2 px-3 bg-muted hover:bg-muted/70 text-foreground rounded-xl text-2xs font-semibold border border-border"
                 >
                   <Type className="w-3.5 h-3.5" /> Static Text
                 </button>
@@ -1375,7 +1375,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                 <button
                   type="button"
                   onClick={addPathmentLogoElement}
-                  className="flex items-center justify-center gap-1.5 py-2 px-3 bg-muted hover:bg-muted/70 text-foreground rounded-xl text-[10px] font-bold border border-border"
+                  className="flex items-center justify-center gap-1.5 py-2 px-3 bg-muted hover:bg-muted/70 text-foreground rounded-xl text-2xs font-semibold border border-border"
                 >
                   <ImageIcon className="w-3.5 h-3.5 text-brand-500" /> Pathment Logo
                 </button>
@@ -1385,7 +1385,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                     <button
                       type="button"
                       onClick={openFilePicker}
-                      className="flex items-center justify-center gap-1.5 py-2 px-3 bg-muted hover:bg-muted/70 text-foreground rounded-xl text-[10px] font-bold border border-border"
+                      className="flex items-center justify-center gap-1.5 py-2 px-3 bg-muted hover:bg-muted/70 text-foreground rounded-xl text-2xs font-semibold border border-border"
                     >
                       <ImageIcon className="w-3.5 h-3.5 text-emerald-500" /> Custom Image
                     </button>
@@ -1410,7 +1410,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
 
                 {selectedElement.type === 'static' ? (
                   <div className="space-y-1.5">
-                    <label className="text-[10px] font-semibold text-muted-foreground uppercase">Text Content</label>
+                    <label className="text-2xs font-semibold text-muted-foreground uppercase">Text Content</label>
                     <textarea
                       rows={2}
                       value={selectedElement.text}
@@ -1420,7 +1420,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                   </div>
                 ) : (selectedElement.type === 'badge' || selectedElement.type === 'image') ? (
                   <div className="space-y-1.5">
-                    <label className="text-[10px] font-semibold text-muted-foreground uppercase">
+                    <label className="text-2xs font-semibold text-muted-foreground uppercase">
                       Image Width: {selectedElement.widthPercent || 15}%
                       <span className="ml-1 font-normal normal-case text-muted-foreground/70">of the certificate</span>
                     </label>
@@ -1456,7 +1456,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                   </div>
                 ) : (
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground uppercase">Dynamic Variable</label>
+                    <label className="text-2xs font-semibold text-muted-foreground uppercase">Dynamic Variable</label>
                     <div className="text-xs font-bold text-brand-600 dark:text-brand-400 bg-brand-500/10 px-3 py-2 rounded-xl mt-1 border border-brand-500/20">
                       {selectedElement.dynamicKey}
                     </div>
@@ -1466,7 +1466,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                 {(selectedElement.type !== 'badge' && selectedElement.type !== 'image') && (
                   <>
                     <div className="space-y-1.5">
-                      <label className="text-[10px] font-semibold text-muted-foreground uppercase">Font Family</label>
+                      <label className="text-2xs font-semibold text-muted-foreground uppercase">Font Family</label>
                       <select
                         value={selectedElement.fontStyle || 'sans'}
                         onChange={e => updateSelectedElement('fontStyle', e.target.value)}
@@ -1480,7 +1480,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
 
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <label className="text-[10px] font-semibold text-muted-foreground uppercase">Size: {selectedElement.fontSizePercent}%</label>
+                        <label className="text-2xs font-semibold text-muted-foreground uppercase">Size: {selectedElement.fontSizePercent}%</label>
                         <input
                           type="range"
                           min="1"
@@ -1492,7 +1492,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <label className="text-[10px] font-semibold text-muted-foreground uppercase">Weight</label>
+                        <label className="text-2xs font-semibold text-muted-foreground uppercase">Weight</label>
                         <button
                           type="button"
                           onClick={() => updateSelectedElement('fontWeight', selectedElement.fontWeight === 'bold' ? 'normal' : 'bold')}
@@ -1508,7 +1508,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
 
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <label className="text-[10px] font-semibold text-muted-foreground uppercase">Alignment</label>
+                        <label className="text-2xs font-semibold text-muted-foreground uppercase">Alignment</label>
                         <div className="flex bg-muted p-0.5 rounded-xl border border-border">
                           {(['left', 'center', 'right'] as const).map(align => {
                             const Icon = align === 'left' ? AlignLeft : align === 'center' ? AlignCenter : AlignRight;
@@ -1530,7 +1530,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-[10px] font-semibold text-muted-foreground uppercase">Color</label>
+                        <label className="text-2xs font-semibold text-muted-foreground uppercase">Color</label>
                         <div className="flex gap-2 items-center">
                           <input
                             type="color"
@@ -1538,7 +1538,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                             onChange={e => updateSelectedElement('color', e.target.value)}
                             className="w-10 h-8 p-0 bg-transparent border-0 cursor-pointer rounded-lg overflow-hidden"
                           />
-                          <span className="text-[10px] font-mono uppercase text-muted-foreground">{selectedElement.color || '#000000'}</span>
+                          <span className="text-2xs font-mono uppercase text-muted-foreground">{selectedElement.color || '#000000'}</span>
                         </div>
                       </div>
                     </div>
@@ -1599,7 +1599,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
           <div className="flex items-start gap-3.5">
             <div className="w-8 h-8 rounded-full bg-brand-500/10 flex items-center justify-center font-bold text-brand-500 text-sm">3</div>
             <div>
-              <h2 className="text-sm font-bold text-foreground">Select Recipients</h2>
+              <h2 className="text-sm font-semibold text-foreground">Select Recipients</h2>
               <p className="text-xs text-muted-foreground mt-0.5">Filter mentees who meet criteria and issue credentials.</p>
             </div>
           </div>
@@ -1608,7 +1608,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
               type="button"
               onClick={() => handleRunAIEvaluation()}
               disabled={runningAI || !templateId}
-              className="flex items-center gap-1.5 px-3.5 py-2 bg-violet-600 hover:bg-violet-700 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl text-xs font-bold transition-all shadow-xs"
+              className="flex items-center gap-1.5 px-3.5 py-2 bg-violet-600 hover:bg-violet-700 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl text-xs font-semibold transition-all shadow-xs"
             >
               {runningAI ? (
                 <><Loader2 className="animate-spin w-3.5 h-3.5" /> Evaluating {aiTotalCount > 0 ? `(${aiProgressCount}/${aiTotalCount})` : '…'}</>
@@ -1625,7 +1625,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                 }}
                 disabled={sendingToMentors || !aiRanAt}
                 title={aiRanAt ? undefined : 'Run the AI evaluation first'}
-                className="flex items-center gap-1.5 px-3.5 py-2 bg-brand-500/10 hover:bg-brand-500/20 text-brand-600 rounded-xl text-xs font-bold transition-colors disabled:opacity-50"
+                className="flex items-center gap-1.5 px-3.5 py-2 bg-brand-500/10 hover:bg-brand-500/20 text-brand-600 rounded-xl text-xs font-semibold transition-colors disabled:opacity-50"
               >
                 {sendingToMentors ? <Loader2 className="animate-spin w-3.5 h-3.5" /> : <Send className="w-3.5 h-3.5" />}
                 Send to Clans
@@ -1761,13 +1761,13 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
             {}
             {filtered.length > 0 && (
               <div className="flex items-center gap-1.5 flex-wrap bg-muted/20 border border-border rounded-2xl p-3 text-xs w-full">
-                <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider mr-1">Set All to:</span>
+                <span className="text-2xs font-semibold text-muted-foreground uppercase tracking-wider mr-1">Set All to:</span>
                 {criteria.map(c => (
                   <button
                     key={c.id}
                     type="button"
                     onClick={() => bulkSetBadge(c.id)}
-                    className={`px-3 py-1.5 rounded-xl text-[10px] font-bold transition-all border animate-fade-in ${getTierButtonColor(c.id)}`}
+                    className={`px-3 py-1.5 rounded-xl text-2xs font-bold transition-all border animate-fade-in ${getTierButtonColor(c.id)}`}
                   >
                     {c.name}
                   </button>
@@ -1776,7 +1776,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                   <button
                     type="button"
                     onClick={resetToAIRecommendations}
-                    className="ml-auto flex items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-bold bg-violet-600 hover:bg-violet-700 text-white shadow-xs transition-colors border border-transparent"
+                    className="ml-auto flex items-center gap-1 px-3 py-1.5 rounded-xl text-2xs font-semibold bg-violet-600 hover:bg-violet-700 text-white shadow-xs transition-colors border border-transparent"
                   >
                     <Sparkles className="w-3 h-3 text-white animate-pulse" /> Reset to AI Recommendations
                   </button>
@@ -1858,7 +1858,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                       type="button"
                       onClick={() => handleRunAIEvaluation(selectedVisibleMenteeIds)}
                       disabled={runningAI || selectedVisibleMenteeIds.length === 0}
-                      className="flex items-center gap-1.5 rounded-xl border border-violet-300 bg-violet-50 px-4 py-2.5 text-xs font-bold text-violet-700 transition-colors hover:bg-violet-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-violet-800 dark:bg-violet-950/30 dark:text-violet-300"
+                      className="flex items-center gap-1.5 rounded-xl border border-violet-300 bg-violet-50 px-4 py-2.5 text-xs font-semibold text-violet-700 transition-colors hover:bg-violet-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-violet-800 dark:bg-violet-950/30 dark:text-violet-300"
                     >
                       {runningAI ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
                       Evaluate selected ({selectedVisibleMenteeIds.length})
@@ -1898,7 +1898,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
       {templateId && (
         <div hidden={workspace !== 'history'} className="bg-card border border-border rounded-2xl p-6 shadow-xs space-y-5">
           <div className="border-b border-border pb-4">
-            <h2 className="text-sm font-bold text-foreground">Issuance History & Logs</h2>
+            <h2 className="text-sm font-semibold text-foreground">Issuance History & Logs</h2>
             <p className="text-xs text-muted-foreground mt-0.5">Track, regenerate/resend, and revoke/delete issued certificate credentials.</p>
           </div>
           <CertificateHistoryLog templateId={templateId} userRole="admin" />
@@ -1970,13 +1970,13 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                       <>
                         {}
                         <div className="space-y-1">
-                          <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Keywords / Tech Stack</p>
+                          <p className="text-2xs font-semibold text-muted-foreground uppercase tracking-wider">Keywords / Tech Stack</p>
                           {kws.length === 0 ? (
-                            <p className="text-[11px] text-amber-600 font-semibold italic">No keywords set. AI will use hard constraints only.</p>
+                            <p className="text-2xs text-amber-600 font-semibold italic">No keywords set. AI will use hard constraints only.</p>
                           ) : (
                             <div className="flex flex-wrap gap-1">
                               {kws.map(kw => (
-                                <span key={kw} className="px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-600 text-[10px] font-bold border border-brand-500/20">{kw}</span>
+                                <span key={kw} className="px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-600 text-2xs font-bold border border-brand-500/20">{kw}</span>
                               ))}
                             </div>
                           )}
@@ -1984,26 +1984,26 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
 
                         {}
                         <div className="space-y-1">
-                          <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Hard Constraints (AI cannot bypass)</p>
+                          <p className="text-2xs font-semibold text-muted-foreground uppercase tracking-wider">Hard Constraints (AI cannot bypass)</p>
                           <div className="grid grid-cols-3 gap-2">
                             <div className="p-2 rounded-xl bg-muted/30 text-center">
-                              <p className="text-[10px] text-muted-foreground font-semibold">Min Score</p>
+                              <p className="text-2xs text-muted-foreground font-semibold">Min Score</p>
                               <p className="text-xs font-bold text-foreground">{minScore > 0 ? `${minScore}%` : '—'}</p>
                             </div>
                             <div className="p-2 rounded-xl bg-muted/30 text-center">
-                              <p className="text-[10px] text-muted-foreground font-semibold">Max Blockers</p>
+                              <p className="text-2xs text-muted-foreground font-semibold">Max Blockers</p>
                               <p className="text-xs font-bold text-foreground">{maxB}</p>
                             </div>
                             <div className="p-2 rounded-xl bg-muted/30 text-center">
-                              <p className="text-[10px] text-muted-foreground font-semibold">Min Completion</p>
+                              <p className="text-2xs text-muted-foreground font-semibold">Min Completion</p>
                               <p className="text-xs font-bold text-foreground">{minCompletion > 0 ? `${minCompletion}%` : '—'}</p>
                             </div>
                             <div className="p-2 rounded-xl bg-muted/30 text-center">
-                              <p className="text-[10px] text-muted-foreground font-semibold">Min On-Time</p>
+                              <p className="text-2xs text-muted-foreground font-semibold">Min On-Time</p>
                               <p className="text-xs font-bold text-foreground">{minOnTime > 0 ? `${minOnTime}%` : '—'}</p>
                             </div>
                             <div className="p-2 rounded-xl bg-muted/30 text-center col-span-2">
-                              <p className="text-[10px] text-muted-foreground font-semibold">Min Avg Rating</p>
+                              <p className="text-2xs text-muted-foreground font-semibold">Min Avg Rating</p>
                               <p className="text-xs font-bold text-foreground">{minRating > 0 ? `${minRating} / 5` : '—'}</p>
                             </div>
                           </div>
@@ -2012,15 +2012,15 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                         {}
                         {customRule && (
                           <div className="space-y-1">
-                            <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Custom AI Rule</p>
-                            <p className="text-[11px] text-foreground italic bg-muted/30 rounded-xl px-3 py-2 leading-relaxed">"{customRule}"</p>
+                            <p className="text-2xs font-semibold text-muted-foreground uppercase tracking-wider">Custom AI Rule</p>
+                            <p className="text-2xs text-foreground italic bg-muted/30 rounded-xl px-3 py-2 leading-relaxed">"{customRule}"</p>
                           </div>
                         )}
                         {reviewChecklist.length > 0 && (
                           <div className="space-y-1">
-                            <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Mentor &amp; AI checklist</p>
+                            <p className="text-2xs font-semibold text-muted-foreground uppercase tracking-wider">Mentor &amp; AI checklist</p>
                             <div className="space-y-1">
-                              {reviewChecklist.map((item) => <p key={item} className="rounded-lg bg-muted/30 px-3 py-2 text-[11px] text-foreground">✓ {item}</p>)}
+                              {reviewChecklist.map((item) => <p key={item} className="rounded-lg bg-muted/30 px-3 py-2 text-2xs text-foreground">✓ {item}</p>)}
                             </div>
                           </div>
                         )}
@@ -2101,10 +2101,10 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
 
                     <div className="mt-3 px-1 flex-1 flex flex-col justify-between w-full">
                       <div>
-                        <span className="text-[11px] font-bold text-foreground group-hover:text-brand-600 transition-colors">
+                        <span className="text-2xs font-bold text-foreground group-hover:text-brand-600 transition-colors">
                           Custom Uploaded Design
                         </span>
-                        <p className="text-[10px] text-muted-foreground mt-0.5 leading-relaxed line-clamp-2">
+                        <p className="text-2xs text-muted-foreground mt-0.5 leading-relaxed line-clamp-2">
                           Your custom uploaded background image applied to this template.
                         </p>
                       </div>
@@ -2114,7 +2114,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                   {}
                   <div className="mt-3 flex items-center justify-between w-full border-t border-border/40 pt-2 shrink-0">
                     {isCustomActive ? (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-600 bg-emerald-500/10 px-2 py-1 rounded-full uppercase tracking-wider select-none">
+                      <span className="inline-flex items-center gap-1 text-2xs font-semibold text-emerald-600 bg-emerald-500/10 px-2 py-1 rounded-full uppercase tracking-wider select-none">
                         Applied Design
                       </span>
                     ) : (
@@ -2124,7 +2124,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                           setActivePresetId(null);
                           toast.success('Applied custom background image!');
                         }}
-                        className="inline-flex items-center gap-1 text-[10px] font-semibold text-muted-foreground bg-muted/60 group-hover:bg-brand-500 group-hover:text-white px-2 py-1 rounded-full uppercase tracking-wider transition-all"
+                        className="inline-flex items-center gap-1 text-2xs font-semibold text-muted-foreground bg-muted/60 group-hover:bg-brand-500 group-hover:text-white px-2 py-1 rounded-full uppercase tracking-wider transition-all"
                       >
                         Apply Custom
                       </button>
@@ -2135,7 +2135,7 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                         <button
                           type="button"
                           onClick={openFilePicker}
-                          className="text-[10px] font-bold text-brand-600 hover:text-brand-700 hover:underline flex items-center gap-1"
+                          className="text-2xs font-semibold text-brand-600 hover:text-brand-700 hover:underline flex items-center gap-1"
                         >
                           Replace Image
                         </button>
@@ -2160,12 +2160,12 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                       ) : (
                         <ImageIcon className="w-5 h-5 text-brand-500 group-hover:scale-115 transition-transform" />
                       )}
-                      <span className="text-[10px] font-bold text-foreground">Upload Custom File</span>
-                      <span className="text-[10px] text-muted-foreground">PNG, JPG, SVG</span>
+                      <span className="text-2xs font-bold text-foreground">Upload Custom File</span>
+                      <span className="text-2xs text-muted-foreground">PNG, JPG, SVG</span>
                     </div>
                     <div className="mt-3.5 px-1">
-                      <span className="text-[11px] font-bold text-foreground">Add Custom Design</span>
-                      <p className="text-[10px] text-muted-foreground mt-0.5 leading-relaxed">
+                      <span className="text-2xs font-bold text-foreground">Add Custom Design</span>
+                      <p className="text-2xs text-muted-foreground mt-0.5 leading-relaxed">
                         Upload your own background layout image.
                       </p>
                     </div>
@@ -2205,10 +2205,10 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
 
                 <div className="mt-3 px-1 flex-1 flex flex-col justify-between">
                   <div>
-                    <span className="text-[11px] font-bold text-foreground group-hover:text-brand-600 transition-colors">
+                    <span className="text-2xs font-bold text-foreground group-hover:text-brand-600 transition-colors">
                       {preset.name}
                     </span>
-                    <p className="text-[10px] text-muted-foreground mt-0.5 leading-relaxed line-clamp-2">
+                    <p className="text-2xs text-muted-foreground mt-0.5 leading-relaxed line-clamp-2">
                       {preset.description}
                     </p>
                   </div>
@@ -2216,11 +2216,11 @@ export default function CertificateEditor({ templateId }: CertificateEditorProps
                   {}
                   <div className="mt-3">
                     {isActive ? (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-600 bg-emerald-500/10 px-2 py-1 rounded-full uppercase tracking-wider">
+                      <span className="inline-flex items-center gap-1 text-2xs font-semibold text-emerald-600 bg-emerald-500/10 px-2 py-1 rounded-full uppercase tracking-wider">
                         Applied Design
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-muted-foreground bg-muted/60 group-hover:bg-brand-500 group-hover:text-white px-2 py-1 rounded-full uppercase tracking-wider transition-all">
+                      <span className="inline-flex items-center gap-1 text-2xs font-semibold text-muted-foreground bg-muted/60 group-hover:bg-brand-500 group-hover:text-white px-2 py-1 rounded-full uppercase tracking-wider transition-all">
                         Apply Preset
                       </span>
                     )}
@@ -2286,7 +2286,7 @@ function SendToClansDrawer({
     >
       <div className="space-y-4">
         <div className="space-y-2">
-          <label className="text-[10px] font-semibold uppercase text-muted-foreground">Review window</label>
+          <label className="text-2xs font-semibold uppercase text-muted-foreground">Review window</label>
           <div className="flex flex-wrap gap-1.5">
             {[3, 5, 7, 14].map((option) => (
               <button
@@ -2303,12 +2303,12 @@ function SendToClansDrawer({
               </button>
             ))}
           </div>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-2xs text-muted-foreground">
             Due {due.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
           </p>
         </div>
 
-        <div className="rounded-xl border border-border bg-muted/30 p-3 text-[11px] leading-relaxed text-muted-foreground">
+        <div className="rounded-xl border border-border bg-muted/30 p-3 text-2xs leading-relaxed text-muted-foreground">
           <p className="font-semibold text-foreground">What happens next</p>
           <ul className="mt-1.5 list-disc space-y-1 pl-4">
             <li>{selectedCount === null ? 'Every relevant clan' : 'The selected mentees’ clans'}&apos; mentors and co-mentors are notified.</li>

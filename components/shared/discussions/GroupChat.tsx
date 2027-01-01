@@ -183,7 +183,7 @@ export function GroupChat({ conversationId, groupId, title, subtitle, canPost, c
       header={header ?? (
         <div className="flex items-center gap-2 border-b border-border bg-card/90 p-3 sm:p-4">
           <div className="min-w-0 flex-1">
-            <h2 className="truncate text-base font-semibold text-foreground">{title}</h2>
+            <h2 className="truncate text-card-title text-foreground">{title}</h2>
             {subtitle && <p className="truncate text-xs text-muted-foreground">{subtitle}</p>}
           </div>
           {actions}

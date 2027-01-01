@@ -154,7 +154,7 @@ export function SelectMenu({ value, onChange, options, placeholder = 'Select…'
           <span className="min-w-0 flex-1 text-left">
             <span className={`block truncate ${selected ? '' : 'text-slate-400'}`}>{selected?.label ?? placeholder}</span>
             {selected?.description && (
-              <span className="block truncate text-[11px] font-normal text-slate-500 dark:text-slate-500">{selected.description}</span>
+              <span className="block truncate text-2xs font-normal text-slate-500 dark:text-slate-500">{selected.description}</span>
             )}
           </span>
         </span>
@@ -166,7 +166,7 @@ export function SelectMenu({ value, onChange, options, placeholder = 'Select…'
           bug rather than as a scope.
         */}
         {selected?.meta && (
-          <span className="shrink-0 rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:bg-slate-700/60 dark:text-slate-300">
+          <span className="shrink-0 rounded-md bg-slate-100 px-1.5 py-0.5 text-2xs font-semibold uppercase tracking-wide text-slate-500 dark:bg-slate-700/60 dark:text-slate-300">
             {selected.meta}
           </span>
         )}
@@ -206,7 +206,7 @@ export function SelectMenu({ value, onChange, options, placeholder = 'Select…'
               return (
                 <div key={o.value}>
                   {newGroup && (
-                    <p className="px-3 pb-1 pt-2.5 text-[10px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">
+                    <p className="px-3 pb-1 pt-2.5 text-2xs font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">
                       {o.group}
                     </p>
                   )}
@@ -233,12 +233,12 @@ export function SelectMenu({ value, onChange, options, placeholder = 'Select…'
                       <span className="min-w-0 flex-1">
                         <span className="block truncate">{o.label}</span>
                         {o.description && (
-                          <span className="block truncate text-[11px] text-slate-500 dark:text-slate-500">{o.description}</span>
+                          <span className="block truncate text-2xs text-slate-500 dark:text-slate-500">{o.description}</span>
                         )}
                       </span>
                     </span>
                     {o.meta && !isSel && (
-                      <span className="shrink-0 text-[10px] font-medium uppercase tracking-wide text-slate-400">{o.meta}</span>
+                      <span className="shrink-0 text-2xs font-medium uppercase tracking-wide text-slate-400">{o.meta}</span>
                     )}
                     {isSel && <Check className="w-4 h-4 text-brand-600 shrink-0" />}
                   </button>

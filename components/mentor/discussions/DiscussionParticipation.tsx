@@ -63,14 +63,14 @@ const PART_LABEL = { messages: 'Messages', talk: 'Speaking', voice: 'Voice notes
 /** The meeting, as the app's status pills read: joined (with when), or not. */
 function MeetingPill({ meeting }: { meeting: Participation['meeting'] }) {
   if (!meeting) {
-    return <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600 dark:bg-white/10 dark:text-slate-300"><Video className="h-3 w-3" aria-hidden /> No meeting yet</span>;
+    return <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-2xs font-semibold text-slate-600 dark:bg-white/10 dark:text-slate-300"><Video className="h-3 w-3" aria-hidden /> No meeting yet</span>;
   }
   return meeting.joined ? (
-    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">
+    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-2xs font-semibold text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">
       <Check className="h-3 w-3" aria-hidden /> Joined the meeting{meeting.joinedAt ? ` · ${shortWhen(meeting.joinedAt)}` : ''}
     </span>
   ) : (
-    <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700 dark:bg-amber-500/10 dark:text-amber-300">
+    <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-2xs font-semibold text-amber-700 dark:bg-amber-500/10 dark:text-amber-300">
       <Video className="h-3 w-3" aria-hidden /> Did not join the meeting
     </span>
   );
@@ -160,7 +160,7 @@ export function DiscussionParticipation({ taskId, menteeId, menteeName, canRate 
             <p className="text-base font-bold tabular-nums text-slate-900">
               {rating?.stars != null ? `${rating.stars.toFixed(1)} / 5` : 'Not rated yet'}
             </p>
-            <p className="text-[11px] text-muted-foreground">{rating?.basis ? BASIS_TEXT[rating.basis] : 'No feedback or activity yet'}</p>
+            <p className="text-2xs text-muted-foreground">{rating?.basis ? BASIS_TEXT[rating.basis] : 'No feedback or activity yet'}</p>
           </div>
         </div>
       )}
@@ -240,7 +240,7 @@ export function DiscussionParticipation({ taskId, menteeId, menteeName, canRate 
                 ))}
               </ul>
             ) : <p className="text-xs text-muted-foreground">Nobody in the group has posted or spoken yet.</p>}
-            <p className="mt-2 text-[11px] text-muted-foreground">A measure nobody in the group used is left out, so a quiet group is not marked down.</p>
+            <p className="mt-2 text-2xs text-muted-foreground">A measure nobody in the group used is left out, so a quiet group is not marked down.</p>
           </div>
 
           {rateHere && others.length > 0 && rating?.feedback.criteria && (
@@ -251,7 +251,7 @@ export function DiscussionParticipation({ taskId, menteeId, menteeName, canRate 
           )}
 
           <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-            <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${chat.tone}`}>
+            <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-2xs font-semibold ${chat.tone}`}>
               <ChatIcon className="h-3 w-3" aria-hidden /> Chat: {chat.label}
             </span>
             <span className="inline-flex items-center gap-1"><Heart className="h-3 w-3" aria-hidden />{plural(member.reactionsReceived, 'reaction')} received</span>
@@ -282,7 +282,7 @@ export function DiscussionParticipation({ taskId, menteeId, menteeName, canRate 
                 aria-hidden
               />
             </div>
-            <div className="mt-1.5 flex justify-between text-[11px] tabular-nums text-muted-foreground">
+            <div className="mt-1.5 flex justify-between text-2xs tabular-nums text-muted-foreground">
               <span>0</span>
               <span>Most active: {groupStats.maxMessages}</span>
             </div>
@@ -305,7 +305,7 @@ export function DiscussionParticipation({ taskId, menteeId, menteeName, canRate 
                       tickLine={false}
                       interval="preserveStartEnd"
                       minTickGap={16}
-                      tick={{ fill: '#64748b', fontSize: 11 }}
+                      tick={{ fill: '#64748b', fontSize: 12 }}
                     />
                     <YAxis hide allowDecimals={false} domain={[0, 'auto']} />
                     <Tooltip

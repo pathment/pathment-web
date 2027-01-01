@@ -203,7 +203,7 @@ export function ReviewDrawer({
     <label className="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 cursor-pointer">
       <input type="checkbox" checked={checked.has(c)} onChange={() => toggle(c)}
         className="mt-0.5 w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
-      <span className="text-sm text-slate-700">{c}{req && <span className="ml-1.5 text-[10px] uppercase tracking-wide text-rose-500 font-semibold">required</span>}</span>
+      <span className="text-sm text-slate-700">{c}{req && <span className="ml-1.5 text-2xs uppercase tracking-wide text-rose-500 font-semibold">required</span>}</span>
     </label>
   );
 
@@ -235,9 +235,9 @@ export function ReviewDrawer({
               ) : (
                 <span className="truncate text-sm font-medium text-slate-800">{item.mentee?.name ?? 'Mentee'}</span>
               )}
-              <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-500 tabular-nums dark:bg-slate-800">v{item.version}</span>
+              <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-2xs font-medium text-slate-500 tabular-nums dark:bg-slate-800">v{item.version}</span>
               {item.isLate && (
-                <span className="inline-flex items-center gap-1 rounded-md bg-red-50 px-1.5 py-0.5 text-[11px] font-medium text-red-700 dark:bg-red-950/30 dark:text-red-400">
+                <span className="inline-flex items-center gap-1 rounded-md bg-red-50 px-1.5 py-0.5 text-2xs font-medium text-red-700 dark:bg-red-950/30 dark:text-red-400">
                   <Clock className="h-3 w-3" aria-hidden="true" />Late
                 </span>
               )}
@@ -383,7 +383,7 @@ export function ReviewDrawer({
             )}
             {optional.length > 0 && (
               <div className="mt-2 space-y-1">
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400 px-2">Nice to have</p>
+                <p className="text-2xs font-semibold uppercase tracking-wide text-slate-400 px-2">Nice to have</p>
                 {optional.map((c) => <Criterion key={c} c={c} />)}
               </div>
             )}
@@ -397,7 +397,7 @@ export function ReviewDrawer({
         <div>
           <h3 className="text-sm font-medium text-slate-700 mb-2 flex items-center gap-2">
             Quality rating
-            {isLate && <span className="text-[11px] font-normal text-red-600">defaulted to 4/5 (late)</span>}
+            {isLate && <span className="text-2xs font-normal text-red-600">defaulted to 4/5 (late)</span>}
           </h3>
           <div className="flex items-center gap-1" role="radiogroup" aria-label="Quality rating">
             {[1, 2, 3, 4, 5].map((n) => (
@@ -435,7 +435,7 @@ export function ReviewDrawer({
             <h3 className="text-sm font-medium text-slate-700 flex items-center gap-2">
               XP &amp; Coins awarded
               {isLate && latePenalty > 0 && (
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-400 text-[11px] font-medium"><Clock className="w-3 h-3" />Late −{latePenalty}</span>
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-400 text-2xs font-medium"><Clock className="w-3 h-3" />Late −{latePenalty}</span>
               )}
             </h3>
             {points !== total && (
@@ -480,7 +480,7 @@ export function ReviewDrawer({
         <div>
           <h3 className="text-sm font-medium text-slate-700 mb-2">
             Notes to the mentee
-            {isLate && <span className="ml-1.5 text-[10px] uppercase tracking-wide text-rose-500 font-semibold">reason required</span>}
+            {isLate && <span className="ml-1.5 text-2xs uppercase tracking-wide text-rose-500 font-semibold">reason required</span>}
           </h3>
           <FeedbackAssist
             key={item.submissionId}

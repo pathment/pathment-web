@@ -276,17 +276,17 @@ export function PointsEarnedNotifier() {
                 className={`pointer-events-none absolute ${bit.t} ${bit.s} ${bit.c} opacity-0 motion-safe:animate-pm-confetti`}
               />
             ))}
-            <span className="absolute -bottom-1.5 -right-2 rounded-full bg-slate-900 px-1.5 py-0.5 text-[11px] font-extrabold tabular-nums text-white shadow-sm ring-2 ring-white dark:bg-white dark:text-slate-900 dark:ring-slate-900">
+            <span className="absolute -bottom-1.5 -right-2 rounded-full bg-slate-900 px-1.5 py-0.5 text-2xs font-bold tabular-nums text-white shadow-sm ring-2 ring-white dark:bg-white dark:text-slate-900 dark:ring-slate-900">
               +{totalPoints} XP
             </span>
           </div>
 
           <div className="min-w-0 flex-1">
-            <p className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.14em] text-amber-600 dark:text-amber-300">
+            <p className="flex items-center gap-1 text-2xs font-bold uppercase tracking-[0.14em] text-amber-600 dark:text-amber-300">
               {dailyLogin ? <Flame className="h-3 w-3" aria-hidden="true" /> : null}
               {dailyLogin ? "Daily streak" : "Progress unlocked"}
             </p>
-            <p className="mt-0.5 truncate text-lg font-extrabold tracking-tight">{headline}</p>
+            <p className="mt-0.5 truncate text-lg font-bold tracking-tight">{headline}</p>
 
             {pips ? (
               <div className="mt-2 flex items-center gap-1" aria-hidden="true">
@@ -300,7 +300,7 @@ export function PointsEarnedNotifier() {
                   />
                 ))}
                 {days > PIPS && (
-                  <span className="ml-1 text-[11px] font-semibold text-amber-600 dark:text-amber-300">+{days - PIPS}</span>
+                  <span className="ml-1 text-2xs font-semibold text-amber-600 dark:text-amber-300">+{days - PIPS}</span>
                 )}
               </div>
             ) : null}
@@ -323,7 +323,7 @@ export function PointsEarnedNotifier() {
             <Link
               href={workspacePath(rewardsHref)}
               onClick={handleDismiss}
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-brand-700 transition-colors hover:bg-brand-50 dark:text-brand-300 dark:hover:bg-brand-400/10"
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-brand-700 transition-colors hover:bg-brand-50 dark:text-brand-300 dark:hover:bg-brand-400/10"
             >
               Keep going
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

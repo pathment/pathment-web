@@ -62,7 +62,7 @@ export function ContributionModal({ proposed, sessionId, onClose, onDone }: {
                 onChange={(e) => setPicked((s) => { const n = new Set(s); if (e.target.checked) n.add(p.menteeId); else n.delete(p.menteeId); return n; })}
               />
               <span className="text-sm text-slate-700 flex-1">{p.name}</span>
-              <span className="text-[11px] text-slate-400 tabular-nums">
+              <span className="text-2xs text-slate-400 tabular-nums">
                 {p.alreadyAwarded ? 'already awarded' : p.talkSeconds > 0 ? `spoke ${fmtTalk(p.talkSeconds)}` : 'no speaking time'}
               </span>
             </label>

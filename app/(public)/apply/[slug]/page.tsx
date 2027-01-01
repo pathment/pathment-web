@@ -151,7 +151,7 @@ export default function ApplyPage() {
     return (
       <div className="max-w-xl mx-auto px-4 py-20 text-center">
         <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto" />
-        <h1 className="mt-4 text-2xl font-semibold text-slate-900">Application received</h1>
+        <h1 className="text-section mt-4 text-slate-900">Application received</h1>
         <p className="mt-2 text-slate-600">
           We&apos;ve emailed you a private link to track your application
           {done.requiresAssessment ? ' and complete a short assessment' : ''}.
@@ -180,7 +180,7 @@ export default function ApplyPage() {
             {meta.label}
           </span>
           {info.cohort?.name && <p className="mt-4 text-sm font-medium text-slate-400">{info.cohort.name}</p>}
-          <h1 className="mt-1 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-section mt-1 text-slate-900">
             {info.program?.name || 'This program'}
           </h1>
           <p className="mt-3 text-base text-slate-500">{meta.copy}</p>
@@ -225,7 +225,7 @@ export default function ApplyPage() {
       <div className="mt-4 flex items-center gap-4">
         {info.program && <ProgramPicture name={info.program.name} src={info.program.pictureUrl} size="lg" />}
         <div className="min-w-0">
-          <h1 className="text-2xl font-semibold text-slate-900">Apply - {info.program?.name}</h1>
+          <h1 className="text-section text-slate-900">Apply - {info.program?.name}</h1>
           <p className="mt-1 text-slate-600">{info.cohort.name}</p>
         </div>
       </div>

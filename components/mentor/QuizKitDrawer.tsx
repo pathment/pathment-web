@@ -687,7 +687,7 @@ export function QuizKitDrawer({
                   </button>
                 ))}
               </div>
-              <p className="text-[11px] text-slate-400 mt-1">
+              <p className="text-2xs text-slate-400 mt-1">
                 Only <span className="font-medium">Published</span> kits can be assigned. Draft = still building; Archived = retired (kept for quizzes already assigned).
               </p>
             </div>
@@ -712,7 +712,7 @@ export function QuizKitDrawer({
                   })}
                 </div>
                 {hasVideo && (
-                  <p className="mt-1.5 text-[11px] text-slate-500">This quiz has video or code answers, so you review it: you score those, the rest is graded automatically.</p>
+                  <p className="mt-1.5 text-2xs text-slate-500">This quiz has video or code answers, so you review it: you score those, the rest is graded automatically.</p>
                 )}
               </div>
 
@@ -778,14 +778,14 @@ export function QuizKitDrawer({
                 {jsonError && <p className="text-xs text-red-500">{jsonError}</p>}
                 {jsonWarnings.length > 0 && (
                   <div className="rounded-lg border border-amber-200 bg-amber-50/60 px-3 py-2">
-                    <p className="text-[11px] font-medium text-amber-700 mb-1">Loaded, but check these:</p>
-                    <ul className="text-[11px] text-amber-700 space-y-0.5 list-disc list-inside">
+                    <p className="text-2xs font-medium text-amber-700 mb-1">Loaded, but check these:</p>
+                    <ul className="text-2xs text-amber-700 space-y-0.5 list-disc list-inside">
                       {jsonWarnings.map((w, i) => <li key={i}>{w}</li>)}
                     </ul>
                   </div>
                 )}
                 <button type="button" onClick={loadFromJson} disabled={!jsonText.trim()} className="w-full rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium py-2 disabled:opacity-50">Load into editor</button>
-                <p className="text-[11px] text-slate-400">Loading replaces the questions (and kit settings) above. Review, then Save.</p>
+                <p className="text-2xs text-slate-400">Loading replaces the questions (and kit settings) above. Review, then Save.</p>
               </div>
             )}
           </div>
@@ -844,7 +844,7 @@ export function QuizKitDrawer({
                         );
                       })}
                       <button type="button" onClick={() => addOption(i)} className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100"><Plus className="w-3.5 h-3.5" />Add option</button>
-                      <p className="text-[11px] text-slate-400">
+                      <p className="text-2xs text-slate-400">
                         Need 2+ options. {q.kind === 'single' ? 'Pick the one correct answer.' : 'Tick every correct answer.'}
                       </p>
                     </div>
@@ -860,7 +860,7 @@ export function QuizKitDrawer({
                           {v === 'true' ? 'True' : 'False'}
                         </label>
                       ))}
-                      <span className="text-[11px] text-slate-400">Pick the correct answer.</span>
+                      <span className="text-2xs text-slate-400">Pick the correct answer.</span>
                     </div>
                   )}
 
@@ -887,7 +887,7 @@ export function QuizKitDrawer({
                         placeholder="Starting code they see in the editor (optional)" className={`${field} font-mono text-xs`} />
                       <textarea value={q.referenceSolution} onChange={(e) => patchQuestion(i, { referenceSolution: e.target.value })} rows={3}
                         placeholder="Model solution, only you see this while scoring (optional)" className={`${field} font-mono text-xs bg-amber-50/40`} />
-                      <p className="text-[11px] text-slate-400">They write the answer in a code editor. You score it in review.</p>
+                      <p className="text-2xs text-slate-400">They write the answer in a code editor. You score it in review.</p>
                     </div>
                   )}
 
@@ -902,7 +902,7 @@ export function QuizKitDrawer({
                           </button>
                         ))}
                       </div>
-                      <p className="text-[11px] text-slate-400">
+                      <p className="text-2xs text-slate-400">
                         {q.matchMode === 'exact'
                           ? 'Exact: the answer must match one of the accepted answers (case & spacing ignored).'
                           : 'Keyword: every accepted entry must appear somewhere in the answer.'}

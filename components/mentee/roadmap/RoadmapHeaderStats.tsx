@@ -53,7 +53,7 @@ export function RoadmapHeaderStats({
           <span className="absolute text-xs font-bold text-slate-900">{percent}%</span>
         </div>
         <div className="min-w-0">
-          <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wide">Overall progress</div>
+          <div className="text-2xs font-medium text-slate-500 uppercase tracking-wide">Overall progress</div>
           <div className="text-xs font-semibold text-slate-700 mt-1 truncate">
             {completedStepsCount != null && totalSteps != null
               ? `${completedStepsCount} of ${totalSteps} steps completed`
@@ -70,7 +70,7 @@ export function RoadmapHeaderStats({
           <Rocket className="w-5 h-5 text-brand-600" />
         </div>
         <div className="min-w-0">
-          <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wide">Current stage</div>
+          <div className="text-2xs font-medium text-slate-500 uppercase tracking-wide">Current stage</div>
           <div className="text-sm font-bold text-slate-900 truncate mt-0.5" title={currentPhaseName}>
             {currentPhaseName}
           </div>
@@ -84,7 +84,7 @@ export function RoadmapHeaderStats({
           <Calendar className="w-5 h-5 text-blue-600" />
         </div>
         <div className="min-w-0">
-          <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wide">Next milestone</div>
+          <div className="text-2xs font-medium text-slate-500 uppercase tracking-wide">Next milestone</div>
           <div className="text-sm font-bold text-slate-900 truncate mt-0.5" title={nextMilestoneTitle}>
             {nextMilestoneTitle}
           </div>

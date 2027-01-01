@@ -191,12 +191,12 @@ export default function MentorTopPerformersPage() {
                 <p className="text-sm font-semibold text-foreground">
                   {n.mentee ? `${n.mentee.firstName} ${n.mentee.lastName}`.trim() : 'Mentee'}
                 </p>
-                <span className="text-[11px] font-medium text-muted-foreground capitalize">{n.status}</span>
+                <span className="text-2xs font-medium text-muted-foreground capitalize">{n.status}</span>
               </div>
               <AgreementBadge nomination={n} />
               <p className="text-xs text-muted-foreground leading-relaxed">{n.reasoning}</p>
               {n.decisionNote && (
-                <p className="text-[11px] text-foreground border-t border-border pt-2">
+                <p className="text-2xs text-foreground border-t border-border pt-2">
                   <span className="font-medium">Admin:</span> {n.decisionNote}
                 </p>
               )}
@@ -215,7 +215,7 @@ export default function MentorTopPerformersPage() {
         {candidate && (
           <div className="space-y-4 pt-1">
             <div className="rounded-2xl border border-border bg-card p-4 space-y-2">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <p className="text-2xs font-semibold uppercase tracking-wider text-muted-foreground">
                 Where the record places them
               </p>
               <p className="text-sm font-semibold text-foreground">
@@ -228,7 +228,7 @@ export default function MentorTopPerformersPage() {
               <label className="block text-sm font-medium text-foreground">
                 Why do they deserve it? <span className="text-amber-600 text-xs">Required</span>
               </label>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-2xs text-muted-foreground">
                 The numbers are already on the page. Write what they do not show.
               </p>
               <textarea
@@ -291,7 +291,7 @@ function RankRow({
           <Avatar src={row.mentee?.profilePictureUrl ?? undefined} name={name} size="sm" />
           <div className="min-w-0">
             <p className="text-sm font-semibold text-foreground truncate">{name}</p>
-            <p className="text-[11px] text-muted-foreground truncate">
+            <p className="text-2xs text-muted-foreground truncate">
               {row.rank
                 ? `Score ${row.score}${row.band ? ` · ${row.band}` : ''}`
                 : row.notRankedBecause || 'Not enough finished work to place them'}
@@ -299,7 +299,7 @@ function RankRow({
           </div>
         </div>
         {already ? (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-2xs font-medium text-emerald-700 dark:text-emerald-400">
             <Award className="w-3.5 h-3.5" /> Nominated
           </span>
         ) : (

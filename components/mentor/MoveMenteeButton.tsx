@@ -133,7 +133,7 @@ export function MoveMenteeButton({
 /** "New" for the week after release — enough to notice, not enough to nag. */
 function NewBadge() {
   return (
-    <span className="ml-0.5 inline-flex items-center rounded-full bg-brand-600 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
+    <span className="ml-0.5 inline-flex items-center rounded-full bg-brand-600 px-1.5 py-0.5 text-2xs font-semibold uppercase tracking-wide text-white">
       New
     </span>
   );

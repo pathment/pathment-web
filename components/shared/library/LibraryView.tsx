@@ -127,7 +127,7 @@ export default function LibraryView({
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4 rounded-3xl border border-border bg-card p-6">
         <div>
-          <h1 className="text-2xl font-semibold text-foreground mb-2">
+          <h1 className="text-title text-foreground mb-2">
             Library
           </h1>
           <p className="text-slate-600">
@@ -361,7 +361,7 @@ function ResourceCard({
         >
           {meta.label}
         </span>
-        <span className="inline-flex items-center gap-1 text-[11px] text-slate-400">
+        <span className="inline-flex items-center gap-1 text-2xs text-slate-400">
           {d.hasContent ? (
             <>
               <FileIcon className="w-3 h-3" /> Article
@@ -373,7 +373,7 @@ function ResourceCard({
           )}
         </span>
         {d.pinned && (
-          <span className="inline-flex items-center gap-1 text-[11px] text-brand-600">
+          <span className="inline-flex items-center gap-1 text-2xs text-brand-600">
             <Pin className="w-3 h-3" /> Pinned
           </span>
         )}

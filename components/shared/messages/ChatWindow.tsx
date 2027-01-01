@@ -251,21 +251,21 @@ export default function ChatWindow({
               />
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <h2 className="text-foreground font-semibold text-base truncate" title={recipient?.email || undefined}>
+                  <h2 className="text-foreground text-card-title truncate" title={recipient?.email || undefined}>
                     {selectedTitle}
                   </h2>
                   {recipient?.role === 'mentor' && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold bg-brand-500/15 text-brand-700 dark:text-brand-300 px-1.5 py-0.5 rounded-full border border-brand-500/30">
+                    <span className="inline-flex items-center gap-1 text-2xs font-semibold bg-brand-500/15 text-brand-700 dark:text-brand-300 px-1.5 py-0.5 rounded-full border border-brand-500/30">
                       <UserCheck className="w-3 h-3" /> Mentor
                     </span>
                   )}
                   {recipient?.role === 'mentee' && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 px-1.5 py-0.5 rounded-full border border-emerald-500/30">
+                    <span className="inline-flex items-center gap-1 text-2xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 px-1.5 py-0.5 rounded-full border border-emerald-500/30">
                       <User className="w-3 h-3" /> Mentee
                     </span>
                   )}
                   {recipient?.role === 'admin' && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 px-1.5 py-0.5 rounded-full border border-amber-500/30">
+                    <span className="inline-flex items-center gap-1 text-2xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 px-1.5 py-0.5 rounded-full border border-amber-500/30">
                       <ShieldCheck className="w-3 h-3" /> Admin
                     </span>
                   )}
@@ -328,7 +328,7 @@ export default function ChatWindow({
             <div className="w-16 h-16 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center mb-3 border border-brand-500/20 shadow-xs">
               <MessageSquare className="w-8 h-8" />
             </div>
-            <h3 className="text-base font-semibold text-foreground mb-1">
+            <h3 className="text-card-title text-foreground mb-1">
               Your Messages
             </h3>
             <p className="text-sm text-muted-foreground max-w-sm">
@@ -379,7 +379,7 @@ export default function ChatWindow({
                 <Fragment key={message.id}>
                   {showDateSeparator && (
                     <div className="flex justify-center py-3">
-                      <span className="rounded-full bg-card border border-border backdrop-blur-xs px-3 py-1 text-[11px] font-medium text-muted-foreground shadow-2xs">
+                      <span className="rounded-full bg-card border border-border backdrop-blur-xs px-3 py-1 text-2xs font-medium text-muted-foreground shadow-2xs">
                         {dayLabel(message.createdAt)}
                       </span>
                     </div>
@@ -387,7 +387,7 @@ export default function ChatWindow({
                   {index === firstUnreadIdx && (
                     <div id="unread-banner" className="flex items-center gap-4 py-4 shrink-0">
                       <div className="flex-1 h-px bg-red-500/30" />
-                      <span className="text-[10px] font-bold text-red-500 uppercase tracking-wider bg-red-500/10 px-2 py-0.5 rounded-md border border-red-500/30">
+                      <span className="text-2xs font-bold text-red-500 uppercase tracking-wider bg-red-500/10 px-2 py-0.5 rounded-md border border-red-500/30">
                         Unread Messages
                       </span>
                       <div className="flex-1 h-px bg-red-500/30" />

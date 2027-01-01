@@ -231,10 +231,10 @@ export default function PlatformUpdatesPage() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <p className="font-semibold text-slate-900 dark:text-slate-700">{e.title}</p>
-                    {e.isMajor && <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300">Major</span>}
+                    {e.isMajor && <span className="text-2xs font-semibold px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300">Major</span>}
                     {e.isDraft
-                      ? <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">Draft</span>
-                      : <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">Published</span>}
+                      ? <span className="text-2xs font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">Draft</span>
+                      : <span className="text-2xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">Published</span>}
                   </div>
                   <p className="text-sm text-slate-500 mt-0.5 line-clamp-1">{stripHtml(e.body)}</p>
                   <p className="text-xs text-slate-400 mt-1">{e.audience.join(' · ')}{e.author ? ` · ${e.author}` : ''}</p>
@@ -377,7 +377,7 @@ export default function PlatformUpdatesPage() {
         <div className="space-y-3">
           <div className="rounded-lg border border-slate-200 bg-slate-50 dark:bg-slate-800/40 p-3 text-xs text-slate-500">
             <p className="font-medium text-slate-600 mb-1">Format: an array of</p>
-            <pre className="whitespace-pre-wrap text-[11px] leading-relaxed">{`[
+            <pre className="whitespace-pre-wrap text-2xs leading-relaxed">{`[
   {
     "title": "Required",
     "body": "Required. Plain text or simple HTML.",

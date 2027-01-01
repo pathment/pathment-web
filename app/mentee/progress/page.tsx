@@ -30,7 +30,7 @@ function MetricChip({ label, value, hint }: { label: string; value: string | num
     <div className="rounded-xl border border-slate-200 bg-card px-4 py-3">
       <div className="text-xs text-slate-500">{label}</div>
       <div className="mt-1 text-lg font-semibold text-slate-900 tabular-nums">{value}</div>
-      {hint && <div className="mt-0.5 text-[11px] leading-snug text-slate-400">{hint}</div>}
+      {hint && <div className="mt-0.5 text-2xs leading-snug text-slate-400">{hint}</div>}
     </div>
   );
 }
@@ -92,7 +92,7 @@ function ShowingUp({ consistency, logs }: {
       <ol className="mt-4 flex gap-2" aria-label="The last seven days">
         {days.map((d) => (
           <li key={d.key} className="flex flex-col items-center gap-1">
-            <span aria-hidden className="text-[10px] uppercase leading-none text-slate-300">{d.label}</span>
+            <span aria-hidden className="text-2xs uppercase leading-none text-slate-300">{d.label}</span>
             <span
               title={`${d.key}: ${d.filled ? 'logged' : 'nothing logged'}`}
               className={`h-6 w-6 rounded-lg ${

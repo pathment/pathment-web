@@ -132,7 +132,7 @@ function ApiKeysSection({ meta }: { meta: IntegrationMeta | null }) {
                   {k.expiresAt && <span>Expires {when(k.expiresAt)}</span>}
                 </p>
                 <div className="mt-1.5 flex flex-wrap gap-1">
-                  {k.scopes.map((s) => <span key={s} className="rounded-full bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-slate-600 dark:bg-white/10">{s}</span>)}
+                  {k.scopes.map((s) => <span key={s} className="rounded-full bg-slate-100 px-2 py-0.5 font-mono text-2xs text-slate-600 dark:bg-white/10">{s}</span>)}
                 </div>
               </div>
               <StatusPill status={k.status} />
@@ -264,7 +264,7 @@ function ConnectionsSection({ meta, onRan }: { meta: IntegrationMeta | null; onR
               </div>
               <div className="mt-2 flex flex-wrap gap-1">
                 {Object.entries(c.mapping?.fields || {}).map(([k, r]) => (
-                  <span key={k} className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600 dark:bg-white/10">{FIELD_LABEL[k] || k} ← <span className="font-mono">{r.from || `"${r.default}"`}</span></span>
+                  <span key={k} className="rounded-full bg-slate-100 px-2 py-0.5 text-2xs text-slate-600 dark:bg-white/10">{FIELD_LABEL[k] || k} ← <span className="font-mono">{r.from || `"${r.default}"`}</span></span>
                 ))}
               </div>
               {c.pullConfig && <PullLine connection={c} />}
@@ -456,7 +456,7 @@ function ConnectionDrawer({ meta, intakes, connection, onClose, onSaved }: {
               <button key={v} type="button" onClick={() => setSource(v)}
                 className={`rounded-lg border p-2.5 text-left ${source === v ? 'border-brand-400 bg-brand-50 dark:bg-brand-500/10' : 'border-slate-200 hover:border-slate-300 dark:border-slate-700'}`}>
                 <span className="block text-sm font-medium text-slate-800">{label}</span>
-                <span className="mt-0.5 block text-[11px] text-slate-500">{hint}</span>
+                <span className="mt-0.5 block text-2xs text-slate-500">{hint}</span>
               </button>
             ))}
           </div>
@@ -519,7 +519,7 @@ function ConnectionDrawer({ meta, intakes, connection, onClose, onSaved }: {
                   <span className="mb-1 block text-xs font-medium text-slate-600">{pull.auth === 'basic' ? 'Password' : pull.auth === 'bearer' ? 'Token' : 'Header value'}</span>
                   <input type="password" value={pullSecret} onChange={(e) => { setPullSecret(e.target.value); setTested(null); }} autoComplete="new-password"
                     placeholder={secretKept ? 'Saved. Leave blank to keep it.' : ''} className={`${field} py-1.5 font-mono text-xs`} />
-                  <span className="mt-1 block text-[11px] text-slate-400">Stored encrypted, sent only to this URL&apos;s own server, never shown again.</span>
+                  <span className="mt-1 block text-2xs text-slate-400">Stored encrypted, sent only to this URL&apos;s own server, never shown again.</span>
                 </label>
               )}
             </div>
@@ -558,7 +558,7 @@ function ConnectionDrawer({ meta, intakes, connection, onClose, onSaved }: {
               <button key={v} type="button" onClick={() => setAfterSync(v)}
                 className={`rounded-lg border p-2.5 text-left ${afterSync === v ? 'border-brand-400 bg-brand-50 dark:bg-brand-500/10' : 'border-slate-200 hover:border-slate-300 dark:border-slate-700'}`}>
                 <span className="block text-sm font-medium text-slate-800">{label}</span>
-                <span className="mt-0.5 block text-[11px] text-slate-500">{hint}</span>
+                <span className="mt-0.5 block text-2xs text-slate-500">{hint}</span>
               </button>
             ))}
           </div>
@@ -577,7 +577,7 @@ function ConnectionDrawer({ meta, intakes, connection, onClose, onSaved }: {
         </div>
 
         <div className={`${card} overflow-hidden`}>
-          <div className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)_minmax(0,10rem)] gap-2 border-b border-slate-100 bg-slate-50 px-3 py-2 text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:border-slate-800 dark:bg-white/5">
+          <div className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)_minmax(0,10rem)] gap-2 border-b border-slate-100 bg-slate-50 px-3 py-2 text-2xs font-medium uppercase tracking-wide text-slate-500 dark:border-slate-800 dark:bg-white/5">
             <span>Pathment field</span><span>Their field (path)</span><span>Tidy it</span>
           </div>
           {fields.map((k) => {
@@ -591,7 +591,7 @@ function ConnectionDrawer({ meta, intakes, connection, onClose, onSaved }: {
                     {(meta?.transforms || Object.keys(TRANSFORM_LABEL)).map((t) => <option key={t} value={t}>{TRANSFORM_LABEL[t] || t}</option>)}
                   </select>
                 </div>
-                {FIELD_HINT[k] && <p className="mt-1 text-[11px] text-slate-400">{FIELD_HINT[k]}</p>}
+                {FIELD_HINT[k] && <p className="mt-1 text-2xs text-slate-400">{FIELD_HINT[k]}</p>}
                 {k === 'level' && (
                   <div className="mt-2 grid gap-2 sm:grid-cols-2">
                     <textarea rows={2} value={Object.entries(r.map || {}).map(([a, b]) => `${a} = ${b}`).join('\n')} spellCheck={false}
@@ -707,7 +707,7 @@ function HistorySection() {
             <button key={r.id} onClick={() => setOpen(r)} className="flex w-full flex-wrap items-center gap-3 px-4 py-3 text-left hover:bg-slate-50 dark:hover:bg-white/5">
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium text-slate-900">
-                  {r.intakeName || 'Intake'}{r.dryRun && <span className="ml-2 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-normal text-slate-600 dark:bg-white/10">Dry run</span>}
+                  {r.intakeName || 'Intake'}{r.dryRun && <span className="ml-2 rounded-full bg-slate-100 px-2 py-0.5 text-2xs font-normal text-slate-600 dark:bg-white/10">Dry run</span>}
                 </p>
                 <p className="mt-0.5 text-xs text-slate-500">
                   {when(r.createdAt)} · {r.source === 'pull' ? 'Pulled' : r.source === 'app' ? 'From the app' : r.apiKey ? `API key “${r.apiKey.name}”` : 'API'}{r.connectionName ? ` · ${r.connectionName}` : ''}
@@ -772,7 +772,7 @@ function StatusPill({ status }: { status: string }) {
   const label: Record<string, string> = {
     enabled: 'On', disabled: 'Off', pending: 'Waiting', retrying: 'Retrying', succeeded: 'Done', partial: 'Done with errors', running: 'Running', queued: 'Queued', failed: 'Failed', active: 'Active', revoked: 'Revoked', expired: 'Expired' };
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${map[status] || 'bg-slate-100 text-slate-600'}`}>
+    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-2xs font-medium ${map[status] || 'bg-slate-100 text-slate-600'}`}>
       {status === 'running' && <Loader2 className="h-3 w-3 animate-spin" />}{label[status] || status}
     </span>
   );
@@ -930,7 +930,7 @@ function WebhookDrawer({ meta, endpoint, onClose, onSaved }: {
           <div className="mt-2 space-y-3">
             {groups.map(([group, items]) => (
               <div key={group}>
-                <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400">{group}</p>
+                <p className="mb-1 text-2xs font-semibold uppercase tracking-wide text-slate-400">{group}</p>
                 <div className="space-y-1">
                   {items.map((e) => (
                     <label key={e.key} className="flex cursor-pointer items-start gap-2.5 rounded-lg px-2 py-1.5 hover:bg-slate-50 dark:hover:bg-white/5">
@@ -1044,7 +1044,7 @@ function DeliveriesDrawer({ endpoint, onClose, onSecret }: { endpoint: WebhookEn
                 </div>
                 {expanded === d.id && (
                   <div className="mt-2 space-y-2">
-                    <pre className="max-h-64 overflow-auto rounded-lg bg-slate-50 p-2 font-mono text-[11px] text-slate-700 dark:bg-slate-900 dark:text-slate-200">{JSON.stringify(d.payload, null, 2)}</pre>
+                    <pre className="max-h-64 overflow-auto rounded-lg bg-slate-50 p-2 font-mono text-2xs text-slate-700 dark:bg-slate-900 dark:text-slate-200">{JSON.stringify(d.payload, null, 2)}</pre>
                     {d.lastResponseBody && <p className="text-xs text-slate-500">Your server answered: <code className="font-mono">{d.lastResponseBody.slice(0, 300)}</code></p>}
                   </div>
                 )}

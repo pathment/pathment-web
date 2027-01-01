@@ -93,9 +93,9 @@ export function IntakeFormBuilder({
                 className="flex-1 border border-slate-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-card"
               />
               {mapped ? (
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-brand-700 bg-brand-50 dark:bg-brand-500/15 rounded-full px-2 py-1 shrink-0"><UserCheck className="w-3 h-3" /> profile</span>
+                <span className="inline-flex items-center gap-1 text-2xs font-medium text-brand-700 bg-brand-50 dark:bg-brand-500/15 rounded-full px-2 py-1 shrink-0"><UserCheck className="w-3 h-3" /> profile</span>
               ) : (
-                <span className="text-[11px] text-slate-400 shrink-0 capitalize">{f.type.replace('_', '/')}</span>
+                <span className="text-2xs text-slate-400 shrink-0 capitalize">{f.type.replace('_', '/')}</span>
               )}
               <label className="inline-flex items-center gap-1 text-xs text-slate-500 shrink-0">
                 <input type="checkbox" checked={!!f.required} onChange={(e) => patch(idx, { required: e.target.checked })} className="accent-brand-600" /> req
@@ -105,10 +105,10 @@ export function IntakeFormBuilder({
 
             {HAS_OPTIONS.includes(f.type) && (
               <div className="mt-2 ml-7 space-y-1.5">
-                <p className="text-[11px] text-slate-400">Options</p>
+                <p className="text-2xs text-slate-400">Options</p>
                 {(f.options && f.options.length ? f.options : ['']).map((opt, oi) => (
                   <div key={oi} className="flex items-center gap-2">
-                    <span className="w-4 text-center text-[11px] text-slate-300">{oi + 1}</span>
+                    <span className="w-4 text-center text-2xs text-slate-300">{oi + 1}</span>
                     <input
                       value={opt}
                       onChange={(e) => { const next = [...(f.options || [''])]; next[oi] = e.target.value; patch(idx, { options: next }); }}

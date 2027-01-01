@@ -123,7 +123,7 @@ export function BlockOverlay({ icon, title, children, action, footnote, tone = '
         <div className="px-7 pb-7 pt-8 text-center sm:px-9">
           <div className={`mx-auto mb-5 grid h-16 w-16 place-items-center rounded-2xl ring-8 ${t.badge}`}>{icon}</div>
           <h2 className="text-2xl font-semibold text-slate-900">{title}</h2>
-          <div className="mt-3 text-[15px] leading-relaxed text-slate-600">{children}</div>
+          <div className="mt-3 text-base leading-relaxed text-slate-600">{children}</div>
           {action && <div className="mt-7">{action}</div>}
           {footnote}
         </div>

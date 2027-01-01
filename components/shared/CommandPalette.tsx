@@ -137,7 +137,7 @@ export function CommandPalette({ role }: { role: UserRole }) {
             placeholder="Search pages…"
             className="flex-1 py-4 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
           />
-          <kbd className="hidden sm:inline-block text-[11px] text-slate-400 border border-slate-200 rounded px-1.5 py-0.5">Esc</kbd>
+          <kbd className="hidden sm:inline-block text-2xs text-slate-400 border border-slate-200 rounded px-1.5 py-0.5">Esc</kbd>
         </div>
 
         {/* Results */}
@@ -169,7 +169,7 @@ export function CommandPalette({ role }: { role: UserRole }) {
         </div>
 
         {/* Footer hint */}
-        <div className="flex items-center gap-4 px-4 py-2.5 border-t border-slate-100 text-[11px] text-slate-400">
+        <div className="flex items-center gap-4 px-4 py-2.5 border-t border-slate-100 text-2xs text-slate-400">
           <span className="inline-flex items-center gap-1"><kbd className="border border-slate-200 rounded px-1">↑</kbd><kbd className="border border-slate-200 rounded px-1">↓</kbd> navigate</span>
           <span className="inline-flex items-center gap-1"><kbd className="border border-slate-200 rounded px-1">↵</kbd> open</span>
           <span className="ml-auto inline-flex items-center gap-1"><kbd className="border border-slate-200 rounded px-1">⌘</kbd><kbd className="border border-slate-200 rounded px-1">K</kbd></span>

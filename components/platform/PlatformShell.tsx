@@ -111,7 +111,7 @@ function SidebarNav({ me, onNavigate }: { me: PlatformMe; onNavigate?: () => voi
         return (
           <div key={section.heading || 'root'}>
             {section.heading ? (
-              <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">{section.heading}</p>
+              <p className="px-3 pb-1 text-2xs font-semibold uppercase tracking-wider text-slate-400">{section.heading}</p>
             ) : null}
             <div className="space-y-0.5">
               {items.map((item) => {
@@ -176,18 +176,18 @@ export function PlatformShell({ children }: { children: ReactNode }) {
         </span>
         <div>
           <p className="text-sm font-semibold leading-tight">Pathment</p>
-          <p className="text-[11px] leading-tight text-muted-foreground">Platform console</p>
+          <p className="text-2xs leading-tight text-muted-foreground">Platform console</p>
         </div>
       </div>
       <SidebarNav me={me} onNavigate={() => setMobileOpen(false)} />
       <div className="border-t border-slate-100 px-5 py-4 dark:border-slate-800">
         <p className="truncate text-xs font-medium">{me.user.firstName} {me.user.lastName}</p>
-        <p className="truncate text-[11px] text-muted-foreground">{me.user.email}</p>
+        <p className="truncate text-2xs text-muted-foreground">{me.user.email}</p>
         <div className="mt-2.5 flex items-center justify-between gap-2">
-          <span className={cn('inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 ring-inset capitalize', ROLE_TONES[me.role || 'readonly'])}>
+          <span className={cn('inline-flex items-center rounded-full px-2 py-0.5 text-2xs font-medium ring-1 ring-inset capitalize', ROLE_TONES[me.role || 'readonly'])}>
             {me.role}{me.via === 'env' ? ' · env' : ''}
           </span>
-          <Link href="/" className="inline-flex items-center gap-1 text-[11px] text-slate-500 hover:text-slate-900 dark:hover:text-slate-200">
+          <Link href="/" className="inline-flex items-center gap-1 text-2xs text-slate-500 hover:text-slate-900 dark:hover:text-slate-200">
             <ArrowLeftFromLine className="h-3 w-3" aria-hidden /> Exit
           </Link>
         </div>

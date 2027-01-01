@@ -395,7 +395,7 @@ export function AdminMenteeProfile({ menteeId, variant = 'page' }: { menteeId?: 
                     {task.points > 0 && (
                       <span className="text-xs text-amber-600 font-medium shrink-0">+{task.points} pts</span>
                     )}
-                    <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium shrink-0 ${TASK_STATUS_CLS[task.status] ?? TASK_STATUS_CLS.assigned}`}>
+                    <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-2xs font-medium shrink-0 ${TASK_STATUS_CLS[task.status] ?? TASK_STATUS_CLS.assigned}`}>
                       {formatStatus(task.status)}
                     </span>
                   </div>

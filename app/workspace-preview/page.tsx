@@ -46,7 +46,7 @@ export default function WorkspacePreviewPage() {
   const button = 'rounded-lg border border-border px-4 py-2 text-sm hover:bg-muted disabled:opacity-50';
   return <main className="mx-auto max-w-5xl space-y-7 px-6 py-10">
     <header className="flex flex-wrap items-center justify-between gap-4">
-      <div><p className="text-sm font-medium text-brand-600">Pathment · Staging</p><h1 className="text-2xl font-bold">{current?.name || 'Workspace preview'}</h1></div>
+      <div><p className="text-sm font-medium text-brand-600">Pathment · Staging</p><h1 className="text-title">{current?.name || 'Workspace preview'}</h1></div>
       {user && <button className={button} onClick={() => void logout()}>Sign out</button>}
     </header>
     <div className="rounded-xl border border-border bg-muted p-4 text-sm">Restricted demo: explore workspace URLs, membership, switching and plans. Teaching, messages, certificates and background jobs are not enabled in these two demo workspaces while isolation work continues.</div>

@@ -47,7 +47,7 @@ export function TopClansList({ rows }: { rows: GroupRow[] }) {
                 <div className="mt-1">
                   <ProgressBar value={g.attendanceRate} color={rateBarClass(g.attendanceRate)} />
                 </div>
-                <div className="text-[11px] text-slate-400">{g.sessions} {g.sessions === 1 ? 'session' : 'sessions'} · {fmtMin(g.talkSeconds)} talk</div>
+                <div className="text-2xs text-slate-400">{g.sessions} {g.sessions === 1 ? 'session' : 'sessions'} · {fmtMin(g.talkSeconds)} talk</div>
               </div>
             </li>
           ))}

@@ -57,12 +57,12 @@ export function FeedbackForm({ groupId, menteeId, menteeName, initial, onSaved, 
     setDirty(true);
   };
   const allAt = (value: number) => DISCUSSION_CRITERIA.every(({ key }) => scores[key] === value);
-  const presetCls = 'rounded-md border border-border px-2 py-0.5 text-[11px] font-medium text-slate-600 hover:border-brand-300 hover:text-brand-700 disabled:cursor-default disabled:opacity-50 dark:text-slate-300';
+  const presetCls = 'rounded-md border border-border px-2 py-0.5 text-2xs font-medium text-slate-600 hover:border-brand-300 hover:text-brand-700 disabled:cursor-default disabled:opacity-50 dark:text-slate-300';
 
   return (
     <div className={compact ? 'space-y-3' : 'space-y-4'}>
       <div className="flex items-center justify-end gap-1.5">
-        <span className="mr-0.5 text-[11px] text-muted-foreground">Set all to</span>
+        <span className="mr-0.5 text-2xs text-muted-foreground">Set all to</span>
         <button type="button" onClick={() => setAll(0)} disabled={allAt(0)} className={presetCls} aria-label="Set every criterion to 0%">0%</button>
         <button type="button" onClick={() => setAll(100)} disabled={allAt(100)} className={presetCls} aria-label="Set every criterion to 100%">100%</button>
       </div>
@@ -78,7 +78,7 @@ export function FeedbackForm({ groupId, menteeId, menteeName, initial, onSaved, 
                 {scores[key]}%
               </span>
             </div>
-            {!compact && <p className="-mt-1 mb-2 text-[11px] text-muted-foreground">{hint}</p>}
+            {!compact && <p className="-mt-1 mb-2 text-2xs text-muted-foreground">{hint}</p>}
             {/* The shared slider, slimmed for a list of five: thinner track, brand colour. */}
             <Slider
               value={[scores[key]]}
@@ -108,7 +108,7 @@ export function FeedbackForm({ groupId, menteeId, menteeName, initial, onSaved, 
         />
       </div>
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] text-muted-foreground">
+        <span className="text-2xs text-muted-foreground">
           {dirty ? 'Unsaved changes' : savedAt ? 'Saved' : 'Not rated yet'}
         </span>
         <button

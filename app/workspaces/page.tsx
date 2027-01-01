@@ -39,7 +39,7 @@ export default function WorkspacesPage() {
       </div>
       <div className="mt-10">
         {hasSession && user?.email && <p className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/80 px-3 py-1 text-xs font-semibold text-brand-700"><ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />Signed in as {user.email}</p>}
-        <h1 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">Your workspaces</h1>
+        <h1 className="text-section mt-4 text-slate-950">Your workspaces</h1>
         <p className="mt-3 leading-7 text-slate-600">Switch organizations without signing in again. Your people, programs, and roles stay separate.</p>
       </div>
       {!hasSession ? <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><p className="text-sm text-slate-600">Your session has ended. Sign in to see the organizations connected to your account.</p><Link href="/login" className="mt-4 inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white"><LogIn className="h-4 w-4" aria-hidden="true" />Sign in</Link></div> : <>

@@ -33,7 +33,7 @@ function EntryRow({ entry }: { entry: ChangelogEntry }) {
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${chip}`}>{label}</span>
+            <span className={`text-2xs font-semibold px-2 py-0.5 rounded-full ${chip}`}>{label}</span>
             <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{entry.title}</p>
             {entry.unread && <span className="w-2 h-2 rounded-full bg-brand-600 shrink-0" />}
           </div>

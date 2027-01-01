@@ -76,7 +76,7 @@ function Timeline({ status, hasAssessment }: { status: string; hasAssessment: bo
               <span className={`grid place-items-center w-7 h-7 rounded-full text-xs font-semibold ${done ? 'bg-emerald-500 text-white' : current ? 'bg-brand-600 text-white ring-4 ring-brand-100 dark:ring-brand-500/20' : 'bg-slate-100 text-slate-400'}`}>
                 {done ? <Check className="w-3.5 h-3.5" /> : i + 1}
               </span>
-              <span className={`mt-1.5 text-[11px] ${current ? 'font-semibold text-brand-700' : done ? 'text-slate-600' : 'text-slate-400'}`}>{label}</span>
+              <span className={`mt-1.5 text-2xs ${current ? 'font-semibold text-brand-700' : done ? 'text-slate-600' : 'text-slate-400'}`}>{label}</span>
             </div>
             {i < steps.length - 1 && <div className={`flex-1 h-0.5 mx-1 mb-5 ${i < reached ? 'bg-emerald-500' : 'bg-slate-200'}`} />}
           </li>
@@ -258,7 +258,7 @@ export default function ApplicationStatusPage() {
           {program && <ProgramPicture name={program.name} src={program.pictureUrl} size="md" />}
           <div className="min-w-0 flex-1">
             <p className="text-xs font-semibold uppercase tracking-wider text-brand-600">{program?.name}{data.cohort ? ` · ${data.cohort.name}` : ''}</p>
-            <h1 className="mt-1 text-2xl font-semibold text-slate-900">{firstName ? `Hi ${firstName}, here’s your application` : 'Your application'}</h1>
+            <h1 className="text-section mt-1 text-slate-900">{firstName ? `Hi ${firstName}, here’s your application` : 'Your application'}</h1>
             <p className="mt-1 text-xs text-slate-500">Applied {fmt(application.createdAt)}</p>
           </div>
           <span className={`shrink-0 text-sm font-medium rounded-full px-3 py-1 ${meta.cls}`}>{meta.label}</span>
@@ -307,7 +307,7 @@ export default function ApplicationStatusPage() {
               { done: false, title: 'Review and decision', body: 'After you submit the assessment, the team reviews it and tells you the result by email.' },
             ].map((s, i) => (
               <li key={s.title} className="flex gap-3">
-                <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-[11px] font-semibold ${s.done ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-500'}`}>
+                <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-2xs font-semibold ${s.done ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-500'}`}>
                   {s.done ? <Check className="h-3.5 w-3.5" /> : i + 1}
                 </span>
                 <div className="min-w-0 text-sm">

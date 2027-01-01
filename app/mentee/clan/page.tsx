@@ -195,19 +195,19 @@ export default function MenteeClanPage() {
                 <ClanAvatar name={clan.name} src={clan.avatarUrl} size="lg" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h2 className="text-base font-semibold text-slate-900">{clan.name}</h2>
+                    <h2 className="text-card-title text-slate-900">{clan.name}</h2>
                     {clan.paused && (
-                      <span className="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-medium text-amber-800">
+                      <span className="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-2xs font-medium text-amber-800">
                         Paused here
                       </span>
                     )}
                     {clan.standing && (
-                      <span className="inline-flex items-center rounded-full bg-violet-100 px-2 py-0.5 text-[11px] font-medium text-violet-700">
+                      <span className="inline-flex items-center rounded-full bg-violet-100 px-2 py-0.5 text-2xs font-medium text-violet-700">
                         Standing clan
                       </span>
                     )}
                     {clan.closed && !clan.standing && (
-                      <span className="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
+                      <span className="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-2xs font-medium text-slate-600">
                         Program closed
                       </span>
                     )}
@@ -360,7 +360,7 @@ export default function MenteeClanPage() {
                   <span className={`mt-1.5 w-2 h-2 rounded-full shrink-0 ${s.dot}`} aria-hidden />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${s.chip}`}>
+                      <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-2xs font-medium ${s.chip}`}>
                         {r.status === 'approved' ? <Check className="w-3 h-3 mr-1" /> : null}
                         {s.label}
                       </span>
@@ -468,7 +468,7 @@ export default function MenteeClanPage() {
               placeholder="A sentence or two is plenty. What is not working, and what would help?"
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
-            <p className="text-[11px] text-slate-400 mt-1">
+            <p className="text-2xs text-slate-400 mt-1">
               Your admin reads this to decide, so the detail helps. {note.trim().length}/2000
             </p>
           </div>
@@ -516,7 +516,7 @@ export default function MenteeClanPage() {
                   onChange={(c) => setPreferred(c.id)}
                 />
               </div>
-              <p className="text-[11px] text-slate-400 mt-1.5 flex items-start gap-1">
+              <p className="text-2xs text-slate-400 mt-1.5 flex items-start gap-1">
                 <Clock className="w-3 h-3 mt-0.5 shrink-0" />
                 A preference, not a booking. Your admin may place you in a different clan and will
                 say why.

@@ -40,7 +40,7 @@ export function RoundSignUpBanner({ summary, onOpen }: {
       </span>
       <div className="min-w-0 flex-1">
         <p className={`text-sm font-semibold ${tone.title}`}>{title}</p>
-        <p className="mt-0.5 text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">{bannerDetail(summary)}</p>
+        <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">{bannerDetail(summary)}</p>
       </div>
       <button
         type="button"

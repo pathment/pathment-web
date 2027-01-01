@@ -89,7 +89,7 @@ export function AssessmentJsonPanel({ current, onLoad, onClose }: {
         className="w-full rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium py-2 disabled:opacity-50">
         Load into editor
       </button>
-      <p className="text-[11px] text-slate-400">Loading replaces the title, settings and questions in this editor. The status stays as it is. Nothing is saved until you press Save.</p>
+      <p className="text-2xs text-slate-400">Loading replaces the title, settings and questions in this editor. The status stays as it is. Nothing is saved until you press Save.</p>
     </div>
   );
 }

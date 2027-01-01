@@ -45,7 +45,7 @@ export default function ClanJoinPage() {
         <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-slate-100">
           <Lock className="h-8 w-8 text-slate-500" strokeWidth={1.75} />
         </div>
-        <h1 className="mt-5 text-2xl font-semibold text-slate-900">Joining unavailable</h1>
+        <h1 className="text-section mt-5 text-slate-900">Joining unavailable</h1>
         <p className="mt-2 text-sm text-slate-500">
           This clan joining link is invalid or no longer available.
         </p>
@@ -79,7 +79,7 @@ export default function ClanJoinPage() {
           {info.program?.name ? <ProgramPicture name={info.program.name} src={info.program.pictureUrl} size="md" /> : null}
           <div className="min-w-0">
             <p className="text-xs font-medium uppercase tracking-wide text-slate-400">Join a clan</p>
-            <h1 className="text-2xl font-semibold text-slate-900 mt-1">{info.clan.name}</h1>
+            <h1 className="text-section text-slate-900 mt-1">{info.clan.name}</h1>
             {info.program?.name ? (
               <p className="text-sm text-slate-500 mt-1">{info.program.name}</p>
             ) : null}
@@ -243,7 +243,7 @@ function ClosedState({
       </div>
 
       <div>
-        <p className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${
+        <p className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-2xs font-semibold uppercase tracking-wide ${
           upcoming ? 'bg-brand-50 text-brand-700' : 'bg-slate-100 text-slate-600'
         }`}>
           {upcoming ? 'Opening soon' : expired ? 'Closed' : 'Unavailable'}

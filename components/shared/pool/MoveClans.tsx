@@ -342,7 +342,7 @@ export function MoveClans() {
                     clan={c}
                     selected={on}
                     note={c.frozen ? 'Finished programme: copied from, left as it is' : null}
-                    badges={on ? <span className="inline-flex items-center gap-1 rounded-full bg-brand-600 px-2 py-0.5 text-[11px] font-medium text-white"><Check className="h-3 w-3" aria-hidden />Moving</span> : null}
+                    badges={on ? <span className="inline-flex items-center gap-1 rounded-full bg-brand-600 px-2 py-0.5 text-2xs font-medium text-white"><Check className="h-3 w-3" aria-hidden />Moving</span> : null}
                   />
                 </button>
               );
@@ -500,7 +500,7 @@ export function MoveClans() {
                           clan={c}
                           selected={on}
                           planned={on ? n : 0}
-                          badges={on ? <span className="inline-flex items-center gap-1 rounded-full bg-brand-600 px-2 py-0.5 text-[11px] font-medium text-white"><Check className="h-3 w-3" aria-hidden />{n} going here</span> : null}
+                          badges={on ? <span className="inline-flex items-center gap-1 rounded-full bg-brand-600 px-2 py-0.5 text-2xs font-medium text-white"><Check className="h-3 w-3" aria-hidden />{n} going here</span> : null}
                         />
                       </button>
                     );
@@ -624,7 +624,7 @@ export function MoveClans() {
               ['Choose where they go', false],
             ].map(([label, done], i) => (
               <li key={label as string} className="flex items-center gap-2.5">
-                <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${done ? 'bg-brand-600 text-white' : 'bg-muted text-muted-foreground'}`}>
+                <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-2xs font-semibold ${done ? 'bg-brand-600 text-white' : 'bg-muted text-muted-foreground'}`}>
                   {done ? <Check className="h-3.5 w-3.5" aria-hidden /> : i + 1}
                 </span>
                 <span className={done ? 'text-foreground' : 'text-muted-foreground'}>{label}</span>
@@ -637,7 +637,7 @@ export function MoveClans() {
         ) : (
           <>
             <div className="mt-4 space-y-1.5">
-              <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">From</p>
+              <p className="text-2xs font-medium uppercase tracking-wide text-muted-foreground">From</p>
               <div className="flex flex-wrap gap-1.5">
                 {preview.sources.map((src) => (
                   <span key={src.id} className="max-w-full truncate rounded-lg bg-muted px-2 py-1 text-xs font-medium text-foreground">{src.name}</span>
@@ -646,7 +646,7 @@ export function MoveClans() {
             </div>
             <div className="my-2 flex justify-center"><ArrowDown className="h-4 w-4 text-brand-600" aria-hidden /></div>
             <div className="space-y-1.5">
-              <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Into</p>
+              <p className="text-2xs font-medium uppercase tracking-wide text-muted-foreground">Into</p>
               {several ? (
                 groups.length ? (
                   <ul className="space-y-1.5">
@@ -660,7 +660,7 @@ export function MoveClans() {
                             <span className="truncate text-sm font-medium text-foreground">{clanName(id)}</span>
                             <span className="shrink-0 rounded-full bg-brand-50 px-2 py-0.5 text-xs font-semibold tabular-nums text-brand-700 dark:bg-brand-500/15 dark:text-brand-300">{ms.length}</span>
                           </div>
-                          <p className="mt-0.5 text-[11px] text-muted-foreground">
+                          <p className="mt-0.5 text-2xs text-muted-foreground">
                             Girls {girls} · Boys {boys}{ms.length - girls - boys ? ` · ${ms.length - girls - boys} not stated` : ''}
                             {extra ? <span className="font-medium text-amber-700 dark:text-amber-300"> · {extra} over its room</span> : null}
                           </p>
@@ -682,7 +682,7 @@ export function MoveClans() {
                 ['Unfinished', openTasks],
               ].map(([label, value]) => (
                 <div key={label as string} className="rounded-xl bg-muted/50 px-3 py-2">
-                  <dt className="text-[11px] text-muted-foreground">{label}</dt>
+                  <dt className="text-2xs text-muted-foreground">{label}</dt>
                   <dd className="text-base font-semibold tabular-nums text-foreground">{value}</dd>
                 </div>
               ))}
@@ -777,9 +777,9 @@ function WhoMoves({ mentees, leftBehind, setLeftBehind, group }: {
                         person={{ id: m.id, name: m.name, email: m.email, avatarUrl: m.avatarUrl }}
                         secondary={`${m.done} done · ${m.open} open`}
                         meta={m.paused
-                          ? <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">Paused</span>
+                          ? <span className="rounded-full bg-amber-50 px-2 py-0.5 text-2xs font-medium text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">Paused</span>
                           : m.clanIds.length > 1
-                            ? <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">In {m.clanIds.length} of these</span>
+                            ? <span className="rounded-full bg-muted px-2 py-0.5 text-2xs text-muted-foreground">In {m.clanIds.length} of these</span>
                             : null}
                         className="flex-1"
                       />
@@ -916,7 +916,7 @@ function MoveHistory({ moves, onOpen }: { moves: ClanMove[]; onOpen: (id: string
                 {m.totals ? `${plural(m.totals.moved, 'mentee')}` : `${m.progress?.done ?? 0}/${m.progress?.total ?? 0}`}
                 {m.startedBy ? ` · ${m.startedBy.name}` : ''} · {new Date(m.createdAt).toLocaleDateString()}
               </span>
-              <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium capitalize ${tone[m.status]}`}>{m.status}</span>
+              <span className={`rounded-full px-2 py-0.5 text-2xs font-medium capitalize ${tone[m.status]}`}>{m.status}</span>
             </button>
           </li>
         ))}

@@ -125,8 +125,8 @@ export function SessionsPanel({ sessions, onOpen }: SessionsPanelProps) {
               onClick={(state) => { const id = (state?.activePayload?.[0]?.payload as ChartDatum | undefined)?.id; if (id) onOpen(id); }}
             >
               <CartesianGrid vertical={false} />
-              <XAxis dataKey="id" tickLine={false} axisLine={false} minTickGap={16} tick={{ fontSize: 11 }} tickFormatter={(id: string) => fmtShortDate(dateById.get(id) || '')} />
-              <YAxis tickLine={false} axisLine={false} domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tick={{ fontSize: 11 }} tickFormatter={(v: number) => `${v}%`} />
+              <XAxis dataKey="id" tickLine={false} axisLine={false} minTickGap={16} tick={{ fontSize: 12 }} tickFormatter={(id: string) => fmtShortDate(dateById.get(id) || '')} />
+              <YAxis tickLine={false} axisLine={false} domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tick={{ fontSize: 12 }} tickFormatter={(v: number) => `${v}%`} />
               <ChartTooltip
                 cursor={{ fill: 'rgba(15, 23, 42, 0.07)' }}
                 content={({ active, payload }) => {
@@ -180,8 +180,8 @@ export function SessionsPanel({ sessions, onOpen }: SessionsPanelProps) {
                       <td className="px-5 py-2.5 whitespace-nowrap">
                         <div className="flex items-center gap-1.5">
                           <span className="font-medium text-slate-800">{fmtDate(s.sessionDate)}</span>
-                          {s.status === 'in_progress' && <span className="text-[10px] text-amber-700 bg-amber-50 rounded px-1 py-0.5">in progress</span>}
-                          {s.recurring && <span className="text-[10px] text-brand-600 bg-brand-50 rounded px-1 py-0.5">recurring</span>}
+                          {s.status === 'in_progress' && <span className="text-2xs text-amber-700 bg-amber-50 rounded px-1 py-0.5">in progress</span>}
+                          {s.recurring && <span className="text-2xs text-brand-600 bg-brand-50 rounded px-1 py-0.5">recurring</span>}
                         </div>
                         {s.title && <div className="text-xs text-slate-400 truncate max-w-[220px]">{s.title}</div>}
                       </td>

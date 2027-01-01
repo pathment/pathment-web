@@ -20,14 +20,14 @@ interface ProgramOpt { id: string; name: string }
 function StepLine({ step, n }: { step: OrgRoadmapStep; n: number }) {
   return (
     <div className="flex items-center gap-2 py-1.5">
-      <span className="w-5 h-5 rounded-full bg-slate-100 text-slate-500 text-[11px] font-semibold flex items-center justify-center shrink-0">{n}</span>
+      <span className="w-5 h-5 rounded-full bg-slate-100 text-slate-500 text-2xs font-semibold flex items-center justify-center shrink-0">{n}</span>
       <span className="text-sm text-slate-700 truncate flex-1">{step.title}</span>
-      <span className="text-[11px] text-slate-500 shrink-0">{TYPE_LABEL[step.type] || step.type}</span>
-      {step.effort && <span className="text-[11px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 uppercase shrink-0">{step.effort}</span>}
-      {step.dueOffsetDays != null && <span className="text-[11px] text-slate-400 shrink-0">+{step.dueOffsetDays}d</span>}
+      <span className="text-2xs text-slate-500 shrink-0">{TYPE_LABEL[step.type] || step.type}</span>
+      {step.effort && <span className="text-2xs px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 uppercase shrink-0">{step.effort}</span>}
+      {step.dueOffsetDays != null && <span className="text-2xs text-slate-400 shrink-0">+{step.dueOffsetDays}d</span>}
       {step.type === 'open_source' && Array.isArray(step.openSourceOrgs) && step.openSourceOrgs.map((org) => (
         <a key={org.id} href={org.url} target="_blank" rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-[11px] px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200 shrink-0 hover:text-teal-900 truncate max-w-[130px]"
+          className="inline-flex items-center gap-1 text-2xs px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200 shrink-0 hover:text-teal-900 truncate max-w-[130px]"
           title={org.name}>
           <OpenSourceOrgAvatar name={org.name} url={org.url} className="w-3.5 h-3.5 rounded-full object-cover shrink-0 border border-teal-300" />
           <span className="truncate">{org.name}</span>
@@ -35,7 +35,7 @@ function StepLine({ step, n }: { step: OrgRoadmapStep; n: number }) {
       ))}
       {step.type === 'talk' && Array.isArray((step as any).talks) && (step as any).talks.map((talk: any) => (
         <a key={talk.id} href={talk.url} target="_blank" rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-[11px] px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200 shrink-0 hover:text-purple-900 truncate max-w-[130px]"
+          className="inline-flex items-center gap-1 text-2xs px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200 shrink-0 hover:text-purple-900 truncate max-w-[130px]"
           title={talk.title}>
           <span className="truncate">{talk.title}</span>
         </a>

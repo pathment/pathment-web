@@ -98,7 +98,7 @@ export function RoundTeam({ data, onChange, canManage }: {
           {round.mentors.map((m) => (
             <li key={m.id} className="flex items-center gap-3 px-4 py-3">
               <Person person={m} size="sm" className="flex-1" />
-              <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-slate-600">
+              <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-2xs font-medium text-slate-600">
                 {ROLE_LABEL[m.role] || m.role}
               </span>
               {canManage && (

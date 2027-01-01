@@ -190,7 +190,7 @@ export function MenteeTargetSelector({
                   <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
                     {selectedMentee.name}
                   </p>
-                  <p className="text-[11px] text-brand-700 dark:text-brand-300">
+                  <p className="text-2xs text-brand-700 dark:text-brand-300">
                     Editing individual schedule slots
                   </p>
                 </div>

@@ -352,7 +352,7 @@ function ClanDrawer({ clanId, mentors, mentees, onClose, onChanged }: {
                       <option value="inactive">Inactive</option>
                       <option value="archived">Archived</option>
                     </select>
-                    <p className="text-[11px] text-slate-400 mt-1">{CLAN_STATUS_HINT[details.status]}</p>
+                    <p className="text-2xs text-slate-400 mt-1">{CLAN_STATUS_HINT[details.status]}</p>
                   </div>
                 </div>
                 <div>
@@ -466,10 +466,10 @@ function ClanDrawer({ clanId, mentors, mentees, onClose, onChanged }: {
                                 <span className="block text-slate-900">
                                   {p.firstName} {p.lastName}
                                   {role === 'mentee' && p.role === 'mentor' && (
-                                    <span className="ml-2 align-middle rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-700">Mentor</span>
+                                    <span className="ml-2 align-middle rounded-full bg-amber-100 px-1.5 py-0.5 text-2xs font-medium text-amber-700">Mentor</span>
                                   )}
                                   {placedElsewhere && (
-                                    <span className="ml-2 align-middle rounded-full bg-brand-50 px-1.5 py-0.5 text-[10px] font-medium text-brand-700">Also in {p.placedClanName}</span>
+                                    <span className="ml-2 align-middle rounded-full bg-brand-50 px-1.5 py-0.5 text-2xs font-medium text-brand-700">Also in {p.placedClanName}</span>
                                   )}
                                 </span>
                                 {p.email && <span className="block text-xs text-slate-500">{p.email}</span>}
@@ -559,7 +559,7 @@ function ClanDrawer({ clanId, mentors, mentees, onClose, onChanged }: {
                             {m.role.includes('mentor') ? <Crown className="w-3 h-3" /> : <GraduationCap className="w-3 h-3" />}
                             {ROLE_LABEL[m.role] || m.role}
                             {m.gender && <span className="text-slate-400">· {m.gender === 'female' ? 'Female' : 'Male'}</span>}
-                            {m.status === 'paused' && <span className="ml-1 px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[10px] font-medium">Paused</span>}
+                            {m.status === 'paused' && <span className="ml-1 px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-2xs font-medium">Paused</span>}
                           </span>
                         </div>
                         {m.role === 'mentee' && (
@@ -681,7 +681,7 @@ const KIND_LABEL: Record<string, string> = { cohort: 'Cohort', standing: 'Standi
 
 function ClanKindChip({ kind }: { kind: string }) {
   return (
-    <span className="rounded-full border border-border px-2 py-0.5 text-[11px] font-medium text-muted-foreground whitespace-nowrap">
+    <span className="rounded-full border border-border px-2 py-0.5 text-2xs font-medium text-muted-foreground whitespace-nowrap">
       {KIND_LABEL[kind] ?? kind}
     </span>
   );

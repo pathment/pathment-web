@@ -183,7 +183,7 @@ export default function MenteeMeetings() {
                           ) : (
                             open && (
                               <div className="mt-4 rounded-xl border border-slate-200 p-3">
-                                <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400 mb-2">
+                                <p className="text-2xs font-semibold uppercase tracking-wide text-slate-400 mb-2">
                                   Pick a time {b.mentor.name.split(" ")[0]} is
                                   free
                                 </p>
@@ -219,7 +219,7 @@ export default function MenteeMeetings() {
 
             {/* Upcoming */}
             <div className="space-y-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400 px-1">
+              <p className="text-2xs font-semibold uppercase tracking-wide text-slate-400 px-1">
                 Upcoming
               </p>
               {upcoming.length === 0 ? (
@@ -276,7 +276,7 @@ export default function MenteeMeetings() {
           {/* Past 1:1s */}
           {past.length > 0 && (
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400 px-1 mb-2">
+              <p className="text-2xs font-semibold uppercase tracking-wide text-slate-400 px-1 mb-2">
                 Past 1:1s
               </p>
               <div className="bg-card rounded-2xl border border-slate-200 divide-y divide-slate-100">

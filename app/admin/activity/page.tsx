@@ -80,7 +80,7 @@ export default function AdminActivityPage() {
       {/* Page header */}
       <div className="admin-page-heading flex items-start justify-between flex-wrap gap-4">
         <div>
-          <h1 className="text-slate-900 font-semibold mb-1">Activity</h1>
+          <h1 className="text-slate-900 mb-1">Activity</h1>
           <p className="text-slate-500 text-sm">Track daily hours, sessions, and engagement across all mentees</p>
         </div>
         <div className="flex gap-1">

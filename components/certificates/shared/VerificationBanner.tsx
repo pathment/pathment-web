@@ -146,8 +146,8 @@ export function VerificationBanner({
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-sm font-bold text-foreground">Clan review & approval</h3>
-                {summary.overdue && <span className="rounded-full bg-red-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-red-600">Overdue</span>}
+                <h3 className="text-sm font-semibold text-foreground">Clan review & approval</h3>
+                {summary.overdue && <span className="rounded-full bg-red-500/10 px-2 py-0.5 text-2xs font-bold uppercase tracking-wide text-red-600">Overdue</span>}
               </div>
               <p className="mt-0.5 text-xs text-muted-foreground">
                 {settled
@@ -164,13 +164,13 @@ export function VerificationBanner({
               type="button"
               onClick={remind}
               disabled={reminding || counts.blocked === 0}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-2 text-[11px] font-bold text-foreground transition-colors hover:border-brand-500/40 disabled:cursor-not-allowed disabled:opacity-45"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-2 text-2xs font-semibold text-foreground transition-colors hover:border-brand-500/40 disabled:cursor-not-allowed disabled:opacity-45"
             >
               {reminding ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Clock className="h-3.5 w-3.5" />}
               {counts.blocked === 0 ? 'No reminders needed' : `Remind ${counts.blocked} clan${counts.blocked === 1 ? '' : 's'}`}
             </button>
             {onIssueAnyway && !settled && (
-              <button type="button" onClick={onIssueAnyway} className="rounded-xl px-3 py-2 text-[11px] font-semibold text-muted-foreground hover:bg-muted hover:text-foreground">
+              <button type="button" onClick={onIssueAnyway} className="rounded-xl px-3 py-2 text-2xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground">
                 Skip to recipients
               </button>
             )}
@@ -193,7 +193,7 @@ export function VerificationBanner({
               ['approved', `Approved ${counts.approved}`],
               ['all', `All ${realClans.length}`],
             ] as const).map(([key, label]) => (
-              <button key={key} type="button" onClick={() => { setBucket(key); setPage(1); }} className={`rounded-lg px-3 py-1.5 text-[11px] font-bold transition-colors ${bucket === key ? 'bg-card text-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'}`}>
+              <button key={key} type="button" onClick={() => { setBucket(key); setPage(1); }} className={`rounded-lg px-3 py-1.5 text-2xs font-bold transition-colors ${bucket === key ? 'bg-card text-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'}`}>
                 {label}
               </button>
             ))}
@@ -209,14 +209,14 @@ export function VerificationBanner({
             <AlertTriangle className="h-4 w-4 shrink-0 text-amber-500" />
             <div className="min-w-0 flex-1">
               <p className="text-xs font-bold text-foreground">No clan <span className="font-medium text-muted-foreground">· {unassigned.total} mentees</span></p>
-              <p className="text-[11px] text-muted-foreground">No mentor owns these reviews; an admin needs to handle them.</p>
+              <p className="text-2xs text-muted-foreground">No mentor owns these reviews; an admin needs to handle them.</p>
             </div>
-            {onViewClan && <button type="button" onClick={() => onViewClan(null, 'No clan', unassigned.pending > 0 ? 'pending' : 'all')} className="inline-flex items-center justify-center gap-1 rounded-lg bg-foreground px-3 py-2 text-[11px] font-bold text-background hover:opacity-90">Review {unassigned.pending || unassigned.total}<ChevronRight className="h-3 w-3" /></button>}
+            {onViewClan && <button type="button" onClick={() => onViewClan(null, 'No clan', unassigned.pending > 0 ? 'pending' : 'all')} className="inline-flex items-center justify-center gap-1 rounded-lg bg-foreground px-3 py-2 text-2xs font-bold text-background hover:opacity-90">Review {unassigned.pending || unassigned.total}<ChevronRight className="h-3 w-3" /></button>}
           </div>
         )}
 
         <div className="mt-3 overflow-hidden rounded-xl border border-border">
-          <div className="hidden grid-cols-[minmax(0,1fr)_110px_110px_150px] items-center gap-3 border-b bg-muted/40 px-4 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground md:grid">
+          <div className="hidden grid-cols-[minmax(0,1fr)_110px_110px_150px] items-center gap-3 border-b bg-muted/40 px-4 py-2.5 text-2xs font-semibold uppercase tracking-wider text-muted-foreground md:grid">
             <span>Clan</span><span>Progress</span><span>Changes</span><span className="text-right">Next action</span>
           </div>
           <ul className="divide-y divide-border">
@@ -228,39 +228,39 @@ export function VerificationBanner({
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <p className="truncate text-xs font-bold text-foreground">{clan.clanName}</p>
-                      {state === 'blocked' && <span className="shrink-0 rounded-full bg-amber-500/10 px-2 py-0.5 text-[9px] font-bold text-amber-700 dark:text-amber-400">Waiting</span>}
-                      {state === 'ready' && <span className="shrink-0 rounded-full bg-brand-500/10 px-2 py-0.5 text-[9px] font-bold text-brand-700 dark:text-brand-400">Ready</span>}
-                      {state === 'approved' && <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[9px] font-bold text-emerald-700 dark:text-emerald-400"><CheckCircle2 className="h-2.5 w-2.5" />Approved</span>}
+                      {state === 'blocked' && <span className="shrink-0 rounded-full bg-amber-500/10 px-2 py-0.5 text-2xs font-bold text-amber-700 dark:text-amber-400">Waiting</span>}
+                      {state === 'ready' && <span className="shrink-0 rounded-full bg-brand-500/10 px-2 py-0.5 text-2xs font-bold text-brand-700 dark:text-brand-400">Ready</span>}
+                      {state === 'approved' && <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-2xs font-bold text-emerald-700 dark:text-emerald-400"><CheckCircle2 className="h-2.5 w-2.5" />Approved</span>}
                     </div>
                     <div className="mt-2 h-1 overflow-hidden rounded-full bg-muted"><div className={`h-full rounded-full ${state === 'approved' ? 'bg-emerald-500' : state === 'ready' ? 'bg-brand-500' : 'bg-amber-500'}`} style={{ width: `${percent}%` }} /></div>
                   </div>
                   <div>
                     {onViewClan ? (
-                      <button type="button" onClick={() => onViewClan(clan.clanId, clan.clanName, 'all')} className="group text-left text-[11px] font-bold text-foreground hover:text-brand-600" title="Open review details">
+                      <button type="button" onClick={() => onViewClan(clan.clanId, clan.clanName, 'all')} className="group text-left text-2xs font-semibold text-foreground hover:text-brand-600" title="Open review details">
                         {clan.verified}/{clan.total} reviewed <ChevronRight className="inline h-3 w-3 transition-transform group-hover:translate-x-0.5" />
                       </button>
-                    ) : <span className="text-[11px] font-bold">{clan.verified}/{clan.total} reviewed</span>}
-                    <p className="text-[10px] text-muted-foreground">{percent}% complete</p>
+                    ) : <span className="text-2xs font-bold">{clan.verified}/{clan.total} reviewed</span>}
+                    <p className="text-2xs text-muted-foreground">{percent}% complete</p>
                   </div>
                   <div>
-                    {(clan.overridden + (clan.changeRequests ?? 0)) > 0 && onViewClan ? <button type="button" onClick={() => onViewClan(clan.clanId, clan.clanName, 'changed')} className="text-[11px] font-bold text-violet-600 hover:underline">{clan.overridden + (clan.changeRequests ?? 0)} change{clan.overridden + (clan.changeRequests ?? 0) === 1 ? '' : 's'}</button> : <span className="text-[11px] text-muted-foreground">No changes</span>}
-                    {!!clan.changeRequests && <p className="text-[10px] font-medium text-amber-600">{clan.changeRequests} awaiting admin</p>}
-                    {!!clan.noCertificate && <p className="text-[10px] text-muted-foreground">{clan.noCertificate} no certificate</p>}
+                    {(clan.overridden + (clan.changeRequests ?? 0)) > 0 && onViewClan ? <button type="button" onClick={() => onViewClan(clan.clanId, clan.clanName, 'changed')} className="text-2xs font-semibold text-violet-600 hover:underline">{clan.overridden + (clan.changeRequests ?? 0)} change{clan.overridden + (clan.changeRequests ?? 0) === 1 ? '' : 's'}</button> : <span className="text-2xs text-muted-foreground">No changes</span>}
+                    {!!clan.changeRequests && <p className="text-2xs font-medium text-amber-600">{clan.changeRequests} awaiting admin</p>}
+                    {!!clan.noCertificate && <p className="text-2xs text-muted-foreground">{clan.noCertificate} no certificate</p>}
                   </div>
                   <div className="flex justify-start md:justify-end">
                     {clan.clanId && !clan.approved ? (
                       state === 'ready' ? (
-                        <button type="button" onClick={() => approve(clan.clanId!, true)} disabled={approvingClanId === clan.clanId} className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-brand-600 px-3 py-2 text-[11px] font-bold text-white hover:bg-brand-700 disabled:opacity-50 md:w-auto">
+                        <button type="button" onClick={() => approve(clan.clanId!, true)} disabled={approvingClanId === clan.clanId} className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-brand-600 px-3 py-2 text-2xs font-semibold text-white hover:bg-brand-700 disabled:opacity-50 md:w-auto">
                           {approvingClanId === clan.clanId ? <Loader2 className="h-3 w-3 animate-spin" /> : <CheckCircle2 className="h-3 w-3" />}Approve clan
                         </button>
                       ) : (
                         <div className="flex w-full items-center gap-1 md:w-auto">
-                          <button type="button" onClick={() => onViewClan?.(clan.clanId, clan.clanName, 'pending')} className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-border px-3 py-2 text-[11px] font-bold text-foreground hover:border-brand-500/40">Review {clan.pending}<ChevronRight className="h-3 w-3" /></button>
-                          <button type="button" onClick={() => approve(clan.clanId!, false)} disabled={approvingClanId === clan.clanId} className="rounded-lg px-2 py-2 text-[10px] font-semibold text-muted-foreground hover:bg-muted hover:text-foreground" title="Approve before mentor review is complete">Approve early</button>
+                          <button type="button" onClick={() => onViewClan?.(clan.clanId, clan.clanName, 'pending')} className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-border px-3 py-2 text-2xs font-semibold text-foreground hover:border-brand-500/40">Review {clan.pending}<ChevronRight className="h-3 w-3" /></button>
+                          <button type="button" onClick={() => approve(clan.clanId!, false)} disabled={approvingClanId === clan.clanId} className="rounded-lg px-2 py-2 text-2xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground" title="Approve before mentor review is complete">Approve early</button>
                         </div>
                       )
                     ) : onViewClan && (
-                      <button type="button" onClick={() => onViewClan(clan.clanId, clan.clanName, 'all')} className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-[11px] font-bold text-brand-600 hover:bg-brand-500/10">View review<ChevronRight className="h-3 w-3" /></button>
+                      <button type="button" onClick={() => onViewClan(clan.clanId, clan.clanName, 'all')} className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-2xs font-semibold text-brand-600 hover:bg-brand-500/10">View review<ChevronRight className="h-3 w-3" /></button>
                     )}
                   </div>
                 </li>
@@ -271,7 +271,7 @@ export function VerificationBanner({
         </div>
 
         {pages > 1 && (
-          <div className="mt-3 flex items-center justify-between text-[11px] text-muted-foreground">
+          <div className="mt-3 flex items-center justify-between text-2xs text-muted-foreground">
             <span>Showing {(current - 1) * 8 + 1}–{Math.min(current * 8, matching.length)} of {matching.length}</span>
             <div className="flex items-center gap-1">
               <button type="button" aria-label="Previous page" disabled={current === 1} onClick={() => setPage(current - 1)} className="rounded-lg border p-2 text-foreground hover:bg-muted disabled:opacity-35"><ChevronLeft className="h-3.5 w-3.5" /></button>
@@ -292,5 +292,5 @@ function SummaryMetric({ label, value, tone }: { label: string; value: number | 
     emerald: 'border-emerald-500/20 bg-emerald-500/5 text-emerald-700 dark:text-emerald-400',
     neutral: 'border-border bg-card text-foreground',
   };
-  return <div className={`rounded-xl border px-3 py-2 ${tones[tone]}`}><p className="text-lg font-bold leading-none">{value}</p><p className="mt-1 text-[10px] font-semibold text-muted-foreground">{label}</p></div>;
+  return <div className={`rounded-xl border px-3 py-2 ${tones[tone]}`}><p className="text-lg font-bold leading-none">{value}</p><p className="mt-1 text-2xs font-semibold text-muted-foreground">{label}</p></div>;
 }

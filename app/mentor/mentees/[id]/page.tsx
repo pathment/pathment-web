@@ -544,7 +544,7 @@ export default function MenteeDetail() {
             />
             <div>
               <div className="flex items-center gap-3 flex-wrap">
-                <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+                <h1 className="text-title text-slate-900">
                   {mentee?.firstName} {mentee?.lastName}
                 </h1>
                 {insights && <MomentumPill momentum={insights.momentum} />}
@@ -942,7 +942,7 @@ export default function MenteeDetail() {
                                 <span className="block text-sm font-medium text-slate-900 truncate">
                                   {t.title}
                                 </span>
-                                <span className="block text-[11px] text-slate-500 truncate">
+                                <span className="block text-2xs text-slate-500 truncate">
                                   {[
                                     typeLabel(typeOfRow(t), true),
                                     t.source,

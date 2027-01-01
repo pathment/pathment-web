@@ -43,7 +43,7 @@ export function WorkspaceChooser({
             <span className="min-w-0 flex-1">
               <span className="flex flex-wrap items-center gap-2">
                 <span className="truncate text-base font-semibold text-slate-950">{workspace.name}</span>
-                {recent && <span className="inline-flex items-center gap-1 rounded-full bg-brand-100 px-2 py-0.5 text-[11px] font-semibold text-brand-800"><Check className="h-3 w-3" aria-hidden="true" /> Recent</span>}
+                {recent && <span className="inline-flex items-center gap-1 rounded-full bg-brand-100 px-2 py-0.5 text-2xs font-semibold text-brand-800"><Check className="h-3 w-3" aria-hidden="true" /> Recent</span>}
               </span>
               <span className="mt-1 block truncate text-sm text-slate-500">{roleLabel(workspace.membershipRole)} · /w/{workspace.slug}</span>
             </span>

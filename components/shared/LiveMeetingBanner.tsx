@@ -47,7 +47,7 @@ export function LiveMeetingBanner() {
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-            <span className="text-[11px] font-semibold text-red-600 uppercase tracking-wide">Live now</span>
+            <span className="text-2xs font-semibold text-red-600 uppercase tracking-wide">Live now</span>
           </div>
           <p className="mt-0.5 font-semibold text-slate-900 truncate">{live.title}</p>
           {live.clanName && <p className="text-xs text-slate-500 truncate">{live.clanName}</p>}

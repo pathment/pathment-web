@@ -779,7 +779,7 @@ export default function QuizRunnerPage({ params }: { params: Promise<{ taskId: s
         {cameraRequired && (
           <div className="fixed bottom-24 right-6 z-10">
             <video ref={videoRef} muted playsInline className="w-36 h-24 rounded-xl object-cover bg-slate-900 border border-slate-200 shadow-lg -scale-x-100" />
-            <span className="absolute top-1.5 left-1.5 inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-black/50 text-white">
+            <span className="absolute top-1.5 left-1.5 inline-flex items-center gap-1 text-2xs px-1.5 py-0.5 rounded bg-black/50 text-white">
               <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />{screenRequired ? 'PROCTORED' : 'CAMERA'}
             </span>
           </div>

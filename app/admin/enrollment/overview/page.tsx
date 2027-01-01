@@ -172,7 +172,7 @@ const columns: DataTableColumn<Enrollment>[] = [
       return mentor ? (
         <div className="flex items-center gap-1.5">
           <Person person={mentor} href={mentor.id ? `/admin/mentors/${mentor.id}` : undefined} size="md" />
-          {viaClan && <span className="text-[10px] text-slate-400 rounded-full bg-slate-100 px-1.5 py-0.5 shrink-0" title="Assigned via the clan's lead mentor">via clan</span>}
+          {viaClan && <span className="text-2xs text-slate-400 rounded-full bg-slate-100 px-1.5 py-0.5 shrink-0" title="Assigned via the clan's lead mentor">via clan</span>}
         </div>
       ) : (
         <span className="text-slate-400 text-sm">Not assigned</span>

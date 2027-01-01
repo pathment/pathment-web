@@ -149,7 +149,7 @@ export function CourseProgressCard({
             <GraduationCap className="w-4 h-4" /> Edorax course
             {scope && <span className="text-slate-500 dark:text-slate-400">· {scope.length} module{scope.length === 1 ? '' : 's'}</span>}
             {enrollment.isOptional && (
-              <span className="rounded-full border border-slate-300 px-1.5 py-px text-[11px] font-medium text-slate-600 dark:border-slate-600 dark:text-slate-300">Optional</span>
+              <span className="rounded-full border border-slate-300 px-1.5 py-px text-2xs font-medium text-slate-600 dark:border-slate-600 dark:text-slate-300">Optional</span>
             )}
           </div>
           <p className="text-sm font-medium text-slate-900 mt-1 truncate">{enrollment.courseTitle}</p>
@@ -194,7 +194,7 @@ export function CourseProgressCard({
                 <state.Icon className={`h-4 w-4 shrink-0 ${state.cls}`} aria-hidden />
                 <span className="min-w-0 flex-1 truncate text-slate-700">{done?.title || m.title}</span>
                 {done?.doneBefore && (
-                  <span className="shrink-0 rounded-full bg-brand-50 px-1.5 py-px text-[11px] font-medium text-brand-700 dark:bg-brand-500/10 dark:text-brand-400" title="Finished on Edorax before this task was assigned">
+                  <span className="shrink-0 rounded-full bg-brand-50 px-1.5 py-px text-2xs font-medium text-brand-700 dark:bg-brand-500/10 dark:text-brand-400" title="Finished on Edorax before this task was assigned">
                     Done before
                   </span>
                 )}
@@ -216,7 +216,7 @@ export function CourseProgressCard({
                 <state.Icon className={`h-4 w-4 shrink-0 ${state.cls}`} aria-hidden />
                 <span className="min-w-0 flex-1 truncate text-slate-700">{m.title}</span>
                 {m.doneBefore && (
-                  <span className="shrink-0 rounded-full bg-brand-50 px-1.5 py-px text-[11px] font-medium text-brand-700 dark:bg-brand-500/10 dark:text-brand-400" title="Finished on Edorax before this task was assigned">
+                  <span className="shrink-0 rounded-full bg-brand-50 px-1.5 py-px text-2xs font-medium text-brand-700 dark:bg-brand-500/10 dark:text-brand-400" title="Finished on Edorax before this task was assigned">
                     Done before
                   </span>
                 )}

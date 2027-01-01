@@ -41,7 +41,7 @@ function SummaryRow({ member, maxTalk, reviewable, onOpen }: {
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <p className="truncate text-sm font-semibold text-slate-900">{member.name}</p>
-            <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+            <span className={`rounded-full px-2 py-0.5 text-2xs font-semibold ${
               meeting.joined ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300' : 'bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300'
             }`}>
               {meeting.joined ? 'Joined' : 'Did not join'}
@@ -51,11 +51,11 @@ function SummaryRow({ member, maxTalk, reviewable, onOpen }: {
             <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted" title={`Spoke for ${fmtTalk(meeting.talkSeconds)}`}>
               <div className="h-full rounded-full bg-brand-600" style={{ width: `${talkWidth}%` }} />
             </div>
-            <span className="inline-flex shrink-0 items-center gap-1 text-[11px] tabular-nums text-muted-foreground">
+            <span className="inline-flex shrink-0 items-center gap-1 text-2xs tabular-nums text-muted-foreground">
               <Clock className="h-3 w-3" aria-hidden /> {fmtTalk(meeting.talkSeconds)}
             </span>
           </div>
-          <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] tabular-nums text-muted-foreground">
+          <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-2xs tabular-nums text-muted-foreground">
             <span className="inline-flex items-center gap-1" title="Messages"><MessageCircle className="h-3 w-3" aria-hidden />{member.messageCount}</span>
             <span className="inline-flex items-center gap-1" title="Voice notes"><Mic className="h-3 w-3" aria-hidden />{member.voiceCount}</span>
             <span className="inline-flex items-center gap-1" title="Files shared"><ImageIcon className="h-3 w-3" aria-hidden />{files}</span>
@@ -63,7 +63,7 @@ function SummaryRow({ member, maxTalk, reviewable, onOpen }: {
         </div>
         <div className="flex shrink-0 flex-col items-end gap-1">
           <StarRating value={rating.stars} size="sm" />
-          <span className="text-[10px] text-muted-foreground">
+          <span className="text-2xs text-muted-foreground">
             {rating.stars === 0 ? 'No activity' : rating.basis ? BASIS_LABEL[rating.basis] : 'Not rated'}
           </span>
         </div>

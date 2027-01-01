@@ -163,7 +163,7 @@ function NominationCard({
           <Avatar src={nomination.mentee?.profilePictureUrl ?? undefined} name={name} size="sm" />
           <div className="min-w-0">
             <p className="text-sm font-semibold text-foreground truncate">{name}</p>
-            <p className="text-[11px] text-muted-foreground truncate">
+            <p className="text-2xs text-muted-foreground truncate">
               {nomination.clanName ? `${nomination.clanName} · ` : ''}
               nominated by {nomination.nominatedBy || 'a mentor'}
               {nomination.level === 'fellowship' && ' · fellowship award'}
@@ -175,7 +175,7 @@ function NominationCard({
 
       {/* The mentor's own words — the reason they were asked in the first place. */}
       <div className="rounded-xl border border-brand-500/20 bg-brand-500/5 p-3.5">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-400 mb-1">
+        <p className="text-2xs font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-400 mb-1">
           Why the mentor put them forward
         </p>
         <p className="text-xs text-foreground leading-relaxed">
@@ -189,7 +189,7 @@ function NominationCard({
 
 
       {nomination.decisionNote && (
-        <p className="text-[11px] text-muted-foreground">
+        <p className="text-2xs text-muted-foreground">
           <span className="font-medium text-foreground">{nomination.status}</span>
           {nomination.decidedBy && ` by ${nomination.decidedBy}`}: {nomination.decisionNote}
         </p>

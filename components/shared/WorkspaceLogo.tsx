@@ -7,7 +7,7 @@ import { getInitials } from '@/lib/utils/formatting';
 /** Workspace logo tile (rounded square). Same fallback pattern as ClanAvatar. */
 
 const SIZES = {
-  sm: 'h-7 w-7 text-[10px]',
+  sm: 'h-7 w-7 text-2xs',
   md: 'h-8 w-8 text-xs',
   lg: 'h-10 w-10 text-sm',
   xl: 'h-14 w-14 text-base',

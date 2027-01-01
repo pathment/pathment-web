@@ -323,7 +323,7 @@ export default function CertificateHistoryLog({ templateId, userRole }: Certific
             <button
               type="button"
               onClick={handleResendAll}
-              className="px-3.5 py-2.5 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 border border-indigo-500/20 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5"
+              className="px-3.5 py-2.5 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 border border-indigo-500/20 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5"
               title="Resend notification to all recipients"
             >
               <RotateCw className="w-4 h-4" />
@@ -335,7 +335,7 @@ export default function CertificateHistoryLog({ templateId, userRole }: Certific
             <button
               type="button"
               onClick={handleRevokeUnreviewed}
-              className="px-3.5 py-2.5 bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 border border-amber-500/20 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5"
+              className="px-3.5 py-2.5 bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 border border-amber-500/20 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5"
               title="Revoke only the certificates that no mentor or admin signed off"
             >
               <ShieldAlert className="w-4 h-4" />
@@ -347,7 +347,7 @@ export default function CertificateHistoryLog({ templateId, userRole }: Certific
             <button
               type="button"
               onClick={handleRevokeAll}
-              className="px-3.5 py-2.5 bg-red-500/10 hover:bg-red-500/20 text-red-500 border border-red-500/20 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5"
+              className="px-3.5 py-2.5 bg-red-500/10 hover:bg-red-500/20 text-red-500 border border-red-500/20 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5"
               title="Revoke all certificates"
             >
               <Trash2 className="w-4 h-4" />
@@ -369,7 +369,7 @@ export default function CertificateHistoryLog({ templateId, userRole }: Certific
       ) : (
         <div className="border border-border rounded-2xl overflow-hidden divide-y divide-border">
           {/* Header */}
-          <div className="grid grid-cols-12 gap-2 px-4 py-3 bg-muted/40 text-[10px] font-semibold text-muted-foreground uppercase tracking-wider items-center">
+          <div className="grid grid-cols-12 gap-2 px-4 py-3 bg-muted/40 text-2xs font-semibold text-muted-foreground uppercase tracking-wider items-center">
             <div className="col-span-3">Recipient</div>
             <div className="col-span-2 text-center">Badge Tier</div>
             <div className="col-span-3">Issued By</div>
@@ -395,19 +395,19 @@ export default function CertificateHistoryLog({ templateId, userRole }: Certific
                           : 'Deleted User'}
                       </span>
                       {userRole === 'admin' && item.recipient && (
-                        <span className={`px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider ${roleBadge(item.recipient.role)}`}>
+                        <span className={`px-1.5 py-0.5 rounded text-2xs font-semibold uppercase tracking-wider ${roleBadge(item.recipient.role)}`}>
                           {roleLabel(item.recipient.role)}
                         </span>
                       )}
                     </div>
-                    <div className="text-[10px] text-muted-foreground truncate">
+                    <div className="text-2xs text-muted-foreground truncate">
                       {item.recipient?.email || 'N/A'}
                     </div>
                   </div>
 
                   {/* Tier */}
                   <div className="col-span-2 flex justify-center">
-                    <span className={`inline-flex items-center gap-1 px-2.5 py-1 border rounded-full text-[10px] font-semibold uppercase tracking-wider ${getTierColor(item.tier)}`}>
+                    <span className={`inline-flex items-center gap-1 px-2.5 py-1 border rounded-full text-2xs font-semibold uppercase tracking-wider ${getTierColor(item.tier)}`}>
                       <Award className="w-3.5 h-3.5" /> {getTierName(item.tier)}
                     </span>
                   </div>
@@ -420,23 +420,23 @@ export default function CertificateHistoryLog({ templateId, userRole }: Certific
                           <span className="truncate">
                             {item.issuedBy.firstName} {item.issuedBy.lastName}
                           </span>
-                          <span className={`px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider ${roleBadge(item.issuedBy.role)}`}>
+                          <span className={`px-1.5 py-0.5 rounded text-2xs font-semibold uppercase tracking-wider ${roleBadge(item.issuedBy.role)}`}>
                             {roleLabel(item.issuedBy.role)}
                           </span>
                         </div>
-                        <div className="text-[10px] text-muted-foreground truncate">
+                        <div className="text-2xs text-muted-foreground truncate">
                           {item.issuedBy.email}
                         </div>
                       </div>
                     ) : (
-                      <div className="text-muted-foreground font-semibold text-[11px]">
+                      <div className="text-muted-foreground font-semibold text-2xs">
                         System Admin
                       </div>
                     )}
                   </div>
 
                   {/* Date */}
-                  <div className="col-span-2 text-center text-muted-foreground font-semibold text-[11px]">
+                  <div className="col-span-2 text-center text-muted-foreground font-semibold text-2xs">
                     {dateStr}
                   </div>
 

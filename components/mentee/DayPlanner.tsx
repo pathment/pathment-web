@@ -407,7 +407,7 @@ export function DayPlanner({
           <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
             {mine ? 'Work to plan' : 'Not in a block yet'} · {board.unplanned.length}
           </p>
-          <p className="mt-0.5 text-[11px] text-muted-foreground">
+          <p className="mt-0.5 text-2xs text-muted-foreground">
             {mine
               ? 'Pick a block for each so it has a time in your day. Dragging works too.'
               : 'Pick a block for each so it has a time in their day. Dragging works too.'}
@@ -568,7 +568,7 @@ function SlotCard({
       }`}
     >
       <div className="flex items-start gap-3 px-4 pt-3.5">
-        <span className="pt-0.5 font-mono text-[13px] tabular-nums text-foreground">{slot.time}</span>
+        <span className="pt-0.5 font-mono text-xs tabular-nums text-foreground">{slot.time}</span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             {editing ? (
@@ -591,11 +591,11 @@ function SlotCard({
                 {slot.label}
               </button>
             )}
-            <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${ownerChip.cls}`}>
+            <span className={`rounded-full px-2 py-0.5 text-2xs font-semibold uppercase tracking-wide ${ownerChip.cls}`}>
               {ownerChip.text}
             </span>
             {slot.editedByMentee && slot.owner === 'mentor' && (
-              <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+              <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-2xs font-semibold uppercase tracking-wide text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
                 Changed
               </span>
             )}
@@ -690,7 +690,7 @@ function SlotCard({
             type="button"
             onClick={() => setShowDone((v) => !v)}
             aria-expanded={showDone}
-            className="inline-flex items-center gap-1.5 rounded-lg py-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground hover:text-foreground"
+            className="inline-flex items-center gap-1.5 rounded-lg py-1 text-2xs font-semibold uppercase tracking-wide text-muted-foreground hover:text-foreground"
           >
             <ChevronDown className={`h-3 w-3 transition-transform ${showDone ? '' : '-rotate-90'}`} aria-hidden />
             Done · {finished.length}
@@ -780,7 +780,7 @@ function SlotCard({
             <DueMenu value={due} onChange={setDue} />
             <RepeatMenu value={repeat} onChange={setRepeat} />
             {/* Says what will happen, in the voice of whoever is typing. */}
-            <span className="text-[11px] text-muted-foreground">
+            <span className="text-2xs text-muted-foreground">
               {mine
                 ? (repeat ? 'comes back after you tick it' : 'finishes when you tick it')
                 : (repeat ? 'they submit it each time' : 'they submit it for review')}
@@ -858,7 +858,7 @@ function DueMenu({ value, onChange }: { value: string; onChange: (key: string) =
         <button
           type="button"
           onClick={(e) => { e.stopPropagation(); toggle(); }}
-          className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] transition-colors ${
+          className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-2xs transition-colors ${
             value
               ? 'border-brand-300 bg-brand-50/70 text-brand-700 dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-brand-300'
               : 'border-slate-200 text-muted-foreground hover:border-brand-300 dark:border-slate-700'
@@ -870,7 +870,7 @@ function DueMenu({ value, onChange }: { value: string; onChange: (key: string) =
     >
       {(close) => (
         <div onClick={(e) => e.stopPropagation()}>
-          <p className="px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Due</p>
+          <p className="px-3 pb-1 pt-2 text-2xs font-semibold uppercase tracking-wide text-muted-foreground">Due</p>
           {choices.map((c) => (
             <button
               key={c.label}
@@ -948,7 +948,7 @@ function RepeatMenu({ value, onChange, compact = false }: {
           title={value ? 'Change how this repeats' : 'Make this repeat'}
           className={compact
             ? `mt-0.5 shrink-0 rounded p-0.5 transition-colors ${value ? 'text-brand-500' : 'text-slate-400 hover:text-brand-600'}`
-            : `inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] transition-colors ${
+            : `inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-2xs transition-colors ${
               value
                 ? 'border-brand-300 bg-brand-50/70 text-brand-700 dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-brand-300'
                 : 'border-slate-200 text-muted-foreground hover:border-brand-300 dark:border-slate-700'
@@ -962,7 +962,7 @@ function RepeatMenu({ value, onChange, compact = false }: {
         <div onClick={(e) => e.stopPropagation()}>
           {custom ? (
             <div className="p-3">
-              <p className="mb-2 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Repeats every</p>
+              <p className="mb-2 text-2xs font-semibold uppercase tracking-wide text-muted-foreground">Repeats every</p>
               <div className="flex items-center gap-2">
                 <input
                   type="number"
@@ -1020,7 +1020,7 @@ function RepeatMenu({ value, onChange, compact = false }: {
             </div>
           ) : (
             <>
-              <p className="px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Repeat</p>
+              <p className="px-3 pb-1 pt-2 text-2xs font-semibold uppercase tracking-wide text-muted-foreground">Repeat</p>
               {REPEAT_PRESETS.map((p) => (
                 <button
                   key={p.label}
@@ -1127,14 +1127,14 @@ function ItemRow({
         <button
           type="button"
           onClick={(e) => { e.stopPropagation(); onOpen(item.id); }}
-          className={`block w-full truncate text-left text-[13.5px] hover:underline ${
+          className={`block w-full truncate text-left text-sm hover:underline ${
             done ? 'text-muted-foreground line-through' : 'text-foreground'
           }`}
         >
           {item.title}
         </button>
         <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
-          <span className={`rounded-full border px-1.5 py-px text-[10px] font-medium ${
+          <span className={`rounded-full border px-1.5 py-px text-2xs font-medium ${
             item.kind === 'review'
               ? 'border-sky-200 text-sky-700 dark:border-sky-500/30 dark:text-sky-300'
               : 'border-brand-200 text-brand-700 dark:border-brand-500/30 dark:text-brand-300'
@@ -1142,20 +1142,20 @@ function ItemRow({
             {item.kind === 'review' ? 'For review' : item.mealTalk ? 'Talk' : 'Personal'}
           </span>
           {item.mealTalk && talk && (
-            <span className="truncate text-[10px] text-muted-foreground">
+            <span className="truncate text-2xs text-muted-foreground">
               {[talk.speaker, talk.durationMins ? `${talk.durationMins}m` : ''].filter(Boolean).join(' · ')}
             </span>
           )}
-          {waiting && <span className="text-[10px] font-medium text-sky-600">Awaiting your mentor</span>}
+          {waiting && <span className="text-2xs font-medium text-sky-600">Awaiting your mentor</span>}
           {item.fromRoadmapSlot && (
-            <span className="inline-flex items-center gap-1 text-[10px] text-muted-foreground" title="Here because this block runs its roadmap">
+            <span className="inline-flex items-center gap-1 text-2xs text-muted-foreground" title="Here because this block runs its roadmap">
               <Route className="h-3 w-3" aria-hidden />roadmap
             </span>
           )}
           {/* The repeat reads as part of the item, like a due date — it is a
               property of the thing, not an action you take on it. */}
           {item.repeatLabel && (
-            <span className="inline-flex items-center gap-1 text-[10px] font-medium text-brand-700 dark:text-brand-300" title={`Repeats: ${item.repeatLabel}`}>
+            <span className="inline-flex items-center gap-1 text-2xs font-medium text-brand-700 dark:text-brand-300" title={`Repeats: ${item.repeatLabel}`}>
               <Repeat className="h-3 w-3" aria-hidden />{item.repeatLabel}
             </span>
           )}
@@ -1169,14 +1169,14 @@ function ItemRow({
             const todayKey = new Date().toLocaleDateString('en-CA');
             const dueKey = new Date(item.dueDate).toLocaleDateString('en-CA');
             if (dueKey < todayKey) {
-              return <span className="text-[10px] font-medium text-rose-600 dark:text-rose-400">overdue</span>;
+              return <span className="text-2xs font-medium text-rose-600 dark:text-rose-400">overdue</span>;
             }
             if (dueKey === todayKey) {
-              return <span className="text-[10px] font-medium text-amber-600 dark:text-amber-400">due today</span>;
+              return <span className="text-2xs font-medium text-amber-600 dark:text-amber-400">due today</span>;
             }
             const days = Math.round((new Date(`${dueKey}T00:00:00`).getTime() - new Date(`${todayKey}T00:00:00`).getTime()) / dayMs);
-            if (days === 1) return <span className="text-[10px] text-muted-foreground">due tomorrow</span>;
-            return <span className="text-[10px] text-muted-foreground">due {new Date(item.dueDate).toLocaleDateString()}</span>;
+            if (days === 1) return <span className="text-2xs text-muted-foreground">due tomorrow</span>;
+            return <span className="text-2xs text-muted-foreground">due {new Date(item.dueDate).toLocaleDateString()}</span>;
           })()}
         </div>
       </div>
@@ -1186,7 +1186,7 @@ function ItemRow({
           type="button"
           onClick={(e) => { e.stopPropagation(); play({ title: talk.title, speaker: talk.speaker, url: talk.url, talkId: talk.id }); }}
           aria-label={`Play ${talk.title}`}
-          className="mt-px inline-flex shrink-0 items-center gap-1 rounded-lg bg-brand-600 px-2 py-1 text-[11px] font-medium text-white hover:bg-brand-700"
+          className="mt-px inline-flex shrink-0 items-center gap-1 rounded-lg bg-brand-600 px-2 py-1 text-2xs font-medium text-white hover:bg-brand-700"
         >
           <Play className="h-3 w-3 fill-current" aria-hidden /> Play
         </button>
@@ -1213,7 +1213,7 @@ function ItemRow({
             type="button"
             onClick={(e) => { e.stopPropagation(); toggle(); }}
             aria-label={`Put ${item.title} in a block`}
-            className="mt-px inline-flex shrink-0 items-center gap-1 rounded-lg border border-brand-200 bg-brand-50/70 px-2 py-1 text-[11px] font-medium text-brand-700 transition-colors hover:border-brand-300 hover:bg-brand-50 dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-brand-300"
+            className="mt-px inline-flex shrink-0 items-center gap-1 rounded-lg border border-brand-200 bg-brand-50/70 px-2 py-1 text-2xs font-medium text-brand-700 transition-colors hover:border-brand-300 hover:bg-brand-50 dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-brand-300"
           >
             Put in a block
             <ChevronDown className="h-3 w-3" aria-hidden />
@@ -1232,7 +1232,7 @@ function ItemRow({
       >
         {(close) => (
           <div onClick={(e) => e.stopPropagation()}>
-            <p className="px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Move to</p>
+            <p className="px-3 pb-1 pt-2 text-2xs font-semibold uppercase tracking-wide text-muted-foreground">Move to</p>
             {blocks.length === 0 && (
               <p className="px-3 pb-2 text-xs text-muted-foreground">No blocks yet. Add one first.</p>
             )}
@@ -1244,7 +1244,7 @@ function ItemRow({
                 onClick={() => { onMoveTo(b.id); close(); }}
                 className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm text-foreground hover:bg-slate-50 disabled:opacity-40 dark:hover:bg-slate-800"
               >
-                <span className="font-mono text-[11px] tabular-nums text-muted-foreground">{b.time}</span>
+                <span className="font-mono text-2xs tabular-nums text-muted-foreground">{b.time}</span>
                 <span className="min-w-0 flex-1 truncate">{b.label}</span>
                 {b.id === currentSlotId && <Check className="h-3.5 w-3.5 shrink-0 text-brand-600" aria-hidden />}
               </button>
@@ -1278,19 +1278,19 @@ function ChainRow({ chain, index, total }: { chain: ChainRoadmapDetail; index: n
     <li className="rounded-xl border border-slate-200 bg-slate-50/70 px-2.5 py-2 dark:border-slate-800 dark:bg-slate-900/50">
       <div className="flex items-center gap-2">
         <Route className="h-3.5 w-3.5 shrink-0 text-brand-600" aria-hidden />
-        <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-foreground">
+        <span className="min-w-0 flex-1 truncate text-xs font-medium text-foreground">
           {total > 1 && <span className="text-muted-foreground">{index + 1}. </span>}{chain.name}
         </span>
         {chain.completed ? (
-          <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+          <span className="inline-flex shrink-0 items-center gap-1 text-2xs font-medium text-emerald-700 dark:text-emerald-300">
             <Check className="h-3 w-3" aria-hidden />Done
           </span>
         ) : chain.started ? (
-          <span className="shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground">
+          <span className="shrink-0 font-mono text-2xs tabular-nums text-muted-foreground">
             {chain.currentStep}/{chain.totalSteps}
           </span>
         ) : (
-          <span className="shrink-0 text-[11px] text-muted-foreground">Not started</span>
+          <span className="shrink-0 text-2xs text-muted-foreground">Not started</span>
         )}
       </div>
       {chain.totalSteps > 0 && (

@@ -37,7 +37,7 @@ function FeedbackButton({ row, onOpen }: { row: MeetingRosterRow; onOpen: () => 
       aria-haspopup="dialog"
       aria-label={`${rated ? 'Edit' : 'Give'} feedback for ${row.name}`}
       title={rated ? 'Edit feedback' : 'Give feedback'}
-      className={`inline-flex shrink-0 items-center gap-1 rounded-md px-1.5 py-1 text-[11px] font-semibold transition-colors ${
+      className={`inline-flex shrink-0 items-center gap-1 rounded-md px-1.5 py-1 text-2xs font-semibold transition-colors ${
         rated
           ? 'bg-amber-50 text-amber-700 hover:bg-amber-100 dark:bg-amber-500/10 dark:text-amber-300'
           : 'text-slate-500 hover:bg-brand-50 hover:text-brand-700 dark:hover:bg-brand-500/10'
@@ -223,7 +223,7 @@ export function DiscussionMeetingPanel({ groupId, groupName }: { groupId: string
         <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-slate-900">
           <Video className="h-4 w-4 text-brand-600" aria-hidden /> Live meeting
         </span>
-        <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${badge.cls}`}>{badge.label}</span>
+        <span className={`shrink-0 rounded-full px-2 py-0.5 text-2xs font-semibold ${badge.cls}`}>{badge.label}</span>
         <span className="inline-flex min-w-0 flex-1 items-center gap-1.5 text-xs text-muted-foreground" title={`Your timezone: ${getViewerTimeZone()}`}>
           <CalendarClock className="h-3.5 w-3.5 shrink-0" aria-hidden />
           <span className="truncate">
@@ -277,7 +277,7 @@ export function DiscussionMeetingPanel({ groupId, groupName }: { groupId: string
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h2 className="flex items-center gap-1.5 text-sm font-semibold text-slate-900">
           <Video className="h-4 w-4 text-brand-600" aria-hidden /> Live meeting
-          <span className={`ml-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${badge.cls}`}>{badge.label}</span>
+          <span className={`ml-1 rounded-full px-2 py-0.5 text-2xs font-semibold ${badge.cls}`}>{badge.label}</span>
         </h2>
         <div className="flex items-center gap-2">
           {callUp ? (
@@ -315,12 +315,12 @@ export function DiscussionMeetingPanel({ groupId, groupName }: { groupId: string
                   ? <Check className="h-3.5 w-3.5 shrink-0 text-emerald-600" aria-label="In the meeting" />
                   : <Circle className="h-3.5 w-3.5 shrink-0 text-slate-300" aria-label="Not joined" />}
                 <span className="min-w-0 flex-1 truncate text-sm text-slate-700 dark:text-slate-300">{row.name}</span>
-                {row.talkSeconds > 0 && <span className="text-[11px] tabular-nums text-slate-400">{fmtTalk(row.talkSeconds)}</span>}
+                {row.talkSeconds > 0 && <span className="text-2xs tabular-nums text-slate-400">{fmtTalk(row.talkSeconds)}</span>}
                 {row.present && <FeedbackButton row={row} onOpen={() => setFeedbackFor(row)} />}
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-[11px] text-muted-foreground">
+          <p className="mt-2 text-2xs text-muted-foreground">
             Anyone who joins from Pathment is listed as present, and their task is submitted. Rate them with ★ while they talk; you can finish in the summary after.
           </p>
         </div>

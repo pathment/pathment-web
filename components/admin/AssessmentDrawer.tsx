@@ -476,7 +476,7 @@ function QuestionCard({
                 onChange={(v) => onPatch({ rubric: v })}
                 placeholder="e.g. Full marks: names a specific project AND their own role. Partial: vague or team-only. Zero: no real project."
               />
-              <p className="mt-1 text-[11px] text-violet-600">
+              <p className="mt-1 text-2xs text-violet-600">
                 Scored out of this question&apos;s points. Leave blank to judge on relevance and clarity. Never shown to applicants.
               </p>
             </div>

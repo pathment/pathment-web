@@ -178,13 +178,13 @@ export function SubmitTaskDrawer({
               {required.map((c, i) => (
                 <li key={`r-${i}`} className="flex items-start gap-2 text-slate-700">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span className="text-sm">{c}<span className="ml-1.5 text-[10px] uppercase tracking-wide text-rose-500 font-semibold">required</span></span>
+                  <span className="text-sm">{c}<span className="ml-1.5 text-2xs uppercase tracking-wide text-rose-500 font-semibold">required</span></span>
                 </li>
               ))}
               {optional.map((c, i) => (
                 <li key={`o-${i}`} className="flex items-start gap-2 text-slate-500">
                   <CheckCircle2 className="w-4 h-4 text-slate-300 shrink-0 mt-0.5" />
-                  <span className="text-sm">{c}<span className="ml-1.5 text-[10px] uppercase tracking-wide text-slate-400 font-medium">nice to have</span></span>
+                  <span className="text-sm">{c}<span className="ml-1.5 text-2xs uppercase tracking-wide text-slate-400 font-medium">nice to have</span></span>
                 </li>
               ))}
             </ul>

@@ -186,7 +186,7 @@ export function PlacementRows({
           </div>
           {destinations.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Going to</span>
+              <span className="text-2xs font-medium uppercase tracking-wide text-muted-foreground">Going to</span>
               {destinations.map((d) => chip(
                 filter.kind === 'clan' && filter.clanId === d.clanId,
                 () => setFilter(filter.kind === 'clan' && filter.clanId === d.clanId ? { kind: 'all' } : { kind: 'clan', clanId: d.clanId }),
@@ -223,7 +223,7 @@ export function PlacementRows({
               <li key={r.key} className={`flex flex-wrap items-start gap-x-3 gap-y-2 px-4 py-3 ${!r.locked && !r.clanId ? 'bg-amber-50/50 dark:bg-amber-950/10' : ''}`}>
                 <div className="min-w-48 flex-1">
                   <Person person={r.person} size="sm" secondary={r.detail ?? null} />
-                  {r.note && <p className="mt-1 pl-10 text-[11px] text-brand-700 dark:text-brand-300">{r.note}</p>}
+                  {r.note && <p className="mt-1 pl-10 text-2xs text-brand-700 dark:text-brand-300">{r.note}</p>}
                 </div>
                 <ArrowRight className="mt-2.5 hidden h-3.5 w-3.5 shrink-0 text-muted-foreground sm:block" aria-hidden />
                 <div className="w-full space-y-1.5 sm:w-80">
@@ -262,7 +262,7 @@ export function PlacementRows({
                         <p className="text-xs font-medium text-amber-700 dark:text-amber-300">{r.reason || 'No clan suggested. Pick one'}</p>
                       )}
                       {!manual && clan && <ClanFitChips fit={r.fit} clan={clan} />}
-                      {clan?.inactive && <p className="text-[11px] font-medium text-amber-700 dark:text-amber-300">Inactive clan, placed only because you chose it</p>}
+                      {clan?.inactive && <p className="text-2xs font-medium text-amber-700 dark:text-amber-300">Inactive clan, placed only because you chose it</p>}
                     </>
                   )}
                 </div>

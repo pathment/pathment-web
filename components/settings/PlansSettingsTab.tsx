@@ -147,7 +147,7 @@ export function PlansSettingsTab() {
                 </div>
               )}
               {custom && (
-                <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
+                <p className="mt-2 text-2xs leading-relaxed text-muted-foreground">
                   <span className="font-medium text-brand-700 dark:text-brand-300">
                     {unlimited ? 'No cap here' : `Set to ${limit} here`}
                   </span>

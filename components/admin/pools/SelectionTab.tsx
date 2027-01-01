@@ -373,7 +373,7 @@ export function SelectionTab({ round, api, onChange, canSelect, canPlace }: {
       <section className={panel}>
         <div className="flex flex-wrap items-start justify-between gap-4 p-5 sm:px-6">
           <div className="min-w-0">
-            <h2 className="flex items-center gap-2 text-base text-slate-900">
+            <h2 className="flex items-center gap-2 text-card-title text-slate-900">
               <ListOrdered className="h-4 w-4 text-slate-400" aria-hidden="true" />
               {stage === 'placing' ? 'Selected candidates' : stage === 'deciding' ? `Shortlist v${list!.version}` : 'Ranking'}
             </h2>

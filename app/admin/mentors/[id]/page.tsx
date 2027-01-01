@@ -283,7 +283,7 @@ export default function AdminMentorProfilePage() {
                           <div className="w-24 h-1.5 bg-slate-100 rounded-full overflow-hidden">
                             <div className="h-full bg-brand-500 rounded-full" style={{ width: `${pct}%` }} />
                           </div>
-                          <p className="text-[11px] text-slate-400 mt-1">{pct}% progress</p>
+                          <p className="text-2xs text-slate-400 mt-1">{pct}% progress</p>
                         </div>
                         <Link
                           href={`/admin/enrollment/overview`}

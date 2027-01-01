@@ -213,7 +213,7 @@ export function TalkReviewsDrawer({ talk, onClose, onPlay, onTalkUpdated }: Talk
                         {r.feedback}
                       </p>
                     )}
-                    <p className="text-[10px] text-slate-400">
+                    <p className="text-2xs text-slate-400">
                       {new Date(r.createdAt).toLocaleDateString(undefined, {
                         month: 'short',
                         day: 'numeric',

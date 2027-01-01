@@ -139,7 +139,7 @@ export default function WorkspacesDirectoryPage() {
                         <div className="min-w-0">
                           <p className="flex items-center gap-1.5 truncate font-medium">
                             {org.name}
-                            {org.isDemo ? <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-semibold uppercase text-muted-foreground">demo</span> : null}
+                            {org.isDemo ? <span className="rounded bg-muted px-1.5 py-0.5 text-2xs font-semibold uppercase text-muted-foreground">demo</span> : null}
                           </p>
                           <p className="truncate text-xs text-muted-foreground">/{org.slug}</p>
                         </div>
@@ -149,7 +149,7 @@ export default function WorkspacesDirectoryPage() {
                     <td>
                       <div className="flex flex-col gap-0.5">
                         <span className="font-medium">{org.plan?.name || '—'}</span>
-                        <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+                        <span className="flex items-center gap-1.5 text-2xs text-muted-foreground">
                           {org.requestedPlan ? <span className="text-amber-600 dark:text-amber-400">→ {org.requestedPlan.name} requested</span> : null}
                           {org.overriddenKeys.length ? <span className="text-violet-600 dark:text-violet-400" title={org.overriddenKeys.join(', ')}>⚑ custom</span> : null}
                         </span>
@@ -163,7 +163,7 @@ export default function WorkspacesDirectoryPage() {
                       {org.owner ? (
                         <div className="min-w-0">
                           <p className="truncate text-xs font-medium">{org.owner.firstName} {org.owner.lastName}</p>
-                          <p className="truncate text-[11px] text-muted-foreground">{org.owner.email}</p>
+                          <p className="truncate text-2xs text-muted-foreground">{org.owner.email}</p>
                         </div>
                       ) : <span className="text-xs text-muted-foreground">—</span>}
                     </td>

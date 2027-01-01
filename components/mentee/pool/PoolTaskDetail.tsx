@@ -95,7 +95,7 @@ export function PoolTaskDetail({ id }: { id: string }) {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <p className="text-xs font-medium uppercase tracking-wide text-brand-600">{task.pool?.name}</p>
-            <h1 className="mt-1 text-2xl text-slate-900">{task.title}</h1>
+            <h1 className="text-title mt-1 text-slate-900">{task.title}</h1>
             <p className="mt-1 flex flex-wrap gap-x-2 text-sm text-slate-500">
               <span className="capitalize">{task.kind === 'task' ? task.type.replace('_', ' ') : task.kind}</span>
               {!task.required && <><span className="text-slate-300">·</span><span>Optional</span></>}
@@ -168,7 +168,7 @@ export function PoolTaskDetail({ id }: { id: string }) {
 
       {canSubmit && (
         <div className="mentee-page-heading">
-          <h2 className="text-base font-semibold text-slate-900">{task.status === 'revision_needed' ? 'Hand in again' : 'Hand in your work'}</h2>
+          <h2 className="text-card-title text-slate-900">{task.status === 'revision_needed' ? 'Hand in again' : 'Hand in your work'}</h2>
           <div className="mt-4 space-y-4">
             <div>
               <label className="mb-1 block text-sm font-medium text-slate-700">Notes</label>
@@ -213,7 +213,7 @@ export function PoolTaskDetail({ id }: { id: string }) {
 
       {handIns.length > 0 && (
         <div className="mentee-page-heading">
-          <h2 className="text-base font-semibold text-slate-900">History</h2>
+          <h2 className="text-card-title text-slate-900">History</h2>
           <ol className="mt-4 space-y-4">
             {handIns.map((s) => (
               <li key={s.id} className="rounded-2xl border border-slate-100 bg-slate-50/50 p-4">
@@ -252,7 +252,7 @@ export function PoolTaskDetail({ id }: { id: string }) {
 
       {extensions.length > 0 && (
         <div className="mentee-page-heading">
-          <h2 className="text-base font-semibold text-slate-900">Requests for more time</h2>
+          <h2 className="text-card-title text-slate-900">Requests for more time</h2>
           <ol className="mt-4 space-y-3">
             {extensions.map((e) => (
               <li key={e.id} className="flex flex-wrap items-start justify-between gap-3 rounded-2xl border border-slate-100 bg-slate-50/50 p-4">

@@ -256,7 +256,7 @@ export default function FeedbackProvision({ params }: PageProps) {
                       Reason: &ldquo;{ext.extensionReason}&rdquo;
                     </p>
                   )}
-                  <p className="text-[11px] text-slate-400 mt-1">
+                  <p className="text-2xs text-slate-400 mt-1">
                     Requested on {new Date(ext.submittedAt).toLocaleDateString()}
                   </p>
                 </div>

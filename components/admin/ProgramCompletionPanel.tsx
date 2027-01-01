@@ -88,7 +88,7 @@ export function ProgramCompletionPanel({
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="font-semibold text-slate-950">Program completion</h2>
                 {preview?.started && !preview.ended && (
-                  <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700">Early closure available</span>
+                  <span className="rounded-full bg-amber-50 px-2 py-0.5 text-2xs font-semibold text-amber-700">Early closure available</span>
                 )}
               </div>
               {loading ? (

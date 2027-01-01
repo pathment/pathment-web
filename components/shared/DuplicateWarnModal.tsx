@@ -34,7 +34,7 @@ export default function DuplicateWarnModal({
       >
         {}
         <div className="px-6 py-5 border-b border-border flex items-center justify-between bg-amber-500/5">
-          <h3 className="text-sm font-bold text-amber-600 flex items-center gap-1.5">
+          <h3 className="text-sm font-semibold text-amber-600 flex items-center gap-1.5">
             <ShieldAlert className="w-5 h-5 text-amber-500" />
             Duplicate Issuance Warning
           </h3>
@@ -57,9 +57,9 @@ export default function DuplicateWarnModal({
               <div key={dup.id} className="flex items-center justify-between px-4 py-2.5 hover:bg-muted/20 text-xs font-semibold transition-colors gap-3">
                 <div className="min-w-0 flex-1">
                   <span className="text-foreground font-bold truncate block">{dup.name}</span>
-                  <span className="text-[10px] text-muted-foreground truncate block">{dup.email}</span>
+                  <span className="text-2xs text-muted-foreground truncate block">{dup.email}</span>
                 </div>
-                <span className="shrink-0 px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-amber-500/10 text-amber-600 border border-amber-500/20">
+                <span className="shrink-0 px-2 py-0.5 rounded text-2xs font-bold uppercase bg-amber-500/10 text-amber-600 border border-amber-500/20">
                   Already Has {dup.tier}
                 </span>
               </div>
@@ -76,7 +76,7 @@ export default function DuplicateWarnModal({
           <button
             type="button"
             onClick={onCancel}
-            className="w-full sm:w-auto px-4 py-2.5 border border-border bg-background hover:bg-muted text-foreground rounded-xl text-xs font-bold transition-all order-3 sm:order-1 focus:outline-none"
+            className="w-full sm:w-auto px-4 py-2.5 border border-border bg-background hover:bg-muted text-foreground rounded-xl text-xs font-semibold transition-all order-3 sm:order-1 focus:outline-none"
           >
             Cancel
           </button>
@@ -84,7 +84,7 @@ export default function DuplicateWarnModal({
           <button
             type="button"
             onClick={onIssueAnyway}
-            className="w-full sm:w-auto px-4 py-2.5 border border-amber-500/20 hover:border-amber-500/30 bg-amber-500/5 hover:bg-amber-500/10 text-amber-700 rounded-xl text-xs font-bold transition-all order-2 focus:outline-none"
+            className="w-full sm:w-auto px-4 py-2.5 border border-amber-500/20 hover:border-amber-500/30 bg-amber-500/5 hover:bg-amber-500/10 text-amber-700 rounded-xl text-xs font-semibold transition-all order-2 focus:outline-none"
           >
             Issue All Anyway
           </button>
@@ -92,7 +92,7 @@ export default function DuplicateWarnModal({
           <button
             type="button"
             onClick={onSkipDuplicates}
-            className="w-full sm:w-auto px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold transition-all order-1 sm:order-3 shadow-xs focus:outline-none"
+            className="w-full sm:w-auto px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition-all order-1 sm:order-3 shadow-xs focus:outline-none"
           >
             Skip Duplicates & Issue
           </button>

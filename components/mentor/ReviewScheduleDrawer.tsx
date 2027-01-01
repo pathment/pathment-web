@@ -94,7 +94,7 @@ function MonthCalendar({ value, min, onChange }: {
       </div>
       <div className="grid grid-cols-7 gap-0.5 text-center">
         {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => (
-          <span key={i} className="pb-1 text-[10px] font-medium uppercase text-slate-400">{d}</span>
+          <span key={i} className="pb-1 text-2xs font-medium uppercase text-slate-400">{d}</span>
         ))}
         {cells.map((d, i) => {
           if (!d) return <span key={`pad-${i}`} />;
@@ -293,7 +293,7 @@ export function ReviewScheduleDrawer({ open, onClose, clans, defaultClanId, read
                       <span className="inline-flex items-center gap-1"><CalendarClock className="w-3 h-3" />{DAYS[s.dayOfWeek]}s</span>
                       <span className="inline-flex items-center gap-1"><Clock className="w-3 h-3" />{to12h(s.timeLocal)} · {s.durationMinutes}m</span>
                     </div>
-                    <div className="mt-0.5 text-[11px] text-slate-400">{s.timezone}{s.endsOn ? ` · until ${s.endsOn}` : ''}</div>
+                    <div className="mt-0.5 text-2xs text-slate-400">{s.timezone}{s.endsOn ? ` · until ${s.endsOn}` : ''}</div>
                   </div>
                   <button
                     onClick={() => cancel(s)}

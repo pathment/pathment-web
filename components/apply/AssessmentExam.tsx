@@ -36,8 +36,8 @@ export function ExamTimer({ remaining, total }: { remaining: number; total?: num
     >
       <Clock className="h-5 w-5 shrink-0" />
       <div className="leading-none">
-        <p className="hidden text-[10px] font-semibold uppercase tracking-wider opacity-70 sm:block">Time left</p>
-        <p className="font-mono text-2xl font-bold tabular-nums sm:text-[28px]">{mmss(remaining)}</p>
+        <p className="hidden text-2xs font-semibold uppercase tracking-wider opacity-70 sm:block">Time left</p>
+        <p className="font-mono text-2xl font-bold tabular-nums sm:text-3xl">{mmss(remaining)}</p>
       </div>
       {pct !== null && (
         <span className={`absolute inset-x-0 bottom-0 h-1 origin-left ${low ? 'bg-red-500' : warn ? 'bg-amber-500' : 'bg-brand-500'}`} style={{ transform: `scaleX(${pct / 100})` }} />
@@ -71,7 +71,7 @@ export function QuestionNav({ items, current, onGo, disabled }: {
     <div className="space-y-4">
       {groups.map((g) => (
         <div key={`${g.section}-${g.start}`}>
-          {g.section && <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">{g.section}</p>}
+          {g.section && <p className="mb-1.5 text-2xs font-semibold uppercase tracking-wide text-slate-500">{g.section}</p>}
           <div className="grid grid-cols-6 gap-1.5">
             {g.items.map((it, k) => {
               const i = g.start + k;
@@ -97,7 +97,7 @@ export function QuestionNav({ items, current, onGo, disabled }: {
           </div>
         </div>
       ))}
-      <div className="flex flex-wrap gap-x-3 gap-y-1 border-t border-slate-100 pt-3 text-[11px] text-slate-500">
+      <div className="flex flex-wrap gap-x-3 gap-y-1 border-t border-slate-100 pt-3 text-2xs text-slate-500">
         <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded bg-brand-600" />Answered</span>
         <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded bg-slate-200" />Not yet</span>
         <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full bg-amber-400" />Flagged</span>

@@ -90,7 +90,7 @@ export function TierPreviewGallery({
       >
         <div className="flex items-start justify-between gap-4 border-b border-border px-6 py-4">
           <div>
-            <h2 className="text-sm font-bold text-foreground">Preview every certificate type</h2>
+            <h2 className="text-sm font-semibold text-foreground">Preview every certificate type</h2>
             <p className="mt-0.5 text-xs text-muted-foreground">
               Placeholder details, real layout. This is what each type produces when it is issued.
             </p>
@@ -145,7 +145,7 @@ function TierPreviewCard({
           <button
             type="button"
             onClick={onEdit}
-            className="text-[10px] font-bold text-brand-600 hover:underline"
+            className="text-2xs font-semibold text-brand-600 hover:underline"
           >
             Edit this type
           </button>
@@ -162,7 +162,7 @@ function TierPreviewCard({
       {/* A type that cannot produce a certificate should say so here, where the
           admin is already looking at it, rather than at download time. */}
       {(!hasArtwork || placementCount === 0) && (
-        <p className="flex items-start gap-1.5 text-[10px] font-semibold text-amber-600">
+        <p className="flex items-start gap-1.5 text-2xs font-semibold text-amber-600">
           <AlertTriangle className="mt-px h-3 w-3 shrink-0" />
           {!hasArtwork
             ? 'No artwork uploaded. This type will render blank.'

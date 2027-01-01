@@ -178,7 +178,7 @@ export function QuizReviewDrawer({
                 <Avatar name={session.mentee.name} src={session.mentee.avatarUrl} size="sm" />
                 <div className="text-sm">
                   <div className="font-medium text-slate-900">{session.mentee.name}</div>
-                  <div className="text-[11px] text-slate-500">
+                  <div className="text-2xs text-slate-500">
                     Attempt {session.attemptNumber}
                     {session.submittedAt && <span> · submitted {new Date(session.submittedAt).toLocaleString()}</span>}
                   </div>
@@ -190,13 +190,13 @@ export function QuizReviewDrawer({
                 <div className="text-2xl font-semibold text-slate-900 tabular-nums">
                   {livePercent}<span className="text-slate-400 text-lg">%</span>
                 </div>
-                <div className="text-[11px] text-slate-500">score</div>
+                <div className="text-2xs text-slate-500">score</div>
               </div>
               <div className="text-sm text-slate-600">
                 <div className="tabular-nums">
                   {totalAwarded}<span className="text-slate-400"> / {totalPossible} pts</span>
                 </div>
-                <div className="text-[11px] text-slate-400">
+                <div className="text-2xs text-slate-400">
                   {review.totals.questionCount} question{review.totals.questionCount === 1 ? '' : 's'} · {review.items.some((it) => MENTOR_GRADED.has(it.kind)) ? 'video & code scored by you' : 'Auto-graded'}
                 </div>
               </div>
@@ -211,7 +211,7 @@ export function QuizReviewDrawer({
               )}
             </div>
             {canReview && (
-              <p className="text-[11px] text-slate-400">
+              <p className="text-2xs text-slate-400">
                 {unscoredVideos > 0
                   ? `Score the ${unscoredVideos === 1 ? 'video or code answer' : `${unscoredVideos} video and code answers`}; the rest was auto-graded. Then finalize to post the score.`
                   : 'This quiz was auto-graded. Confirm or adjust the points below, then finalize to post the score.'}
@@ -247,15 +247,15 @@ export function QuizReviewDrawer({
                   <span className="text-slate-400 font-normal">· {KIND_LABEL[it.kind] || it.kind} · {it.points} pts</span>
                   {a && (
                     a.isCorrect === true ? (
-                      <span className="ml-auto inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">
+                      <span className="ml-auto inline-flex items-center gap-1 text-2xs px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">
                         <Check className="w-3 h-3" /> Correct
                       </span>
                     ) : a.isCorrect === false && !MENTOR_GRADED.has(it.kind) ? (
-                      <span className="ml-auto inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-red-50 text-red-700">
+                      <span className="ml-auto inline-flex items-center gap-1 text-2xs px-2 py-0.5 rounded-full bg-red-50 text-red-700">
                         <X className="w-3 h-3" /> Incorrect
                       </span>
                     ) : needsScore ? (
-                      <span className="ml-auto inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-amber-50 text-amber-700">
+                      <span className="ml-auto inline-flex items-center gap-1 text-2xs px-2 py-0.5 rounded-full bg-amber-50 text-amber-700">
                         <AlertTriangle className="w-3 h-3" /> Needs your score
                       </span>
                     ) : null
@@ -325,7 +325,7 @@ export function QuizReviewDrawer({
                           </span>
                           <span className="flex-1">{opt.label}</span>
                           {isSelected && (
-                            <span className={`text-[10px] font-medium uppercase tracking-wide ${wrongPick ? 'text-red-600' : 'text-emerald-600'}`}>
+                            <span className={`text-2xs font-medium uppercase tracking-wide ${wrongPick ? 'text-red-600' : 'text-emerald-600'}`}>
                               Chosen
                             </span>
                           )}
@@ -352,7 +352,7 @@ export function QuizReviewDrawer({
                 {/* Snapshots taken while this question was on screen (reviewer only). */}
                 {canReview && it.snapshots && it.snapshots.length > 0 && (
                   <div className="mt-3">
-                    <p className="text-[11px] text-slate-400 mb-1 inline-flex items-center gap-1">
+                    <p className="text-2xs text-slate-400 mb-1 inline-flex items-center gap-1">
                       <Eye className="w-3 h-3" /> Snapshots during this question · {it.snapshots.length}
                     </p>
                     <SnapshotStrip snapshots={it.snapshots} size="sm" />
@@ -379,7 +379,7 @@ export function QuizReviewDrawer({
                         <span className="text-slate-400">/ {it.points}</span>
                       </label>
                       {a?.autoPoints != null && !MENTOR_GRADED.has(it.kind) && (
-                        <span className="text-[11px] text-slate-400">Auto: {a.autoPoints}</span>
+                        <span className="text-2xs text-slate-400">Auto: {a.autoPoints}</span>
                       )}
                     </div>
                     <input value={sc.note} onChange={(e) => saveScore(it, { note: e.target.value })}

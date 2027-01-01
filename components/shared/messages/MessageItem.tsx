@@ -302,7 +302,7 @@ export default function MessageItem({
   const meta = (
     <>
       <span
-        className={`text-[10px] ${metaOnMedia ? 'text-white' : isMine ? 'text-white/70' : 'text-muted-foreground'}`}
+        className={`text-2xs ${metaOnMedia ? 'text-white' : isMine ? 'text-white/70' : 'text-muted-foreground'}`}
       >
         {new Date(message.createdAt).toLocaleTimeString([], {
           hour: '2-digit',
@@ -403,11 +403,11 @@ export default function MessageItem({
               }}
             >
               {startsRun && !isMine && (
-                <p className={`mb-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] ${framed ? 'px-2 pt-1' : ''}`}>
+                <p className={`mb-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-2xs ${framed ? 'px-2 pt-1' : ''}`}>
                   <span className="font-semibold text-brand-600 dark:text-brand-400">{senderName}</span>
                   {senderTag && (
                     <span
-                      className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold leading-none ${
+                      className={`inline-flex items-center rounded-full px-2 py-0.5 text-2xs font-semibold leading-none ${
                         senderTag.lead
                           ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300'
                           : 'bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300'
@@ -492,7 +492,7 @@ export default function MessageItem({
                       ? 'You reacted - click to remove'
                       : 'Click to react'
                   }
-                  className={`inline-flex h-7 min-w-7 items-center justify-center gap-0.5 rounded-full border text-[14px] shadow-md backdrop-blur-sm transition-[transform,background-color,box-shadow,opacity] duration-150 ease-out hover:scale-110 active:scale-95 ${
+                  className={`inline-flex h-7 min-w-7 items-center justify-center gap-0.5 rounded-full border text-sm shadow-md backdrop-blur-sm transition-[transform,background-color,box-shadow,opacity] duration-150 ease-out hover:scale-110 active:scale-95 ${
                     canPopReaction ? 'animate-msg-reaction-pop' : ''
                   } ${
                     entry.count > 1 ? 'px-1.5' : 'px-0.5'
@@ -504,7 +504,7 @@ export default function MessageItem({
                 >
                   <span className="msg-reaction-emoji leading-none drop-shadow-sm">{entry.emoji}</span>
                   {entry.count > 1 && (
-                    <span className="text-[11px] font-semibold tabular-nums leading-none text-muted-foreground">
+                    <span className="text-2xs font-semibold tabular-nums leading-none text-muted-foreground">
                       {entry.count}
                     </span>
                   )}

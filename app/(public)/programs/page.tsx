@@ -24,7 +24,7 @@ export default function PublicProgramsPage() {
     <div className="max-w-6xl mx-auto px-4 py-12">
       <div className="public-hero">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[.18em] text-brand-700">Learn with direction</p>
-        <h1 className="max-w-xl text-4xl font-semibold tracking-tight text-brand-950 sm:text-5xl">Find your next<br />step forward.</h1>
+        <h1 className="text-hero max-w-xl text-brand-950">Find your next<br />step forward.</h1>
         <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600">
           Browse our structured mentorship programs and apply to the ones that fit you. You&apos;ll get a
           personal link to track your application.

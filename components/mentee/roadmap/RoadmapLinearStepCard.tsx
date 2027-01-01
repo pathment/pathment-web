@@ -162,23 +162,23 @@ export function RoadmapLinearStepCard({
         >
           <div className="min-w-0 flex-1 flex flex-col sm:flex-row items-start sm:items-center gap-1.5 sm:gap-2.5">
             <span
-              className={`px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold tracking-wide shrink-0 ${statusBadge.style}`}
+              className={`px-2 py-0.5 rounded-full text-2xs sm:text-2xs font-semibold tracking-wide shrink-0 ${statusBadge.style}`}
             >
               {statusBadge.text}
             </span>
 
-            <h3 className="text-xs sm:text-sm  font-bold text-slate-900 truncate w-full sm:w-auto text-left hover:text-brand-700 transition-colors">
+            <h3 className="text-xs sm:text-sm font-semibold text-slate-900 truncate w-full sm:w-auto text-left hover:text-brand-700 transition-colors">
               {step.title}
             </h3>
 
             {!isExpanded && (
               <div className="hidden md:flex items-center gap-3 text-xs text-slate-400 ml-auto shrink-0 pr-2">
                 {isDone && step.assignedTask?.pointsAwarded != null ? (
-                  <span className="font-bold text-emerald-600 text-[11px]">
+                  <span className="font-bold text-emerald-600 text-2xs">
                     +{step.assignedTask.pointsAwarded} pts
                   </span>
                 ) : step.pointsBase != null ? (
-                  <span className="text-amber-600 font-medium text-[11px]">
+                  <span className="text-amber-600 font-medium text-2xs">
                     {step.pointsBase} pts
                   </span>
                 ) : null}
@@ -192,7 +192,7 @@ export function RoadmapLinearStepCard({
               <button
                 type="button"
                 onClick={handleAction}
-                className={`px-2 py-1 sm:px-3 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold flex items-center gap-1 transition-all shadow-2xs ${
+                className={`px-2 py-1 sm:px-3 sm:py-1.5 rounded-xl text-2xs sm:text-xs font-semibold flex items-center gap-1 transition-all shadow-2xs ${
                   isDone
                     ? "bg-slate-100 text-slate-700 hover:bg-slate-200"
                     : isRevisionNeeded
@@ -240,13 +240,13 @@ export function RoadmapLinearStepCard({
           <div className="p-4 sm:p-5 pt-3 space-y-3.5 bg-card rounded-b-2xl">
             {/* Badges strip */}
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-700 capitalize">
+              <span className="px-2.5 py-0.5 rounded-full text-2xs font-medium bg-slate-100 text-slate-700 capitalize">
                 {step.type || "Assignment"}
               </span>
 
               {step.difficulty && (
                 <span
-                  className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium border uppercase tracking-wider ${getDifficultyColor(
+                  className={`px-2.5 py-0.5 rounded-full text-2xs font-medium border uppercase tracking-wider ${getDifficultyColor(
                     step.difficulty,
                   )}`}
                 >
@@ -255,7 +255,7 @@ export function RoadmapLinearStepCard({
               )}
 
               {step.effort && (
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 uppercase">
+                <span className="px-2.5 py-0.5 rounded-full text-2xs font-medium bg-slate-100 text-slate-600 uppercase">
                   Effort: {step.effort}
                 </span>
               )}

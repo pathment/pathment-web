@@ -36,7 +36,7 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
     <label className="block">
       <span className="text-xs font-medium">{label}</span>
       {children}
-      {hint ? <span className="mt-1 block text-[11px] text-muted-foreground">{hint}</span> : null}
+      {hint ? <span className="mt-1 block text-2xs text-muted-foreground">{hint}</span> : null}
     </label>
   );
 }
@@ -149,7 +149,7 @@ function ProvisionWizard() {
         {STEPS.map((label, index) => (
           <li key={label} className="flex flex-1 items-center gap-2">
             <span className={cn(
-              'flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold',
+              'flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-2xs font-semibold',
               index < step ? 'bg-brand-600 text-white' : index === step ? 'bg-brand-500/15 text-brand-600 ring-1 ring-brand-500' : 'bg-muted text-muted-foreground',
             )}>
               {index < step ? <Check className="h-3.5 w-3.5" aria-hidden /> : index + 1}
@@ -192,7 +192,7 @@ function ProvisionWizard() {
                 </span>
               </div>
               {form.slug && slugCheck && !slugCheck.available ? (
-                <span className="mt-1 block text-[11px] text-red-500">
+                <span className="mt-1 block text-2xs text-red-500">
                   {slugCheck.reason === 'taken' ? 'That workspace URL is already in use.' : 'That URL is reserved or invalid.'}
                 </span>
               ) : null}
@@ -222,7 +222,7 @@ function ProvisionWizard() {
                   >
                     <p className="text-sm font-semibold">{plan.name}</p>
                     <p className="mt-1 text-lg font-semibold tabular-nums">{money(price, plan.currency)}<span className="text-xs font-normal text-muted-foreground">/{form.billingInterval === 'annual' ? 'yr' : 'mo'}</span></p>
-                    <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
+                    <p className="mt-2 text-2xs leading-relaxed text-muted-foreground">
                       {['members', 'programs', 'clans'].map((key) => `${plan.limits[key] == null ? '—' : plan.limits[key] < 0 ? '∞' : plan.limits[key]} ${key}`).join(' · ')}
                     </p>
                   </button>

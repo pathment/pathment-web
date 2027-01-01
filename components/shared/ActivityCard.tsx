@@ -37,7 +37,7 @@ function DailyBars({ sessions }: { sessions: DailySession[] }) {
           <div key={s.date} className="flex flex-col items-center gap-1 flex-1 group">
             <div className="relative w-full flex justify-center">
               {/* Tooltip */}
-              <span className="absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[#1e293b] text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity z-10">
+              <span className="absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[#1e293b] text-white text-2xs px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity z-10">
                 {fmt(s.activeMinutes || 0)}
               </span>
               <div
@@ -45,7 +45,7 @@ function DailyBars({ sessions }: { sessions: DailySession[] }) {
                 style={{ height: `${Math.max(pct, 2)}%`, minHeight: '2px', maxHeight: '100%' }}
               />
             </div>
-            <span className="text-[10px] text-slate-400">{label}</span>
+            <span className="text-2xs text-slate-400">{label}</span>
           </div>
         );
       })}
@@ -115,7 +115,7 @@ export function ActivityCard({
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-sm font-semibold text-slate-900">Activity</h3>
-          <p className="text-[10px] text-slate-400 mt-0.5">
+          <p className="text-2xs text-slate-400 mt-0.5">
             Updated {lastUpdated.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
           </p>
         </div>

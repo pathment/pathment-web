@@ -6,8 +6,6 @@
 }
 .mentee-welcome h1 {
   color: white;
-  font-size: clamp(1.6rem, 3vw, 2rem);
-  letter-spacing: -0.035em;
 }
 .mentee-welcome p {
   color: #d4e9e5;
@@ -36,10 +34,6 @@
   border-radius: 24px;
   border: 1px solid var(--border);
   background: var(--card);
-}
-[data-mentee-appearance] main h1 {
-  font-weight: 650;
-  letter-spacing: -0.03em;
 }
 .mentee-task-list {
   display: grid;

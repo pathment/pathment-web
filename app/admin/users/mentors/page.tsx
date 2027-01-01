@@ -63,7 +63,7 @@ const columns: DataTableColumn<MentorListItem>[] = [
       <div className="flex items-center gap-2">
         <Person person={row} href={`/admin/mentors/${row.id}`} size="md" />
         {row.status === 'suspended' && (
-          <span className="px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[11px] font-medium dark:bg-amber-500/10 dark:text-amber-300">Suspended</span>
+          <span className="px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-700 text-2xs font-medium dark:bg-amber-500/10 dark:text-amber-300">Suspended</span>
         )}
       </div>
     ),
@@ -121,7 +121,7 @@ const columns: DataTableColumn<MentorListItem>[] = [
         <div className="flex flex-col gap-1">
           {visible.map((c) => (
             <span key={c.id} className="inline-flex items-center gap-1 text-xs text-slate-700">
-              <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${c.role === 'lead_mentor' ? 'bg-brand-50 text-brand-700' : 'bg-slate-100 text-slate-600'}`}>
+              <span className={`px-1.5 py-0.5 rounded text-2xs font-medium ${c.role === 'lead_mentor' ? 'bg-brand-50 text-brand-700' : 'bg-slate-100 text-slate-600'}`}>
                 {c.role === 'lead_mentor' ? 'Lead' : 'Co'}
               </span>
               <span className="truncate max-w-[120px]">{c.name}</span>

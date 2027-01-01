@@ -64,7 +64,7 @@ export function SubmissionFileList({ files }: SubmissionFileListProps) {
           <div className="min-w-0">
             <p className="text-xs text-slate-900 truncate" title={displayFileName(file.fileName)}>{displayFileName(file.fileName)}</p>
             {Number(file.fileSizeBytes) > 0 && (
-              <p className="text-[11px] text-slate-500">{formatFileSize(Number(file.fileSizeBytes))}</p>
+              <p className="text-2xs text-slate-500">{formatFileSize(Number(file.fileSizeBytes))}</p>
             )}
           </div>
         </div>

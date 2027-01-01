@@ -243,7 +243,7 @@ export function TodayTimeline<P extends Pending>({
       <div className="flex items-center gap-2.5 rounded-xl border border-dashed border-slate-200 px-3 py-2.5 dark:border-slate-700">
         {done ? <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" /> : <span className="h-4 w-4 shrink-0 rounded-full border-2 border-slate-300" />}
         <span className={`min-w-0 flex-1 truncate text-sm ${done ? 'text-slate-400 line-through' : 'text-slate-800 dark:text-slate-200'}`}>{item.title}</span>
-        <span className="shrink-0 text-[11px] text-muted-foreground">{item.kind === 'personal' ? 'Their own to-do' : 'Plan item'}</span>
+        <span className="shrink-0 text-2xs text-muted-foreground">{item.kind === 'personal' ? 'Their own to-do' : 'Plan item'}</span>
       </div>
     ));
   };
@@ -315,7 +315,7 @@ export function TodayTimeline<P extends Pending>({
                       : 'border-slate-200 text-slate-600 hover:border-slate-300 dark:border-slate-700 dark:text-slate-300'}`}>
                   {f.label}
                   {n != null && n > 0 && (
-                    <span className={`rounded-full px-1.5 text-[10px] font-semibold tabular-nums ${
+                    <span className={`rounded-full px-1.5 text-2xs font-semibold tabular-nums ${
                       active ? 'bg-white/20 text-white'
                         : f.key === 'review' ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}`}>
                       {n}
@@ -506,7 +506,7 @@ function BlockHeader({ slot, done, total, finished, collapsible, collapsed, onTo
 function Group({ title, icon, children }: { title: string; icon?: ReactNode; children: ReactNode }) {
   return (
     <div>
-      <p className="mb-1.5 flex items-center gap-1.5 px-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{icon}{title}</p>
+      <p className="mb-1.5 flex items-center gap-1.5 px-1 text-2xs font-semibold uppercase tracking-wide text-muted-foreground">{icon}{title}</p>
       <div className="space-y-1.5">{children}</div>
     </div>
   );

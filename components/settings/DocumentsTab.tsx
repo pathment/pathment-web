@@ -145,7 +145,7 @@ export function DocumentsTab(props: DocumentsTabProps = {}) {
                         <p className={`text-sm ${step.done ? 'text-slate-500 line-through' : 'text-slate-900 font-medium'}`}>
                           {step.title}
                           {!step.blocking && !step.done && (
-                            <span className="ml-2 text-[11px] font-normal text-slate-500">optional</span>
+                            <span className="ml-2 text-2xs font-normal text-slate-500">optional</span>
                           )}
                         </p>
                         {!step.done && (
@@ -159,12 +159,12 @@ export function DocumentsTab(props: DocumentsTabProps = {}) {
                                     style={{ width: `${Math.min(100, (step.progress.current / step.progress.needed) * 100)}%` }}
                                   />
                                 </div>
-                                <span className="text-[11px] text-slate-500 tabular-nums">
+                                <span className="text-2xs text-slate-500 tabular-nums">
                                   {step.progress.current}/{step.progress.needed}
                                 </span>
                               </div>
                             )}
-                            <p className="text-[11px] text-slate-500 mt-1">{step.action}</p>
+                            <p className="text-2xs text-slate-500 mt-1">{step.action}</p>
                           </>
                         )}
                       </div>
@@ -283,7 +283,7 @@ export function DocumentsTab(props: DocumentsTabProps = {}) {
               Clear Headings & Sections
             </div>
             <p className="text-slate-500 text-xs leading-normal">
-              Use distinct section titles (e.g. <code className="bg-slate-100 px-1 py-0.5 rounded font-mono text-[11px]">Proposal Guidelines</code>, <code className="bg-slate-100 px-1 py-0.5 rounded font-mono text-[11px]">Office Hours Policy</code>) so the AI retrieves exact relevant paragraphs.
+              Use distinct section titles (e.g. <code className="bg-slate-100 px-1 py-0.5 rounded font-mono text-2xs">Proposal Guidelines</code>, <code className="bg-slate-100 px-1 py-0.5 rounded font-mono text-2xs">Office Hours Policy</code>) so the AI retrieves exact relevant paragraphs.
             </p>
           </div>
           <div className="p-3 bg-card border border-slate-200 rounded-lg space-y-1">

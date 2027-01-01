@@ -72,7 +72,7 @@ export function RoadmapMilestoneDetailModal({
             </div>
             <h2
               id="milestone-modal-title"
-              className="text-xl font-bold text-slate-900"
+              className="text-xl font-semibold text-slate-900"
             >
               {step.title}
             </h2>
@@ -91,7 +91,7 @@ export function RoadmapMilestoneDetailModal({
           {/* Metadata Bar */}
           <div className="grid grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-center">
             <div>
-              <div className="text-[11px] text-slate-500 font-medium">
+              <div className="text-2xs text-slate-500 font-medium">
                 Difficulty
               </div>
               <div className="text-xs font-bold text-slate-800 capitalize mt-0.5">
@@ -99,7 +99,7 @@ export function RoadmapMilestoneDetailModal({
               </div>
             </div>
             <div>
-              <div className="text-[11px] text-slate-500 font-medium">
+              <div className="text-2xs text-slate-500 font-medium">
                 Est. Hours
               </div>
               <div className="text-xs font-bold text-slate-800 mt-0.5">
@@ -109,7 +109,7 @@ export function RoadmapMilestoneDetailModal({
               </div>
             </div>
             <div>
-              <div className="text-[11px] text-slate-500 font-medium">
+              <div className="text-2xs text-slate-500 font-medium">
                 {isCompleted ? "Points Earned" : "Base Points"}
               </div>
               <div
@@ -127,7 +127,7 @@ export function RoadmapMilestoneDetailModal({
           {/* Description */}
           {step.description && (
             <div>
-              <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2">
+              <h4 className="text-xs font-semibold text-slate-900 uppercase tracking-wider mb-2">
                 Overview
               </h4>
               <RichTextReader
@@ -140,7 +140,7 @@ export function RoadmapMilestoneDetailModal({
           {/* Deliverable */}
           {step.deliverable && (
             <div className="p-4 bg-brand-50/50 rounded-xl border border-brand-100">
-              <h4 className="text-xs font-bold text-brand-900 uppercase tracking-wider flex items-center gap-1.5 mb-1.5">
+              <h4 className="text-xs font-semibold text-brand-900 uppercase tracking-wider flex items-center gap-1.5 mb-1.5">
                 <FileCode className="w-4 h-4 text-brand-600" />
                 Required Deliverable
               </h4>
@@ -153,7 +153,7 @@ export function RoadmapMilestoneDetailModal({
           {/* Acceptance Criteria */}
           {step.acceptanceCriteria && step.acceptanceCriteria.length > 0 && (
             <div>
-              <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2">
+              <h4 className="text-xs font-semibold text-slate-900 uppercase tracking-wider mb-2">
                 Acceptance Criteria
               </h4>
               <ul className="space-y-2">
@@ -173,7 +173,7 @@ export function RoadmapMilestoneDetailModal({
           {/* Attached Resources */}
           {step.resources && step.resources.length > 0 && (
             <div>
-              <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2">
+              <h4 className="text-xs font-semibold text-slate-900 uppercase tracking-wider mb-2">
                 Learning Resources
               </h4>
               <div className="space-y-2">

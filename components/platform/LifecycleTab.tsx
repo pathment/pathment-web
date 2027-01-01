@@ -114,7 +114,7 @@ export function LifecycleTab({ detail, organizationId, onChanged }: {
                       placeholder={`e.g. "Invoice INV-2026-014 unpaid for 30 days"`}
                     />
                     <div className="mt-2 flex items-center justify-between gap-3">
-                      <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+                      <p className="flex items-center gap-1.5 text-2xs text-muted-foreground">
                         <AlertTriangle className="h-3.5 w-3.5" aria-hidden />
                         {transition.to === 'suspended' || transition.to === 'archived'
                           ? 'Live sessions are disconnected immediately.' : 'Takes effect immediately.'}

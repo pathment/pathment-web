@@ -78,7 +78,7 @@ export default function ChangelogMount({ role }: ChangelogMountProps) {
             <X className="w-5 h-5" />
           </button>
           <PackageOpen className="w-7 h-7 mb-2" />
-          <h2 id="whatsnew-title" className="text-xl font-bold">What's new in Pathment</h2>
+          <h2 id="whatsnew-title" className="text-xl font-semibold">What's new in Pathment</h2>
           <p className="text-white/80 text-sm mt-1">{entries.length === 1 ? "Here's the latest update" : `${entries.length} updates since you were last here`}</p>
         </div>
 

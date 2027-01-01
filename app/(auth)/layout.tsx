@@ -6,7 +6,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <div data-public-appearance className="auth-shell">
       <header className="auth-nav">
-        <Link href="https://pathment.me" className="inline-flex items-center gap-3 text-lg font-bold text-slate-950">
+        <Link href="https://pathment.me" className="inline-flex items-center gap-3 text-lg font-semibold text-slate-950">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo-tile.png" alt="" width={42} height={42} className="rounded-xl shadow-sm" />
           Pathment

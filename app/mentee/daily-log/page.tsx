@@ -185,7 +185,7 @@ export default function MenteeDailyLog() {
               >
                 {d.label}
               </div>
-              <div className="text-[11px] text-slate-400 flex items-center gap-1 justify-center">
+              <div className="text-2xs text-slate-400 flex items-center gap-1 justify-center">
                 {d.sub}
                 {logged && <Check className="w-3 h-3 text-emerald-500" />}
               </div>
@@ -258,7 +258,7 @@ export default function MenteeDailyLog() {
                                 style={{ width: `${det.percent}%` }}
                               />
                             </div>
-                            <span className="text-[11px] text-slate-400 truncate">
+                            <span className="text-2xs text-slate-400 truncate">
                               {det.name} ·{" "}
                               {det.completed
                                 ? "Completed"

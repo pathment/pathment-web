@@ -86,7 +86,7 @@ export function PersistentCall({
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500" />
           </span>
-          <p className="text-[11px] font-medium text-white truncate flex-1">{call.title}</p>
+          <p className="text-2xs font-medium text-white truncate flex-1">{call.title}</p>
           <button
             onClick={() => router.push(call.returnHref)}
             title={isDiscussion ? 'Back to the discussion' : 'Back to the review'}
@@ -127,10 +127,10 @@ export function PersistentCall({
 
               {/* Eyebrow & Title */}
               <div className="text-left pr-8">
-                <span className="text-[11px] font-bold tracking-wider text-primary uppercase">
+                <span className="text-2xs font-bold tracking-wider text-primary uppercase">
                   {isDiscussion ? 'JOIN DISCUSSION' : 'JOIN REVIEW'}
                 </span>
-                <h2 className="text-xl font-bold text-foreground mt-1 tracking-tight">
+                <h2 className="text-xl font-semibold text-foreground mt-1 tracking-tight">
                   How would you like to join?
                 </h2>
                 {isDiscussion ? (
@@ -170,7 +170,7 @@ export function PersistentCall({
               </div>
 
               {/* Footer Reassurance */}
-              <p className="text-[11.5px] text-muted-foreground text-center leading-relaxed px-2">
+              <p className="text-2xs text-muted-foreground text-center leading-relaxed px-2">
                 If your browser blocks camera access, you can still join and enable it later from the toolbar.
               </p>
             </div>

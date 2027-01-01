@@ -137,7 +137,7 @@ export function ClanDestinationPicker({
 function Group({ title, icon, children }: { title: string; icon?: React.ReactNode; children: React.ReactNode }) {
   return (
     <div>
-      <p className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">{icon}{title}</p>
+      <p className="mb-1.5 flex items-center gap-1.5 text-2xs font-semibold uppercase tracking-wide text-slate-500">{icon}{title}</p>
       <div className="space-y-1.5">{children}</div>
     </div>
   );
@@ -157,7 +157,7 @@ function Row({ clan: c, selected, onPick, preferredLabel }: {
       showProgram={false}
       note={c.blocked && !c.preferred ? `Not suggested: ${c.blocked}` : null}
       badges={c.continues ? (
-        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-2xs font-medium text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
           Continues {c.continues}
         </span>
       ) : null}

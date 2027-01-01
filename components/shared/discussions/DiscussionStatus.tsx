@@ -30,7 +30,7 @@ const when = (iso: string) =>
 
 export function DiscussionStateBadge({ state }: { state: DiscussionState }) {
   return (
-    <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ${STATE_TONE[state]}`}>
+    <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-2xs font-semibold ${STATE_TONE[state]}`}>
       {STATE_LABEL[state]}
     </span>
   );

@@ -239,13 +239,13 @@ function Extras({ mood }: { mood: KikoMood }) {
     return (
       <g fill="#c7d2fe">
         <circle cx="168" cy="44" r="4" /><circle cx="178" cy="30" r="6" />
-        <text x="178" y="35" textAnchor="middle" fontSize="11" fontWeight="800" fill="#3730a3" fontFamily="system-ui, sans-serif">?</text>
+        <text x="178" y="35" textAnchor="middle" fontSize="11" fontWeight="800" fill="#3730a3" fontFamily="var(--font-sans)">?</text>
       </g>
     );
   }
   if (mood === 'sleepy') {
     return (
-      <g fill="#93a4d8" fontFamily="system-ui, sans-serif" fontWeight="800">
+      <g fill="#93a4d8" fontFamily="var(--font-sans)" fontWeight="800">
         <text x="162" y="46" fontSize="14">z</text><text x="174" y="30" fontSize="19">z</text>
       </g>
     );

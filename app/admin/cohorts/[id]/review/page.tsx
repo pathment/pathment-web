@@ -72,7 +72,7 @@ export default function ReviewAnswersPage({ params, searchParams }: { params: Pr
       {back}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900">Review answers</h1>
+          <h1 className="text-title text-slate-900">Review answers</h1>
           <p className="mt-1 text-sm tabular-nums text-slate-500">
             {scored} of {rows.length} scored{review.running ? `. ${review.running} still answering` : ''}
           </p>

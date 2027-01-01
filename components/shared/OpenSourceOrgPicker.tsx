@@ -265,7 +265,7 @@ export function OpenSourceOrgPicker({ value, onChange, multiple = false }: OpenS
                       {org.name}
                     </p>
                     {org.source === 'github' && (
-                      <span className="shrink-0 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">GitHub</span>
+                      <span className="shrink-0 text-2xs font-semibold px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">GitHub</span>
                     )}
                   </div>
                   <p className={`text-xs truncate ${isSelected ? 'text-brand-700 dark:text-brand-300' : 'text-slate-500 dark:text-slate-400'}`}>{org.url}</p>

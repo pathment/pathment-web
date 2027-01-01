@@ -82,7 +82,7 @@ export default function AdminSchedulesPage() {
                       <Clock className="w-3.5 h-3.5 text-slate-300 shrink-0" />
                       <span className="text-slate-700 truncate flex-1">{b.label}</span>
                       <span className="text-xs text-slate-400">{b.time || 'Flexible'}</span>
-                      <span className="text-[11px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 capitalize">{b.days}</span>
+                      <span className="text-2xs px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 capitalize">{b.days}</span>
                     </div>
                   ))
                 )}

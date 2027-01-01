@@ -204,7 +204,7 @@ export function SubmissionReview({ assessment, submission, onChanged, onMark, sa
     <section aria-label="Assessment submission" className="space-y-4">
       <div className="rounded-xl border border-slate-200 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-base font-semibold text-slate-900">Assessment submission</h3>
+          <h3 className="text-card-title text-slate-900">Assessment submission</h3>
           <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${submission.totalScore != null ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'}`}>
             {running ? 'Still answering' : submission.totalScore != null ? 'Scored' : 'Waiting for a score'}
           </span>

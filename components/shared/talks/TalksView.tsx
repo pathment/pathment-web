@@ -111,7 +111,7 @@ export default function TalksView() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4 rounded-3xl border border-border bg-card p-6">
         <div>
-          <h1 className="text-2xl font-semibold text-foreground mb-2">Talks Library</h1>
+          <h1 className="text-title text-foreground mb-2">Talks Library</h1>
           <p className="text-slate-600 dark:text-slate-400">
             Talks shared by mentors and admins, on their own or as a playlist to follow in order.
           </p>
@@ -364,7 +364,7 @@ function TalkCard({
           </button>
         </div>
         {talk.durationMins ? (
-          <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-xs flex items-center gap-1">
+          <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/75 text-white text-2xs font-semibold backdrop-blur-xs flex items-center gap-1">
             <Clock className="w-3 h-3" /> {talk.durationMins}m
           </span>
         ) : null}
@@ -397,7 +397,7 @@ function TalkCard({
             {talk.categories.map((c) => (
               <span
                 key={c.id}
-                className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300 border border-brand-200/50 dark:border-brand-500/20"
+                className="px-2.5 py-0.5 rounded-full text-2xs font-medium bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300 border border-brand-200/50 dark:border-brand-500/20"
               >
                 {c.name}
               </span>
@@ -411,7 +411,7 @@ function TalkCard({
           >
             <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
             <span>{talk.ratingsCount > 0 ? talk.rating.toFixed(1) : 'Rate'}</span>
-            <span className="text-slate-400 text-[11px] font-normal">({talk.ratingsCount || 0})</span>
+            <span className="text-slate-400 text-2xs font-normal">({talk.ratingsCount || 0})</span>
           </button>
         </div>
 
@@ -420,7 +420,7 @@ function TalkCard({
           onClick={onPlay}
           className="block text-left group-hover:text-brand-700 dark:group-hover:text-brand-400 transition-colors w-full cursor-pointer"
         >
-          <h3 className="text-base font-semibold text-foreground leading-snug line-clamp-2">
+          <h3 className="text-card-title text-foreground leading-snug line-clamp-2">
             {talk.title}
           </h3>
         </button>

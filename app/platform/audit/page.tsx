@@ -49,13 +49,13 @@ function Entry({ entry }: { entry: PlatformAuditEntry }) {
             {entry.oldValues ? (
               <div>
                 <p className="mb-1 font-semibold text-muted-foreground">Before</p>
-                <pre className="overflow-x-auto rounded-lg bg-background p-2 font-mono text-[11px] leading-relaxed">{JSON.stringify(entry.oldValues, null, 2)}</pre>
+                <pre className="overflow-x-auto rounded-lg bg-background p-2 font-mono text-2xs leading-relaxed">{JSON.stringify(entry.oldValues, null, 2)}</pre>
               </div>
             ) : null}
             {entry.newValues ? (
               <div>
                 <p className="mb-1 font-semibold text-muted-foreground">After</p>
-                <pre className="overflow-x-auto rounded-lg bg-background p-2 font-mono text-[11px] leading-relaxed">{JSON.stringify(entry.newValues, null, 2)}</pre>
+                <pre className="overflow-x-auto rounded-lg bg-background p-2 font-mono text-2xs leading-relaxed">{JSON.stringify(entry.newValues, null, 2)}</pre>
               </div>
             ) : null}
           </div>

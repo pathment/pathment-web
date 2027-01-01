@@ -185,7 +185,7 @@ export function StandingClanRequests({
             <Sparkles className="h-5 w-5" aria-hidden />
           </span>
           <div>
-            <h2 className="text-base font-semibold text-foreground">
+            <h2 className="text-card-title text-foreground">
               Standing clan requests
             </h2>
             <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
@@ -306,7 +306,7 @@ export function StandingClanRequests({
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <h3 className="font-semibold text-foreground">{request.name}</h3>
-                        <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${meta.chip}`}>
+                        <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-2xs font-semibold ${meta.chip}`}>
                           {meta.label}
                         </span>
                       </div>

@@ -488,7 +488,7 @@ function RequestRow({
           )}
         </div>
         {isCustom && (
-          <p className="text-[11px] text-slate-400 -mt-1">Ends at this time in your local timezone.</p>
+          <p className="text-2xs text-slate-400 -mt-1">Ends at this time in your local timezone.</p>
         )}
         <input
           value={note}

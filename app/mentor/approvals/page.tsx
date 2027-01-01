@@ -305,7 +305,7 @@ export default function MentorApprovals() {
     const stale = waitingDays(iso) >= 3;
     return (
       <span
-        className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[11px] ${
+        className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-2xs ${
           stale ? 'bg-amber-100 text-amber-700' : 'text-slate-500'
         }`}
         title={stale ? 'Waiting 3+ days' : undefined}
@@ -641,18 +641,18 @@ export default function MentorApprovals() {
                     <div className="flex items-center gap-2 flex-wrap">
                       <p className="text-sm font-medium text-slate-900 truncate">{item.title}</p>
                       {isRejected ? (
-                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-red-50 text-red-700 text-[11px]">
+                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-red-50 text-red-700 text-2xs">
                           <XCircle className="w-3 h-3" />
                           rejected
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-orange-50 text-orange-700 text-[11px]">
+                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-orange-50 text-orange-700 text-2xs">
                           <RotateCcw className="w-3 h-3" />
                           changes requested
                         </span>
                       )}
                       {item.revisionCount > 0 && (
-                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px]">
+                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-2xs">
                           revision {item.revisionCount}
                         </span>
                       )}
@@ -754,13 +754,13 @@ export default function MentorApprovals() {
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2 flex-wrap">
                           <p className="text-sm font-medium text-slate-900 truncate">{item.title}</p>
-                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px]"><Check className="w-3 h-3" />approved</span>
-                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] tabular-nums">{item.pointsAwarded}/{item.maxPoints} pts</span>
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-2xs"><Check className="w-3 h-3" />approved</span>
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-2xs tabular-nums">{item.pointsAwarded}/{item.maxPoints} pts</span>
                           {item.rating != null && (
-                            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[11px]"><Star className="w-3 h-3 fill-amber-400 text-amber-400" />{item.rating}/5</span>
+                            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-700 text-2xs"><Star className="w-3 h-3 fill-amber-400 text-amber-400" />{item.rating}/5</span>
                           )}
                           {item.isLate && (
-                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-red-50 text-red-700 text-[11px]"><Clock className="w-3 h-3" />late</span>
+                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-red-50 text-red-700 text-2xs"><Clock className="w-3 h-3" />late</span>
                           )}
                         </div>
                         <div className="flex items-center gap-2 mt-0.5 text-xs text-slate-500 flex-wrap">
@@ -862,7 +862,7 @@ export default function MentorApprovals() {
                         className="border border-slate-200 rounded-lg px-2 py-1 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-50"
                       />
                     </label>
-                    <span className="text-[10px] text-slate-400">Ends 11:59 PM {item.menteeTimezone ? `(${zoneLabel(item.menteeTimezone)})` : ''} in the mentee&apos;s timezone</span>
+                    <span className="text-2xs text-slate-400">Ends 11:59 PM {item.menteeTimezone ? `(${zoneLabel(item.menteeTimezone)})` : ''} in the mentee&apos;s timezone</span>
                     <div className="flex items-center gap-2 mt-0.5">
                       <button
                         onClick={() => decideExtension(item, false)}

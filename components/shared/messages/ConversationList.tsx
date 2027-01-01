@@ -166,7 +166,7 @@ export default function ConversationList({
           >
             Unread
             {unreadCountTotal > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full bg-brand-600 text-white text-[10px] font-bold">
+              <span className="px-1.5 py-0.2 rounded-full bg-brand-600 text-white text-2xs font-bold">
                 {unreadCountTotal}
               </span>
             )}
@@ -280,7 +280,7 @@ export default function ConversationList({
                       {title}
                     </button>
                     <div className="flex items-center gap-1 shrink-0">
-                      <span className="text-[10px] text-slate-400">
+                      <span className="text-2xs text-slate-400">
                         {conversationTime(conversation.lastMessageAt)}
                       </span>
 
@@ -369,7 +369,7 @@ export default function ConversationList({
                       </span>
                     </p>
                     {hasUnread && (
-                      <span className="min-w-4 h-4 px-1 rounded-full bg-brand-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0">
+                      <span className="min-w-4 h-4 px-1 rounded-full bg-brand-600 text-white text-2xs font-bold flex items-center justify-center shrink-0">
                         {conversation.unreadCount}
                       </span>
                     )}

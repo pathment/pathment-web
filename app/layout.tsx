@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
-import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import '../styles/globals.css';
+import { fontVariables } from '@/lib/fonts';
 import { QueryProvider } from '@/lib/query';
 import { AuthProvider } from '@/lib/context/AuthContext';
 import { ThemeProvider } from '@/lib/context/ThemeContext';
@@ -11,9 +11,6 @@ import { CallProvider } from '@/lib/context/CallContext';
 import { Toaster } from '@/components/ui/sonner';
 import { PointsEarnedNotifier } from '@/components/shared/PointsEarnedNotifier';
 import { LegacyDomainHandoff } from '@/components/shared/LegacyDomainHandoff';
-
-const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta', display: 'swap' });
-const jetbrains = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains', display: 'swap' });
 
 export const metadata: Metadata = {
   title: 'Pathment - AI-Powered Mentorship Platform',
@@ -40,7 +37,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+    <html lang="en" className={fontVariables} suppressHydrationWarning>
       <body suppressHydrationWarning>
         <QueryProvider>
           <ThemeProvider>

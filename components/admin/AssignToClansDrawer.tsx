@@ -172,7 +172,7 @@ export function AssignToClansDrawer({
       subtitle="Every candidate gets a suggested clan. Change any row, then commit."
       footer={(dismiss) => (
         <div className="flex items-center justify-between gap-2">
-          <p className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
+          <p className="inline-flex items-center gap-1 text-2xs text-muted-foreground">
             <Wand2 className="h-3.5 w-3.5 shrink-0" aria-hidden />
             {mode === 'unplaced'
               ? 'Places registered mentees straight into their clan; anyone who never registered gets a fresh clan-stamped invite.'

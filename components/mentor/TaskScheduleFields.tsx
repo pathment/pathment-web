@@ -143,7 +143,7 @@ export function TaskScheduleFields({
                 <button
                   type="button"
                   onClick={() => patch({ daysOfWeek: WEEKDAYS })}
-                  className="rounded-lg border border-border px-2 py-0.5 text-[11px] font-medium text-muted-foreground hover:border-brand-300 hover:text-brand-700"
+                  className="rounded-lg border border-border px-2 py-0.5 text-2xs font-medium text-muted-foreground hover:border-brand-300 hover:text-brand-700"
                 >
                   Weekdays
                 </button>
@@ -177,7 +177,7 @@ export function TaskScheduleFields({
                 })}
               </div>
               {value.daysOfWeek.length === 0 && (
-                <p className="mt-1.5 text-[11px] text-amber-600">Pick at least one day.</p>
+                <p className="mt-1.5 text-2xs text-amber-600">Pick at least one day.</p>
               )}
             </fieldset>
           )}

@@ -32,8 +32,8 @@ export function AttendanceByClanChart({ rows }: { rows: GroupRow[] }) {
         <ChartContainer config={{}} className="aspect-auto h-64 w-full">
           <BarChart data={data} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
             <CartesianGrid vertical={false} />
-            <XAxis dataKey="label" tickLine={false} axisLine={false} interval={0} tickFormatter={shorten} tick={{ fontSize: 11 }} />
-            <YAxis tickLine={false} axisLine={false} allowDecimals={false} tick={{ fontSize: 11 }} />
+            <XAxis dataKey="label" tickLine={false} axisLine={false} interval={0} tickFormatter={shorten} tick={{ fontSize: 12 }} />
+            <YAxis tickLine={false} axisLine={false} allowDecimals={false} tick={{ fontSize: 12 }} />
             <ChartTooltip
               cursor={{ fill: 'rgba(15, 23, 42, 0.04)' }}
               content={({ active, payload }) => {

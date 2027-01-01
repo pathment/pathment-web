@@ -560,7 +560,7 @@ function ApplicationDrawer({
                   onDone={() => { reloadDetail(); onUpdated?.(); }} />
               )}
               {app.assessmentInvitedAt && !submittedAlready && !closedForPipeline && (
-                <p className="mt-2 text-[11px] text-slate-400">Resending emails them a new link. Changing their time also turns off their old links.</p>
+                <p className="mt-2 text-2xs text-slate-400">Resending emails them a new link. Changing their time also turns off their old links.</p>
               )}
             </div>
           )}
@@ -937,7 +937,7 @@ function IntakePanel({ cohortId, cohort, onChange, onBusyChange }, ref) {
             </div>
           </div>
         </div>
-        <p className="mt-1.5 inline-flex items-center gap-1 text-[11px] text-slate-400"><CalendarRange className="w-3 h-3" /> Times are in <strong className="font-medium">{tz}</strong>. Leave a time blank to default to start-of-day (opens) / end-of-day 11:59&nbsp;PM (closes).</p>
+        <p className="mt-1.5 inline-flex items-center gap-1 text-2xs text-slate-400"><CalendarRange className="w-3 h-3" /> Times are in <strong className="font-medium">{tz}</strong>. Leave a time blank to default to start-of-day (opens) / end-of-day 11:59&nbsp;PM (closes).</p>
       </SettingsSection>
 
       {/* Clone from another cohort */}
@@ -1057,7 +1057,7 @@ function IntakePanel({ cohortId, cohort, onChange, onBusyChange }, ref) {
               <button key={val} type="button" onClick={() => setAssessmentMode(val)} disabled={pool.length === 0}
                 className={`text-left rounded-lg border p-2.5 disabled:opacity-50 ${assessmentMode === val ? 'border-brand-400 bg-brand-50 dark:bg-brand-500/10' : 'border-slate-200 hover:border-slate-300'}`}>
                 <span className="block text-sm font-medium text-slate-800">{label}</span>
-                <span className="block text-[11px] text-slate-500 mt-0.5">{hint}</span>
+                <span className="block text-2xs text-slate-500 mt-0.5">{hint}</span>
               </button>
             ))}
           </div>
@@ -1147,7 +1147,7 @@ function ApplyFormPreview({ description, fields, levels, hasAssessment, required
 
   return (
     <div className="mt-4 rounded-xl border border-slate-200 bg-canvas p-4 space-y-3">
-      <p className="text-[11px] uppercase tracking-wide text-slate-400">Applicant sees</p>
+      <p className="text-2xs uppercase tracking-wide text-slate-400">Applicant sees</p>
       {hasDesc && <RichContent html={description} className="text-slate-600 border-b border-slate-100 pb-3" />}
       <div className="grid grid-cols-2 gap-3">
         <Row label="First name"><Box /></Row>
@@ -1229,7 +1229,7 @@ function LevelEvidencePanel({ app, levels, levelLabel, onApplied }: {
     <div className={`rounded-xl border p-4 ${confirmed ? 'border-slate-200' : 'border-amber-200 bg-amber-50/60 dark:bg-amber-500/10'}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm font-medium text-slate-800">Level placement</p>
-        <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${confirmed
+        <span className={`rounded-full px-2 py-0.5 text-2xs font-medium ${confirmed
           ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300'
           : 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-200'}`}>
           {confirmed ? 'Settled' : 'Waiting on you'}
@@ -1246,7 +1246,7 @@ function LevelEvidencePanel({ app, levels, levelLabel, onApplied }: {
       {/* Any level, with the review's answer already chosen. */}
       <div className="mt-3 flex flex-wrap items-end gap-2">
         <div className="min-w-44 flex-1">
-          <label className="mb-1 block text-[11px] font-medium text-slate-500">Place them at</label>
+          <label className="mb-1 block text-2xs font-medium text-slate-500">Place them at</label>
           <SelectMenu value={picked} onChange={setPicked} options={options} ariaLabel="Level" searchable={false} />
         </div>
         <button
@@ -1259,7 +1259,7 @@ function LevelEvidencePanel({ app, levels, levelLabel, onApplied }: {
         </button>
       </div>
       {!confirmed && (
-        <p className="mt-1.5 text-[11px] text-amber-800">
+        <p className="mt-1.5 text-2xs text-amber-800">
           Nothing is given to them until this is settled, because the level chooses their work.
         </p>
       )}
@@ -1271,7 +1271,7 @@ function LevelEvidencePanel({ app, levels, levelLabel, onApplied }: {
           type="button"
           onClick={() => setShowWorking((v) => !v)}
           aria-expanded={showWorking}
-          className="mt-2 text-[11px] font-medium text-brand-700 hover:text-brand-800"
+          className="mt-2 text-2xs font-medium text-brand-700 hover:text-brand-800"
         >
           {showWorking ? 'Hide the evidence' : `Show the evidence (${met} of ${criteria.length} met)`}
         </button>
@@ -1579,12 +1579,12 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
         <div className="flex items-center gap-1.5">
           <span>{(a.level || a.selfSelectedLevel) ? levelLabel(a.level || a.selfSelectedLevel) : '—'}</span>
           {a.recommendedLevel && a.recommendedLevel !== a.level && (
-            <span title={a.levelEvidence?.reason || ''} className="inline-flex items-center gap-0.5 rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700">
+            <span title={a.levelEvidence?.reason || ''} className="inline-flex items-center gap-0.5 rounded-full bg-amber-100 px-1.5 py-0.5 text-2xs font-semibold text-amber-700">
               → {levelLabel(a.recommendedLevel)}
             </span>
           )}
           {a.recommendedLevel && a.recommendedLevel === a.level && (
-            <span title="Recommendation matches what they picked" className="text-emerald-600 text-[10px] font-semibold">✓</span>
+            <span title="Recommendation matches what they picked" className="text-emerald-600 text-2xs font-semibold">✓</span>
           )}
         </div>
       );
@@ -1601,7 +1601,7 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
       return (
         <div>
           <StageChip stage={a.stage} />
-          {hasOwnTime(a) && <p className="mt-1 w-40 text-[11px] text-amber-700 dark:text-amber-400" title="Their own assessment time, not the intake’s">{describeTimes(a.assessmentOpensAt, a.assessmentDeadline, intakeZone(cohort))}</p>}
+          {hasOwnTime(a) && <p className="mt-1 w-40 text-2xs text-amber-700 dark:text-amber-400" title="Their own assessment time, not the intake’s">{describeTimes(a.assessmentOpensAt, a.assessmentDeadline, intakeZone(cohort))}</p>}
         </div>
       );
     }
@@ -1609,9 +1609,9 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
       return (
         <div className="flex flex-wrap items-center gap-x-2">
           <span className="text-slate-700">{a.assessmentScore != null ? `${Number(a.assessmentScore)}${a.maxScore ? `/${Number(a.maxScore)}` : ''}` : '-'}</span>
-          {passOf(a) === 'pass' && <span className="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-semibold">PASS</span>}
-          {passOf(a) === 'fail' && <span className="px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-semibold">FAIL</span>}
-          {a.aiOverall != null && <span title="The AI's overall opinion of this applicant, out of 100. It is not part of the score." className="w-full whitespace-nowrap text-[10px] font-medium text-violet-600">AI fit {a.aiOverall}%</span>}
+          {passOf(a) === 'pass' && <span className="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-2xs font-semibold">PASS</span>}
+          {passOf(a) === 'fail' && <span className="px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-2xs font-semibold">FAIL</span>}
+          {a.aiOverall != null && <span title="The AI's overall opinion of this applicant, out of 100. It is not part of the score." className="w-full whitespace-nowrap text-2xs font-medium text-violet-600">AI fit {a.aiOverall}%</span>}
         </div>
       );
     }
@@ -1754,7 +1754,7 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
               ],
             ] as const).map(([label, value, tone]) => (
               <div key={label} className="min-w-0">
-                <dt className="text-[11px] uppercase tracking-wide text-slate-400">{label}</dt>
+                <dt className="text-2xs uppercase tracking-wide text-slate-400">{label}</dt>
                 <dd className={`mt-0.5 truncate text-sm font-medium ${tone}`}>{value}</dd>
               </div>
             ))}
@@ -1855,7 +1855,7 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
             { label: 'Level mismatch', value: stats.levelMismatch, tone: stats.levelMismatch ? 'text-amber-700' : 'text-slate-900' },
           ].map((s) => (
             <div key={s.label} className="rounded-xl border border-slate-200 bg-card px-3 py-2">
-              <p className="text-[11px] text-slate-500">{s.label}</p>
+              <p className="text-2xs text-slate-500">{s.label}</p>
               <p className={`text-lg font-semibold tabular-nums ${s.tone}`}>{s.value}</p>
             </div>
           ))}
@@ -1873,7 +1873,7 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
               className={`-mb-px border-b-2 px-3.5 py-2 text-sm font-medium transition-colors inline-flex items-center gap-1.5 ${statusFilter === t.key ? 'border-brand-600 text-brand-700' : 'border-transparent text-slate-500 hover:text-slate-800'} ${n === 0 && t.key !== 'all' ? 'opacity-40' : ''}`}
             >
               {t.label}
-              <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums ${statusFilter === t.key ? 'bg-brand-100 text-brand-700' : 'bg-slate-100 text-slate-500'}`}>{n}</span>
+              <span className={`rounded-full px-1.5 py-0.5 text-2xs font-semibold tabular-nums ${statusFilter === t.key ? 'bg-brand-100 text-brand-700' : 'bg-slate-100 text-slate-500'}`}>{n}</span>
             </button>
           );
         })}
@@ -1894,7 +1894,7 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
               <>
                 <div className="fixed inset-0 z-20" onClick={() => setSelMenuOpen(false)} />
                 <div className="absolute right-0 z-30 mt-1 w-60 rounded-lg border border-slate-200 bg-card shadow-lg p-1.5">
-                  <p className="px-2 pt-1 pb-1.5 text-[11px] text-slate-400">
+                  <p className="px-2 pt-1 pb-1.5 text-2xs text-slate-400">
                     Selects from the {filtered.length} matching the current filters &amp; sort
                   </p>
                   <button onClick={() => { setSelected(new Set(filteredIds)); setSelMenuOpen(false); }} className="w-full text-left px-2 py-1.5 rounded-md text-sm text-slate-700 hover:bg-slate-100">
@@ -1906,7 +1906,7 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
                     </button>
                   ))}
                   <div className="mt-1 border-t border-slate-100 px-2 pt-2 pb-1">
-                    <p className="text-[11px] text-slate-400 mb-1.5">Rows, by position in the list</p>
+                    <p className="text-2xs text-slate-400 mb-1.5">Rows, by position in the list</p>
                     <div className="flex items-center gap-1.5">
                       <input
                         value={rangeFrom} onChange={(e) => setRangeFrom(e.target.value.replace(/\D/g, ''))}
@@ -1924,7 +1924,7 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
                       <button onClick={applyRange} className="ml-auto rounded-md bg-brand-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-brand-700">Go</button>
                     </div>
                   </div>
-                  <p className="px-2 pt-2 pb-0.5 text-[11px] text-slate-400">Tip: shift-click two rows to select the range between them.</p>
+                  <p className="px-2 pt-2 pb-0.5 text-2xs text-slate-400">Tip: shift-click two rows to select the range between them.</p>
                 </div>
               </>
             )}
@@ -2054,7 +2054,7 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
             <>
               <div className="fixed inset-0 z-20" onClick={() => setColsOpen(false)} />
               <div className="absolute right-0 z-30 mt-1 w-64 max-h-72 overflow-y-auto rounded-lg border border-slate-200 bg-card shadow-lg p-1">
-                <p className="px-2 py-1.5 text-[11px] text-slate-400">Show columns, including anything from your intake form</p>
+                <p className="px-2 py-1.5 text-2xs text-slate-400">Show columns, including anything from your intake form</p>
                 {availableColumns.map((c) => (
                   <button
                     key={c.key}
