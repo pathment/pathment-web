@@ -38,8 +38,8 @@ export function MenteeWorkspaceTabs() {
   // One tab is not a choice, so the strip would only be taking up room.
   if (!workspace || workspace.tabs.length < 2) return null;
   return (
-    <div className="mb-7">
-      <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+    <div className="mb-5 sm:mb-7">
+      <p className="mb-3 hidden text-xs font-semibold uppercase tracking-widest text-muted-foreground sm:block">
         {workspace.label}
       </p>
       <nav

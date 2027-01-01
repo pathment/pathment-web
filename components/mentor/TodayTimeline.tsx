@@ -636,7 +636,7 @@ function BulkBar({ count, total, allChosen, onSelectAll, anchor, ids, subs, titl
   // follows the mentor down a long list. Below dialogs (z-50 and up). Under
   // lg, Clan Review has its own Prev / Next bar at the bottom: sit above it.
   return createPortal(
-    <div className="pointer-events-none fixed inset-x-0 bottom-20 z-40 flex justify-center px-4 lg:bottom-4"
+    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(var(--phone-tabs)+5rem)] z-40 flex justify-center px-4 lg:bottom-4"
       style={span ? { left: span.left, width: span.width, right: 'auto', paddingLeft: 0, paddingRight: 0 } : undefined}>
     <div role="toolbar" aria-label="Actions for the selected work"
       className="@container pointer-events-auto w-full rounded-2xl border border-brand-200 bg-card px-3 py-2.5 shadow-xl animate-in fade-in slide-in-from-bottom-2 dark:border-brand-500/30 dark:shadow-[0_8px_30px_rgba(0,0,0,0.5)]">

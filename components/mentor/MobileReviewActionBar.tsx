@@ -14,7 +14,7 @@ interface MobileReviewActionBarProps {
 }
 
 /**
- * Mobile-only sticky bottom bar for quick clan review navigation.
+ * Mobile-only bar, above the tabs, for quick clan review navigation.
  * Renders only on screens < lg breakpoint (<1024px).
  */
 export function MobileReviewActionBar({
@@ -27,7 +27,7 @@ export function MobileReviewActionBar({
   canNext,
 }: MobileReviewActionBarProps) {
   return (
-    <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-card/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 p-3 shadow-lg flex items-center justify-between gap-2">
+    <div className="lg:hidden fixed bottom-(--phone-tabs) left-0 right-0 z-40 bg-card/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 p-3 shadow-lg flex items-center justify-between gap-2">
       <button
         onClick={onPrev}
         disabled={!canPrev}

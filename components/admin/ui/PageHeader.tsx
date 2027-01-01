@@ -29,7 +29,7 @@ export function PageHeader({ title, subtitle, backHref, backLabel = 'Back', acti
         {subtitle && <p className="text-slate-500 text-sm">{subtitle}</p>}
       </div>
       {actions && (
-        <div className="mt-4 sm:mt-0 flex items-center gap-3">{actions}</div>
+        <div className="flex items-center gap-3">{actions}</div>
       )}
     </div>
   );

@@ -44,7 +44,7 @@ export function SearchAndFilterBar({
 
   return (
     <div
-      className={`bg-card rounded-2xl border border-slate-200 p-5 mb-6 ${className}`}
+      className={`bg-card rounded-2xl border border-slate-200 p-3 sm:p-5 mb-6 ${className}`}
     >
       <div className={`grid gap-3 ${gridClass}`}>
         {/* Search */}

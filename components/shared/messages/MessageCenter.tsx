@@ -782,7 +782,7 @@ export default function MessageCenter({ role }: MessageCenterProps) {
   }
 
   return (
-    <div className={`mentor-inbox h-[calc(100dvh-6.5rem)] max-h-[calc(100dvh-6.5rem)] overflow-hidden`}>
+    <div className={`mentor-inbox h-[calc(100dvh-6.5rem-var(--phone-tabs))] lg:h-[calc(100dvh-6.5rem)] overflow-hidden`}>
       <div className={`grid grid-cols-1 xl:grid-cols-12 h-full gap-0`}>
         {/* Sidebar Panel */}
         <div

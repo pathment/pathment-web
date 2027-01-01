@@ -23,7 +23,7 @@ export default function AdminLayout({
         <TimezoneSync />
         <WalkthroughMount role="admin" />
         <ChangelogMount role="admin" /> <Navigation role="admin" />
-        <main className="lg:pl-64 pt-14 lg:pt-0">
+        <main className="lg:pl-64 pt-14 pb-(--phone-tabs) lg:py-0">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             <AdminAccessGate>
               {/* The programme (and clan) the admin screens are looking at.

@@ -41,7 +41,7 @@ export function InterviewResumeBar() {
   const urgent = remaining != null && remaining <= 60;
 
   return (
-    <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] px-2 w-full max-w-md">
+    <div className="fixed bottom-[calc(var(--phone-tabs)+1rem)] lg:bottom-4 left-1/2 -translate-x-1/2 z-[60] px-2 w-full max-w-md">
       <button
         onClick={() => router.push(workspacePath(`/mentee/interviews/${ai.taskId}`))}
         className={`w-full flex items-center gap-3 rounded-2xl border px-4 py-3 shadow-lg text-left transition-colors ${

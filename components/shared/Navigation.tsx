@@ -8,8 +8,6 @@ import { useAuth } from '@/lib/context/AuthContext';
 import { UserRole } from '@/lib/types';
 import {
   LogOut,
-  Menu,
-  X,
   ChevronDown,
   Pin,
   ArrowUp,
@@ -24,6 +22,7 @@ import {
   TerminalSquare,
 } from 'lucide-react';
 import { NavLink } from '@/lib/config/navigation';
+import { phoneTabs } from '@/lib/config/phoneTabs';
 import { useNavPreferences } from '@/lib/hooks/shared';
 import { qk, useApiQuery, STALE } from '@/lib/query';
 import { platformApi } from '@/lib/services/platform-api';
@@ -36,6 +35,7 @@ import { ClanAvatar } from './ClanAvatar';
 import { CommandPalette } from './CommandPalette';
 import { LiveMeetingBanner } from './LiveMeetingBanner';
 import { FeedbackDrawer } from './FeedbackDrawer';
+import { PhoneTabBar } from './PhoneTabBar';
 import { NotificationDrawer } from './NotificationDrawer';
 import { ChangelogDrawer } from './ChangelogDrawer';
 import { UserProfileCard } from './UserProfileCard';
@@ -385,6 +385,18 @@ export default function Navigation({ role }: NavigationProps) {
 
   // ── Shared render helpers ─────────────────────────────────────────────────
 
+  // Approvals is a work queue, not an alert — keep red for unread messages and
+  // use the brand colour here so it reads as "to do".
+  const badgeOf = (link: NavLink) => {
+    if (link.badge === 'messages' && unreadMessageCount) {
+      return { count: unreadMessageCount, label: `${unreadMessageCount} unread`, tone: 'bg-red-500' };
+    }
+    if (link.badge === 'approvals' && approvalsBadgeCount) {
+      return { count: approvalsBadgeCount, label: `${approvalsBadgeCount} ${approvalsBadgeCount === 1 ? 'submission' : 'submissions'} to review`, tone: 'bg-brand-600' };
+    }
+    return null;
+  };
+
   const renderFlatLink = (link: NavLink, onNavigate?: () => void) => {
     const Icon = link.icon;
     const isActive = isLinkActive(link, pathname);
@@ -402,16 +414,9 @@ export default function Navigation({ role }: NavigationProps) {
         <Icon className={`w-4.5 h-4.5 shrink-0 ${isActive ? 'text-white' : 'text-slate-400 group-hover:text-slate-600'}`} />
         <span className="text-sm font-medium">{link.label}</span>
         {(() => {
-          const count = link.badge === 'messages' ? unreadMessageCount
-            : link.badge === 'approvals' ? approvalsBadgeCount
-            : 0;
-          if (!count) return null;
-          // Approvals is a work queue, not an alert — keep red for unread
-          // messages and use the brand colour here so it reads as "to do".
-          const tone = link.badge === 'approvals' ? 'bg-brand-600' : 'bg-red-500';
-          const label = link.badge === 'approvals'
-            ? `${count} ${count === 1 ? 'submission' : 'submissions'} to review`
-            : `${count} unread`;
+          const waiting = badgeOf(link);
+          if (!waiting) return null;
+          const { count, label, tone } = waiting;
           return (
             <span
               aria-label={label}
@@ -500,10 +505,12 @@ export default function Navigation({ role }: NavigationProps) {
     );
   };
 
-  const renderNavItems = (onNavigate?: () => void) =>
+  const tabs = phoneTabs(navLinks, role);
+
+  const renderNavItems = (onNavigate?: () => void, shown = navLinks) =>
     isEditing
       ? links.map((link) => renderEditRow(link))
-      : navLinks.map((link) =>
+      : shown.map((link) =>
           link.children
             ? renderGroupLink(link, onNavigate)
             : renderFlatLink(link, onNavigate)
@@ -633,7 +640,8 @@ export default function Navigation({ role }: NavigationProps) {
       </div>
 
       {/* ── Mobile Header ── */}
-      <div className="lg:hidden fixed top-0 left-0 right-0 glass border-b border-slate-100 dark:border-slate-700 z-60">
+      {/* Under every drawer and dialog (z-50 and up): above them it hid their title and close button. */}
+      <div className="lg:hidden fixed top-0 left-0 right-0 glass border-b border-slate-100 dark:border-slate-700 z-[45]">
         <div className="flex items-center justify-between px-4 py-3.5">
           <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -664,37 +672,36 @@ export default function Navigation({ role }: NavigationProps) {
             >
               <Settings className="w-5 h-5" />
             </Link>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-colors"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
           </div>
         </div>
-
-        {/* Mobile Menu */}
-        {mobileMenuOpen && (
-          <div className="border-t border-slate-100 bg-card">
-            <nav className="px-3 py-3 space-y-0.5">
-              <div className="pb-3"><WorkspaceSwitcher compact onNavigate={() => setMobileMenuOpen(false)} /></div>
-              {renderRoleSwitcher() && (
-                <div className="pb-2">{renderRoleSwitcher()}</div>
-              )}
-              {renderClanScope() && <div className="pb-2">{renderClanScope()}</div>}
-              {renderNavItems(() => setMobileMenuOpen(false))}
-              {renderPlatformConsoleLink(() => setMobileMenuOpen(false))}
-              <button
-                onClick={handleLogout}
-                className="flex items-center gap-3 px-3 py-2.5 w-full text-slate-500 hover:text-red-600 hover:bg-red-50 rounded-xl transition-colors text-left"
-              >
-                <LogOut className="w-4 h-4" />
-                <span className="text-sm font-medium">Logout</span>
-              </button>
-            </nav>
-          </div>
-        )}
       </div>
+
+      {/* ── Mobile tabs, with the rest of the menu under More ── */}
+      <PhoneTabBar
+        tabs={tabs}
+        isActive={(link) => isLinkActive(link, pathname)}
+        badge={badgeOf}
+        onNavigate={(link) => recordUsage(link.preferenceKey ?? link.path)}
+        menuOpen={mobileMenuOpen}
+        setMenuOpen={setMobileMenuOpen}
+      >
+        <div className="px-3 py-3 space-y-0.5">
+          <div className="pb-3"><WorkspaceSwitcher compact onNavigate={() => setMobileMenuOpen(false)} /></div>
+          {renderRoleSwitcher() && (
+            <div className="pb-2">{renderRoleSwitcher()}</div>
+          )}
+          {renderClanScope() && <div className="pb-2">{renderClanScope()}</div>}
+          {renderNavItems(() => setMobileMenuOpen(false), navLinks.filter((link) => !tabs.some((tab) => (tab.preferenceKey ?? tab.path) === (link.preferenceKey ?? link.path))))}
+          {renderPlatformConsoleLink(() => setMobileMenuOpen(false))}
+          <button
+            onClick={handleLogout}
+            className="flex items-center gap-3 px-3 py-2.5 w-full text-slate-500 hover:text-red-600 hover:bg-red-50 rounded-xl transition-colors text-left"
+          >
+            <LogOut className="w-4 h-4" />
+            <span className="text-sm font-medium">Logout</span>
+          </button>
+        </div>
+      </PhoneTabBar>
     </>
   );
 }

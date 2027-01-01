@@ -24,6 +24,8 @@
 
 :root {
   color-scheme: light;
+  /* Height of the tab bar on phones and tablets. What sits at the bottom of the screen leaves this much room. */
+  --phone-tabs: calc(3.75rem + env(safe-area-inset-bottom, 0px));
   --font-size: 16px;
   /* Brand scale — default "Ocean" (Action Blue). Per-user accents override these
      under html[data-accent="..."] below; nothing else needs to change. */
