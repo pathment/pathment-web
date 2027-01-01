@@ -129,7 +129,7 @@ export function useExamGuard({
         {/* Always here, shown by one attribute, so a key press blanks the page at once. */}
         {active && proctored && <div aria-hidden className="exam-veil" />}
         {/* Solid, not blurred: this is what a snipping tool would capture. */}
-        {lock.masked && <div aria-hidden className="fixed inset-0 z-[49] bg-slate-900" />}
+        {lock.masked && <div aria-hidden className="fixed inset-0 z-[49] on-dark bg-slate-900" />}
         {cover}
       </>
     ),

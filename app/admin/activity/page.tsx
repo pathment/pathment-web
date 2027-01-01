@@ -20,7 +20,7 @@ function fmt(minutes: number): string {
 }
 
 function MiniBar({ sessions }: { sessions: { date: string; activeMinutes: number }[] }) {
-  if (!sessions.length) return <span className="text-slate-300 text-xs">No activity</span>;
+  if (!sessions.length) return <span className="text-slate-400 text-xs">No activity</span>;
   const max = Math.max(...sessions.map((s) => s.activeMinutes || 0), 1);
   return (
     <div className="flex items-end gap-0.5 h-6">

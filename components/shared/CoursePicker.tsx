@@ -162,7 +162,7 @@ export function CourseCover({ course, className = 'h-24 w-full', compact = false
       <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,.9) 1px, transparent 1px)', backgroundSize: '12px 12px' }} />
       <div className="absolute -left-6 -top-10 h-28 w-28 rounded-full bg-white/10" />
       <span className="absolute left-3 top-2.5 text-2xl font-black tracking-tight text-white/90 drop-shadow-sm">{initials || 'ED'}</span>
-      <span className="absolute bottom-2 left-3 rounded-full bg-black/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white/90 backdrop-blur-sm">Edorax</span>
+      <span className="absolute bottom-2 left-3 rounded-full bg-black/20 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-white/90 backdrop-blur-sm">Edorax</span>
       <Kiko mood="happy" size={52} className="absolute -bottom-1 right-2 drop-shadow-[0_4px_6px_rgba(0,0,0,0.25)] transition-transform duration-300 group-hover:-translate-y-1" />
     </div>
   );

@@ -825,7 +825,7 @@ export function AssessmentRunner({
 
             <div className={`mt-6 grid gap-5 ${cameraWanted ? 'md:grid-cols-2' : ''}`}>
               {cameraWanted ? (
-                <div className="relative self-start overflow-hidden rounded-2xl bg-slate-900 aspect-video flex items-center justify-center">
+                <div className="relative self-start overflow-hidden rounded-2xl on-dark bg-slate-900 aspect-video flex items-center justify-center">
                   {camReady
                     ? <video ref={setupVideoRef} muted playsInline className="absolute inset-0 h-full w-full object-cover -scale-x-100" />
                     : <span className="inline-flex items-center gap-2 text-sm text-slate-400"><VideoOff className="h-4 w-4" />{previewing ? 'Applicants see their own camera here' : asking ? 'Turning on your camera…' : camSkipped ? 'Continuing without a camera' : 'No camera picture'}</span>}
@@ -1019,7 +1019,7 @@ export function AssessmentRunner({
             )}
             {q.type === 'code' && (
               <div className="rounded-xl border border-slate-200 overflow-hidden">
-                <div className="flex items-center justify-between px-4 py-2 bg-slate-900 text-slate-300 text-xs">
+                <div className="flex items-center justify-between px-4 py-2 on-dark bg-slate-900 text-slate-300 text-xs">
                   <span className="inline-flex items-center gap-1.5"><Code2 className="w-3.5 h-3.5" />{String(q.config?.codeLanguage || 'code')}</span>
                   <span className="text-slate-500">{proctored ? 'Paste disabled · ' : ''}reviewed by the team</span>
                 </div>
@@ -1256,7 +1256,7 @@ export function AssessmentRunner({
         </footer>
 
         {navOpen && (
-          <div className="fixed inset-0 z-[41] flex items-end bg-slate-950/40 lg:hidden" onClick={() => setNavOpen(false)}>
+          <div className="fixed inset-0 z-[41] flex items-end bg-black/40 lg:hidden" onClick={() => setNavOpen(false)}>
             <div className="max-h-[75vh] w-full overflow-y-auto rounded-t-2xl bg-card p-5" onClick={(e) => e.stopPropagation()}>
               <div className="mb-3 flex items-center justify-between">
                 <p className="font-semibold text-slate-900">Questions</p>
@@ -1270,16 +1270,16 @@ export function AssessmentRunner({
         {/* Corner camera preview: the snapshots are taken from it. */}
         {sessionCamera && (
           <div className="fixed bottom-20 right-4 z-[42] sm:right-6 lg:left-[max(1.5rem,calc((100vw-72rem)/2+1rem))] lg:right-auto">
-            <video ref={videoRef} muted playsInline className="h-20 w-28 rounded-xl border border-slate-200 bg-slate-900 object-cover shadow-lg -scale-x-100 sm:h-24 sm:w-36" />
-            <span className="absolute left-1.5 top-1.5 inline-flex items-center gap-1 rounded bg-black/50 px-1.5 py-0.5 text-[10px] text-white">
+            <video ref={videoRef} muted playsInline className="h-20 w-28 rounded-xl border border-slate-200 on-dark bg-slate-900 object-cover shadow-lg -scale-x-100 sm:h-24 sm:w-36" />
+            <span className="absolute left-1.5 top-1.5 inline-flex items-center gap-1 rounded bg-black/50 px-1.5 py-0.5 text-[11px] text-white">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-500" />{proctored ? 'PROCTORED' : 'CAMERA'}
             </span>
           </div>
         )}
 
         {previewing && proctored && (
-          <div aria-hidden className="fixed bottom-20 right-4 z-[42] grid h-20 w-28 place-items-center rounded-xl border border-slate-200 bg-slate-900 text-slate-400 shadow-lg sm:right-6 sm:h-24 sm:w-36 lg:left-[max(1.5rem,calc((100vw-72rem)/2+1rem))] lg:right-auto">
-            <span className="px-2 text-center text-[10px] leading-tight">The applicant&apos;s camera shows here</span>
+          <div aria-hidden className="fixed bottom-20 right-4 z-[42] grid h-20 w-28 place-items-center rounded-xl border border-slate-200 on-dark bg-slate-900 text-slate-400 shadow-lg sm:right-6 sm:h-24 sm:w-36 lg:left-[max(1.5rem,calc((100vw-72rem)/2+1rem))] lg:right-auto">
+            <span className="px-2 text-center text-[11px] leading-tight">The applicant&apos;s camera shows here</span>
           </div>
         )}
 

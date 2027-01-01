@@ -165,7 +165,7 @@ function DailyViews({ daily }: { daily: { day: string; views: number; people: nu
           />
         ))}
       </div>
-      <div className="mt-1.5 flex justify-between text-[10px] text-muted-foreground">
+      <div className="mt-1.5 flex justify-between text-[11px] text-muted-foreground">
         <span>{daily[0].day}</span>
         <span>{daily[daily.length - 1].day}</span>
       </div>

@@ -252,7 +252,7 @@ export default function MenteeMeetings() {
                         onClick={() => setCancelFor(m)}
                         disabled={busyId === m.id || historical}
                         title={historical ? HISTORICAL_TITLE : "Cancel"}
-                        className="p-1.5 -m-1 text-slate-300 hover:text-red-500 shrink-0 disabled:opacity-50"
+                        className="p-1.5 -m-1 text-slate-400 hover:text-red-500 shrink-0 disabled:opacity-50"
                       >
                         {busyId === m.id ? (
                           <Loader2 className="w-4 h-4 animate-spin" />

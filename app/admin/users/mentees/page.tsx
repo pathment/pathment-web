@@ -250,7 +250,7 @@ export default function AdminMenteesListPage() {
                         <div className="flex items-center gap-2 flex-wrap">
                           <Link href={`/admin/mentees/${row.id}`} className="font-semibold text-slate-800 text-sm truncate hover:text-brand-700 hover:underline">{name}</Link>
                           {isSuspended && (
-                            <span className="px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 text-[10px] font-medium border border-rose-100 uppercase tracking-wider scale-95 origin-left">Suspended</span>
+                            <span className="px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 text-[11px] font-medium border border-rose-100 uppercase tracking-wider scale-95 origin-left">Suspended</span>
                           )}
                         </div>
                         <span className="text-xs text-slate-400 truncate block mt-0.5">{row.email}</span>
@@ -279,7 +279,7 @@ export default function AdminMenteesListPage() {
                           <span className="truncate">{primaryBg}</span>
                         </span>
                       ) : (
-                        <span className="text-xs text-slate-300">-</span>
+                        <span className="text-xs text-slate-400">-</span>
                       )}
                     </div>
 

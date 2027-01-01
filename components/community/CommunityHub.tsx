@@ -486,7 +486,7 @@ function SpaceSwitcher({ hub }: { hub: ReturnType<typeof useCommunityHub> }) {
     <div className="bg-card rounded-2xl border border-slate-200 p-3 xl:sticky xl:top-4">
       <p className="px-2 pt-1 pb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
         Spaces
-        {showFilter && <span className="ml-1.5 font-normal normal-case tracking-normal text-slate-300">{scoped.length} of {hub.spaces.length}</span>}
+        {showFilter && <span className="ml-1.5 font-normal normal-case tracking-normal text-slate-400">{scoped.length} of {hub.spaces.length}</span>}
       </p>
       {showFilter && (
         <div className="mb-2 px-0.5">

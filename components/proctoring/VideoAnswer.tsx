@@ -89,7 +89,7 @@ export function VideoAnswer({
   return (
     <div className={`rounded-2xl border p-4 sm:p-6 ${t.box}`}>
       {audioOnly ? (
-        <div className="relative mx-auto w-full max-w-xl overflow-hidden rounded-xl border border-slate-700 bg-slate-950 px-4 py-6">
+        <div className="relative mx-auto w-full max-w-xl overflow-hidden rounded-xl border border-slate-700 on-dark bg-slate-950 px-4 py-6">
           {recording ? (
             <div className="flex items-center justify-between gap-3 text-white">
               <span className="inline-flex items-center gap-2 text-sm font-medium"><span className="h-2.5 w-2.5 animate-pulse rounded-full bg-red-500" />Recording your answer · {fmtClock(elapsed)}</span>
@@ -107,7 +107,7 @@ export function VideoAnswer({
           )}
         </div>
       ) : (
-      <div className="relative mx-auto aspect-video w-full max-w-xl overflow-hidden rounded-xl border border-slate-700 bg-slate-950">
+      <div className="relative mx-auto aspect-video w-full max-w-xl overflow-hidden rounded-xl border border-slate-700 on-dark bg-slate-950">
         {showLive ? (
           stream
             ? <video ref={liveRef} muted playsInline className="h-full w-full object-cover -scale-x-100" />

@@ -63,7 +63,7 @@ function SummaryRow({ member, maxTalk, reviewable, onOpen }: {
         </div>
         <div className="flex shrink-0 flex-col items-end gap-1">
           <StarRating value={rating.stars} size="sm" />
-          <span className="text-[10px] text-muted-foreground">
+          <span className="text-[11px] text-muted-foreground">
             {rating.stars === 0 ? 'No activity' : rating.basis ? BASIS_LABEL[rating.basis] : 'Not rated'}
           </span>
         </div>

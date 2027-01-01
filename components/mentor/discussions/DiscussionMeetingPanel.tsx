@@ -305,7 +305,7 @@ export function DiscussionMeetingPanel({ groupId, groupName }: { groupId: string
 
       <div className="grid gap-3 lg:grid-cols-[1fr_260px]">
         {/* Placeholder only: CallProvider renders the call over this box. */}
-        <div ref={dockCb} className="h-[68vh] min-h-[520px] rounded-xl bg-slate-900" />
+        <div ref={dockCb} className="h-[68vh] min-h-[520px] rounded-xl on-dark bg-slate-900" />
         <div className="min-w-0">
           <p className="mb-2 text-xs text-muted-foreground">{joinedCount}/{roster.length} joined</p>
           <ul className="max-h-[60vh] space-y-1 overflow-y-auto">

@@ -213,7 +213,7 @@ export function PlanSummary({ detail }: { detail: WorkspaceDetail }) {
               <tr key={key} className={`border-t border-border/60 ${enforced ? '' : 'opacity-60'}`}>
                 <td className="py-1.5">
                   {entitlementLabel(key)}
-                  {!enforced ? <span className="ml-1.5 rounded bg-muted px-1 py-px text-[9px] uppercase text-muted-foreground" title={NOT_ENFORCED_HINT}>not enforced</span> : null}
+                  {!enforced ? <span className="ml-1.5 rounded bg-muted px-1 py-px text-[11px] uppercase text-muted-foreground" title={NOT_ENFORCED_HINT}>not enforced</span> : null}
                 </td>
                 <td className="py-1.5 text-right tabular-nums">{fmt(published[key])}</td>
                 <td className={`py-1.5 text-right tabular-nums font-medium ${isOverridden ? 'text-violet-600 dark:text-violet-400' : ''}`}>

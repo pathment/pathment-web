@@ -302,7 +302,7 @@ export default function MessageItem({
   const meta = (
     <>
       <span
-        className={`text-[10px] ${metaOnMedia ? 'text-white' : isMine ? 'text-white/70' : 'text-muted-foreground'}`}
+        className={`text-[11px] ${metaOnMedia ? 'text-white' : isMine ? 'text-white/70' : 'text-muted-foreground'}`}
       >
         {new Date(message.createdAt).toLocaleTimeString([], {
           hour: '2-digit',
@@ -407,7 +407,7 @@ export default function MessageItem({
                   <span className="font-semibold text-brand-600 dark:text-brand-400">{senderName}</span>
                   {senderTag && (
                     <span
-                      className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold leading-none ${
+                      className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold leading-none ${
                         senderTag.lead
                           ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300'
                           : 'bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300'

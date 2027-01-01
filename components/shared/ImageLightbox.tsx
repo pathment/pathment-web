@@ -69,7 +69,7 @@ export function ImageLightbox({
         <DialogOverlay className="bg-black/80 backdrop-blur-xs" />
         {/* The dialog's parts rather than DialogContent, which brings its own close button. */}
         <DialogPrimitive.Content
-          className="fixed left-1/2 top-1/2 z-50 flex w-[calc(100%-2rem)] max-w-4xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl outline-none duration-200 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95"
+          className="fixed left-1/2 top-1/2 z-50 flex w-[calc(100%-2rem)] max-w-4xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-slate-800 on-dark bg-slate-900 shadow-2xl outline-none duration-200 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95"
         >
           <div className="flex items-center justify-between gap-3 border-b border-slate-800 bg-slate-950/60 px-5 py-3.5">
             <div className="min-w-0">

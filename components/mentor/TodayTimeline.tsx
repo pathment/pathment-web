@@ -315,7 +315,7 @@ export function TodayTimeline<P extends Pending>({
                       : 'border-slate-200 text-slate-600 hover:border-slate-300 dark:border-slate-700 dark:text-slate-300'}`}>
                   {f.label}
                   {n != null && n > 0 && (
-                    <span className={`rounded-full px-1.5 text-[10px] font-semibold tabular-nums ${
+                    <span className={`rounded-full px-1.5 text-[11px] font-semibold tabular-nums ${
                       active ? 'bg-white/20 text-white'
                         : f.key === 'review' ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}`}>
                       {n}

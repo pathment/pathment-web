@@ -36,7 +36,7 @@ export function ExamTimer({ remaining, total }: { remaining: number; total?: num
     >
       <Clock className="h-5 w-5 shrink-0" />
       <div className="leading-none">
-        <p className="hidden text-[10px] font-semibold uppercase tracking-wider opacity-70 sm:block">Time left</p>
+        <p className="hidden text-[11px] font-semibold uppercase tracking-wider opacity-70 sm:block">Time left</p>
         <p className="font-mono text-2xl font-bold tabular-nums sm:text-[28px]">{mmss(remaining)}</p>
       </div>
       {pct !== null && (

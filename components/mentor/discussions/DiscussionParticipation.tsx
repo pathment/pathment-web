@@ -314,7 +314,7 @@ export function DiscussionParticipation({ taskId, menteeId, menteeName, canRate 
                         if (!active || !payload?.length) return null;
                         const day = payload[0].payload as (typeof days)[number];
                         return (
-                          <div className="rounded-lg bg-slate-900 px-2.5 py-1 text-xs font-medium text-white shadow-lg">
+                          <div className="rounded-lg on-dark bg-slate-900 px-2.5 py-1 text-xs font-medium text-white shadow-lg">
                             {day.label}: {plural(day.count, 'message')}
                           </div>
                         );

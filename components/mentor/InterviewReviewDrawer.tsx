@@ -316,7 +316,7 @@ export function InterviewReviewDrawer({
                       <p className="flex-1 min-w-0 truncate text-xs text-slate-500">{preview}</p>
                       {a?.aiDraft && (
                         <span title={a.aiDraft.note || 'AI suggestion'}
-                          className="shrink-0 inline-flex items-center gap-0.5 text-[10px] text-brand-600">
+                          className="shrink-0 inline-flex items-center gap-0.5 text-[11px] text-brand-600">
                           <Sparkles className="w-3 h-3" />{a.aiDraft.suggestedPoints}
                         </span>
                       )}

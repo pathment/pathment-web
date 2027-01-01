@@ -117,18 +117,18 @@ export function BlockOverlay({ icon, title, children, action, footnote, tone = '
     ? { strip: 'bg-red-500', badge: 'bg-red-50 text-red-600 ring-red-100 dark:bg-red-500/15 dark:text-red-300 dark:ring-red-500/30' }
     : { strip: 'bg-amber-400', badge: 'bg-amber-50 text-amber-600 ring-amber-100 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-500/30' };
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-xl" role="alertdialog" aria-modal="true" aria-label={title}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xl" role="alertdialog" aria-modal="true" aria-label={title}>
       <div className="w-full max-w-md overflow-hidden rounded-3xl bg-card shadow-2xl ring-1 ring-black/5">
         <div className={`h-1.5 ${t.strip}`} />
         <div className="px-7 pb-7 pt-8 text-center sm:px-9">
           <div className={`mx-auto mb-5 grid h-16 w-16 place-items-center rounded-2xl ring-8 ${t.badge}`}>{icon}</div>
-          <h2 className="text-2xl font-semibold text-slate-900">{title}</h2>
-          <div className="mt-3 text-[15px] leading-relaxed text-slate-600">{children}</div>
+          <h2 className="text-2xl font-semibold text-card-foreground">{title}</h2>
+          <div className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{children}</div>
           {action && <div className="mt-7">{action}</div>}
           {footnote}
         </div>
         {clockRunning && (
-          <div className="flex items-center justify-center gap-4 border-t border-slate-100 bg-slate-50 px-6 py-3 text-xs text-slate-500 dark:bg-white/5">
+          <div className="flex items-center justify-center gap-4 border-t border-border bg-muted px-6 py-3 text-xs text-muted-foreground">
             <span className="inline-flex items-center gap-1.5 font-medium text-amber-700 dark:text-amber-300"><Clock className="h-3.5 w-3.5" />The clock is still running</span>
             <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5" />Recorded for the reviewers</span>
           </div>
@@ -150,13 +150,13 @@ export function OverlayButton({ onClick, disabled, busy, icon, children }: {
   );
 }
 
-const hint = 'mt-4 text-xs leading-relaxed text-slate-500';
+const hint = 'mt-4 text-xs leading-relaxed text-muted-foreground';
 
 /** The other way on, under the main button: a button too, so nobody misses it. */
 function GoOnWithout({ onClick, children }: { onClick: () => void; children: string }) {
   return (
     <button type="button" onClick={onClick}
-      className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-slate-300 bg-card px-4 py-2 text-sm font-medium text-slate-800 hover:border-brand-400 hover:text-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+      className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-border bg-card px-4 py-2 text-sm font-medium text-card-foreground hover:border-brand-400 hover:text-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
       {children}
     </button>
   );

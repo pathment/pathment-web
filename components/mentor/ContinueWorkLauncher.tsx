@@ -181,7 +181,7 @@ function ContinueWorkDrawer({
                       </div>
                       <p className="mt-1 text-xs text-slate-500">{roadmap.completedSteps} of {roadmap.totalSteps} steps completed previously</p>
                       <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-300">
-                        <span className="flex h-4 w-4 items-center justify-center rounded-full bg-brand-100 text-[9px] text-brand-700 dark:bg-brand-500/20 dark:text-brand-300">{roadmap.resumeIndex + 1}</span>
+                        <span className="flex h-4 w-4 items-center justify-center rounded-full bg-brand-100 text-[11px] text-brand-700 dark:bg-brand-500/20 dark:text-brand-300">{roadmap.resumeIndex + 1}</span>
                         Resume with {roadmap.resumeStep.title}
                       </p>
                     </div>

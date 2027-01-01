@@ -140,7 +140,7 @@ export function ReviewJoinBar() {
             </div>
           </div>
           {/* Placeholder: CallProvider renders the video over this box. */}
-          <div ref={dockCb} className="h-[64vh] min-h-[420px] bg-slate-900" />
+          <div ref={dockCb} className="h-[64vh] min-h-[420px] on-dark bg-slate-900" />
         </div>
       )}
     </>

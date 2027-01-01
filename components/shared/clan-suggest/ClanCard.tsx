@@ -149,7 +149,7 @@ export function ClanCard({
       : clan.activity === 'none' ? 'text-rose-600 dark:text-rose-400' : 'text-foreground';
   const tile = (label: string, value: ReactNode, sub?: ReactNode, tone = 'text-foreground', title?: string) => (
     <span className="min-w-0 rounded-lg bg-muted/50 px-2 py-1.5" title={title}>
-      <span className="block truncate text-[10px] font-medium uppercase tracking-wide text-muted-foreground">{label}</span>
+      <span className="block truncate text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{label}</span>
       <span className={`block truncate text-sm font-semibold tabular-nums ${tone}`}>
         {value}{sub ? <span className="ml-1 text-[11px] font-normal text-muted-foreground">{sub}</span> : null}
       </span>

@@ -592,11 +592,11 @@ function SlotCard({
                 {slot.label}
               </button>
             )}
-            <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${ownerChip.cls}`}>
+            <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${ownerChip.cls}`}>
               {ownerChip.text}
             </span>
             {slot.editedByMentee && slot.owner === 'mentor' && (
-              <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+              <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
                 Changed
               </span>
             )}
@@ -871,7 +871,7 @@ function DueMenu({ value, onChange }: { value: string; onChange: (key: string) =
     >
       {(close) => (
         <div onClick={(e) => e.stopPropagation()}>
-          <p className="px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Due</p>
+          <p className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Due</p>
           {choices.map((c) => (
             <button
               key={c.label}
@@ -963,7 +963,7 @@ function RepeatMenu({ value, onChange, compact = false }: {
         <div onClick={(e) => e.stopPropagation()}>
           {custom ? (
             <div className="p-3">
-              <p className="mb-2 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Repeats every</p>
+              <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Repeats every</p>
               <div className="flex items-center gap-2">
                 <input
                   type="number"
@@ -1021,7 +1021,7 @@ function RepeatMenu({ value, onChange, compact = false }: {
             </div>
           ) : (
             <>
-              <p className="px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Repeat</p>
+              <p className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Repeat</p>
               {REPEAT_PRESETS.map((p) => (
                 <button
                   key={p.label}
@@ -1135,7 +1135,7 @@ function ItemRow({
           {item.title}
         </button>
         <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
-          <span className={`rounded-full border px-1.5 py-px text-[10px] font-medium ${
+          <span className={`rounded-full border px-1.5 py-px text-[11px] font-medium ${
             item.kind === 'review'
               ? 'border-sky-200 text-sky-700 dark:border-sky-500/30 dark:text-sky-300'
               : 'border-brand-200 text-brand-700 dark:border-brand-500/30 dark:text-brand-300'
@@ -1143,20 +1143,20 @@ function ItemRow({
             {item.kind === 'review' ? 'For review' : item.mealTalk ? 'Talk' : 'Personal'}
           </span>
           {item.mealTalk && talk && (
-            <span className="truncate text-[10px] text-muted-foreground">
+            <span className="truncate text-[11px] text-muted-foreground">
               {[talk.speaker, talk.durationMins ? `${talk.durationMins}m` : ''].filter(Boolean).join(' · ')}
             </span>
           )}
-          {waiting && <span className="text-[10px] font-medium text-sky-600">Awaiting your mentor</span>}
+          {waiting && <span className="text-[11px] font-medium text-sky-600">Awaiting your mentor</span>}
           {item.fromRoadmapSlot && (
-            <span className="inline-flex items-center gap-1 text-[10px] text-muted-foreground" title="Here because this block runs its roadmap">
+            <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground" title="Here because this block runs its roadmap">
               <Route className="h-3 w-3" aria-hidden />roadmap
             </span>
           )}
           {/* The repeat reads as part of the item, like a due date — it is a
               property of the thing, not an action you take on it. */}
           {item.repeatLabel && (
-            <span className="inline-flex items-center gap-1 text-[10px] font-medium text-brand-700 dark:text-brand-300" title={`Repeats: ${item.repeatLabel}`}>
+            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-brand-700 dark:text-brand-300" title={`Repeats: ${item.repeatLabel}`}>
               <Repeat className="h-3 w-3" aria-hidden />{item.repeatLabel}
             </span>
           )}
@@ -1170,14 +1170,14 @@ function ItemRow({
             const todayKey = new Date().toLocaleDateString('en-CA');
             const dueKey = new Date(item.dueDate).toLocaleDateString('en-CA');
             if (dueKey < todayKey) {
-              return <span className="text-[10px] font-medium text-rose-600 dark:text-rose-400">overdue</span>;
+              return <span className="text-[11px] font-medium text-rose-600 dark:text-rose-400">overdue</span>;
             }
             if (dueKey === todayKey) {
-              return <span className="text-[10px] font-medium text-amber-600 dark:text-amber-400">due today</span>;
+              return <span className="text-[11px] font-medium text-amber-600 dark:text-amber-400">due today</span>;
             }
             const days = Math.round((new Date(`${dueKey}T00:00:00`).getTime() - new Date(`${todayKey}T00:00:00`).getTime()) / dayMs);
-            if (days === 1) return <span className="text-[10px] text-muted-foreground">due tomorrow</span>;
-            return <span className="text-[10px] text-muted-foreground">due {formatDate(item.dueDate)}</span>;
+            if (days === 1) return <span className="text-[11px] text-muted-foreground">due tomorrow</span>;
+            return <span className="text-[11px] text-muted-foreground">due {formatDate(item.dueDate)}</span>;
           })()}
         </div>
       </div>
@@ -1233,7 +1233,7 @@ function ItemRow({
       >
         {(close) => (
           <div onClick={(e) => e.stopPropagation()}>
-            <p className="px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Move to</p>
+            <p className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Move to</p>
             {blocks.length === 0 && (
               <p className="px-3 pb-2 text-xs text-muted-foreground">No blocks yet. Add one first.</p>
             )}

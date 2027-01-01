@@ -349,7 +349,7 @@ function GapRow({ days, isLast, canWrite, onExpand }: {
           className="text-xs font-medium text-slate-400 hover:text-slate-600 underline-offset-4 hover:underline"
         >
           {days.length} days with nothing logged
-          <span className="ml-1.5 text-slate-300">({dayLabel(days[0].dateKey)} – {dayLabel(days[days.length - 1].dateKey)})</span>
+          <span className="ml-1.5 text-slate-400">({dayLabel(days[0].dateKey)} – {dayLabel(days[days.length - 1].dateKey)})</span>
           {/* Without this the folded row looks like a dead end, and the days
               you most want to fill in are the ones hidden inside it. */}
           {canWrite && <span className="ml-1.5 text-brand-600">· open to fill one in</span>}
@@ -401,14 +401,14 @@ function DayRow({
           {/* Written afterwards, and said so. A filled-in gap is still worth
               more than an empty one; it is just not the same thing. */}
           {day.entry?.addedLate && !isMeasured(day) && (
-            <span className="rounded-full bg-slate-100 px-1.5 py-px text-[10px] font-medium text-slate-500">
+            <span className="rounded-full bg-slate-100 px-1.5 py-px text-[11px] font-medium text-slate-500">
               added later
             </span>
           )}
           {/* Measured, not written. A mentor reading "48 minutes" should know
               whether it was counted or claimed. */}
           {isMeasured(day) && (
-            <span className="rounded-full bg-brand-50 px-1.5 py-px text-[10px] font-medium text-brand-700">
+            <span className="rounded-full bg-brand-50 px-1.5 py-px text-[11px] font-medium text-brand-700">
               from {day.entry?.source === 'edorax' ? 'Edorax' : 'SafeStream'}
             </span>
           )}
@@ -416,7 +416,7 @@ function DayRow({
             <button
               onClick={onStartEdit}
               aria-label={`Edit progress for ${dayLabel(day.dateKey)}`}
-              className="opacity-0 group-hover:opacity-100 focus:opacity-100 p-1 rounded text-slate-300 hover:text-brand-600 transition-opacity"
+              className="opacity-0 group-hover:opacity-100 pointer-coarse:opacity-100 pointer-coarse:-my-3 pointer-coarse:p-4 focus:opacity-100 p-1 rounded text-slate-400 hover:text-brand-600 transition-opacity"
             >
               <PenLine className="w-3 h-3" />
             </button>
@@ -426,7 +426,7 @@ function DayRow({
               onClick={onRemove}
               disabled={busy}
               aria-label={`Remove progress for ${dayLabel(day.dateKey)}`}
-              className="opacity-0 group-hover:opacity-100 focus:opacity-100 p-1 rounded text-slate-300 hover:text-red-600 transition-opacity disabled:opacity-40"
+              className="opacity-0 group-hover:opacity-100 pointer-coarse:opacity-100 pointer-coarse:-my-3 pointer-coarse:p-4 focus:opacity-100 p-1 rounded text-slate-400 hover:text-red-600 transition-opacity disabled:opacity-40"
             >
               {busy ? <Loader2 className="w-3 h-3 animate-spin" /> : <Trash2 className="w-3 h-3" />}
             </button>
@@ -474,7 +474,7 @@ function DayRow({
             <Plus className="w-3 h-3" aria-hidden /> nothing logged, add it
           </button>
         ) : (
-          <p className="mt-0.5 text-sm text-slate-300 italic">nothing logged</p>
+          <p className="mt-0.5 text-sm text-slate-400 italic">nothing logged</p>
         )}
       </div>
     </li>

@@ -583,7 +583,7 @@ export default function QuizRunnerPage({ params }: { params: Promise<{ taskId: s
           <p className="text-sm text-slate-500 mt-1">
             {screenRequired ? 'Turn on your camera and share your entire screen.' : 'Turn on your camera. Some answers are recorded on video.'}
           </p>
-          <div className="mt-4 rounded-xl overflow-hidden bg-slate-900 aspect-video flex items-center justify-center">
+          <div className="mt-4 rounded-xl overflow-hidden on-dark bg-slate-900 aspect-video flex items-center justify-center">
             {setupStream?.getVideoTracks().length
               ? <video ref={setupVideoRef} muted playsInline className="w-full h-full object-cover -scale-x-100" />
               : <span className="text-slate-400 text-sm inline-flex items-center gap-2"><Video className="w-4 h-4" />Waiting for your camera…</span>}
@@ -714,7 +714,7 @@ export default function QuizRunnerPage({ params }: { params: Promise<{ taskId: s
 
               {q.kind === 'code' && (
                 <div className="rounded-xl border border-slate-200 overflow-hidden">
-                  <div className="flex items-center justify-between px-4 py-2 bg-slate-900 text-slate-300 text-xs">
+                  <div className="flex items-center justify-between px-4 py-2 on-dark bg-slate-900 text-slate-300 text-xs">
                     <span className="inline-flex items-center gap-1.5"><Code2 className="w-3.5 h-3.5" />{q.codeLanguage || 'code'}</span>
                     <span className="text-slate-500">Autosaved{screenRequired ? ' · paste disabled' : ''} · your mentor scores this</span>
                   </div>
@@ -778,8 +778,8 @@ export default function QuizRunnerPage({ params }: { params: Promise<{ taskId: s
         {/* Corner camera preview — the snapshots are taken from it. */}
         {cameraRequired && (
           <div className="fixed bottom-24 right-6 z-10">
-            <video ref={videoRef} muted playsInline className="w-36 h-24 rounded-xl object-cover bg-slate-900 border border-slate-200 shadow-lg -scale-x-100" />
-            <span className="absolute top-1.5 left-1.5 inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-black/50 text-white">
+            <video ref={videoRef} muted playsInline className="w-36 h-24 rounded-xl object-cover on-dark bg-slate-900 border border-slate-200 shadow-lg -scale-x-100" />
+            <span className="absolute top-1.5 left-1.5 inline-flex items-center gap-1 text-[11px] px-1.5 py-0.5 rounded bg-black/50 text-white">
               <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />{screenRequired ? 'PROCTORED' : 'CAMERA'}
             </span>
           </div>
@@ -857,7 +857,7 @@ function ReviewItem({ item, n }: { item: QuizResultItem; n: number }) {
               </span>
             </div>
             {item.answerText
-              ? <pre className="mt-2 max-h-64 overflow-auto rounded-lg bg-slate-900 p-3 text-xs text-slate-100 whitespace-pre">{item.answerText}</pre>
+              ? <pre className="mt-2 max-h-64 overflow-auto rounded-lg on-dark bg-slate-900 p-3 text-xs text-slate-100 whitespace-pre">{item.answerText}</pre>
               : <p className="mt-2 text-sm text-slate-500">No code was written.</p>}
             {pending && <p className="mt-2 text-xs text-slate-500">Your mentor scores this answer.</p>}
           </div>

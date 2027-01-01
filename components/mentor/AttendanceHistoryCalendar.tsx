@@ -105,7 +105,7 @@ export function AttendanceHistoryCalendar({
               >
                 <span>{i + 1}</span>
                 {records.length > 0 && (
-                  <span className="mt-1 text-[9px] capitalize">
+                  <span className="mt-1 text-[11px] capitalize">
                     {records.length > 1
                       ? `${records.length} sessions`
                       : records[0].status}

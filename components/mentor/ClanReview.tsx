@@ -731,7 +731,7 @@ export function ClanReview({
           <button type="button" onClick={() => setTaskDetail(t)} className="min-w-0 flex-1 text-left group">
             <p className="text-sm font-medium text-slate-900 truncate group-hover:text-brand-600 group-hover:underline">
               {t.roadmapTask?.title || t.title || 'Task'}
-              {t.hasOverrides && <span className="ml-1.5 align-middle text-[10px] font-medium text-amber-600">• customized</span>}
+              {t.hasOverrides && <span className="ml-1.5 align-middle text-[11px] font-medium text-amber-600">• customized</span>}
             </p>
             <p className="mt-0.5 text-xs text-slate-500 truncate">
               {[
@@ -753,7 +753,7 @@ export function ClanReview({
           <div className="hidden sm:flex items-start gap-5 shrink-0 text-right">
             {dueLabel && (
               <div className="min-w-14">
-                <p className="text-[10px] leading-none text-slate-400">Due</p>
+                <p className="text-[11px] leading-none text-slate-400">Due</p>
                 <p className={`mt-1 text-xs leading-none tabular-nums ${overdue ? 'text-red-600' : 'text-slate-700'}`}>
                   {overdue && <Clock className="inline-block w-2.5 h-2.5 mr-0.5 align-[-1px]" aria-hidden />}
                   {dueLabel}
@@ -763,11 +763,11 @@ export function ClanReview({
             {showTimeline && (
               <>
                 <div className="min-w-14">
-                  <p className="text-[10px] leading-none text-slate-400">Submitted</p>
+                  <p className="text-[11px] leading-none text-slate-400">Submitted</p>
                   <p className="mt-1 text-xs leading-none text-slate-700 tabular-nums">{submitted || '—'}</p>
                 </div>
                 <div className="min-w-14">
-                  <p className="text-[10px] leading-none text-slate-400">Reviewed</p>
+                  <p className="text-[11px] leading-none text-slate-400">Reviewed</p>
                   <p className="mt-1 text-xs leading-none text-slate-700 tabular-nums">{reviewed || '—'}</p>
                 </div>
               </>
@@ -1632,7 +1632,7 @@ export function ClanReview({
                 size="sm"
               />
               <div className="min-w-0 flex-1">
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Up next</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Up next</p>
                 <button
                   type="button"
                   onClick={() => selectMentee(idx + 1)}
@@ -1965,7 +1965,7 @@ export function ClanReview({
                     </div>
                   </button>
                   <div className="flex items-center gap-1.5 shrink-0">
-                    <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full ${s.status === 'finished' ? 'bg-emerald-100 text-emerald-700' : 'bg-sky-100 text-sky-700'}`}>{s.status === 'finished' ? 'Finished' : 'In progress'}</span>
+                    <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full ${s.status === 'finished' ? 'bg-emerald-100 text-emerald-700' : 'bg-sky-100 text-sky-700'}`}>{s.status === 'finished' ? 'Finished' : 'In progress'}</span>
                   </div>
                 </div>
                 <div className="flex items-center justify-end gap-1 mt-2 pt-2 border-t border-slate-100 dark:border-slate-700/60">
@@ -2016,7 +2016,7 @@ export function ClanReview({
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <h3 className="text-xs font-semibold text-slate-900 dark:text-slate-100">Open right now in other clans</h3>
-                      <span className="rounded-full border border-slate-200 bg-card px-2 py-0.5 text-[10px] font-medium text-slate-500 dark:border-slate-700 dark:text-slate-400">Context only</span>
+                      <span className="rounded-full border border-slate-200 bg-card px-2 py-0.5 text-[11px] font-medium text-slate-500 dark:border-slate-700 dark:text-slate-400">Context only</span>
                     </div>
                     <p className="mt-0.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
                       {elsewhere.length} active item{elsewhere.length === 1 ? '' : 's'}, so you do not assign the same thing twice.

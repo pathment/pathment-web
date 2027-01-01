@@ -47,7 +47,7 @@ interface Draft {
 }
 
 const DEFAULT_NAME = 'Aria';
-const STUDIO = 'bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950';
+const STUDIO = 'on-dark bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950';
 
 export default function InterviewRunnerPage({ params }: { params: Promise<{ taskId: string }> }) {
   const { taskId } = use(params);
@@ -1016,7 +1016,7 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
       {cameraRequired && (
         <div className="fixed bottom-24 right-6 z-10">
           <video ref={videoRef} muted playsInline className="w-40 h-28 rounded-xl object-cover bg-slate-950 border border-slate-700 shadow-xl" />
-          <span className="absolute top-1.5 left-1.5 inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-black/50 text-white">
+          <span className="absolute top-1.5 left-1.5 inline-flex items-center gap-1 text-[11px] px-1.5 py-0.5 rounded bg-black/50 text-white">
             <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />REC
           </span>
         </div>

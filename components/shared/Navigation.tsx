@@ -491,7 +491,7 @@ export default function Navigation({ role }: NavigationProps) {
         <Icon className="w-4 h-4 text-slate-400 shrink-0" />
         <span className="text-sm font-medium text-slate-700 flex-1 truncate">{link.label}</span>
         <button onClick={() => togglePin(link.path)} title={isPinned ? 'Unpin' : 'Pin to top'}
-          className={`p-1 rounded ${isPinned ? 'text-brand-600' : 'text-slate-300 hover:text-slate-500'}`}>
+          className={`p-1 rounded ${isPinned ? 'text-brand-600' : 'text-slate-400 hover:text-slate-500'}`}>
           <Pin className="w-3.5 h-3.5" fill={isPinned ? 'currentColor' : 'none'} />
         </button>
         <button onClick={() => moveUp(link.path)} title="Move up" className="p-1 text-slate-400 hover:text-slate-700"><ArrowUp className="w-3.5 h-3.5" /></button>
@@ -515,7 +515,7 @@ export default function Navigation({ role }: NavigationProps) {
       <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">{isEditing ? 'Customize menu' : 'Menu'}</span>
       <div className="flex items-center gap-1">
         {isEditing && (
-          <><label className="flex items-center gap-1 text-[10px] text-muted-foreground"><input type="checkbox" checked={adaptive} onChange={toggleAdaptive} />Auto-sort</label><button onClick={reset} className="text-[11px] text-slate-400 hover:text-slate-600">Reset</button></>
+          <><label className="flex items-center gap-1 text-[11px] text-muted-foreground"><input type="checkbox" checked={adaptive} onChange={toggleAdaptive} />Auto-sort</label><button onClick={reset} className="text-[11px] text-slate-400 hover:text-slate-600">Reset</button></>
         )}
         <button onClick={toggleEdit} title={isEditing ? 'Done' : 'Customize'}
           className={`p-1 rounded-lg ${isEditing ? 'text-brand-600 bg-brand-50' : 'text-slate-400 hover:text-slate-600 hover:bg-slate-100'}`}>

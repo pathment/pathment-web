@@ -252,7 +252,7 @@ function FollowUps() {
                           {clan.frozen && (
                             <span
                               title="This cohort has finished. Its roster is locked."
-                              className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground"
+                              className="rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground"
                             >
                               finished
                             </span>

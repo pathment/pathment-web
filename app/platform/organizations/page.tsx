@@ -139,7 +139,7 @@ export default function WorkspacesDirectoryPage() {
                         <div className="min-w-0">
                           <p className="flex items-center gap-1.5 truncate font-medium">
                             {org.name}
-                            {org.isDemo ? <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-semibold uppercase text-muted-foreground">demo</span> : null}
+                            {org.isDemo ? <span className="rounded bg-muted px-1.5 py-0.5 text-[11px] font-semibold uppercase text-muted-foreground">demo</span> : null}
                           </p>
                           <p className="truncate text-xs text-muted-foreground">/{org.slug}</p>
                         </div>

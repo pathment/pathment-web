@@ -298,7 +298,7 @@ function MeetingList({ title, rows, empty, busyId, renderActions }: {
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
                   <span className="font-medium text-slate-900 truncate">{m.title}</span>
-                  <span className={`text-[10px] px-1.5 py-0.5 rounded-full capitalize ${STATUS_PILL[m.status]}`}>{m.status}</span>
+                  <span className={`text-[11px] px-1.5 py-0.5 rounded-full capitalize ${STATUS_PILL[m.status]}`}>{m.status}</span>
                 </div>
                 <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-slate-500">
                   <span className="inline-flex items-center gap-1"><CalendarClock className="w-3 h-3" />{fmtWhen(m.scheduledAt)} · {m.durationMinutes}m</span>

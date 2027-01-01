@@ -165,7 +165,7 @@ function BannerBody({ role }: { role: 'mentor' | 'mentee' }) {
         {/* Placeholder: CallProvider renders the video over this box. */}
         {/* Close to the full screen height: on a wide screen a shorter box
             leaves the tiles small and the toolbar crowding them. */}
-        <div ref={dockCb} className="h-[78vh] min-h-[480px] bg-slate-900" />
+        <div ref={dockCb} className="h-[78vh] min-h-[480px] on-dark bg-slate-900" />
       </div>
     );
   }

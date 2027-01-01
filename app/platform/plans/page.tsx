@@ -231,7 +231,7 @@ export default function PlansPage() {
                   <div>
                     <p className="flex items-center gap-2 font-semibold">
                       {plan.name}
-                      {!plan.active ? <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium uppercase text-muted-foreground">inactive</span> : null}
+                      {!plan.active ? <span className="rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium uppercase text-muted-foreground">inactive</span> : null}
                     </p>
                     <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">{plan.key}</p>
                   </div>
@@ -253,7 +253,7 @@ export default function PlansPage() {
                 </dl>
                 <div className="mt-3 flex flex-wrap gap-1">
                   {Object.entries(plan.features).filter(([key, enabled]) => enabled && isShippedFeature(key)).map(([key]) => (
-                    <span key={key} className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] text-emerald-700 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-400">{entitlementLabel(key)}</span>
+                    <span key={key} className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] text-emerald-700 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-400">{entitlementLabel(key)}</span>
                   ))}
                 </div>
                 {(() => {
@@ -263,7 +263,7 @@ export default function PlansPage() {
                   ];
                   if (!seeded.length) return null;
                   return (
-                    <p className="mt-2 text-[10px] text-muted-foreground/70" title={NOT_ENFORCED_HINT}>
+                    <p className="mt-2 text-[11px] text-muted-foreground/70" title={NOT_ENFORCED_HINT}>
                       Seeded, not enforced: {seeded.join(' · ')}
                     </p>
                   );

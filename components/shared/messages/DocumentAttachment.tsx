@@ -78,7 +78,7 @@ function DocumentViewer({ file, kind, onClose }: { file: MessageAttachment; kind
 
   const action = 'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-200 hover:bg-white/10';
   return createPortal(
-    <div className="fixed inset-0 z-[80] flex flex-col bg-slate-950/95" role="dialog" aria-modal="true" aria-label={file.fileName}>
+    <div className="fixed inset-0 z-[80] flex flex-col on-dark bg-slate-950/95" role="dialog" aria-modal="true" aria-label={file.fileName}>
       <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2.5">
         <p className="min-w-0 flex-1 truncate text-sm font-medium text-white">{file.fileName}</p>
         <a href={file.fileUrl} download={file.fileName} className={action}>

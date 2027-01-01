@@ -138,7 +138,7 @@ function PipelineTimeline({ timeline }: { timeline: { key: string; label: string
       {timeline.map((step, i) => {
         const reached = !!step.at;
         return (
-          <li key={step.key} className={`flex items-center gap-2.5 text-xs ${reached ? 'text-slate-700' : 'text-slate-300'}`}>
+          <li key={step.key} className={`flex items-center gap-2.5 text-xs ${reached ? 'text-slate-700' : 'text-slate-400'}`}>
             <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${reached ? (i === lastReached ? 'bg-brand-600 ring-4 ring-brand-100 dark:ring-brand-500/20' : 'bg-emerald-500') : 'bg-slate-200'}`} />
             <span className="w-36 shrink-0 font-medium">{step.label}{step.key === 'assessment_sent' && (step.count || 0) > 1 ? ` (${step.count}×)` : ''}</span>
             <span className="tabular-nums">{step.at ? formatDateTime(step.at) : '—'}</span>
@@ -1579,12 +1579,12 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
         <div className="flex items-center gap-1.5">
           <span>{(a.level || a.selfSelectedLevel) ? levelLabel(a.level || a.selfSelectedLevel) : '—'}</span>
           {a.recommendedLevel && a.recommendedLevel !== a.level && (
-            <span title={a.levelEvidence?.reason || ''} className="inline-flex items-center gap-0.5 rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700">
+            <span title={a.levelEvidence?.reason || ''} className="inline-flex items-center gap-0.5 rounded-full bg-amber-100 px-1.5 py-0.5 text-[11px] font-semibold text-amber-700">
               → {levelLabel(a.recommendedLevel)}
             </span>
           )}
           {a.recommendedLevel && a.recommendedLevel === a.level && (
-            <span title="Recommendation matches what they picked" className="text-emerald-600 text-[10px] font-semibold">✓</span>
+            <span title="Recommendation matches what they picked" className="text-emerald-600 text-[11px] font-semibold">✓</span>
           )}
         </div>
       );
@@ -1609,9 +1609,9 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
       return (
         <div className="flex flex-wrap items-center gap-x-2">
           <span className="text-slate-700">{a.assessmentScore != null ? `${Number(a.assessmentScore)}${a.maxScore ? `/${Number(a.maxScore)}` : ''}` : '-'}</span>
-          {passOf(a) === 'pass' && <span className="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-semibold">PASS</span>}
-          {passOf(a) === 'fail' && <span className="px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-semibold">FAIL</span>}
-          {a.aiOverall != null && <span title="The AI's overall opinion of this applicant, out of 100. It is not part of the score." className="w-full whitespace-nowrap text-[10px] font-medium text-violet-600">AI fit {a.aiOverall}%</span>}
+          {passOf(a) === 'pass' && <span className="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-semibold">PASS</span>}
+          {passOf(a) === 'fail' && <span className="px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-semibold">FAIL</span>}
+          {a.aiOverall != null && <span title="The AI's overall opinion of this applicant, out of 100. It is not part of the score." className="w-full whitespace-nowrap text-[11px] font-medium text-violet-600">AI fit {a.aiOverall}%</span>}
         </div>
       );
     }
@@ -1849,10 +1849,10 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
             <button
               key={t.key}
               onClick={() => setStatusFilter(t.key)}
-              className={`-mb-px border-b-2 px-3.5 py-2 text-sm font-medium transition-colors inline-flex items-center gap-1.5 ${statusFilter === t.key ? 'border-brand-600 text-brand-700' : 'border-transparent text-slate-500 hover:text-slate-800'} ${n === 0 && t.key !== 'all' ? 'opacity-40' : ''}`}
+              className={`-mb-px border-b-2 px-3.5 py-2 text-sm font-medium transition-colors inline-flex items-center gap-1.5 ${statusFilter === t.key ? 'border-brand-600 text-brand-700' : 'border-transparent text-slate-500 hover:text-slate-800'}`}
             >
               {t.label}
-              <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums ${statusFilter === t.key ? 'bg-brand-100 text-brand-700' : 'bg-slate-100 text-slate-500'}`}>{n}</span>
+              <span className={`rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums ${statusFilter === t.key ? 'bg-brand-100 text-brand-700' : 'bg-slate-100 text-slate-500'}`}>{n}</span>
             </button>
           );
         })}

@@ -29,7 +29,7 @@ export function LiveMeetingOverlay({ meetingId, onClose }: { meetingId: string; 
   useScrollLock();
 
   return (
-    <div className="fixed inset-0 z-[100] bg-slate-900 flex flex-col">
+    <div className="fixed inset-0 z-[100] on-dark bg-slate-900 flex flex-col">
       <div className="flex items-center justify-between px-4 py-2.5 bg-slate-950 text-white shrink-0">
         <div className="flex items-center gap-2 min-w-0">
           <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0" />

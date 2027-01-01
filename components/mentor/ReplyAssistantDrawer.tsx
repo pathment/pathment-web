@@ -65,7 +65,7 @@ function StepShell({
               {index}. {step.title}
             </h3>
             {!step.blocking && (
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+              <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
                 Optional
               </span>
             )}
@@ -345,7 +345,7 @@ function DocumentsStep({
                 {document.fileName}
               </span>
               {document.status === 'failed' && document.errorMessage && (
-                <span className="truncate text-[10px] text-red-500" title={document.errorMessage}>
+                <span className="truncate text-[11px] text-red-500" title={document.errorMessage}>
                   {document.errorMessage}
                 </span>
               )}

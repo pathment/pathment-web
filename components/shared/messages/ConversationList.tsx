@@ -166,7 +166,7 @@ export default function ConversationList({
           >
             Unread
             {unreadCountTotal > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full bg-brand-600 text-white text-[10px] font-bold">
+              <span className="px-1.5 py-0.2 rounded-full bg-brand-600 text-white text-[11px] font-bold">
                 {unreadCountTotal}
               </span>
             )}
@@ -280,7 +280,7 @@ export default function ConversationList({
                       {title}
                     </button>
                     <div className="flex items-center gap-1 shrink-0">
-                      <span className="text-[10px] text-slate-400">
+                      <span className="text-[11px] text-slate-400">
                         {conversationTime(conversation.lastMessageAt)}
                       </span>
 
@@ -289,7 +289,7 @@ export default function ConversationList({
                         <DropdownMenuTrigger asChild>
                           <button
                             onClick={(e) => e.stopPropagation()}
-                            className="p-1 rounded-lg opacity-0 group-hover:opacity-100 focus:opacity-100 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-all text-slate-500"
+                            className="p-1 rounded-lg opacity-0 group-hover:opacity-100 pointer-coarse:opacity-100 pointer-coarse:-my-3 pointer-coarse:p-4 focus:opacity-100 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-all text-slate-500"
                             aria-label="Conversation actions"
                           >
                             <MoreVertical className="w-3.5 h-3.5" />
@@ -369,7 +369,7 @@ export default function ConversationList({
                       </span>
                     </p>
                     {hasUnread && (
-                      <span className="min-w-4 h-4 px-1 rounded-full bg-brand-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0">
+                      <span className="min-w-4 h-4 px-1 rounded-full bg-brand-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0">
                         {conversation.unreadCount}
                       </span>
                     )}
