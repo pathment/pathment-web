@@ -7,6 +7,7 @@ import { menteeApi } from '@/lib/services/mentee-api';
 import { groupDiscussionsApi } from '@/lib/services/group-discussions-api';
 import { usePolling } from '@/lib/hooks/shared/usePolling';
 import { useInvalidate, qk } from '@/lib/query';
+import { useConfirm } from '@/lib/context/ConfirmContext';
 import { PersistentCall } from '@/components/shared/PersistentCall';
 import { ContributionModal, type ScoreRow } from '@/components/mentor/ContributionModal';
 import { MeetingSummaryModal } from '@/components/mentor/discussions/MeetingSummaryModal';
@@ -71,7 +72,7 @@ interface CallContextValue {
   /** Rebuild the iframe (the "Reload video" affordance). */
   reloadCall: () => void;
   /** Host: end for everyone, then score. Guest: leave. Both are explicit acts. */
-  endHostCall: () => Promise<void>;
+  endHostCall: () => Promise<boolean>;
   leaveGuestCall: () => Promise<void>;
   /** A page claims the call: it renders over `el` until the page unmounts. */
   registerDock: (el: HTMLElement | null) => void;
@@ -111,6 +112,7 @@ export function CallProvider({ children }: { children: React.ReactNode }) {
   const [summaryFor, setSummaryFor] = useState<string | null>(null);
   const [endedNonce, setEndedNonce] = useState(0);
   const invalidate = useInvalidate();
+  const confirm = useConfirm();
 
   // ── host talk tracking (survives navigation) ──────────────────────────────
   const talkById = useRef<Map<string, number>>(new Map());
@@ -215,9 +217,19 @@ export function CallProvider({ children }: { children: React.ReactNode }) {
 
   const reloadCall = useCallback(() => setReloadKey((k) => k + 1), []);
 
-  const endHostCall = useCallback(async () => {
+  /** Ends it for everyone, so it asks first. False when the host decides to stay. */
+  const endHostCall = useCallback(async (): Promise<boolean> => {
     const active = callRef.current;
-    if (!active || endingRef.current) return;
+    if (!active || endingRef.current) return true;
+    const ok = await confirm({
+      title: active.kind === 'discussion' ? 'End the meeting for everyone?' : 'End the review for everyone?',
+      description: active.kind === 'discussion' ? 'Everyone leaves the call.' : 'Everyone leaves the call, the review is finished, and you score it next.',
+      confirmLabel: active.kind === 'discussion' ? 'End meeting' : 'End and score',
+      cancelLabel: 'Stay in the call',
+      variant: 'danger',
+    });
+    if (!ok) return false;
+    if (callRef.current?.sessionId !== active.sessionId || endingRef.current) return true;
     endingRef.current = true;
     // Marked BEFORE the awaits: the review page must not re-adopt this meeting at
     // any point between "the host pressed End" and the server confirming the end.
@@ -236,7 +248,7 @@ export function CallProvider({ children }: { children: React.ReactNode }) {
         endingRef.current = false;
         endedHereRef.current.delete(active.sessionId);
       }
-      return;
+      return true;
     }
     try {
       await flushTalk();
@@ -251,7 +263,13 @@ export function CallProvider({ children }: { children: React.ReactNode }) {
       endingRef.current = false;
       endedHereRef.current.delete(active.sessionId);
     }
-  }, [flushTalk, invalidate]);
+    return true;
+  }, [flushTalk, invalidate, confirm]);
+
+  /** Hung up with the video's own button: it has already left, so staying means joining again. */
+  const hostHungUp = useCallback(async () => {
+    if (!(await endHostCall())) reloadCall();
+  }, [endHostCall, reloadCall]);
 
   const leaveGuestCall = useCallback(async () => {
     const active = callRef.current;
@@ -345,6 +363,7 @@ export function CallProvider({ children }: { children: React.ReactNode }) {
           minimized={minimized}
           onMinimize={setMinimized}
           onEnd={call.role === 'host' ? endHostCall : leaveGuestCall}
+          onHungUp={call.role === 'host' ? hostHungUp : leaveGuestCall}
           onParticipantJoined={call.role === 'host' ? onParticipant : undefined}
           onDominantSpeaker={call.role === 'host' ? onDominant : undefined}
           onSelfDominantChange={call.role === 'guest' ? onSelfDominant : undefined}

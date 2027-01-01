@@ -34,6 +34,8 @@ import { useAnswerUploads, type RecordingKind } from '@/lib/proctoring/useAnswer
 import { VideoAnswer } from '@/components/proctoring/VideoAnswer';
 import { useAudioLevel } from '@/lib/hooks/mentee/useAudioLevel';
 import { CodeEditor } from '@/components/shared/CodeEditor';
+import { AttemptScreen } from '@/components/proctoring/AttemptScreen';
+import { useConfirm } from '@/lib/context/ConfirmContext';
 import { InterviewerOrb, Waveform, RingTimer, MicCheck } from '@/components/mentee/interviewStudio';
 import { setActiveInterview, clearActiveInterview } from '@/lib/utils/activeInterview';
 import { useClan, isHistoricalCohortClan } from '@/lib/context/ClanContext';
@@ -89,6 +91,7 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
   const [recordingStream, setRecordingStream] = useState<MediaStream | null>(null);
   const [micHeard, setMicHeard] = useState(false);
   const [countdownN, setCountdownN] = useState(3);
+  const confirm = useConfirm();
 
   const recorderRef = useRef<VoiceRecorder | null>(null);
   const videoRecRef = useRef<VideoAnswerRecorder | null>(null);
@@ -97,6 +100,8 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
   const [camStream, setCamStream] = useState<MediaStream | null>(null);
   // Video answers that didn't send when they pressed Finish (how many).
   const [uploadProblem, setUploadProblem] = useState<number | null>(null);
+  // The clock sent it, not them: the last page says so.
+  const [timedOut, setTimedOut] = useState(false);
   const recognizerRef = useRef<ReturnType<typeof createRecognizer>>(null);
   const camStreamRef = useRef<MediaStream | null>(null);
   const previewRef = useRef<MediaStream | null>(null);
@@ -105,6 +110,11 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const clockSkewRef = useRef(0);
   const finishingRef = useRef(false);
+  const idxRef = useRef(0);
+  // A submit the clock made that failed waits a little before the next try.
+  const autoRetryAt = useRef(0);
+  // The open question about moving on, taken away when the clock moves on first.
+  const asking = useRef<AbortController | null>(null);
   const promptAudioRef = useRef<HTMLAudioElement | null>(null);
   // Fresh mirrors of state for the debounced autosave and the timer-driven
   // auto-advance flush (their closures would otherwise be stale and save empty
@@ -225,6 +235,7 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
   useEffect(() => { previewRef.current = previewStream; }, [previewStream]);
   useEffect(() => { draftsRef.current = drafts; }, [drafts]);
   useEffect(() => { recordingRef.current = recording; }, [recording]);
+  useEffect(() => { idxRef.current = idx; }, [idx]);
 
   // Attach the preview stream to the green-room <video>.
   useEffect(() => {
@@ -256,6 +267,7 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
 
     let cancelled = false;
     let interval: ReturnType<typeof setInterval> | null = null;
+    let retry: ReturnType<typeof setTimeout> | undefined;
 
     (async () => {
       let startedAtMs = Date.now();
@@ -278,7 +290,10 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
       let left = compute();
       setRemaining(left);
       recordSpent(left);
-      if (left <= 0) { advance(true); return; }
+      if (left <= 0) {
+        retry = setTimeout(() => void advance(true), Math.max(0, autoRetryAt.current - Date.now()));
+        return;
+      }
       interval = setInterval(() => {
         if (finishingRef.current) { if (interval) clearInterval(interval); return; }
         left = compute();
@@ -288,7 +303,7 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
       }, 1000);
     })();
 
-    return () => { cancelled = true; if (interval) clearInterval(interval); };
+    return () => { cancelled = true; clearTimeout(retry); if (interval) clearInterval(interval); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, idx, sessionId]);
 
@@ -304,7 +319,10 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
 
     let left = compute();
     setTotalRemaining(left);
-    if (left <= 0) { finish({ force: true }); return; }
+    if (left <= 0) {
+      const retry = setTimeout(() => void finish({ force: true }), Math.max(0, autoRetryAt.current - Date.now()));
+      return () => clearTimeout(retry);
+    }
     const tick = setInterval(() => {
       if (finishingRef.current) { clearInterval(tick); return; }
       left = compute();
@@ -593,8 +611,9 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
   };
 
   const persistCurrent = async () => {
-    if (!q || !sessionId) return;
-    const question = q;
+    // The one on screen now: the clock can call this from an earlier render.
+    const question = questions[idxRef.current];
+    if (!question || !sessionId) return;
     // A recording still running is stopped and sent (in the background).
     await stopActiveRecording();
     // Read the draft AFTER the async stop — the recognizer may have just finalised
@@ -609,8 +628,41 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
     }).catch(() => { });
   };
 
+  /** Nothing said, recorded or written for the question on screen. */
+  const isBlank = () => {
+    if (!q) return false;
+    const d = draftsRef.current[q.id];
+    if (q.kind === 'code') return !d?.code.trim() || d.code.trim() === (q.starterCode || '').trim();
+    if (q.kind === 'text') return !d?.answerText.trim();
+    if (q.kind === 'video') return !d?.videoBlob && !d?.videoUrl;
+    return !d?.audioBlob && !d?.transcript.trim();
+  };
+
+  /** There is no way back, so a blank answer and the last button are both asked about. */
+  const next = async () => {
+    const last = idx === questions.length - 1;
+    const blank = isBlank();
+    if (last || blank) {
+      const asked = idx;
+      asking.current = new AbortController();
+      const ok = await confirm({
+        signal: asking.current.signal,
+        title: last ? 'Finish the interview?' : 'Move on without an answer?',
+        description: `${blank ? 'This question has no answer. ' : ''}${last ? 'Your answers go to your mentor and you can’t change them.' : 'You can’t come back to it.'}`,
+        confirmLabel: last ? 'Finish interview' : 'Move on',
+        cancelLabel: blank ? 'Answer it' : 'Go back',
+        variant: blank ? 'danger' : 'default',
+      });
+      // The clock may have moved on while the question was open.
+      if (!ok || idxRef.current !== asked) return;
+    }
+    await advance(false);
+  };
+
   const advance = async (auto = false) => {
     if (advancing || finishingRef.current) return;
+    const wasLast = idx === questions.length - 1;
+    asking.current?.abort();
     setAdvancing(true);
     stopAsking();
     try {
@@ -624,7 +676,7 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
     } finally {
       setAdvancing(false);
     }
-    if (auto) toast.message('Time up. Moving to the next question.');
+    if (auto && !wasLast) toast.message('Time up. Moving to the next question.');
   };
 
   /**
@@ -634,9 +686,10 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
    * the page keeps trying in the background, which the server accepts for a
    * short while after submit.
    */
-  const finish = async ({ force = false }: { force?: boolean } = {}) => {
+  const finish = async ({ force = false, confirmed = false }: { force?: boolean; confirmed?: boolean } = {}) => {
     if (!sessionId || finishingRef.current) return;
     finishingRef.current = true;
+    asking.current?.abort();
     setUploadProblem(null);
     setPhase('submitting');
     stopAsking();
@@ -655,13 +708,15 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
       await interviewApi.submitInterview(sessionId);
       clearActiveInterview();
       guard.clear();
+      setTimedOut(force && !confirmed);
       camStreamRef.current?.getTracks().forEach((t) => t.stop());
       screen.stop();
       if (document.fullscreenElement) document.exitFullscreen().catch(() => { });
       setPhase('done');
       if (unsent.length) void uploads.flush(sessionId);
     } catch (e: any) {
-      toast.error(extractApiErrorMessage(e, 'Could not submit the interview'));
+      toast.error(extractApiErrorMessage(e, 'Could not submit the interview'), { id: 'interview-submit' });
+      if (force) autoRetryAt.current = Date.now() + 5000;
       finishingRef.current = false;
       setPhase('active');
     }
@@ -716,6 +771,7 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
             <CheckCircle2 className="w-9 h-9 text-emerald-400" />
           </div>
           <h1 className="text-xl font-semibold text-slate-100">Interview submitted</h1>
+          {timedOut && <p className="text-slate-300 mt-2">Time ran out, so your answers were submitted as they were.</p>}
           <p className="text-slate-400 mt-2">Nice work. {interviewerName}&apos;s done. Your mentor will review your answers and share feedback on your task page.</p>
           {uploads.unsent > 0 && (
             <p className="mt-3 inline-flex items-center gap-2 rounded-lg bg-amber-500/10 px-3 py-2 text-sm text-amber-200">
@@ -736,7 +792,7 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
     return (
       <Stage>
         <div className="max-w-lg w-full">
-          <div className="rounded-2xl border border-slate-700 bg-slate-800/50 p-8 text-center">
+          <div className="rounded-2xl border border-slate-700 bg-slate-800/50 p-5 sm:p-8 text-center">
             <div className="flex justify-center mb-4"><InterviewerOrb speaking={false} size={64} name={interviewerName} /></div>
             <h1 className="text-xl font-semibold text-slate-100">{data?.kit.title}</h1>
             <p className="text-slate-400 mt-1.5 text-sm">Meet <span className="text-brand-300 font-medium">{interviewerName}</span>, your interviewer.{data?.kit.description ? ` ${data.kit.description}` : ''}</p>
@@ -762,7 +818,7 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
               {screenRequired && <li className="flex gap-2"><Monitor className="w-4 h-4 text-brand-400 shrink-0 mt-0.5" />You share your entire screen for the whole interview. Your camera and screen are captured at random moments for your mentor.</li>}
               {screenRequired && <li className="flex gap-2"><AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" /><span>{LEAVE_RULE_TEXT} Copying, pasting and screenshots are blocked. Use Chrome or Edge with one screen connected.</span></li>}
               <li className="flex gap-2"><ArrowRight className="w-4 h-4 text-brand-400 shrink-0 mt-0.5" />You can&apos;t go back to a question once you move on.</li>
-              <li className="flex gap-2"><AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />The clock runs continuously once you start. Refreshing, closing, or losing power/internet will <strong>not</strong> pause it, so make sure your power and connection are stable.</li>
+              <li className="flex gap-2"><AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" /><span>The clock runs continuously once you start. Refreshing, closing, or losing power/internet will <strong>not</strong> pause it, so make sure your power and connection are stable.</span></li>
               {!data?.options.allowRetake && <li className="flex gap-2"><AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />One attempt only. Make it count.</li>}
             </ul>
 
@@ -778,6 +834,7 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
                 {resuming ? <><RotateCcw className="w-4 h-4" /> Resume interview</> : isRedo ? <><RotateCcw className="w-4 h-4" /> Continue to redo</> : <><Play className="w-4 h-4" /> Continue to setup</>}
               </button>
             )}
+            {!cannot && <button onClick={() => backToTask()} className="mx-auto mt-3 block px-4 py-2 text-sm text-slate-300 hover:text-white">Back to task</button>}
           </div>
         </div>
       </Stage>
@@ -857,10 +914,10 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
   const timerTotal = data?.options.timingMode === 'total' ? (data?.options.totalSeconds || 0) : (q?.timeLimitSeconds || 0);
 
   return (
-    <div className={`fixed inset-0 flex flex-col text-slate-100 ${STUDIO}`}>
+    <AttemptScreen className={`text-slate-100 ${STUDIO}`}>
       <StudioKeyframes />
       {/* Top bar */}
-      <div className="flex items-center gap-4 px-6 py-4 border-b border-slate-800">
+      <div className="flex items-center gap-3 sm:gap-4 px-4 sm:px-6 py-3 sm:py-4 border-b border-slate-800">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 text-sm text-slate-400 mb-2">
             <KindIcon className="w-4 h-4 text-brand-400" />
@@ -876,10 +933,10 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
         </div>
         {timerRemaining !== null && timerTotal > 0 && <RingTimer remaining={timerRemaining} total={timerTotal} />}
         <div
-          title={`Proctored${proctor.focusLosses ? ` · left the tab ${proctor.focusLosses}×` : ''}`}
+          title={`${screenRequired ? 'Proctored' : 'Leaving this page is noted for your mentor'}${proctor.focusLosses ? ` · left the tab ${proctor.focusLosses}×` : ''}`}
           className={`inline-flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-lg ${proctor.focusLosses ? 'bg-amber-500/15 text-amber-300' : 'bg-slate-800 text-slate-400'}`}
         >
-          <Eye className="w-3.5 h-3.5" />Proctored{screenRequired
+          <Eye className="w-3.5 h-3.5" /><span className="hidden sm:inline">{screenRequired ? 'Proctored' : 'Leaving is noted'}</span>{screenRequired
             ? guard.leaves > 0 && <span className="tabular-nums">· {leftTimes(guard.leaves)}</span>
             : proctor.focusLosses > 0 && <span className="tabular-nums">· {proctor.focusLosses}</span>}
         </div>
@@ -898,8 +955,8 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
       )}
 
       {/* Stage */}
-      <div className="flex-1 overflow-y-auto">
-        <div key={idx} className="max-w-3xl mx-auto px-6 py-8" style={{ animation: 'intvIn .35s ease' }}>
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <div key={idx} className="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-8" style={{ animation: 'intvIn .35s ease' }}>
           {/* Interviewer asking */}
           <div className="flex items-start gap-4 mb-7">
             <InterviewerOrb speaking={speaking} level={recording ? level : 0} name={interviewerName} />
@@ -1000,12 +1057,12 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
       </div>
 
       {/* Footer */}
-      <div className="px-6 py-4 border-t border-slate-800 flex items-center justify-between">
+      <div className="px-4 sm:px-6 py-4 border-t border-slate-800 flex items-center justify-between gap-3">
         <p className="text-xs text-slate-500">{recording ? 'Stop recording before moving on.' : 'You can’t return to this question after moving on.'}</p>
         <button
-          onClick={() => advance(false)}
+          onClick={() => void next()}
           disabled={advancing || phase !== 'active' || recording}
-          className="inline-flex items-center gap-2 px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl font-medium disabled:opacity-50"
+          className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap px-5 sm:px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl font-medium disabled:opacity-50"
         >
           {advancing ? <Loader2 className="w-4 h-4 animate-spin" /> : isLast ? <CheckCircle2 className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
           {isLast ? 'Finish interview' : 'Next question'}
@@ -1027,15 +1084,22 @@ export default function InterviewRunnerPage({ params }: { params: Promise<{ task
 
       {/* A hand-pressed Finish with a video answer that didn't send. */}
       {uploadProblem !== null && (
-        <UploadProblemDialog count={uploadProblem} onRetry={() => void finish()} onSubmitAnyway={() => void finish({ force: true })} />
+        <UploadProblemDialog count={uploadProblem} onRetry={() => void finish()} onSubmitAnyway={() => void finish({ force: true, confirmed: true })} />
       )}
-    </div>
+    </AttemptScreen>
   );
 }
 
 /** Dark full-screen "studio" backdrop for the transitional phases. */
 function Stage({ children }: { children: React.ReactNode }) {
-  return <div className={`fixed inset-0 flex items-center justify-center p-6 ${STUDIO}`}>{children}</div>;
+  return (
+    <AttemptScreen className={STUDIO}>
+      {/* Taller than a small phone: it scrolls, so its button can always be reached. */}
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <div className="flex min-h-full items-center justify-center p-4 sm:p-6">{children}</div>
+      </div>
+    </AttemptScreen>
+  );
 }
 
 /** Local keyframes for question-enter + countdown-pop (avoids a global CSS edit). */

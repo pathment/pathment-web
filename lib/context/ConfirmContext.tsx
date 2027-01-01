@@ -9,6 +9,8 @@ export interface ConfirmOptions {
   confirmLabel?: string;
   cancelLabel?: string;
   variant?: 'default' | 'danger';
+  /** Takes the question away, answered no, when it stops making sense (time ran out). */
+  signal?: AbortSignal;
 }
 
 export interface PromptOptions extends ConfirmOptions {
@@ -35,18 +37,21 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
   // null: answered no. A string: yes, with what was typed.
   const resolverRef = useRef<((value: string | null) => void) | null>(null);
 
-  const ask = useCallback((options: ConfirmOptions | PromptOptions) => {
-    // One already open is answered no, so nothing waits on it for ever.
-    resolverRef.current?.(null);
-    setState(options);
-    return new Promise<string | null>((resolve) => { resolverRef.current = resolve; });
-  }, []);
-
   const settle = useCallback((value: string | null) => {
     resolverRef.current?.(value);
     resolverRef.current = null;
     setState(null);
   }, []);
+
+  const ask = useCallback((options: ConfirmOptions | PromptOptions) => {
+    // One already open is answered no, so nothing waits on it for ever.
+    resolverRef.current?.(null);
+    setState(options);
+    return new Promise<string | null>((resolve) => {
+      resolverRef.current = resolve;
+      options.signal?.addEventListener('abort', () => { if (resolverRef.current === resolve) settle(null); }, { once: true });
+    });
+  }, [settle]);
 
   const value = useMemo(() => ({
     confirm: (async (options) => (await ask(options)) !== null) as ConfirmFn,

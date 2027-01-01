@@ -3,6 +3,7 @@
 import { useCallback, useEffect } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
+import { attemptOnScreen } from '@/components/proctoring/AttemptScreen';
 import { messagingApi } from '@/lib/services/messaging-api';
 import { acquireSocket } from '@/lib/services/socket-client';
 import { qk, useApiQuery, STALE } from '@/lib/query';
@@ -74,7 +75,8 @@ export function useNotificationFeed(userId: string | undefined) {
       // this hook hears the same event. A stable toast id makes the second call
       // update the first rather than stack another snackbar.
       // `silent` = the server knows this person caused it and was already told.
-      if (payload?.title && !payload.silent) {
+      // During a quiz or interview it only goes to the bell: a toast would cover the clock.
+      if (payload?.title && !payload.silent && !attemptOnScreen()) {
         toast.message(payload.title, {
           id: `notification:${payload.id ?? `${payload.type ?? ''}|${payload.title}|${payload.message ?? ''}`}`,
         });

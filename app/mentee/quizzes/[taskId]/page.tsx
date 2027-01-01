@@ -28,6 +28,8 @@ import { useSecondScreen } from '@/lib/proctoring/checks';
 import { useAuth } from '@/lib/context/AuthContext';
 import { useOfflineSave, readUnsent } from '@/lib/proctoring/useOfflineSave';
 import { useOnline } from '@/lib/proctoring/useOnline';
+import { AttemptScreen } from '@/components/proctoring/AttemptScreen';
+import { ExamTimer } from '@/components/apply/AssessmentExam';
 
 /** One autosaved answer, kept on the device until the server has it. */
 type QuizSave = Parameters<typeof quizApi.saveAnswer>[1];
@@ -45,13 +47,6 @@ interface Answer {
 
 const blank = (): Answer => ({ selectedOptionIds: [], answerText: '', videoBlob: null, videoUrl: null, transcript: '' });
 const VIDEO_UPLOADS = { video: quizVideoEndpoints };
-
-function mmss(total: number): string {
-  const s = Math.max(0, total);
-  const m = Math.floor(s / 60);
-  const r = s % 60;
-  return `${m}:${r.toString().padStart(2, '0')}`;
-}
 
 export default function QuizRunnerPage({ params }: { params: Promise<{ taskId: string }> }) {
   const { taskId } = use(params);
@@ -72,6 +67,8 @@ export default function QuizRunnerPage({ params }: { params: Promise<{ taskId: s
   const [answers, setAnswers] = useState<Record<string, Answer>>({});
   const [remaining, setRemaining] = useState<number | null>(null);
   const [result, setResult] = useState<QuizSubmitResult | null>(null);
+  // The clock sent it, not them: the result page says so.
+  const [timedOut, setTimedOut] = useState(false);
   // Setup (camera / screen) and the session camera.
   const [setupStream, setSetupStream] = useState<MediaStream | null>(null);
   const [camStream, setCamStream] = useState<MediaStream | null>(null);
@@ -87,6 +84,10 @@ export default function QuizRunnerPage({ params }: { params: Promise<{ taskId: s
   const answersRef = useRef<Record<string, Answer>>({});
   const idxRef = useRef(0);
   const submittingRef = useRef(false);
+  // A submit the clock made that failed waits a little before the next try.
+  const autoRetryAt = useRef(0);
+  // The open "Submit?" question, taken away when the clock submits first.
+  const asking = useRef<AbortController | null>(null);
 
   useEffect(() => { answersRef.current = answers; }, [answers]);
   useEffect(() => { idxRef.current = idx; }, [idx]);
@@ -352,7 +353,10 @@ export default function QuizRunnerPage({ params }: { params: Promise<{ taskId: s
 
     let left = compute();
     setRemaining(left);
-    if (left <= 0) { void submit({ auto: true }); return; }
+    if (left <= 0) {
+      const retry = setTimeout(() => void submit({ auto: true }), Math.max(0, autoRetryAt.current - Date.now()));
+      return () => clearTimeout(retry);
+    }
     const tick = setInterval(() => {
       if (submittingRef.current) { clearInterval(tick); return; }
       left = compute();
@@ -364,6 +368,12 @@ export default function QuizRunnerPage({ params }: { params: Promise<{ taskId: s
   }, [phase, sessionStartedAt]);
 
   // ── Navigation ───────────────────────────────────────────────────────────────
+  /** An ordinary quiz can be left and picked up again; what they wrote is saved first. */
+  const leaveForNow = async () => {
+    await flushCurrent();
+    backToTask();
+  };
+
   const goTo = async (next: number) => {
     if (take.recording) return; // stop the recording first
     await flushCurrent();
@@ -382,19 +392,29 @@ export default function QuizRunnerPage({ params }: { params: Promise<{ taskId: s
   const submit = async ({ auto = false, force = false, confirmed = false }: { auto?: boolean; force?: boolean; confirmed?: boolean } = {}) => {
     if (!sessionId || submittingRef.current) return;
     if (!auto && !force && !confirmed) {
-      const blanks = questions.filter((qq) => qq.required && !isAnswered(qq)).length;
-      if (blanks > 0) {
-        const ok = await confirm({
-          title: 'Submit with unanswered questions?',
-          description: `${blanks} required question${blanks === 1 ? '' : 's'} ${blanks === 1 ? 'is' : 'are'} still blank. Blank answers score zero. You can submit anyway.`,
-          confirmLabel: 'Submit anyway',
-          cancelLabel: 'Keep answering',
-          variant: 'danger',
-        });
-        if (!ok) return;
-      }
+      const blanks = questions.filter((qq) => !isAnswered(qq)).length;
+      const lastTry = opts?.allowRetake ? '' : ' This is your only attempt.';
+      asking.current = new AbortController();
+      const { signal } = asking.current;
+      const ok = await confirm(blanks > 0 ? {
+        signal,
+        title: 'Submit with unanswered questions?',
+        description: `${blanks} question${blanks === 1 ? ' is' : 's are'} still blank. Blank answers score zero.${lastTry}`,
+        confirmLabel: 'Submit anyway',
+        cancelLabel: 'Keep answering',
+        variant: 'danger',
+      } : {
+        signal,
+        title: 'Submit your quiz?',
+        description: `You can’t change your answers after this.${lastTry}`,
+        confirmLabel: 'Submit quiz',
+        cancelLabel: 'Keep checking',
+      });
+      // The clock may have submitted it while the question was open.
+      if (!ok || submittingRef.current) return;
     }
     submittingRef.current = true;
+    asking.current?.abort();
     setUploadProblem(null);
     setPhase('submitting');
     try {
@@ -411,13 +431,15 @@ export default function QuizRunnerPage({ params }: { params: Promise<{ taskId: s
       const res: { data: QuizSubmitResult } = await quizApi.submitQuiz(sessionId);
       guard.clear();
       setResult(res.data);
+      setTimedOut(auto);
       camStreamRef.current?.getTracks().forEach((t) => t.stop());
       screen.stop();
       if (document.fullscreenElement) document.exitFullscreen().catch(() => { });
       setPhase('done');
       if (unsent.length) void uploads.flush(sessionId);
     } catch (e) {
-      toast.error(extractApiErrorMessage(e, 'Could not submit the quiz'));
+      toast.error(extractApiErrorMessage(e, 'Could not submit the quiz'), { id: 'quiz-submit' });
+      if (auto) autoRetryAt.current = Date.now() + 5000;
       submittingRef.current = false;
       setPhase('active');
     }
@@ -463,7 +485,7 @@ export default function QuizRunnerPage({ params }: { params: Promise<{ taskId: s
   // ── Done ─────────────────────────────────────────────────────────────────────
   if (phase === 'done' && result) {
     return (
-      <ResultScreen result={result} onBack={backToTask} unsent={uploads.unsent} />
+      <ResultScreen result={result} onBack={backToTask} unsent={uploads.unsent} timedOut={timedOut} />
     );
   }
 
@@ -613,7 +635,6 @@ export default function QuizRunnerPage({ params }: { params: Promise<{ taskId: s
     const a = answers[q.id] ?? blank();
     const isLast = idx === questions.length - 1;
     const answeredCount = questions.filter((qq) => isAnswered(qq)).length;
-    const lowTime = remaining !== null && remaining <= 30;
 
     const toggleOption = (optionId: string) => {
       if (q.multiple) {
@@ -627,11 +648,11 @@ export default function QuizRunnerPage({ params }: { params: Promise<{ taskId: s
     };
 
     return (
-      <div className="min-h-screen bg-slate-50 flex flex-col">
+      <AttemptScreen className="bg-slate-50">
         {/* Top bar */}
         <div className="border-b border-slate-200 bg-card">
-          <div className="max-w-3xl mx-auto px-6 py-4">
-            <div className="flex items-center justify-between gap-4 mb-3">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-3 pb-1">
+            <div className="flex items-center justify-between gap-4 mb-1">
               <div className="text-sm text-slate-500">
                 Question <span className="text-slate-900 font-medium tabular-nums">{idx + 1}</span> of <span className="tabular-nums">{questions.length}</span>
                 <span className="ml-2 text-slate-400">· {q.points} pt{q.points === 1 ? '' : 's'}</span>
@@ -643,28 +664,37 @@ export default function QuizRunnerPage({ params }: { params: Promise<{ taskId: s
                     <Eye className="w-3.5 h-3.5" />Proctored{guard.leaves > 0 && <span className="tabular-nums">· {leftTimes(guard.leaves)}</span>}
                   </span>
                 )}
-                {remaining !== null && (
-                  <div className={`inline-flex items-center gap-1.5 text-sm px-2.5 py-1 rounded-lg tabular-nums font-medium ${lowTime ? 'bg-red-50 text-red-600' : 'bg-slate-100 text-slate-600'}`}>
-                    <Clock className="w-3.5 h-3.5" />{mmss(remaining)}
-                  </div>
+                {!screenRequired && (
+                  <button type="button" disabled={take.recording} onClick={() => void leaveForNow()} className="rounded-lg px-2.5 py-1.5 text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-800 disabled:opacity-40">
+                    Leave
+                  </button>
                 )}
+                {remaining !== null && <ExamTimer remaining={remaining} total={(opts?.timeLimitSeconds || 0) / 60} />}
               </div>
             </div>
-            {/* Segmented progress */}
-            <div className="flex items-center gap-1.5">
+            {/* One bar a question: how far they are, and the way to any of them. */}
+            <nav aria-label="Questions" className="flex items-center gap-1.5">
               {questions.map((qq, i) => (
-                <div
+                <button
                   key={qq.id}
-                  className={`h-1.5 flex-1 rounded-full ${i === idx ? 'bg-brand-500' : isAnswered(qq) ? 'bg-brand-300' : 'bg-slate-200'}`}
-                />
+                  type="button"
+                  disabled={take.recording}
+                  onClick={() => void goTo(i)}
+                  title={`Question ${i + 1}`}
+                  aria-label={`Question ${i + 1}, ${isAnswered(qq) ? 'answered' : 'not answered'}`}
+                  aria-current={i === idx ? 'step' : undefined}
+                  className="group flex-1 py-2.5"
+                >
+                  <span className={`block h-1.5 rounded-full transition-colors ${i === idx ? 'bg-brand-500' : isAnswered(qq) ? 'bg-brand-300' : 'bg-slate-200 group-hover:bg-slate-300'}`} />
+                </button>
               ))}
-            </div>
+            </nav>
           </div>
         </div>
 
         {!online && <div className="max-w-3xl mx-auto w-full px-6 pt-3"><ConnectionBanner online={online} /></div>}
         {/* Question */}
-        <div className="flex-1 overflow-y-auto">
+        <div className="min-h-0 flex-1 overflow-y-auto">
           <div key={q.id} className="max-w-3xl mx-auto px-6 py-8">
             <div className="flex items-start gap-2">
               <h1 className="text-lg sm:text-xl font-medium text-slate-900 leading-relaxed">{q.prompt}</h1>
@@ -789,7 +819,7 @@ export default function QuizRunnerPage({ params }: { params: Promise<{ taskId: s
         {uploadProblem !== null && (
           <UploadProblemDialog count={uploadProblem} onRetry={() => void submit({ confirmed: true })} onSubmitAnyway={() => void submit({ force: true })} />
         )}
-      </div>
+      </AttemptScreen>
     );
   }
 
@@ -797,7 +827,7 @@ export default function QuizRunnerPage({ params }: { params: Promise<{ taskId: s
 }
 
 // ── Result screen ─────────────────────────────────────────────────────────────
-function ResultScreen({ result, onBack, unsent = 0 }: { result: QuizSubmitResult; onBack: () => void; unsent?: number }) {
+function ResultScreen({ result, onBack, unsent = 0, timedOut = false }: { result: QuizSubmitResult; onBack: () => void; unsent?: number; timedOut?: boolean }) {
   const { finalized, scorePercent, autoScore, maxScore, passed, review } = result;
 
   return (
@@ -823,6 +853,7 @@ function ResultScreen({ result, onBack, unsent = 0 }: { result: QuizSubmitResult
               <p className="text-slate-500 mt-2 text-sm">Your mentor will review and confirm your score. You’ll see the result on your task page.</p>
             </>
           )}
+          {timedOut && <p className="mt-4 text-sm text-slate-600">Time ran out, so your answers were submitted as they were.</p>}
           {unsent > 0 && (
             <p className="mt-4 inline-flex items-center gap-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">
               <Loader2 className="w-4 h-4 animate-spin" />Still sending {unsent} video{unsent === 1 ? '' : 's'}. Keep this page open a moment.

@@ -64,13 +64,13 @@ export function LiveMeetingOverlay({ meetingId, onClose }: { meetingId: string; 
               {/* Eyebrow & Title */}
               <div className="text-left pr-8">
                 <span className="text-[11px] font-bold tracking-wider text-primary uppercase">
-                  JOIN REVIEW
+                  JOIN MEETING
                 </span>
                 <h2 className="text-xl font-bold text-foreground mt-1 tracking-tight">
                   How would you like to join?
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground mt-1.5 leading-relaxed">
-                  Live review in <strong className="font-semibold text-foreground">{(info?.title || '').replace(/^(Live\s+)?Review\s*[·-]\s*/i, '').trim() || info?.title || 'the clan review'}</strong>. You can turn your camera on or off anytime during the call.
+                  You’re joining <strong className="font-semibold text-foreground">{info?.title || 'the meeting'}</strong>. You can turn your camera on or off anytime during the call.
                 </p>
               </div>
 
