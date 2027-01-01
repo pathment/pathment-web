@@ -70,14 +70,14 @@ export function AdminScopeFilter({
   if (loading && !programs.length) return null;
 
   return (
-    <div className={`flex flex-wrap items-center gap-2 ${className}`}>
+    <div className={`grid grid-cols-2 items-center gap-2 sm:flex sm:flex-wrap ${className}`}>
       <SelectMenu
         value={programId}
         onChange={setProgramId}
         options={programOptions}
         ariaLabel="Filter by program"
         searchable={programs.length > 8}
-        className="min-w-48"
+        className="min-w-0 sm:min-w-48"
       />
       {showClan && (
         <SelectMenu
@@ -87,7 +87,7 @@ export function AdminScopeFilter({
           ariaLabel="Filter by clan"
           searchable={clansInScope.length > 8}
           disabled={!clansInScope.length}
-          className="min-w-44"
+          className="min-w-0 sm:min-w-44"
         />
       )}
     </div>

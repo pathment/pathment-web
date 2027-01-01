@@ -29,7 +29,7 @@ export default function MenteeLayout({ children }: { children: React.ReactNode }
           <ChangelogMount role="mentee" />
           <MenteeInterviewChrome />
           <Navigation role="mentee" />
-          <main className="lg:pl-64 pt-14 lg:pt-0">
+          <main className="lg:pl-64 pt-14 pb-(--phone-tabs) lg:py-0">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
               {/*
                 * A pause is shown, not enforced.

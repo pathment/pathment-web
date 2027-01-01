@@ -1323,7 +1323,7 @@ export function ClanReview({
       {clans.length >= 2 && activeClanName && (
         <div className="flex items-center gap-2 border-b border-slate-200 pb-2 text-sm">
           <span className="font-medium text-slate-700">{activeClanName}</span>
-          <span className="text-xs text-slate-400">· switch clans in the sidebar</span>
+          <span className="text-xs text-slate-400">· switch clans in the menu</span>
         </div>
       )}
 

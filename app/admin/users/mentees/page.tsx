@@ -159,7 +159,7 @@ export default function AdminMenteesListPage() {
       <PausedMenteesPanel menteeBasePath="/admin/mentees" />
 
       {/* Stats */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="hidden gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-4">
         <StatsCard
           icon={School}
           label="Mentees"

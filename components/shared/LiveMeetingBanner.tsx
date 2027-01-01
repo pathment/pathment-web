@@ -39,7 +39,7 @@ export function LiveMeetingBanner() {
   if (!live) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 max-w-sm w-[calc(100%-2rem)] sm:w-96 rounded-2xl border border-red-200 bg-card shadow-xl dark:shadow-[0_8px_30px_rgba(0,0,0,0.5)] overflow-hidden">
+    <div className="fixed bottom-[calc(var(--phone-tabs)+1rem)] lg:bottom-4 right-4 z-50 max-w-sm w-[calc(100%-2rem)] sm:w-96 rounded-2xl border border-red-200 bg-card shadow-xl dark:shadow-[0_8px_30px_rgba(0,0,0,0.5)] overflow-hidden">
       <div className="flex items-start gap-3 p-4">
         <span className="w-9 h-9 rounded-xl bg-red-50 flex items-center justify-center shrink-0">
           <Video className="w-5 h-5 text-red-600" />

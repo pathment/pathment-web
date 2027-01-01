@@ -20,8 +20,8 @@ export function AdminWorkspaceTabs() {
       && (tab.feature !== "absenceCredits" || absenceCredits || matchesAdminTab(pathname, tab.href)),
   );
   return (
-    <div className="mb-7">
-      <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+    <div className="mb-5 sm:mb-7">
+      <p className="mb-3 hidden text-xs font-semibold uppercase tracking-widest text-muted-foreground sm:block">
         {group.label}
       </p>
       <nav

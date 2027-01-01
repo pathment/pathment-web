@@ -79,6 +79,10 @@
   padding: 24px;
   background: var(--card);
 }
+/* On a phone the title sits on the page, so the list it names starts higher up. */
+@media (max-width: 639px) {
+  [data-admin-appearance] [data-page-header] { border: 0; border-radius: 0; padding: 0; background: none; }
+}
 [data-admin-appearance] main table {
   font-size: 0.875rem;
 }

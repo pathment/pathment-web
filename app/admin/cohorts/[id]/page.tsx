@@ -12,7 +12,7 @@ import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpDown, Upload, Loader2, X, CheckCircle2, XCircle,
   Mail, Phone, Check, Link2, Copy, Power, ClipboardCheck, Pencil, Eye, CircleHelp, CopyPlus, FormInput, Plus, Bot,
   Trash2, CalendarRange, Layers, RefreshCw, CheckSquare, Square, Search, Settings, ChevronDown, Columns3,
-  FileText, Send, AlertTriangle, PenLine, MoreHorizontal, UserRound, ListChecks, Maximize2, Undo2, type LucideIcon,
+  FileText, Send, AlertTriangle, PenLine, MoreHorizontal, UserRound, ListChecks, Maximize2, Undo2, Wrench, type LucideIcon,
 } from 'lucide-react';
 import {
   useCohortApplications,
@@ -31,6 +31,7 @@ import { IntakeScoreToolbar } from '@/components/admin/IntakeScoreToolbar';
 import { LevelCriteriaEditor } from '@/components/admin/LevelCriteriaEditor';
 import { IntakeAutomationPanel } from '@/components/admin/IntakeAutomationPanel';
 import { Drawer } from '@/components/shared/Drawer';
+import { PhoneFold } from '@/components/shared/PhoneFold';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { useConfirm } from '@/lib/context/ConfirmContext';
 import { tzList } from '@/components/shared/LocationPicker';
@@ -1493,6 +1494,7 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
   const PAGE_SIZE = 25;
   const [page, setPage] = useState(1);
   // A new order also drops the shift-click anchor: it pointed at a row number.
+  const activeFilters = [scoreFilter, levelFilter, levelFit, decisionFilter, stageFilter, proctoringFilter, cheatingFilter, topCount ? 'top' : 'all'].filter((f) => f !== 'all').length;
   useEffect(() => { setPage(1); lastIndexRef.current = null; }, [statusFilter, levelFilter, decisionFilter, stageFilter, scoreFilter, levelFit, proctoringFilter, cheatingFilter, topCount, query, sort]);
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const visible = useMemo(() => filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), [filtered, page]);
@@ -1740,7 +1742,8 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
             </button>
           </div>
 
-          <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 lg:grid-cols-5">
+          {/* On a phone these are one tap away in Edit settings; the applicants are what people came for. */}
+          <dl className="mt-4 hidden gap-x-4 gap-y-3 sm:grid sm:grid-cols-3 lg:grid-cols-5">
             {([
               // Same rule the form uses: a slug can exist while the link is off,
               // and saying "On" for a link nobody can apply through would lie.
@@ -1822,7 +1825,7 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
 
       {/* Headline numbers for the whole cohort */}
       {applications.length > 0 && (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-8 gap-2">
+        <div className="flex gap-2 overflow-x-auto sm:grid sm:grid-cols-3 sm:overflow-visible lg:grid-cols-4 xl:grid-cols-8">
           {[
             { label: 'Applicants', value: stats.total, tone: 'text-slate-900' },
             { label: 'Not submitted', value: stats.notSubmitted, tone: 'text-blue-700' },
@@ -1833,7 +1836,7 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
             { label: 'Accepted', value: stats.accepted, tone: 'text-emerald-700' },
             { label: 'Level mismatch', value: stats.levelMismatch, tone: stats.levelMismatch ? 'text-amber-700' : 'text-slate-900' },
           ].map((s) => (
-            <div key={s.label} className="rounded-xl border border-slate-200 bg-card px-3 py-2">
+            <div key={s.label} className="shrink-0 rounded-xl border border-slate-200 bg-card px-3 py-2">
               <p className="text-[11px] text-slate-500">{s.label}</p>
               <p className={`text-lg font-semibold tabular-nums ${s.tone}`}>{s.value}</p>
             </div>
@@ -1843,22 +1846,30 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
 
       {/* Filter tabs — each with a live count from the full cohort */}
       <div className="flex flex-wrap items-center gap-0 border-b border-slate-200">
+        <div className="flex w-full overflow-x-auto sm:contents">
         {STATUS_TABS.map((t) => {
           const n = statusCounts[t.key] || 0;
           return (
             <button
               key={t.key}
               onClick={() => setStatusFilter(t.key)}
-              className={`-mb-px border-b-2 px-3.5 py-2 text-sm font-medium transition-colors inline-flex items-center gap-1.5 ${statusFilter === t.key ? 'border-brand-600 text-brand-700' : 'border-transparent text-slate-500 hover:text-slate-800'}`}
+              className={`shrink-0 whitespace-nowrap sm:-mb-px border-b-2 px-3.5 py-2 text-sm font-medium transition-colors inline-flex items-center gap-1.5 ${statusFilter === t.key ? 'border-brand-600 text-brand-700' : 'border-transparent text-slate-500 hover:text-slate-800'}`}
             >
               {t.label}
               <span className={`rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums ${statusFilter === t.key ? 'bg-brand-100 text-brand-700' : 'bg-slate-100 text-slate-500'}`}>{n}</span>
             </button>
           );
         })}
-        <div className="ml-auto mb-1 flex flex-wrap items-center gap-2">
+        </div>
+        <div className="mb-2 mt-2 flex w-full flex-wrap items-center gap-2 sm:mb-1 sm:ml-auto sm:mt-0 sm:w-auto">
+          {stats.submitted > 0 && (
+            <Link href={reviewPath(id)} className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3 py-2 text-sm font-medium text-white hover:bg-brand-700 sm:py-1.5 sm:text-xs">
+              <PenLine className="w-3.5 h-3.5" /> Review answers{stats.toScore ? ` (${stats.toScore})` : ''}
+            </Link>
+          )}
+          <PhoneFold label="Tools" forceOpen={selected.size > 0} icon={<Wrench className="h-4 w-4" aria-hidden="true" />}>
           {selected.size > 0 && (
-            <button onClick={() => setSelected(new Set())} className="text-xs text-slate-500 hover:text-slate-800">Clear ({selected.size})</button>
+            <button onClick={() => setSelected(new Set())} className="order-1 text-xs sm:order-none text-slate-500 hover:text-slate-800">Clear ({selected.size})</button>
           )}
           <div className="relative">
             <button
@@ -1872,7 +1883,7 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
             {selMenuOpen && (
               <>
                 <div className="fixed inset-0 z-20" onClick={() => setSelMenuOpen(false)} />
-                <div className="absolute right-0 z-30 mt-1 w-60 rounded-lg border border-slate-200 bg-card shadow-lg p-1.5">
+                <div className="absolute left-0 z-30 mt-1 w-60 rounded-lg sm:left-auto sm:right-0 border border-slate-200 bg-card shadow-lg p-1.5">
                   <p className="px-2 pt-1 pb-1.5 text-[11px] text-slate-400">
                     Selects from the {filtered.length}{' '}matching the current filters &amp; sort
                   </p>
@@ -1916,11 +1927,6 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
               <CheckSquare className="w-3.5 h-3.5" /> Select passed
             </button>
           )}
-          {stats.submitted > 0 && (
-            <Link href={reviewPath(id)} className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-brand-700">
-              <PenLine className="w-3.5 h-3.5" /> Review answers{stats.toScore ? ` (${stats.toScore})` : ''}
-            </Link>
-          )}
           <PassThresholdControl cohortId={id} value={passThreshold} onSaved={refetch} />
           {/* Selected applicants → each gets their level's assessment by email. */}
           <SendAssessmentButton cohortId={id} applicationIds={[...selected]} onDone={() => { setSelected(new Set()); refetch(); }} />
@@ -1934,7 +1940,9 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
             attached to — one road in, which is what stopped unreviewed people
             appearing in rounds with work.
           */}
-          <IntakeScoreToolbar cohortId={id} cohortName={cohort?.name || 'cohort'} levels={Array.isArray(cohort?.levels) ? cohort.levels : []} selectedIds={[...selected]} inviteIds={applications.filter((a) => selected.has(a.id) && awaitingInvite(a)).map((a) => a.id)} visibleIds={filteredIds} everyone={exportPeople} onDone={() => { setSelected(new Set()); refetch(); }} />
+          <div className="col-span-2 sm:contents">
+            <IntakeScoreToolbar cohortId={id} cohortName={cohort?.name || 'cohort'} levels={Array.isArray(cohort?.levels) ? cohort.levels : []} selectedIds={[...selected]} inviteIds={applications.filter((a) => selected.has(a.id) && awaitingInvite(a)).map((a) => a.id)} visibleIds={filteredIds} everyone={exportPeople} onDone={() => { setSelected(new Set()); refetch(); }} />
+          </div>
           <button
             onClick={() => refetch()}
             disabled={loading}
@@ -1943,6 +1951,7 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} /> Refresh
           </button>
+          </PhoneFold>
         </div>
       </div>
 
@@ -1957,6 +1966,7 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
             className="w-full pl-9 pr-3 py-2 border border-slate-200 rounded-lg text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500"
           />
         </div>
+        <PhoneFold label="Filters" active={activeFilters}>
         <select aria-label="Filter by score" value={scoreFilter} onChange={(e) => setScoreFilter(e.target.value as typeof scoreFilter)} className="px-3 py-2 border border-slate-200 rounded-lg text-sm bg-card focus:outline-none focus:ring-2 focus:ring-brand-500">
           <option value="all">Any score</option>
           <option value="scored">Scored</option>
@@ -2019,6 +2029,7 @@ export default function CohortReviewPage({ params }: { params: Promise<{ id: str
             )}
           </>
         )}
+        </PhoneFold>
         <span className="text-xs text-slate-500 tabular-nums">
           {filtered.length} of {applications.length}
         </span>

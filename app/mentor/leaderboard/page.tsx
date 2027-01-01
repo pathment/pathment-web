@@ -108,7 +108,7 @@ function LiveLeaderboard({
       {clans.length > 1 && clanName && (
         <div className="flex items-center gap-2 text-sm">
           <span className="font-medium text-slate-700">{clanName}</span>
-          <span className="text-xs text-slate-400">· switch clans in the sidebar</span>
+          <span className="text-xs text-slate-400">· switch clans in the menu</span>
         </div>
       )}
 

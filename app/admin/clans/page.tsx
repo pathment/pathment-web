@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { toast } from 'sonner';
 import { Users2, Plus, X, Loader2, Trash2, UserPlus, Crown, GraduationCap, Search, ArrowRightLeft, SlidersHorizontal, PauseCircle, PlayCircle, Link2, MoonStar, Sun } from 'lucide-react';
 import { SelectMenu, type SelectOption } from '@/components/shared/SelectMenu';
+import { PhoneFold } from '@/components/shared/PhoneFold';
 import { TablePagination } from '@/components/shared/TablePagination';
 import { Drawer } from '@/components/shared/Drawer';
 import { ClanAvatarEditor } from '@/components/shared/ClanAvatarEditor';
@@ -806,8 +807,9 @@ function AdminClansInner() {
 
           {/* Type, status and size: all by default; sorted cohort → standing → round. */}
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter and sort clans">
+            <PhoneFold label="Filters" active={DIRECTORY_FILTERS.filter(({ key }) => key !== 'sort' && filters[key]).length}>
             {DIRECTORY_FILTERS.map(({ key, label, options }) => (
-              <div key={key} className="w-44">
+              <div key={key} className="w-full sm:w-44">
                 <SelectMenu
                   value={filters[key]}
                   onChange={(v) => setFilter(key, v)}
@@ -816,6 +818,7 @@ function AdminClansInner() {
                 />
               </div>
             ))}
+            </PhoneFold>
             {hasFilters && (
               <button type="button" onClick={clearFilters} className="text-sm font-medium text-brand-600 hover:text-brand-700">
                 Clear filters

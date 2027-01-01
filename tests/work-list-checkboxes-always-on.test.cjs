@@ -35,7 +35,7 @@ test('the bulk actions float at the bottom of the screen, so they stay in reach 
   const bar = source.slice(source.indexOf('function BulkBar'));
   assert.match(bar, /createPortal\(/, 'the bar is portalled out of the list');
   assert.match(bar, /document\.body/);
-  assert.match(bar, /fixed inset-x-0 bottom-20/, 'pinned to the bottom of the viewport');
+  assert.match(bar, /fixed inset-x-0 bottom-\[calc\(var\(--phone-tabs\)\+5rem\)\][^"]*lg:bottom-4/, 'pinned to the bottom of the viewport, above the tabs on a phone');
   assert.match(bar, /role="toolbar"/);
 });
 
