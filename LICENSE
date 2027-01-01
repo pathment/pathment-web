@@ -1,0 +1,31 @@
+PATHMENT PROPRIETARY LICENSE
+
+Copyright (c) 2025-2027 Sheryar Ahmed, owner of Pathment. All rights reserved.
+
+"Pathment" below means Sheryar Ahmed and any company the owner authorizes in writing to
+hold or manage these rights.
+
+1. Ownership. "Software" means this version of the Pathment source code,
+   documentation and related files, to the extent Pathment owns them or has the
+   right to license them. Access to the Software does not
+   transfer ownership of it.
+
+2. Permission required. Except as section 5 provides, no one may use, copy,
+   modify, publish, distribute, sublicense, sell, host as a service, or use the
+   Software to train or evaluate machine learning models without prior written
+   permission from Pathment.
+
+3. Right to sell. Only Pathment may sell or license the Software, to anyone and on
+   any terms it chooses. No one else may do so without its written permission.
+
+4. Requests. Access to this repository does not grant permission. Permission is
+   valid only in a written agreement signed by an authorized representative of
+   Pathment, and only on the terms of that agreement.
+
+5. Other rights. This license does not limit rights already granted under other
+   terms, rights that belong to others, or rights that the law does not allow
+   to be limited. Third-party components remain under their own licenses.
+
+6. No warranty. The Software is provided "as is", without warranty of any kind,
+   express or implied. To the extent the law allows, Pathment is not liable for
+   any claim or damages arising from the Software or its use.
