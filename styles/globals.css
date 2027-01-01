@@ -1,0 +1,857 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Evidence drawers may contain pasted code, tables, or long unbroken URLs.
+   Keep them inside the one drawer scroll region instead of creating a second
+   scrollbar or forcing the panel wider. */
+.evidence-rich {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.evidence-rich pre,
+.evidence-rich table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.evidence-rich pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: light;
+  --font-size: 16px;
+  /* Brand scale — default "Ocean" (Action Blue). Per-user accents override these
+     under html[data-accent="..."] below; nothing else needs to change. */
+  --brand-50: #eef4ff;
+  --brand-100: #dbe7ff;
+  --brand-200: #bdd3ff;
+  --brand-300: #90b4ff;
+  --brand-400: #5a8bff;
+  --brand-500: #0066ff;
+  --brand-600: #0052d6;
+  --brand-700: #0a44a8;
+  --brand-800: #0a367e;
+  --brand-900: #0a2a5e;
+  --brand-950: #07193a;
+  /* Warm off-white canvas the editorial layout sits on (cards stay white). */
+  --canvas: #fafafa;
+  --background: #ffffff;
+  --foreground: oklch(0.145 0 0);
+  --card: #ffffff;
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: var(--brand-600);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.95 0.0058 264.53);
+  --secondary-foreground: #030213;
+  --muted: #ececf0;
+  --muted-foreground: #717182;
+  --accent: #e9ebef;
+  --accent-foreground: #030213;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(0, 0, 0, 0.1);
+  --input: transparent;
+  --input-background: #f3f3f5;
+  --switch-background: #cbced4;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: #030213;
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+  /* Dark mode inverts the neutral scale by overriding Tailwind's OWN slate vars
+     (reliable in v4): bg-slate-50 → dark surface, text-slate-900 → light text.
+     The whole app flips with no component edits. */
+  /* Low shades are ELEVATED surfaces that sit ON TOP of cards (#1e293b): a
+     bg-slate-50 box inside a card must read as a faint inset, not as the page
+     showing through. Hierarchy: canvas(#0b1120) < card(#1e293b) < these. */
+  --color-slate-50:#273345; --color-slate-100:#2f3b4e; --color-slate-200:#3a4659;
+  --color-slate-300:#475569; --color-slate-400:#64748b; --color-slate-500:#94a3b8;
+  --color-slate-600:#cbd5e1; --color-slate-700:#dde3ea; --color-slate-800:#e2e8f0;
+  --color-slate-900:#f1f5f9; --color-slate-950:#f8fafc;
+  /* Slate-based dark surfaces (cards lift above the canvas). */
+  --canvas:#0b1120;
+  --background:#0f172a;
+  --foreground:#f1f5f9;
+  --card:#1e293b;
+  --card-foreground:#f1f5f9;
+  --popover:#1e293b;
+  --popover-foreground:#f1f5f9;
+  --muted:#1e293b;
+  --muted-foreground:#94a3b8;
+  --border:#334155;
+  --input:#334155;
+}
+
+/* ── Per-user accent presets ("vibes") ───────────────────────────────────────
+   Each overrides ONLY the brand scale, so neutrals/status/contrast are never
+   affected. Keys match lib/config/themes.ts. Default (Ocean) lives on :root. */
+html[data-accent='emerald'] {
+  --brand-50:#ecfdf5; --brand-100:#d1fae5; --brand-200:#a7f3d0; --brand-300:#6ee7b7; --brand-400:#34d399;
+  --brand-500:#10b981; --brand-600:#059669; --brand-700:#047857; --brand-800:#065f46; --brand-900:#064e3b; --brand-950:#022c22;
+}
+html[data-accent='violet'] {
+  --brand-50:#f5f3ff; --brand-100:#ede9fe; --brand-200:#ddd6fe; --brand-300:#c4b5fd; --brand-400:#a78bfa;
+  --brand-500:#8b5cf6; --brand-600:#7c3aed; --brand-700:#6d28d9; --brand-800:#5b21b6; --brand-900:#4c1d95; --brand-950:#2e1065;
+}
+html[data-accent='sunset'] {
+  --brand-50:#fff7ed; --brand-100:#ffedd5; --brand-200:#fed7aa; --brand-300:#fdba74; --brand-400:#fb923c;
+  --brand-500:#f97316; --brand-600:#ea580c; --brand-700:#c2410c; --brand-800:#9a3412; --brand-900:#7c2d12; --brand-950:#431407;
+}
+html[data-accent='rose'] {
+  --brand-50:#fff1f2; --brand-100:#ffe4e6; --brand-200:#fecdd3; --brand-300:#fda4af; --brand-400:#fb7185;
+  --brand-500:#f43f5e; --brand-600:#e11d48; --brand-700:#be123c; --brand-800:#9f1239; --brand-900:#881337; --brand-950:#4c0519;
+}
+html[data-accent='sky'] {
+  --brand-50:#ecfeff; --brand-100:#cffafe; --brand-200:#a5f3fc; --brand-300:#67e8f9; --brand-400:#22d3ee;
+  --brand-500:#06b6d4; --brand-600:#0891b2; --brand-700:#0e7490; --brand-800:#155e75; --brand-900:#164e63; --brand-950:#083344;
+}
+html[data-accent='amber'] {
+  --brand-50:#fffbeb; --brand-100:#fef3c7; --brand-200:#fde68a; --brand-300:#fcd34d; --brand-400:#fbbf24;
+  --brand-500:#f59e0b; --brand-600:#d97706; --brand-700:#b45309; --brand-800:#92400e; --brand-900:#78350f; --brand-950:#451a03;
+}
+html[data-accent='graphite'] {
+  --brand-50:#f8fafc; --brand-100:#f1f5f9; --brand-200:#e2e8f0; --brand-300:#cbd5e1; --brand-400:#94a3b8;
+  --brand-500:#64748b; --brand-600:#475569; --brand-700:#334155; --brand-800:#1e293b; --brand-900:#0f172a; --brand-950:#020617;
+}
+
+@theme inline {
+  /* Brand utilities: bg-/text-/border-/ring-/from-/to-/via-/stroke-brand-* */
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+  --color-brand-950: var(--brand-950);
+  --color-canvas: var(--canvas);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  /* Tighter, editorial radius scale (was 6–14px). */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
+  --radius-3xl: 10px;
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply text-foreground;
+    background-color: var(--canvas);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Tabular numerals for data (counts, %, ratings). */
+  .tnum { font-variant-numeric: tabular-nums; }
+}
+
+@layer base {
+  :where(:not(:has([class*=' text-']), :not(:has([class^='text-'])))) {
+    h1 {
+      font-size: 1.875rem;
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-size: 1rem;
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+  }
+}
+
+@layer base {
+  /*
+   * Native <select> dropdowns: the option list inherits the control's dark
+   * `bg-card` but not a light text colour, so in dark mode options render
+   * dark-on-dark (invisible). Force both from theme tokens so every native
+   * select's popup is readable in light AND dark.
+   */
+  select option,
+  select optgroup {
+    background-color: var(--card);
+    color: var(--card-foreground);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Hide the native scrollbar while keeping the element scrollable (touch /
+   * trackpad / arrow buttons still work). Tailwind v4 has no built-in for this,
+   * and the inline `scrollbar-width` style alone doesn't cover WebKit. Used by
+   * horizontal carousels (e.g. the cohort-review attendance strip). */
+  .scrollbar-hide {
+    scrollbar-width: none;          /* Firefox */
+    -ms-overflow-style: none;       /* old Edge / IE */
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;                  /* Chrome / Safari */
+  }
+
+  /*
+   * Frosted-glass surface for floating / elevated chrome — popovers, dropdown
+   * menus, the ⌘K palette, drawers. Token-driven (uses --card / --border) so it
+   * follows light/dark + the active accent automatically and stays CONSISTENT
+   * everywhere it's applied.
+   *
+   * Opacity was 82% / 70%, and that was too far: a menu opened over the sidebar
+   * showed the nav links behind it straight through its own rows — you could
+   * read "Approvals" and its badge underneath a list you were trying to pick
+   * from. Blur softens a photograph; it does not stop dark text on a light
+   * background from showing through. These values keep the frosted tint and the
+   * saturation while putting the surface firmly in front of whatever it covers.
+   */
+  .glass {
+    background-color: color-mix(in srgb, var(--card) 96%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(180%);
+    backdrop-filter: blur(14px) saturate(180%);
+    border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  }
+  .dark .glass {
+    background-color: color-mix(in srgb, var(--card) 93%, transparent);
+    border-color: rgba(255, 255, 255, 0.10);
+  }
+  /* Gracefully fall back to a solid surface where backdrop-blur isn't supported. */
+  @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .glass { background-color: var(--card); }
+  }
+
+  /* Subtle interactive lift for clickable glass surfaces. */
+  .glass-hover {
+    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .glass-hover:hover {
+    background-color: color-mix(in srgb, var(--card) 92%, transparent);
+    transform: translateY(-1px);
+  }
+}
+
+@layer base {
+  a[href],
+  button:not(:disabled),
+  input[type='button']:not(:disabled),
+  input[type='submit']:not(:disabled),
+  input[type='reset']:not(:disabled),
+  summary,
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+}
+
+/* A proctored page going blank as a screenshot shortcut starts (useExamLockdown). */
+.exam-veil { display: none; position: fixed; inset: 0; z-index: 70; background: #0f172a; }
+html[data-exam-veil] .exam-veil { display: block; }
+
+/* TipTap Editor Styles */
+.ProseMirror {
+  padding: 0.5rem;
+  min-height: var(--editor-min-height, 200px);
+  color: var(--color-slate-900);
+}
+
+.ProseMirror:focus {
+  outline: none;
+}
+
+.ProseMirror p {
+  margin: 0.75rem 0;
+  color: var(--color-slate-900);
+}
+
+.ProseMirror h1 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  margin: 1rem 0;
+  color: var(--color-slate-950);
+}
+
+.ProseMirror h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0.875rem 0;
+  color: var(--color-slate-950);
+}
+
+.ProseMirror h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0.75rem 0;
+  color: var(--color-slate-950);
+}
+
+.ProseMirror ul,
+.ProseMirror ol {
+  padding-left: 1.5rem;
+  margin: 0.75rem 0;
+  color: var(--color-slate-900);
+}
+
+.ProseMirror ul {
+  list-style-type: disc;
+}
+
+.ProseMirror ol {
+  list-style-type: decimal;
+}
+
+.ProseMirror li {
+  margin: 0.25rem 0;
+  color: var(--color-slate-900);
+}
+
+.ProseMirror code {
+  background-color: var(--color-slate-100);
+  color: var(--color-slate-900);
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.25rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.875em;
+}
+
+.ProseMirror pre {
+  background-color: var(--color-slate-100);
+  color: var(--color-slate-900);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  margin: 1rem 0;
+  overflow-x: auto;
+}
+
+.ProseMirror pre code {
+  background-color: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 0.875rem;
+}
+
+.ProseMirror blockquote {
+  border-left: 3px solid var(--color-slate-300);
+  padding-left: 1rem;
+  margin: 1rem 0;
+  color: var(--color-slate-600);
+  font-style: italic;
+}
+
+.ProseMirror a {
+  color: var(--brand-600);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ProseMirror a:hover {
+  color: var(--brand-700);
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  color: var(--color-slate-400);
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.ProseMirror strong {
+  font-weight: 700;
+  color: var(--color-slate-950);
+}
+
+.ProseMirror em {
+  font-style: italic;
+}
+
+/* An assessment question: closer spacing, and code as applicants see it. */
+.question-editor .ProseMirror > :first-child { margin-top: 0; }
+.question-editor .ProseMirror > :last-child { margin-bottom: 0; }
+.question-editor .ProseMirror p,
+.question-editor .ProseMirror ul,
+.question-editor .ProseMirror ol { margin: 0.5rem 0; }
+.question-editor .ProseMirror li p { margin: 0; }
+.question-editor .ProseMirror pre {
+  background-color: var(--color-slate-900);
+  color: var(--color-slate-100);
+  padding: 0.625rem 0.875rem;
+  margin: 0.5rem 0;
+}
+
+/* Rendered rich-text content (read mode) — mirrors the editor's styling so a
+   Library article / saved HTML looks identical to how it was written. */
+.rich-content { color: var(--color-slate-700); line-height: 1.7; }
+.rich-content > :first-child { margin-top: 0; }
+.rich-content p { margin: 0.75rem 0; }
+.rich-content h1 { font-size: 1.75rem; font-weight: 700; margin: 1.25rem 0 0.5rem; color: var(--color-slate-900); }
+.rich-content h2 { font-size: 1.375rem; font-weight: 600; margin: 1.1rem 0 0.5rem; color: var(--color-slate-900); }
+.rich-content h3 { font-size: 1.15rem; font-weight: 600; margin: 0.9rem 0 0.4rem; color: var(--color-slate-900); }
+.rich-content ul, .rich-content ol { padding-left: 1.5rem; margin: 0.75rem 0; }
+.rich-content ul { list-style-type: disc; }
+.rich-content ol { list-style-type: decimal; }
+.rich-content li { margin: 0.3rem 0; }
+.rich-content a { color: var(--color-brand-600); text-decoration: underline; }
+.rich-content a:hover { color: var(--color-brand-700); }
+.rich-content strong { font-weight: 700; color: var(--color-slate-900); }
+.rich-content em { font-style: italic; }
+.rich-content blockquote { border-left: 3px solid var(--color-slate-300); padding-left: 1rem; margin: 1rem 0; color: var(--color-slate-500); font-style: italic; }
+.rich-content code { background-color: var(--color-slate-100); color: var(--color-slate-800); padding: 0.125rem 0.3rem; border-radius: 0.25rem; font-family: var(--font-mono), monospace; font-size: 0.875em; }
+.rich-content pre { background-color: #1f2937; color: #f3f4f6; padding: 1rem; border-radius: 0.5rem; margin: 1rem 0; overflow-x: auto; }
+.rich-content pre code { background: transparent; color: inherit; padding: 0; }
+
+/* Sonner toast description visibility fix */
+[data-sonner-toast] [data-description] {
+  opacity: 1 !important;
+  color: inherit !important;
+  font-weight: 500 !important;
+}
+
+[data-sonner-toast][data-type="error"] [data-description] {
+  color: #881337 !important;
+}
+
+[data-sonner-toast][data-type="success"] [data-description] {
+  color: #14532d !important;
+}
+
+[data-sonner-toast][data-type="warning"] [data-description] {
+  color: #78350f !important;
+}
+
+[data-sonner-toast][data-type="info"] [data-description] {
+  color: #1e3a5f !important;
+}
+
+[data-sonner-toast][data-type="default"] [data-description] {
+  color: #374151 !important;
+}
+/* Points Input - Increment/Decrement Button Control */
+input[type="number"].points-input-disabled::-webkit-outer-spin-button,
+input[type="number"].points-input-disabled::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+  opacity: 0;
+  cursor: not-allowed;
+  pointer-events: none;
+  display: none;
+}
+
+input[type="number"].points-input-enabled::-webkit-outer-spin-button,
+input[type="number"].points-input-enabled::-webkit-inner-spin-button {
+  -webkit-appearance: inner-spin-button;
+  margin: 0;
+  opacity: 1;
+  cursor: auto;
+  pointer-events: auto;
+  display: auto;
+}
+
+/* Firefox support for disabling increment buttons */
+input[type="number"].points-input-disabled {
+  -moz-appearance: textfield;
+}
+
+input[type="number"].points-input-enabled {
+  -moz-appearance: auto;
+}
+
+/* Disable browser-native password reveal/clear controls */
+/* react-phone-number-input — themed to match our inputs (token-driven, dark-mode aware). */
+.pf-wrap .PhoneInput {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 0.5rem;
+  background: var(--card, #ffffff);
+}
+.pf-wrap .PhoneInput:focus-within {
+  border-color: transparent;
+  box-shadow: 0 0 0 2px var(--brand-500);
+}
+.pf-wrap.pf-invalid .PhoneInput { border-color: #f43f5e; }
+.pf-wrap .PhoneInputInput {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+}
+.pf-wrap .PhoneInputCountryIcon { width: 1.4em; height: 1em; box-shadow: none; }
+.pf-wrap .PhoneInputCountryIconImg { display: block; }
+
+input::-ms-reveal,
+input::-ms-clear,
+input::-webkit-contacts-auto-fill-button,
+input::-webkit-credentials-auto-fill-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+/* Legacy side panels share the same arrival motion as Drawer while they migrate
+   to its focus/exit lifecycle. Centered dialogs retain their own animation.
+
+   A panel carrying `data-drawer-motion` runs its own slide, from
+   components/shared/drawerMotion.ts. This keyframe must keep off those: both
+   write `transform`, and an animation beats a transition while it runs, so the
+   two together produce a nudge followed by a jump — which is worse than
+   either alone. */
+@keyframes pathment-panel-enter {
+  from { transform: translate3d(32px, 0, 0); opacity: 0; }
+  to { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [role="dialog"][class*="h-full"]:not([data-drawer-motion]),
+  [class~="fixed"][class~="inset-0"] > [class~="relative"][class~="h-full"]:not([data-drawer-motion]) {
+    animation: pathment-panel-enter 240ms cubic-bezier(.22, 1, .36, 1);
+  }
+}
+
+/* Chat reaction chip — WhatsApp-like spring pop from the bubble edge. */
+@keyframes msg-reaction-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.12);
+  }
+  35% {
+    opacity: 1;
+    transform: translate3d(0, -7px, 0) scale(1.38);
+  }
+  52% {
+    transform: translate3d(0, 2px, 0) scale(0.88);
+  }
+  70% {
+    transform: translate3d(0, -3px, 0) scale(1.12);
+  }
+  85% {
+    transform: translate3d(0, 1px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+@keyframes msg-reaction-emoji {
+  0% { transform: scale(0.35) rotate(-18deg); }
+  40% { transform: scale(1.4) rotate(10deg); }
+  65% { transform: scale(0.92) rotate(-4deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .animate-msg-reaction-pop {
+    animation: msg-reaction-pop 560ms cubic-bezier(0.22, 1.55, 0.36, 1) both;
+  }
+  .animate-msg-reaction-pop > .msg-reaction-emoji {
+    animation: msg-reaction-emoji 560ms cubic-bezier(0.22, 1.55, 0.36, 1) both;
+    display: inline-block;
+  }
+}
+
+/* ── Snake border ──────────────────────────────────────────────────────────
+   A light runs around the edge of an element to say "this is the live one".
+
+   Built as a masked conic-gradient rather than an SVG stroke so it inherits
+   the element's own border-radius and costs one compositor-driven property.
+   The head is bright and the tail fades, which is what makes it read as a
+   thing travelling rather than a ring that happens to be spinning.
+
+   Registering the angle is what lets it interpolate at all: a plain custom
+   property is a string to the animator and would jump rather than travel.
+   Where @property is unsupported the gradient simply sits still, which still
+   looks deliberate. */
+@property --pm-snake-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.pm-snake {
+  position: relative;
+  isolation: isolate;
+}
+.pm-snake::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--pm-snake-angle),
+    transparent 0turn,
+    transparent 0.55turn,
+    var(--pm-snake-tail) 0.78turn,
+    var(--pm-snake-head) 0.95turn,
+    transparent 1turn
+  );
+  /* Keep the ring, drop the middle: the element's own background shows through. */
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* A second, blurred copy of the same light: the glow it throws onto the card.
+
+   The gradient is written out again rather than inherited, because `inherit`
+   on a pseudo-element takes the ELEMENT's background, which here is the
+   button's own fill, and would blur that into a smudge instead.
+
+   Off in light mode, where a bloom on a pale surface reads as a smear rather
+   than as something lit. */
+.pm-snake::after {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--pm-snake-angle),
+    transparent 0turn,
+    transparent 0.55turn,
+    var(--pm-snake-tail) 0.78turn,
+    var(--pm-snake-head) 0.95turn,
+    transparent 1turn
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -2;
+}
+
+:root {
+  --pm-snake-head: var(--brand-500);
+  --pm-snake-tail: color-mix(in oklab, var(--brand-400) 45%, transparent);
+}
+/* Brighter head and a longer tail against a dark surface, where a mid-tone
+   brand colour disappears into the card. */
+.dark {
+  --pm-snake-head: var(--brand-300);
+  --pm-snake-tail: color-mix(in oklab, var(--brand-400) 60%, transparent);
+}
+
+@keyframes pm-snake-run {
+  to { --pm-snake-angle: 360deg; }
+}
+
+/* Pulse for a thing that has just become available — the review you can now
+   finish. Deliberately slow and shallow: an insistent button is a nag. */
+@keyframes pm-ready-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--brand-500) 38%, transparent); }
+  50% { box-shadow: 0 0 0 5px color-mix(in oklab, var(--brand-500) 0%, transparent); }
+}
+
+/* Bars grow to their value on arrival, so a number you are reading has a
+   direction as well as a size. */
+@keyframes pm-bar-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* A toast's own countdown, drawn along its bottom edge. The timer and the
+   hover-to-pause both already existed and neither was visible, so the card
+   read as something to deal with rather than something passing through. Kept
+   in step with the 6500ms dismiss in PointsEarnedNotifier. */
+@keyframes pm-toast-timer {
+  from { width: 100%; }
+  to { width: 0%; }
+}
+
+/* Confetti on the reward toast: a slow drift and fade, not a party popper.
+   The pieces are placed by hand in the component so they never land on the
+   close button; this only gives them their float. */
+@keyframes pm-confetti {
+  0% { transform: translate3d(0, 6px, 0) scale(0.6); opacity: 0; }
+  35% { opacity: 0.9; }
+  100% { transform: translate3d(0, -10px, 0) scale(1); opacity: 0; }
+}
+
+/* Each day of the streak arrives in turn, left to right, so the run reads as
+   something that was built rather than a row that was always there. */
+@keyframes pm-pip {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-pm-confetti {
+    animation: pm-confetti 2.8s ease-out infinite;
+  }
+  .animate-pm-pip {
+    animation: pm-pip 320ms cubic-bezier(.22, 1, .36, 1) both;
+    transform-origin: left center;
+  }
+  .animate-pm-toast-timer {
+    animation: pm-toast-timer 6500ms linear forwards;
+  }
+  .pm-snake::before {
+    animation: pm-snake-run 3.2s linear infinite;
+  }
+  .dark .pm-snake::after {
+    opacity: 0.55;
+    filter: blur(7px);
+    animation: pm-snake-run 3.2s linear infinite;
+  }
+  /* Leans in when you reach for it. */
+  .pm-snake:hover::before,
+  .dark .pm-snake:hover::after {
+    animation-duration: 1.4s;
+  }
+  .animate-pm-ready {
+    animation: pm-ready-pulse 2.6s ease-in-out infinite;
+  }
+  .animate-pm-bar {
+    animation: pm-bar-fill 620ms cubic-bezier(.22, 1, .36, 1) both;
+    transform-origin: left center;
+  }
+}
+
+/* On a round chip in a row of round chips the line needs a little more
+   presence than it does on the edge of a button. */
+.pm-snake-ring::before,
+.pm-snake-ring::after {
+  inset: -2.5px;
+  padding: 2.5px;
+}
+
+/* Without motion the snake would be a frozen arc on one side, which looks like
+   a rendering fault. A plain brand ring says the same thing, still. */
+@media (prefers-reduced-motion: reduce) {
+  .pm-snake::before {
+    background: var(--pm-snake-head);
+    opacity: 0.55;
+  }
+  /* The countdown cannot count down, but the accent line is part of the card
+     rather than only a timer, so it stays — full width and quiet. */
+  .animate-pm-toast-timer {
+    width: 100%;
+    opacity: 0.35;
+  }
+}

@@ -1,0 +1,147 @@
+/* Default Theme with Organization Multi-tenancy Support */
+
+@layer base {
+  :root {
+    /* Base Colors - Light Mode */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    
+    /* Primary Colors - Customizable per organization */
+    --primary: 250 95% 63%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary Colors */
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 6% 10%;
+    
+    /* Muted Colors */
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 46%;
+    
+    /* Accent Colors */
+    --accent: 240 5% 96%;
+    --accent-foreground: 240 6% 10%;
+    
+    /* Destructive Colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Border Colors */
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 250 95% 63%;
+    
+    /* Chart Colors */
+    --chart-1: 250 95% 63%;
+    --chart-2: 142 71% 45%;
+    --chart-3: 24 95% 53%;
+    --chart-4: 197 92% 61%;
+    --chart-5: 271 76% 53%;
+    
+    /* Radius */
+    --radius: 0.75rem;
+    
+    /* Status Colors */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --success-light: 142 71% 95%;
+    --warning: 24 95% 53%;
+    --warning-foreground: 0 0% 100%;
+    --warning-light: 24 95% 95%;
+    --info: 197 92% 61%;
+    --info-foreground: 0 0% 100%;
+    --info-light: 197 92% 95%;
+    --pending: 38 92% 50%;
+    --pending-foreground: 0 0% 100%;
+    --pending-light: 38 92% 95%;
+    
+    /* Card Background Colors for Stats */
+    --card-purple: 250 100% 97%;
+    --card-purple-icon: 250 95% 63%;
+    --card-green: 142 76% 96%;
+    --card-green-icon: 142 71% 45%;
+    --card-blue: 197 92% 96%;
+    --card-blue-icon: 197 92% 61%;
+    --card-orange: 24 100% 96%;
+    --card-orange-icon: 24 95% 53%;
+  }
+
+  [data-theme="dark"] {
+    /* Base Colors - Dark Mode */
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    
+    /* Primary Colors - Dark Mode */
+    --primary: 250 95% 63%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary Colors - Dark Mode */
+    --secondary: 240 4% 16%;
+    --secondary-foreground: 0 0% 98%;
+    
+    /* Muted Colors - Dark Mode */
+    --muted: 240 4% 16%;
+    --muted-foreground: 240 5% 65%;
+    
+    /* Accent Colors - Dark Mode */
+    --accent: 240 4% 16%;
+    --accent-foreground: 0 0% 98%;
+    
+    /* Destructive Colors - Dark Mode */
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 98%;
+    
+    /* Border Colors - Dark Mode */
+    --border: 240 4% 16%;
+    --input: 240 4% 16%;
+    --ring: 250 95% 63%;
+    
+    /* Chart Colors - Dark Mode */
+    --chart-1: 250 95% 63%;
+    --chart-2: 142 71% 45%;
+    --chart-3: 24 95% 53%;
+    --chart-4: 197 92% 61%;
+    --chart-5: 271 76% 53%;
+    
+    /* Status Colors - Dark Mode */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --success-light: 142 71% 15%;
+    --warning: 24 95% 53%;
+    --warning-foreground: 0 0% 100%;
+    --warning-light: 24 95% 15%;
+    --info: 197 92% 61%;
+    --info-foreground: 0 0% 100%;
+    --info-light: 197 92% 15%;
+    --pending: 38 92% 50%;
+    --pending-foreground: 0 0% 100%;
+    --pending-light: 38 92% 15%;
+    
+    /* Card Background Colors for Stats - Dark Mode */
+    --card-purple: 250 50% 12%;
+    --card-purple-icon: 250 95% 63%;
+    --card-green: 142 40% 12%;
+    --card-green-icon: 142 71% 45%;
+    --card-blue: 197 50% 12%;
+    --card-blue-icon: 197 92% 61%;
+    --card-orange: 24 50% 12%;
+    --card-orange-icon: 24 95% 53%;
+  }
+}
+
+/* Organization-specific theme overrides */
+/* These can be dynamically injected based on organization settings */
+[data-org-theme="custom"] {
+  --primary: var(--org-primary, 221.2 83.2% 53.3%);
+  --primary-foreground: var(--org-primary-foreground, 210 40% 98%);
+  --secondary: var(--org-secondary, 210 40% 96.1%);
+  --secondary-foreground: var(--org-secondary-foreground, 222.2 47.4% 11.2%);
+}
