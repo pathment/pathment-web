@@ -123,7 +123,13 @@ function ClanTeamCard({ clanId, myRole }: { clanId: string; myRole: string }) {
   const [clan, setClan] = useState<ClanDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [adding, setAdding] = useState(false);
-  const [addingMentees, setAddingMentees] = useState(false);
+  // "Add mentees" on My mentees lands here with the drawer already open. Cards
+  // only render after a client fetch, so reading the address here is safe.
+  const [addingMentees, setAddingMentees] = useState(() => new URLSearchParams(window.location.search).get('add') === 'mentees');
+  const closeAddMentees = () => {
+    setAddingMentees(false);
+    if (window.location.search) window.history.replaceState(null, '', window.location.pathname);
+  };
   const [permMember, setPermMember] = useState<Member | null>(null);
   const [canManageTeam, setCanManageTeam] = useState(myRole === 'lead_mentor');
   const [canAddMentees, setCanAddMentees] = useState(myRole === 'lead_mentor');
@@ -454,7 +460,7 @@ function ClanTeamCard({ clanId, myRole }: { clanId: string; myRole: string }) {
       {canManageTeam && <CrossClanSection clanId={clanId} clanName={clan.name} />}
 
       {canManageTeam && adding && <AddTeamMemberDrawer clanId={clanId} onClose={() => setAdding(false)} onAdded={() => { setAdding(false); load(); }} />}
-      {canAddMentees && addingMentees && <AddMenteesDrawer clanId={clanId} clanName={clan.name} standing={clan.kind === 'standing'} onClose={() => setAddingMentees(false)} onChanged={() => load()} />}
+      {canAddMentees && addingMentees && <AddMenteesDrawer clanId={clanId} clanName={clan.name} standing={clan.kind === 'standing'} onClose={closeAddMentees} onChanged={() => load()} />}
       {canManageTeam && permMember && <CoMentorPermissionsDrawer clanId={clanId} userId={permMember.user.id} name={name(permMember.user)} onClose={() => setPermMember(null)} onSaved={load} />}
     </div>
   );
