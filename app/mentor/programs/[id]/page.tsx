@@ -82,7 +82,7 @@ function ClanCard({ clan }: { clan: ProgramClanDetail }) {
           {clan.mentees.length === 0 ? (
             <p className="text-sm text-slate-500 py-2">No mentees in this clan yet. They appear here once they are enrolled.</p>
           ) : (
-            <div className="grid sm:grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {clan.mentees.map((m) => <PersonRow key={m.id} person={m} />)}
             </div>
           )}

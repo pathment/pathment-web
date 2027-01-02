@@ -75,7 +75,7 @@ export default function MentorRewards() {
               <p className="text-slate-600">No gifts in the catalog yet.</p>
             </div>
           ) : (
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {gifts.map((g) => (
                 <div key={g.id} className="bg-card rounded-2xl border border-slate-200 overflow-hidden flex flex-col">
                   <div className="relative h-28 bg-gradient-to-br from-brand-50 dark:from-brand-500/10 to-slate-100 flex items-center justify-center">

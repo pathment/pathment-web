@@ -63,7 +63,7 @@ function TemplatesTab() {
           <section>
             <h3 className="text-slate-900 dark:text-slate-100 font-semibold mb-3">My schedules</h3>
             {local.length === 0 ? <p className="text-sm text-slate-500 dark:text-slate-400">No schedules yet. Create one to assign to your mentees.</p> : (
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {local.map((t) => (
                   <div key={t.id} className="bg-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs hover:border-brand-300 dark:hover:border-brand-500/40 hover:shadow-sm transition-all flex flex-col justify-between">
                     <div>
@@ -101,7 +101,7 @@ function TemplatesTab() {
           {org.length > 0 && (
             <section>
               <h3 className="text-slate-900 dark:text-slate-100 font-semibold mb-3">From your organization</h3>
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {org.map((t) => (
                   <div key={t.id} className="bg-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs hover:border-brand-300 dark:hover:border-brand-500/40 hover:shadow-sm transition-all flex flex-col justify-between">
                     <div>

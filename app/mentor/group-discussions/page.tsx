@@ -257,7 +257,7 @@ export default function MentorGroupDiscussionsPage() {
           action={{ label: 'New scenario', onClick: () => { setEditorKey((key) => key + 1); setCreatingScenario(true); } }}
         />
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {scenarios.map((scenario) => (
             <ScenarioCard
               key={scenario.id}

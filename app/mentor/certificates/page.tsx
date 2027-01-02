@@ -777,7 +777,7 @@ export default function MentorCertificatesPage() {
   if (!activeTemplateId) {
     return (
       <div className="space-y-6">
-        <div className="flex items-center justify-between border-b border-border pb-4">
+        <div className="flex flex-col items-start gap-4 border-b border-border pb-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-slate-900 mb-2">Certificates</h1>
             <p className="text-slate-600">
@@ -1024,7 +1024,7 @@ export default function MentorCertificatesPage() {
   return (
     <div className="space-y-5">
       {}
-      <div className="flex items-center justify-between border-b border-border pb-4">
+      <div className="flex flex-col items-start gap-4 border-b border-border pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <button
             onClick={() => { setActiveTemplateId(null); setWorkspaceTab('issue'); setReviewing(false); }}
@@ -1039,7 +1039,7 @@ export default function MentorCertificatesPage() {
         </div>
 
         {}
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           {workspaceTab === 'issue' && (
             <button
               type="button"
