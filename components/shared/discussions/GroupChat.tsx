@@ -78,6 +78,17 @@ export function GroupChat({ conversationId, groupId, title, subtitle, canPost, c
     const socket = acquireSocket();
     if (!socket) return undefined;
     const join = () => socket.emit('conversation:join', { conversationId });
+    let connectedBefore = socket.connected;
+    const onConnect = () => {
+      join();
+      // Messages sent while the connection was down are not sent again.
+      if (connectedBefore) {
+        messagingApi.listMessages(conversationId, PAGE_SIZE)
+          .then((latest) => { if (conversationRef.current === conversationId) latest.forEach(merge); })
+          .catch(() => {});
+      }
+      connectedBefore = true;
+    };
     const onMessage = (payload: { conversationId: string; message: ChatMessage }) => {
       if (payload?.conversationId !== conversationRef.current || !payload.message) return;
       merge(payload.message);
@@ -89,13 +100,13 @@ export function GroupChat({ conversationId, groupId, title, subtitle, canPost, c
       if (!payload?.messageId) return;
       setMessages((prev) => prev.map((m) => (m.id === payload.messageId ? { ...m, reactions: payload.reactions } : m)));
     };
-    socket.on('connect', join);
+    socket.on('connect', onConnect);
     socket.on('message:new', onMessage);
     socket.on('message:reaction', onReaction);
     if (socket.connected) join();
     return () => {
       socket.emit('conversation:leave', { conversationId });
-      socket.off('connect', join);
+      socket.off('connect', onConnect);
       socket.off('message:new', onMessage);
       socket.off('message:reaction', onReaction);
     };
