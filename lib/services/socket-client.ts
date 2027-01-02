@@ -7,7 +7,11 @@ let socket: Socket | null = null;
 let unsubscribeRefresh: (() => void) | null = null;
 
 export function connectSocket(accessToken: string): Socket {
-  if (socket && socket.connected) {
+  // One connection per tab, still dialling or not. Checking only `connected`
+  // opened a second one whenever the chat loaded before the bell's had finished
+  // connecting, and left the first running with nobody able to close it.
+  if (socket) {
+    if (!socket.active) socket.connect();
     return socket;
   }
 

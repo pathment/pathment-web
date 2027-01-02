@@ -452,11 +452,42 @@ export default function MessageCenter({ role }: MessageCenterProps) {
     // On every (re)connect, rejoin the current conversation room.
     // This solves the race condition where the socket connects AFTER the
     // conversation:join useEffect has already fired with a null socket.
-    const onConnect = () => {
+    const joinOpenChat = () => {
       const convId = selectedConversationIdRef.current;
       if (convId) {
         socket.emit('conversation:join', { conversationId: convId });
       }
+    };
+
+    // Messages sent while the connection was down are not sent again, so the
+    // open chat and the list are fetched once it is back.
+    const catchUp = async () => {
+      const convId = selectedConversationIdRef.current;
+      if (convId && !convId.startsWith('temp-')) {
+        const latest = await messagingApi.listMessages(convId, 15);
+        if (selectedConversationIdRef.current === convId) {
+          latest.forEach((message) => {
+            handledMessageIdsRef.current.add(message.id);
+            mergeIncomingMessage(message);
+          });
+          if (latest.some((message) => message.senderId !== user?.id && !message.isRead)) {
+            if (isReaderLooking(document)) {
+              setMessages((prev) => markThreadRead(prev, user?.id, new Date().toISOString()));
+              await messagingApi.markConversationRead(convId);
+            } else {
+              unseenWhileAwayRef.current.add(convId);
+            }
+          }
+        }
+      }
+      await loadConversations();
+    };
+
+    let connectedBefore = socket.connected;
+    const onConnect = () => {
+      joinOpenChat();
+      if (connectedBefore) catchUp().catch(() => {});
+      connectedBefore = true;
     };
 
     socket.on('connect', onConnect);
@@ -470,7 +501,7 @@ export default function MessageCenter({ role }: MessageCenterProps) {
     socket.on('ai_draft:done', onAiDraftDone);
 
     // If already connected (socket was created on a prior render), join immediately
-    if (socket.connected) onConnect();
+    if (socket.connected) joinOpenChat();
 
     return () => {
       socket.off('connect', onConnect);
